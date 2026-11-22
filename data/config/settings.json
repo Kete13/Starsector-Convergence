@@ -1,0 +1,15 @@
+{
+    # Milestone 1: spawn the single prototype encounter once per campaign (new or existing save).
+    "convergence_spawnTestEncounter":true,
+    # Extra [Convergence:debug] lines in starsector.log.
+    "convergence_verboseLogging":false,
+
+    "graphics":{
+        "convergence_portraits":{
+            "vera_okonkwo_original":"graphics/portraits/convergence/convergence_captain_vera_original.png",
+            "vera_okonkwo_taken":"graphics/portraits/convergence/convergence_captain_vera_taken.png",
+            "vera_okonkwo_bound":"graphics/portraits/convergence/convergence_captain_vera_bound.png",
+            "vera_okonkwo_converged":"graphics/portraits/convergence/convergence_captain_vera_converged.png",
+        },
+    },
+}

@@ -1,0 +1,4 @@
+command,class,tags,syntax,help
+ConvergenceStatus,data.console.commands.convergence.ConvergenceStatus,"campaign,convergence",convergencestatus,"Shows where the Convergence test encounter is and every stored captain and ship assimilation stage."
+ConvergenceSpawn,data.console.commands.convergence.ConvergenceSpawn,"campaign,convergence",convergencespawn [here|remote],"Respawns the Convergence test encounter next to your fleet (here, default) or in a random remote system (remote). Captain identity and both stages are kept."
+ConvergenceStage,data.console.commands.convergence.ConvergenceStage,"campaign,convergence",convergencestage <captain|ship> <original|taken|bound|converged|0-3|next|prev> [id],"Changes the assimilation stage of a captain OR a ship; the other is not affected. Without an id it targets the test encounter's captain or ship. Use convergencestatus to list ids."

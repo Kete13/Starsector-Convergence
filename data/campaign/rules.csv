@@ -1,0 +1,15 @@
+id,trigger,conditions,script,text,options,notes
+convergence_comm_original,OpenCommLink,"$entity.convergence_encounter score:1000
+$entity.convergence_captainStage == ORIGINAL",,"""This is the Long Vigil. Please - we need help. Something docked with us out here and the crew are... changing. Stay back. I don't know what it wants with your ship.""",cutCommLink:Cut the comm link,Milestone 1 prototype: captain-stage comm greeting. Independent of the ship's stage.
+convergence_comm_taken,OpenCommLink,"$entity.convergence_encounter score:1000
+$entity.convergence_captainStage == TAKEN",,"The feed stutters. A woman's face, grey with exhaustion, a wet glint of metal at her temple.
+
+""Can you hear me? I'm - I was the captain. I'm still the captain. It's in the walls, it's in the guns. I can't make them stop tracking you. Please. Don't come any closer.""",cutCommLink:Cut the comm link,Milestone 1 prototype: captain-stage comm greeting. Independent of the ship's stage.
+convergence_comm_bound,OpenCommLink,"$entity.convergence_encounter score:1000
+$entity.convergence_captainStage == BOUND",,"She is slow to look at the camera. Cables move under the skin of her neck.
+
+""Vera. That was the name. It is still - I think it is still mine. We are so tired. They say nothing will be lost. I keep losing things.""",cutCommLink:Cut the comm link,Milestone 1 prototype: captain-stage comm greeting. Independent of the ship's stage.
+convergence_comm_converged,OpenCommLink,"$entity.convergence_encounter score:1000
+$entity.convergence_captainStage == CONVERGED",,"The face on the feed does not blink. The voice is level and empty.
+
+""Continuity preserves. Nothing is lost. Your crew will be kept. Nothing is lost.""",cutCommLink:Cut the comm link,Milestone 1 prototype: captain-stage comm greeting. Independent of the ship's stage.

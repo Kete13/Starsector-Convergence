@@ -1,0 +1,10 @@
+{
+    "id":"kete_convergence",
+    "name":"The Convergence",
+    "author":"Kete",
+    "version":{"major":0, "minor":1, "patch":0},
+    "description":"An ancient Domain-era biomechanical collective that assimilates ships and people. Milestone 1 prototype: persistent ship/captain assimilation stages and one rare test encounter.",
+    "gameVersion":"0.98.5a-RC8",
+    "totalConversion":false,
+    "modPlugin":"data.scripts.convergence.ConvergenceModPlugin"
+}

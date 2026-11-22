@@ -2,7 +2,7 @@
 
 An ancient, hidden Domain-era biomechanical collective that assimilates ships and people. A Starsector faction mod.
 
-**Status:** approved design / pre-implementation  
+**Status:** Milestone 1 prototype (persistent stages + one test encounter), awaiting in-game verification  
 **Author:** Kete  
 **Target Starsector version:** 0.98.5a-RC8
 
@@ -26,5 +26,22 @@ The Convergence is an **exceptionally rare exploration threat**, not a conventio
 - [Assimilation and assets](docs/assimilation-and-assets.md)
 - [Recovery and rehabilitation](docs/recovery-and-rehabilitation.md)
 - [Implementation roadmap](docs/implementation-roadmap.md)
+- [Milestone 1 in-game test plan](docs/testing-milestone-1.md)
 
-Concept art is reference material, **not** finished Starsector assets. No binary artwork has been committed yet.
+## Installing (Milestone 1 prototype)
+Copy this repository into `Starsector/mods/` and enable **The Convergence**. No other mods are required. To use the `convergencestatus`, `convergencespawn` and `convergencestage` debug commands, also enable Console Commands (and LazyLib).
+
+Scripts are loose Java sources under `data/scripts/`, which Starsector compiles at launch, so no build step is needed.
+
+## Layout
+| Path | Contents |
+| --- | --- |
+| `data/scripts/convergence/core/` | Game-independent model: stages, captain identity, ship/captain records, portrait mapping |
+| `data/scripts/convergence/campaign/` | Persistence, faction hostility, the test encounter, applying stages to live objects |
+| `data/console/` | Optional Console Commands debug commands |
+| `data/config/convergence/portrait_sets.csv` | Captain stage → portrait mapping |
+| `data/campaign/rules.csv` | Captain-stage comm greetings |
+| `dev/` | Offline compile checks and tests (not shipped; see `dev/README.md`) |
+
+## Art
+Concept art is reference material, **not** finished Starsector assets. The test captain's four 128×128 portraits are crops of the approved captain progression sheet, used as placeholders until Milestone 2. The faction logo and crest are simple generated placeholders. No ship sprites have been added: the test ship uses the vanilla Champion, so hardpoints and collision bounds are unchanged.

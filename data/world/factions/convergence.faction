@@ -1,0 +1,130 @@
+{
+	"id":"convergence",
+	"displayName":"Convergence",
+	"displayNameWithArticle":"the Convergence",
+	"displayNameLong":"The Convergence",
+	"displayNameLongWithArticle":"the Convergence",
+	"entityNamePrefix":"Convergence",
+	"personNamePrefix":"Convergence",
+	"personNamePrefixAOrAn":"a",
+	"displayNameIsOrAre":"is",
+
+	# Placeholder emblems generated for Milestone 1.
+	"logo":"graphics/factions/convergence_logo.png",
+	"crest":"graphics/factions/convergence_crest.png",
+	"shipNamePrefix":"",
+
+	"color":[190,30,40,255],
+	"baseUIColor":[200,70,70,255],
+	"secondaryUIColor":[120,110,105,255],
+	"secondarySegments":8,
+
+	# Hidden exploration threat, not a map-painting faction.
+	"showInIntelTab":false,
+
+	"shipNameSources":{
+		"DERELICT_DRONE":1,
+	},
+	"names":{
+		"ai":1,
+	},
+	"variantOverrides":{
+	},
+	"hullFrequency":{
+		"tags":{
+		},
+		"hulls":{
+		},
+	},
+	"shipsWhenImporting":{
+		"tags":[],
+		"hulls":[],
+	},
+	# Approved concept progressions: Paragon, Legion and Champion.
+	# Assimilated ships always keep their source hull, hardpoints and collision bounds.
+	"knownShips":{
+		"tags":[],
+		"hulls":["champion", "legion", "paragon"],
+	},
+	"priorityShips":{
+		"tags":[],
+		"hulls":[],
+	},
+	"knownFighters":{
+		"tags":[],
+		"fighters":[],
+	},
+	"priorityFighters":{
+		"tags":[],
+		"fighters":[],
+	},
+	"knownWeapons":{
+		"tags":["base_bp"],
+		"weapons":[],
+	},
+	"priorityWeapons":{
+		"tags":[],
+		"weapons":[],
+	},
+	"knownHullMods":{
+		"tags":["base_bp"],
+		"hullMods":[],
+	},
+	"factionDoctrine":{
+		"warships":4,
+		"carriers":1,
+		"phaseShips":1,
+
+		"officerQuality":3,
+		"shipQuality":3,
+		"numShips":2,
+
+		"shipSize":4,
+
+		"aggression":3,
+
+		"combatFreighterProbability":0,
+		"combatFreighterCombatUseFraction":1,
+		"combatFreighterCombatUseFractionWhenPriority":1,
+		"autofitRandomizeProbability":0,
+
+		"commanderSkillsShuffleProbability":0,
+		"commanderSkills":[],
+	},
+	"illegalCommodities":[],
+	"music":{
+		"theme":"music_none",
+		"market_neutral":"music_none",
+		"market_hostile":"music_none",
+		"market_friendly":"music_none",
+		"encounter_neutral":"music_none",
+		"encounter_hostile":"music_none",
+		"encounter_friendly":"music_none",
+	},
+	# Used only for randomly generated Convergence people; named captains use
+	# data/config/convergence/portrait_sets.csv.
+	"portraits":{
+		"standard_male":[
+			"graphics/portraits/convergence/convergence_captain_vera_taken.png",
+		],
+		"standard_female":[
+			"graphics/portraits/convergence/convergence_captain_vera_taken.png",
+		],
+	},
+	"ranks":{
+		"ranks":{},
+		"posts":{},
+	},
+	"custom":{
+		"engageWhenEvenStrength":true,
+		"postsNoBounties":true,
+		"offerMissionsWhenHostile":false,
+		"fightToTheLast":true,
+		"punitiveExpeditionData":{
+			"vsCompetitors":false,
+			"vsFreePort":false,
+			"canBombard":false,
+			"territorial":false,
+		},
+	},
+}
