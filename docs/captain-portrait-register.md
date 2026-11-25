@@ -1,6 +1,6 @@
 # Captain portrait asset register
 
-This register tracks the portrait files prepared for the Convergence faction. **The PNG binaries have not yet been committed to this repository.** The organised archive is available separately in the associated ChatGPT conversation.
+This register tracks the portrait files committed from the supplied portraits.zip archive. All 33 PNG binaries are now included at the paths below, preserving the supplied resolution and contents. See [the asset inventory](../assets/README.md) and [checksummed manifest](../assets/manifest.json).
 
 ## Previously grouped sets
 
@@ -15,7 +15,7 @@ This register tracks the portrait files prepared for the Convergence faction. **
 
 The source archive also contains **15 unmatched individual portraits**. Do not arbitrarily match them to an identity or invent missing stages.
 
-## Intended repository paths
+## Repository paths
 
 - `graphics/portraits/convergence/complete/<identity>/{taken,bound,converged}.png`
 - `graphics/portraits/convergence/candidates/<identity>/{taken,bound,converged}.png`

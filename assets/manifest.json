@@ -1,0 +1,4574 @@
+[
+  {
+    "path": "assets/concepts/captain-assimilation-progression.png",
+    "bytes": 2642279,
+    "sha256": "909667914e5d9a50b92ea7ca1bba6f34a847ecedc53f3eb117a5fcea632f9a33",
+    "git_sha": "1b4e1b8a00703db1bb960a0cf0f1fd872ecc32dc",
+    "width": 1536,
+    "height": 1024,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/concepts/ship-assimilation-grid.png",
+    "bytes": 3067672,
+    "sha256": "d3cb01b1cac72872923ae1be55c723356eb5a105486e6483483db9965ddab763",
+    "git_sha": "f2ecd6e06a1bf04ab36c7c95597fd188b11f5c6c",
+    "width": 1536,
+    "height": 1024,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/concepts/ship-assimilation-progression.png",
+    "bytes": 2904781,
+    "sha256": "6019eda1328435b83bc56b336ae0982d753ffd146d4524e8542974eb1ce3c6ad",
+    "git_sha": "aa30464e24d80455592a9c0429d372f732ebd8b5",
+    "width": 1536,
+    "height": 1024,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/aeroshuttle/aeroshuttle_base.png",
+    "bytes": 24792,
+    "sha256": "3cc78eeb8b63338be21af0002100eda654532a282fb9b026a8faee4c6375c8a5",
+    "git_sha": "95a3a5ef06e038cf80976c41706ca6cf2282e444",
+    "width": 82,
+    "height": 66,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/aeroshuttle/aeroshuttle_d.png",
+    "bytes": 24706,
+    "sha256": "19040a4ffdd81590b43a58ffd20843ca9d273522280d0fd8a5342aa3a842b11f",
+    "git_sha": "8d21a286c33af5e50dc571c9b5f8e2d8f56cc9b7",
+    "width": 82,
+    "height": 66,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/aeroshuttle/aeroshuttle_hegemony.png",
+    "bytes": 24788,
+    "sha256": "091ecbff9040acf4c4de1e8b2ab5d55eb692193884f3b3c2116f954e9314faec",
+    "git_sha": "5c3eeeb5a82bcd9db72acfc1d129307e22aab5b3",
+    "width": 82,
+    "height": 66,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/aeroshuttle/aeroshuttle_luddic_path.png",
+    "bytes": 25444,
+    "sha256": "2708952b6149cdf3d3b14038f1fd2ca78d9909e5325ac4bd7a768e3415c9ae31",
+    "git_sha": "8a08e2c98903f86217fb701700345933a6235706",
+    "width": 82,
+    "height": 66,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/aeroshuttle/aeroshuttle_original.png",
+    "bytes": 25226,
+    "sha256": "485d0032e436cc3c428120708db40befdef60addf43a933c19cf8af76459350b",
+    "git_sha": "a97bf03a342ddd84a5c5c6c09a298b4421baca73",
+    "width": 82,
+    "height": 66,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/aeroshuttle/aeroshuttle_pirates.png",
+    "bytes": 24810,
+    "sha256": "517580493b59f00bb2417da8312ef411fea8506a43d709078881371fbbb42e4c",
+    "git_sha": "7aade5832416a7b7a6bd1f0d6e85a750819a406b",
+    "width": 82,
+    "height": 66,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/afflictor/afflictor_d_pirates.png",
+    "bytes": 17831,
+    "sha256": "cc7f9b25ea5dd54cde513ed3ddb298917e72b14a498b2b4959aafef747a64850",
+    "git_sha": "0c2827b0463e0bea146e9644eb2c7a9997841ba9",
+    "width": 72,
+    "height": 120,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/afflictor/afflictor_d_pirates_glow1.png",
+    "bytes": 2181,
+    "sha256": "daeecd9b47c2aa812527832ab3ec63699866672592da0f4721ed2edec77eae46",
+    "git_sha": "dc99e13add328408a433a8123ac21e258b707c0b",
+    "width": 72,
+    "height": 120,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/afflictor/afflictor_d_pirates_glow2.png",
+    "bytes": 2768,
+    "sha256": "ada6dd5adc06060417ca2a173722eea4c8e78a915e07ed9d301a8db92dc93307",
+    "git_sha": "74c7f1ccbcd612df53ec26bb5c9ff933159ca128",
+    "width": 72,
+    "height": 120,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/anubis/anubis_base.png",
+    "bytes": 68597,
+    "sha256": "68e19b512585a1b068a007d257f141a7c952a3ecb6ebf71bbdf93d0e52e066fd",
+    "git_sha": "9775200f4cdf9dd31068989f1e6d8d5032131e30",
+    "width": 184,
+    "height": 216,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/apogee/apogee.png",
+    "bytes": 71956,
+    "sha256": "6f5d8c5b0e6d42a475d41002b5d97bbd2f73e041ca869848eedaa10a8e0d3c14",
+    "git_sha": "86e40604a1b2ff505d4357c7489d4f13bcc24fda",
+    "width": 140,
+    "height": 280,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/apogee_cx.png",
+    "bytes": 85087,
+    "sha256": "453ccc306add0b5c1502bd72b786f50d2b3c630acf30d1a6a993e939dfde017d",
+    "git_sha": "6457fa7d1082b7a59b67c5a48e2329d424c4e29e",
+    "width": 140,
+    "height": 280,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/astral/astral.png",
+    "bytes": 169433,
+    "sha256": "70ac9c18b676a4fb0281758022f7104599c12664869a81900f4133dc32012fe3",
+    "git_sha": "7f53f75ea312d80cb1a096d392fb354bf36ec6ca",
+    "width": 320,
+    "height": 440,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/astral/astral_old.png",
+    "bytes": 168275,
+    "sha256": "17e68d7646ebf0d02eac57cdca3cf2ca7fc7dd61aeadc736b56ca8c8c9617279",
+    "git_sha": "448327f72d57ccd9424a56f9fbce65ae72e28d9d",
+    "width": 320,
+    "height": 440,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/astral_cv.png",
+    "bytes": 146763,
+    "sha256": "56f755700a7dcbec42c4f51d15de302af8f0c6ff150f0cdab6ed2b1f9174b1fd",
+    "git_sha": "a2342e033214cac5b233e5175ba37d2f38502cc8",
+    "width": 320,
+    "height": 440,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/atlas/atlas.png",
+    "bytes": 115579,
+    "sha256": "28217ab56e4e874c7983bc1544daab13424a2e54214e862f02d1bfa6023af08e",
+    "git_sha": "a2d5384c339fb0740cd9040c4b72962f80033024",
+    "width": 200,
+    "height": 400,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/atlas/atlas_mk2_base.png",
+    "bytes": 144343,
+    "sha256": "dde3e38963187026e11bfc482659118cd09ae70449eb9a20c065969deaf15279",
+    "git_sha": "28dadb4446f7a262d42a81a9e5e887e3c54a55aa",
+    "width": 200,
+    "height": 390,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/atlas_af.png",
+    "bytes": 125387,
+    "sha256": "d95a4124d961f133f5c62c068321d4b9d104677879b5c550f34b9f1ad2f4d82e",
+    "git_sha": "19ab50328ac08063ca325ad5784e491c39b25357",
+    "width": 200,
+    "height": 400,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/aurora/aurora.png",
+    "bytes": 65686,
+    "sha256": "059e5ea02c4cecbe53c7156d7e14345ba45b678bca0b24fa8c57dbc3024d130d",
+    "git_sha": "f1167e913c5b3f7de28f590b1ca2428904f2d434",
+    "width": 128,
+    "height": 280,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/aurora_ca.png",
+    "bytes": 62690,
+    "sha256": "43ac0ed2bee8b95ae8a3f31d3e637a85d4d17de5b97fa52b3bb203647a276bb6",
+    "git_sha": "26dbc23df8c2580578aa8b46a571e8fca3369e28",
+    "width": 128,
+    "height": 280,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/brawler/brawler_base.png",
+    "bytes": 13631,
+    "sha256": "a6aab5597ec9a3faaff26dec5882cf919223edf42f937d257f35c8403b1a779e",
+    "git_sha": "37a4d412e3d0fce443eb216dbcb4b0c09c07cc53",
+    "width": 110,
+    "height": 54,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/brawler/brawler_hegemony.png",
+    "bytes": 13939,
+    "sha256": "acb23d54a025e74389049a4ea98e89c8f318470a2cf51417f3a8344c60333ac9",
+    "git_sha": "4a51b514a88e38410c6c0617bd6b18e02feccab8",
+    "width": 110,
+    "height": 54,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/brawler/brawler_lg.png",
+    "bytes": 12636,
+    "sha256": "19698aba6c8a132e0e1113f6bf87a4d801818645be344944bc6b75a51a41b2fb",
+    "git_sha": "0b02ceeddb94529b963bd8db4af1d30a59dfe6f5",
+    "width": 110,
+    "height": 54,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/brawler/brawler_old.png",
+    "bytes": 28622,
+    "sha256": "307e1556cdd7045e73e71b093408a85d44b439c2e10343f8bd43de0dcb271046",
+    "git_sha": "aeda23bd5493e32d19a9702b1505390a32d7c905",
+    "width": 110,
+    "height": 54,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/brawler/brawler_pather.png",
+    "bytes": 29510,
+    "sha256": "afe08f3007fc7faeffe4abb83e4ac89880c6b9710aebe83d96407e06810f930d",
+    "git_sha": "5502118e10494f2e80160b419ea27d5bf36e1218",
+    "width": 110,
+    "height": 54,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/brawler/brawler_tritachyon.png",
+    "bytes": 28649,
+    "sha256": "5b1deaef62a935549bcec3ea278b28d20c5daed8a8a4131907e211edae59d258",
+    "git_sha": "daeac958aef5c8f36943db3261e6d004f125bd91",
+    "width": 110,
+    "height": 54,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/brawler.png",
+    "bytes": 13033,
+    "sha256": "ef614aa5127c3d0f2b492e600f7bd72b88bb2bb03258c1fbdcca869f1ae9bd7e",
+    "git_sha": "cc2fe11ac801d2b5909b5b08bdb10e16246fe17c",
+    "width": 110,
+    "height": 54,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/broadsword.png",
+    "bytes": 16948,
+    "sha256": "866eaf226d7b9f0ff8673882c304a0aeccb0f15569c8559120a06a64dae4aa01",
+    "git_sha": "91c2e1f0dd088e75c16aadbc97926959c5d801c2",
+    "width": 30,
+    "height": 33,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/broadsword_hftr.png",
+    "bytes": 2247,
+    "sha256": "63d2bdf62cbb7183b3548a9f665f625affa212761116ddf5e4bec95e2dc39b84",
+    "git_sha": "22941f986e57d8adfcb5cb873f2e59594a01b0a8",
+    "width": 30,
+    "height": 33,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/buffalo/buffalo_base.png",
+    "bytes": 48898,
+    "sha256": "07bc3dc656d4b51448cbf267c7b9acaa3e3eef8c8c792cab2f3fee5a6368f287",
+    "git_sha": "b4f1038771f0d7df689c148a58b1be7bc8c7ef04",
+    "width": 100,
+    "height": 150,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/buffalo/buffalo_hegemony.png",
+    "bytes": 49271,
+    "sha256": "6285a0f7ac971fc27cf7be51a5ffadd539e86cb17d537edc5b25bcb84b9e7b1f",
+    "git_sha": "82d5b830ea69fb155e0ecb84c6514c769b69e41b",
+    "width": 100,
+    "height": 150,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/buffalo/buffalo_lights.png",
+    "bytes": 666,
+    "sha256": "735d97c695cb2bdf300414cc231979cc5aa9530680daa16e7bc6679e1a0ee9b8",
+    "git_sha": "adf4fd47d632563493941e441df2a80ff6bdd901",
+    "width": 100,
+    "height": 150,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/buffalo/buffalo_luddic_church.png",
+    "bytes": 49264,
+    "sha256": "0e6e65561834c48d8661a28d19598384eb947aa008fd99d3d6f7548ab130cfc8",
+    "git_sha": "57b6c92f2f0b6d1d873036212877d8db96154c42",
+    "width": 100,
+    "height": 150,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/buffalo/buffalo_luddic_path.png",
+    "bytes": 49149,
+    "sha256": "d146897175f4f1e02afd7a3a3267460cb7602f4bc971cd9b04d0b99d32a25a44",
+    "git_sha": "c9af8cb9ca6418d7a0fea09020b90630f3fb95e8",
+    "width": 100,
+    "height": 150,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/buffalo/buffalo_pirates.png",
+    "bytes": 49854,
+    "sha256": "3b0a3398299f90ee159d8e1c9f9ea289b689efca212294d8b7e5146cbe3cdd2b",
+    "git_sha": "a9688f252dbe560c75ae856611060df26ec1cb79",
+    "width": 100,
+    "height": 150,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/buffalo/buffalo_substandard.png",
+    "bytes": 51476,
+    "sha256": "0dd3070019664414b3e4a766eec4e3d549d325eb0f0f4342b062c0b08f7ac128",
+    "git_sha": "70f2d2e37a8815cc86c05c52cfb5aa978c991e4d",
+    "width": 100,
+    "height": 150,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/buffalo/buffalo_tritachyon.png",
+    "bytes": 48889,
+    "sha256": "e259fe2b12fba415066ebe643c3498f4c56557bec03265a3f3ea1c4175e48e7a",
+    "git_sha": "40cd7df33909fd0d036d6537e25ab6a185485f1e",
+    "width": 100,
+    "height": 150,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/buffalo_af.png",
+    "bytes": 48875,
+    "sha256": "8acdbe0daad032b0ea94c7baba7fd637e44378c40c8a54798a925c12b47db188",
+    "git_sha": "3e04a92f55f81926fc99b0169f1649f325cdc733",
+    "width": 100,
+    "height": 150,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/buffalo_dd.png",
+    "bytes": 32561,
+    "sha256": "523f305bc6a44cea1723f516cb755956aba020da461d9ff8ab298b05583d725f",
+    "git_sha": "7218d3b1fd8d7d41d09a82bcb6d09df6c073694e",
+    "width": 100,
+    "height": 150,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/buffalo_dd_old.png",
+    "bytes": 40988,
+    "sha256": "08ace4739adf9bdb9cee673e431f04d7f56d349dc51e5e3bab803f100e45cbd8",
+    "git_sha": "30c418b21d51d72c37bdd6fc19735c99da9e8860",
+    "width": 100,
+    "height": 150,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/centurion/centurion.png",
+    "bytes": 21527,
+    "sha256": "7ee6467c348a60fca7df9cd2eb0863970296cf76de9226558fd601958b40b880",
+    "git_sha": "124a684cf72bcdd388ea78da14268a27c20e62ee",
+    "width": 98,
+    "height": 92,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/centurion/centurion_lg.png",
+    "bytes": 27131,
+    "sha256": "a3c8549f6616df402522a7adaeb48a783896c469349f5b7142b93bcd7d7b3ea3",
+    "git_sha": "a7a13742275f213bfe0a487352c7d0804263f0a7",
+    "width": 98,
+    "height": 92,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/centurion/centurion_old.png",
+    "bytes": 33742,
+    "sha256": "1de7ccb267aced4b9ac4b65af7428f46deb4bca8638e0a0f5b897bfba8bcb5a1",
+    "git_sha": "30788545619c1946fb6534bbfe8e3edaa5d329cd",
+    "width": 98,
+    "height": 92,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/cerberus/cerberus_base.png",
+    "bytes": 35881,
+    "sha256": "ad797629b2a3a1fc7d4fc5d404f20d1b6e2e26241927ab543969d1d3639238d6",
+    "git_sha": "062eff3f615e23561ee3b395bdb32b25e451bf61",
+    "width": 80,
+    "height": 100,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/cerberus/cerberus_damaged.png",
+    "bytes": 35098,
+    "sha256": "bbdfa6cef1e4c0d44faeac4c5ef2b10f1f96db5e004b55985d2e5bffa5bf71f7",
+    "git_sha": "da1e38c142a65c2648936ae8e8882420ef3ba920",
+    "width": 80,
+    "height": 100,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/cerberus/cerberus_luddic_path.png",
+    "bytes": 34502,
+    "sha256": "d9f8bd605f6e28d17c45b94d5775d78b3213bc9632092505f33e2519fb15db04",
+    "git_sha": "106483257acfe94e420000f25a2883c43b4f2a0f",
+    "width": 80,
+    "height": 100,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/cerberus/cerberus_pirates.png",
+    "bytes": 34501,
+    "sha256": "99732f265c2b2d57cd1944e958c91a79d0a3788ace162c02d8b4425e4e9eeee1",
+    "git_sha": "6cbcabc05e5004cfbd7e9937e57973ce3ad3f40f",
+    "width": 80,
+    "height": 100,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/champion/champion_base.png",
+    "bytes": 89563,
+    "sha256": "b2ac4153090be48f88bd365bb4d442b749e1d0d0c14480f57c6af045d229b965",
+    "git_sha": "bad31d84b28d54452a2b773ca975a019732a2fd3",
+    "width": 180,
+    "height": 240,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/claw.png",
+    "bytes": 2361,
+    "sha256": "01f09a7b0027f2335fd70f1d84ccbda68607b3c1a66c240ce81bcdd5235742df",
+    "git_sha": "5555ffe3d5c148c77a8600c1a9b137974b90f54f",
+    "width": 28,
+    "height": 32,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/claw_old.png",
+    "bytes": 2166,
+    "sha256": "40908eb34d9bc1226f2b98bb61e0de846e7b4d79cdd41ca31ad538e5f4d47fef",
+    "git_sha": "703e7ac8eed5065528c910c9451c6449a6246b94",
+    "width": 26,
+    "height": 32,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/cobra_bomber.png",
+    "bytes": 2695,
+    "sha256": "510f830942b02a66eb9e50b2f0761bdb2dd80b119e371021c415d752922db404",
+    "git_sha": "695073615299e7eb963694892154b37b8471d244",
+    "width": 30,
+    "height": 48,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/colossus/colossus.png",
+    "bytes": 92145,
+    "sha256": "a8ce139a84aa9b2d123e3567e8900f1317167beb9ddb82d6dc9ba11a83db7db3",
+    "git_sha": "5a453fdf1c1cc94294e1a5801cc7f25a2987c0bc",
+    "width": 184,
+    "height": 224,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/colossus/colossus2_pather.png",
+    "bytes": 74553,
+    "sha256": "62f1c046d9a58ef5ff4508d08344262b0b96c48a3ef5aa38a7282620096f9b01",
+    "git_sha": "6497ff6a568b83664081a53467b23fdfbe35ae45",
+    "width": 184,
+    "height": 224,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/colossus/colossus3_pirate.png",
+    "bytes": 70970,
+    "sha256": "b288c3a523f8010259920fc22524176dbf9120f111f25393212de623c5315da9",
+    "git_sha": "ab9a2435da8d9e754e9b8a9f2395d62b5d756d8d",
+    "width": 184,
+    "height": 224,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/com_relay.png",
+    "bytes": 29449,
+    "sha256": "ead1dda59e0eeed6b18029c5bc514675cb174e7d56c79fe140b7db9535d59ff4",
+    "git_sha": "87ae1d5a3e3f1fe513fc612659b6d3c824c6feea",
+    "width": 177,
+    "height": 96,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/com_relay_makeshift.png",
+    "bytes": 16070,
+    "sha256": "42d4243c268987956ba24b86e2ec09a11b4a511306a07f5c3e119087143c301c",
+    "git_sha": "3418288f9f165d62172e1fc5f4c38038c9782a0b",
+    "width": 177,
+    "height": 96,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/condor/condor_base.png",
+    "bytes": 43024,
+    "sha256": "fda033b1a9cf2453b3c13d652b79ac21b62915ce134cdb1a9f43cc88ce49a99d",
+    "git_sha": "09fdf816a0af11361743894406380e41d272b4a8",
+    "width": 110,
+    "height": 204,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/condor/condor_old.png",
+    "bytes": 31676,
+    "sha256": "593036e37a20743e460eda6dbcd7387a253287a257df467d0865964f1afe0c31",
+    "git_sha": "d9161bb05c097fdd2d464698a3c3f5d2bae73dff",
+    "width": 105,
+    "height": 204,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/condor_dd.png",
+    "bytes": 31676,
+    "sha256": "593036e37a20743e460eda6dbcd7387a253287a257df467d0865964f1afe0c31",
+    "git_sha": "d9161bb05c097fdd2d464698a3c3f5d2bae73dff",
+    "width": 105,
+    "height": 204,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/conquest/conquest.png",
+    "bytes": 143399,
+    "sha256": "cbfc3bd2c5849d4acc2ea70d47ffaae8e0545449f724821a9793fc3accdc42ce",
+    "git_sha": "9cd77544fe207f27b48caae62116b47a982b6de2",
+    "width": 190,
+    "height": 400,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/conquest/conquest_old.png",
+    "bytes": 138511,
+    "sha256": "0641a2d1b56ec3b88c16f2b7bca15410c136c7b39efe38c51ca4001e7c806d7c",
+    "git_sha": "6b8755571010b30180f26e780bd6148a1f2e2e94",
+    "width": 190,
+    "height": 400,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/conquest/conquest_old2.png",
+    "bytes": 144432,
+    "sha256": "adae04c89ac30f9fbbd302b2f1e59435438b6b9c6703e793cb5a149c65fe7670",
+    "git_sha": "00ae8811810db664285091b2cc40c7623666652b",
+    "width": 190,
+    "height": 400,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/conquest_bc.png",
+    "bytes": 138511,
+    "sha256": "0641a2d1b56ec3b88c16f2b7bca15410c136c7b39efe38c51ca4001e7c806d7c",
+    "git_sha": "6b8755571010b30180f26e780bd6148a1f2e2e94",
+    "width": 190,
+    "height": 400,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/construction_rig.png",
+    "bytes": 20191,
+    "sha256": "de7057487bb7e63b93121f1c44e138925dadb4860c06ec4b4c2a6ea6d0f61a70",
+    "git_sha": "9fe5012b3b7906b0086d883c2d676a72d00e6129",
+    "width": 100,
+    "height": 220,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/dagger_trp.png",
+    "bytes": 16398,
+    "sha256": "3909eb7df8b61528bb86c7420bd678aa8dddb12013846569595452c26626d087",
+    "git_sha": "f62714437bcc20479fffa2c901a8f31d31f42944",
+    "width": 26,
+    "height": 34,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/deployables/mini_comm_relay.png",
+    "bytes": 5041,
+    "sha256": "bfd982aef4633a5ef087fccffcf69b15b445d0b7992485abfcd13413dab5efe9",
+    "git_sha": "cf83cf1aed511331310a5d21f0308e2c92ceab27",
+    "width": 64,
+    "height": 64,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/deployables/mini_navbeacon.png",
+    "bytes": 4675,
+    "sha256": "a5034e7b18e4904b78a09f9467f17aad710fa672f26ce5cdb14da09ad1fb7d01",
+    "git_sha": "6a7edac02847694b140870902799ea1c1a331997",
+    "width": 64,
+    "height": 64,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/deployables/mini_navbeacon_base.png",
+    "bytes": 1779,
+    "sha256": "dbcb50fb8659b932fb3eec5c1eaafa411e5961a0b8d0e01fbe2011e6e1fe1a68",
+    "git_sha": "f9c568fbebd8d9db406c166e01b9b7b5f90dbf3c",
+    "width": 31,
+    "height": 30,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/deployables/mini_navbeacon_glow.png",
+    "bytes": 427,
+    "sha256": "0799d524b4e8c1000d6bbd62c659db264567e5cf1ff31ea367d1307c9618db4b",
+    "git_sha": "0cc352754a14a4fd511adea2babaab042ca5002f",
+    "width": 31,
+    "height": 30,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/deployables/mini_sensor_array.png",
+    "bytes": 5311,
+    "sha256": "ac2e6f21dd4244eb6a060e977a78fb0511db1746c08530e4cd2f447f9c16790c",
+    "git_sha": "0b7cd569456c37c776afc564713f00c9d4a28ded",
+    "width": 64,
+    "height": 64,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/derelict/derelict_bastillon.png",
+    "bytes": 51178,
+    "sha256": "4da2e0e5ec6670508b3c13a4807500116403081b838330c6c0b98b0d7dd335a1",
+    "git_sha": "7ccb9a1523171048f5761b24b602e275ca66bfdf",
+    "width": 164,
+    "height": 140,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/derelict/derelict_berserker.png",
+    "bytes": 55771,
+    "sha256": "b2a20c5507cfc7a3fba5f28b6d83a1ec470d6179927e6e954c5571e06e034fec",
+    "git_sha": "ad7a2dfe5bb36a644b499e8bf474d2b922d333fa",
+    "width": 150,
+    "height": 164,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/derelict/derelict_defender.png",
+    "bytes": 25189,
+    "sha256": "51a46fb360429ce90077213b0ede5effafa4020026be850a33c9bc8bd1290bb3",
+    "git_sha": "07eba15b527f145c7d4a46397a20a44a503130a2",
+    "width": 78,
+    "height": 64,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/derelict/derelict_guardian.png",
+    "bytes": 221402,
+    "sha256": "34c2f3efd3b2adfd6891c74245e653bfcdac66445a20381758448f261c85b38a",
+    "git_sha": "798cbf990026b8c021db4480357745129b94c36f",
+    "width": 348,
+    "height": 300,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/derelict/derelict_mothership_bow_module.png",
+    "bytes": 24438,
+    "sha256": "7c7c88cc4331064ba7d26222cdd0e7727c484c859d20fc00d78f265e0efbf447",
+    "git_sha": "6f99e25f6c0e9c72ef72073a7cd63af8f82a7f44",
+    "width": 84,
+    "height": 56,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/derelict/derelict_mothership_pod_engine_left.png",
+    "bytes": 27319,
+    "sha256": "be86d22ae922785c6f924af1e2069276de9a0207083fcd8b1c7afb5c927884cd",
+    "git_sha": "aa0dc6338ff958bfed1aae9c4a9944756ede8a88",
+    "width": 68,
+    "height": 106,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/derelict/derelict_mothership_pod_m_left.png",
+    "bytes": 20078,
+    "sha256": "82995ce40a998ecfd1e4714d961d051952a200b9ab21a68f48b7f8442e28f9a1",
+    "git_sha": "aee4ca879caebef4ad092854324a39bae6ab600f",
+    "width": 48,
+    "height": 58,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/derelict/derelict_mothership_pod_m_right.png",
+    "bytes": 4768,
+    "sha256": "5119af8171f349878c130d572d79233eb6abe16eaebbeed463ca2c03a691f177",
+    "git_sha": "457a0ced3c4d4e1dcb60e81346b7904b070e9d0c",
+    "width": 48,
+    "height": 42,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/derelict/derelict_mothership_pod_s_right.png",
+    "bytes": 3091,
+    "sha256": "76e6ed196ae87f99abd86ca212762decebdf8adb6b12520b350787e89b2293ef",
+    "git_sha": "46e2fd5d7ddceade393f1a88d568b7672a6a7f37",
+    "width": 32,
+    "height": 52,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/derelict/derelict_mothership_sensor_mast.png",
+    "bytes": 27953,
+    "sha256": "eae7db1a6f8276e5be680bbe96712e8fd31b318cf92f6d2ae42e941d5a9caf01",
+    "git_sha": "4fa19f202fd893c088a4b5e2fa50ba152134be83",
+    "width": 96,
+    "height": 200,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/derelict/derelict_picket.png",
+    "bytes": 6803,
+    "sha256": "849deb9a255f9d8d4a1e02c66e003d8d632efb4f05ebb2ee03416822a584c9a7",
+    "git_sha": "b06665092b7c834612ce712e3a261f0b1d22f402",
+    "width": 60,
+    "height": 52,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/derelict/derelict_rampart.png",
+    "bytes": 91946,
+    "sha256": "b91595a7c71d66ad1dc0effbaf8dd43136b321c6f78a48d27827b56a6627f529",
+    "git_sha": "6f5455d913eb78082755cedd924a542733ec9108",
+    "width": 197,
+    "height": 190,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/derelict/derelict_sentry.png",
+    "bytes": 6378,
+    "sha256": "13c0daf54bf65ac27ed68a3739e0d4383f0fecf672b5c2c952100f5ebaa01ff4",
+    "git_sha": "a4aab036efd627632d126ceca092291eda83c727",
+    "width": 52,
+    "height": 50,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/derelict/derelict_warden.png",
+    "bytes": 8881,
+    "sha256": "29646847669fbc6dc54fdfb4d6f2b7b5da7eb6e4b0748fcc3b576ae931c80118",
+    "git_sha": "6de411282196af503c9bd41a59cf0be121da74dc",
+    "width": 69,
+    "height": 56,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/derelict/survey_mothership_battle.png",
+    "bytes": 368690,
+    "sha256": "0d6de11f4e4fba5de0c9e35d47d18e4060b636dc4b8a1e54c648f14476d36671",
+    "git_sha": "b098fcd4015217ce5849c165078aa7f4968fc491",
+    "width": 512,
+    "height": 512,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/dominator/dominator_base.png",
+    "bytes": 82925,
+    "sha256": "2b4d7c820256f921d3d0bcd0a442a791f02e32de6d62a4e01567b28d13b35eb4",
+    "git_sha": "c325f50a92f31bbf3e977d1e5d58848e6e0c10e6",
+    "width": 220,
+    "height": 180,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/dominator/dominator_damaged.png",
+    "bytes": 105654,
+    "sha256": "be34c6d0279ee0250ab6daf0279edaf1975b2f58ba08e994bd0c43fd1198685b",
+    "git_sha": "84c673bef8a439134b981a5f57823c3750747592",
+    "width": 220,
+    "height": 180,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/dominator/dominator_hegemony.png",
+    "bytes": 82502,
+    "sha256": "cee71841c3e7d1992915a1cf1766470266b205a37e706ad3a60c0a53f988b30f",
+    "git_sha": "19269daa0065e682a598153301dd14e727400ce3",
+    "width": 220,
+    "height": 180,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/dominator.png",
+    "bytes": 83554,
+    "sha256": "d8f2b9f3e0bd93d8d6e2dfc0e61745b96bd2bddde2229bca853290f43cd8ddcd",
+    "git_sha": "930d570fd62fcdd00194f5903ef80badd02b4587",
+    "width": 220,
+    "height": 180,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/drone_tender.png",
+    "bytes": 29924,
+    "sha256": "1e189269bacb91f1987eb282ac823ecd1edb58f66109814a9253848a80b0604b",
+    "git_sha": "2d35ff364d3e452b71f056c28f02fa3edcd9ba50",
+    "width": 78,
+    "height": 92,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/drones/drone_borer.png",
+    "bytes": 887,
+    "sha256": "d55746e1915d1c5a96480f1656a951a2ebac08c0a6d1da4658af612655b00390",
+    "git_sha": "11d00c491299be0810f8fe29dc5c289fee418fab",
+    "width": 18,
+    "height": 16,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/drones/drone_com.png",
+    "bytes": 1461,
+    "sha256": "da1cbc4c6d9f9bf4c31b99eb08b0599993daf108b6cc581bb546ff7b8292a904",
+    "git_sha": "283342e5423c18375e99181e443f230fd459e56f",
+    "width": 20,
+    "height": 13,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/drones/drone_pd.png",
+    "bytes": 1406,
+    "sha256": "8c1e281a18e53f56d9cad80a7638fd3bd6a3151f2f94dad929f21a54a6261078",
+    "git_sha": "fb0f44d98c0d633a23c0618f1cebce61f7dbed7f",
+    "width": 14,
+    "height": 14,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/drones/drone_phase.png",
+    "bytes": 1984,
+    "sha256": "3ed5e4919ae4f106df1be55f77fd8d8eac146a04c6939ca8d2fb21b71fd1dfbc",
+    "git_sha": "513d440c5c6c3b772715639679e43b105483e9a9",
+    "width": 20,
+    "height": 24,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/drones/drone_phase_glow1.png",
+    "bytes": 3149,
+    "sha256": "ae48e461610e80edfe4d1425de1dc8fd517da035e6b0c187454910432ea4c65e",
+    "git_sha": "52b558632c147c67208412ba644f397846ea196f",
+    "width": 20,
+    "height": 24,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/drones/drone_phase_glow2.png",
+    "bytes": 3258,
+    "sha256": "7956fd18e85ee1d56fa41695a94b901b93c60a0dabc022654d89b55e082db1df",
+    "git_sha": "ac5a8d4a9b1f39f7d1e0f76bbe44be846e5cb2cb",
+    "width": 20,
+    "height": 24,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/drones/drone_strike.png",
+    "bytes": 15646,
+    "sha256": "1ca6daee5cabd1de342119601b8ed06e18dcccf5b576fa1ddb11217491430378",
+    "git_sha": "adf80779610409444512f535e12848a0b513d61f",
+    "width": 18,
+    "height": 15,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/drones/drone_strike_glow1.png",
+    "bytes": 1646,
+    "sha256": "a84b50c8a4e41eec3cef46e24747d74c7486508cf463eba80e580aab10a05641",
+    "git_sha": "d56866121ba51f17f257eca760506125782a0406",
+    "width": 18,
+    "height": 15,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/drones/drone_strike_glow2.png",
+    "bytes": 1646,
+    "sha256": "a84b50c8a4e41eec3cef46e24747d74c7486508cf463eba80e580aab10a05641",
+    "git_sha": "d56866121ba51f17f257eca760506125782a0406",
+    "width": 18,
+    "height": 15,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/drones/drone_terminator.png",
+    "bytes": 3831,
+    "sha256": "f5b9605e77492335e92505254a4cc9fe3b01bd511e973c3457f072abc09e22ca",
+    "git_sha": "2e11b8ebde24379a3a5745377f18f64a1a641e34",
+    "width": 18,
+    "height": 21,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/drones/drone_terminatorB.png",
+    "bytes": 1893,
+    "sha256": "0563ab3f06d8c407f83ff5b243ddf47a5d8dd67f5e8b1f39a3726c9593715746",
+    "git_sha": "a400fcbdcb985d71896c1f3d9e981089fb1b2f3f",
+    "width": 18,
+    "height": 21,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/drover/drover.png",
+    "bytes": 35736,
+    "sha256": "96aae192b6e1e54f79ffaf24804253e2d9741fd66a43a8ea93cff815d3c53263",
+    "git_sha": "bec70a7aa04a19c39690d5180f7f1c566e179ab5",
+    "width": 140,
+    "height": 108,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/drover/drover_old.png",
+    "bytes": 31548,
+    "sha256": "936ba28b63f65e0f73e9c735edccc6f920775cb288ca2ea09dd0073c61c0a21b",
+    "git_sha": "0b65a46a0b0b7f4b88662fae5bde0239010853ca",
+    "width": 140,
+    "height": 108,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/eagle/eagle_base.png",
+    "bytes": 60537,
+    "sha256": "e9ed43f56cb3c6ac731c46effaba6117f705096629fd2709482a4c95575b3d96",
+    "git_sha": "b4c1c85656cde2b303b330ab6f4ef9d5ce670e50",
+    "width": 168,
+    "height": 218,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/eagle/eagle_black.png",
+    "bytes": 67969,
+    "sha256": "51949c83eddcd170354d7cc546bdf2c960df99654cfb51028b94975899124503",
+    "git_sha": "e22057660b789c5d9df9c197fec6ab92593de32e",
+    "width": 168,
+    "height": 218,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/eagle/eagle_d.png",
+    "bytes": 70305,
+    "sha256": "2b0bccaf6aabd5c0aa29eee36c28ccaa148da0f02e20eea85cee8187532b103a",
+    "git_sha": "5cad222ca48c814fd3243eed5fb1572b557919f5",
+    "width": 168,
+    "height": 218,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/eagle/eagle_hegemony.png",
+    "bytes": 59933,
+    "sha256": "05456e92e9144f826b532e8f48a92a5a6840167ff527ceeca79897431a9895fd",
+    "git_sha": "9fccd1d0dd0249d2e3c39c4b4ac38f5db2bbecc8",
+    "width": 168,
+    "height": 218,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/eagle/eagle_lg.png",
+    "bytes": 60698,
+    "sha256": "adad0ec238e44aa6f53816c94ce38ddf58deda9ea275beca522070ab4418c35f",
+    "git_sha": "adfbd8e4cea307a8adad9a623f467d511a3fe755",
+    "width": 168,
+    "height": 218,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/eagle/eagle_white.png",
+    "bytes": 70448,
+    "sha256": "a1a46e9cfe6bdbb63eb56e48bee588cbad67a028e3a9a2e771470f217cca794c",
+    "git_sha": "4c7c1432d6db657ecd064b5f12d617a27c388329",
+    "width": 168,
+    "height": 218,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/enforcer/enforcer_base.png",
+    "bytes": 38906,
+    "sha256": "83fd77f7dadd46e674516223762d67ca09c3d941f670ec63fbf1e7064a6590be",
+    "git_sha": "5b177a03ec89e597a36ddd8c4507aa3ef98253c6",
+    "width": 136,
+    "height": 136,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/enforcer/enforcer_d.png",
+    "bytes": 53894,
+    "sha256": "11a21b5d0c1f15c61a35541f9cb37c3bb90e00b5e71ed360279363f5401feb92",
+    "git_sha": "780f8e05bf3b1802ed8d694dcd493f75daffe130",
+    "width": 136,
+    "height": 136,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/enforcer/enforcer_hegemony.png",
+    "bytes": 37781,
+    "sha256": "3bd5dcb1ae15fd69c454df6fd29d985ca91c14348f146e710dc49ac244dda18e",
+    "git_sha": "c35de328b459456b598e3560229e0c7230e39539",
+    "width": 136,
+    "height": 136,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/enforcer/enforcer_old.png",
+    "bytes": 32826,
+    "sha256": "6cf3a7c5f5ccb3ebdb5d56f69a6361f2f2425402d8dd29db30b18dc8c0522ab4",
+    "git_sha": "f77ab2508d5c1a2ecd8fdbae0ca762171ba103bf",
+    "width": 136,
+    "height": 136,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/enforcer/enforcer_pirates.png",
+    "bytes": 39175,
+    "sha256": "873f18473a7384388f9f8349c29c64c1ce30c5e7cb27f904021206aceedd3a4e",
+    "git_sha": "7473d52fe5745d52ab3310f44b54e3ab9e92177e",
+    "width": 136,
+    "height": 136,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/enforcer_dd.png",
+    "bytes": 32826,
+    "sha256": "6cf3a7c5f5ccb3ebdb5d56f69a6361f2f2425402d8dd29db30b18dc8c0522ab4",
+    "git_sha": "f77ab2508d5c1a2ecd8fdbae0ca762171ba103bf",
+    "width": 136,
+    "height": 136,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/eradicator/eradicator_base.png",
+    "bytes": 64536,
+    "sha256": "79608479c63c7c8a5766402a7a01875f0270c2a93d6da984d08d1b7e72db296c",
+    "git_sha": "e6294d5625ed7c4e6e421f2ca78671b00d17c6a8",
+    "width": 160,
+    "height": 220,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/eradicator/eradicator_pirate.png",
+    "bytes": 73332,
+    "sha256": "fbb997afdf540e82625727d68b778660f3619340a8a533f13dbc8b1550195cda",
+    "git_sha": "f4124230b3f1927df965be348e1af6f12df6fe61",
+    "width": 160,
+    "height": 220,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/falcon/falcon_base.png",
+    "bytes": 50595,
+    "sha256": "5177580a82029fd400ce011342d40875933eebfccdea96ea4883ee43e5e61bf5",
+    "git_sha": "7a6ef6bf8b8bb90ad7cf553df023b69d176c5c87",
+    "width": 162,
+    "height": 222,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/falcon/falcon_damaged.png",
+    "bytes": 59242,
+    "sha256": "693639d06547650754f930333fe7d82f566737550b5d353aaeb4e9c440c38855",
+    "git_sha": "2517ed6206374a899ccc0eb00abb05b880483520",
+    "width": 162,
+    "height": 222,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/falcon/falcon_hegemony.png",
+    "bytes": 51006,
+    "sha256": "24d874703bc1c885a1fdc4452a4a34fe7965b5ba2fd85bea3c386bbab8b672a0",
+    "git_sha": "a3af32fa243e0126a4e1759e3141e531a9f65ddf",
+    "width": 162,
+    "height": 222,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/falcon/falcon_lg.png",
+    "bytes": 51481,
+    "sha256": "2c3c12a2ec91528f424ab941ea23d7d494cf13d0282da0ac1abb07a19ff2d8e1",
+    "git_sha": "d10e1283255d9b283bda286b2e09511f67632f88",
+    "width": 162,
+    "height": 222,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/falcon/falcon_p.png",
+    "bytes": 63206,
+    "sha256": "d8967ac54860ae244f192ccdd14131669f3dded78c926a5b7cd9f0a504118bb8",
+    "git_sha": "12b553a6e71138b29915b6f4ba4fdc7bec1abca7",
+    "width": 162,
+    "height": 222,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/fighter_assault_midline.png",
+    "bytes": 16827,
+    "sha256": "0de5b33bcfb0e8d7b7183632772757dec98f8cb96ec1bc1a04c15ceacde94ebc",
+    "git_sha": "38ad4b382c7991d7f76b747ae24b962412a147fc",
+    "width": 30,
+    "height": 28,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/fighter_heavy_escort.png",
+    "bytes": 19174,
+    "sha256": "d6ceb9199fdbd65afadcb1cb422ed4a6130c07b35ed3fa54b0f7f7f9f73c7dfb",
+    "git_sha": "9d575d54b99b54fe1519ea9cc63900b5c05c6309",
+    "width": 38,
+    "height": 43,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/fighter_heavy_escort_mk2.png",
+    "bytes": 18643,
+    "sha256": "23e4367efc147d0fbfb03a77ef8e0431c5574f8b8141223c4b729f627a371b73",
+    "git_sha": "a334b75b466bc885a23373d796b0ed4a34ec1701",
+    "width": 38,
+    "height": 41,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/fighter_heavy_escort_strike.png",
+    "bytes": 19261,
+    "sha256": "8846df44cc039e3c83806bd8bd374603c3e0b9e365e990fc3b83e24773bc9939",
+    "git_sha": "f2bb34837ba9513d9d680be164c937e01d8e7d77",
+    "width": 38,
+    "height": 45,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/fighter_heavy_midline.png",
+    "bytes": 17264,
+    "sha256": "f7ac20d491324588dd10b7aef461bfb84e163fc6d9dd42fef8487cf2ffc34fe1",
+    "git_sha": "2a13ae6a7b64ca79de78c49c9b56816f77f94ea3",
+    "width": 38,
+    "height": 33,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/fighters/mining_drone_hightech.png",
+    "bytes": 2443,
+    "sha256": "20cd9955f5f2e893b84c43a73a953120a6aef16863dac00b0ff1ea5e58516b8f",
+    "git_sha": "3420e1f92d8ffde0489ad81502b36e9130b11c2b",
+    "width": 32,
+    "height": 27,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/fighters/mining_drone_lowtech.png",
+    "bytes": 2371,
+    "sha256": "02c9e87bf873fbe0da5f92001f2dbb0fcfa56c203be4389dd5e1d100266c29f6",
+    "git_sha": "40cafa41431997c96fa2180486d59d89d390d45a",
+    "width": 32,
+    "height": 27,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/fighters/mining_drone_midline.png",
+    "bytes": 2451,
+    "sha256": "3d054858574aca0919dea319deb2831af94cb74b7a0941f5da10127cb06981d1",
+    "git_sha": "5f3ce4019e27e19014ce6b7d5661d3b9dd85e14b",
+    "width": 32,
+    "height": 27,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/fighters/sarissa_hightech.png",
+    "bytes": 3181,
+    "sha256": "961464f97c9d891610dc1b66032552c22614c2c23df2f41543f998e9b2fc3932",
+    "git_sha": "e0e827565b176203964e65b2bd538ed8ad19c1d7",
+    "width": 34,
+    "height": 35,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/fighters/sarissa_lowtech.png",
+    "bytes": 3058,
+    "sha256": "5a7f520262ab4911a3f0b2c082c4337834164dd2d2838a03ef06e77233710f52",
+    "git_sha": "572a92e711657333829509bb573a64efd5374b24",
+    "width": 34,
+    "height": 35,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/fighters/sarissa_midline.png",
+    "bytes": 3074,
+    "sha256": "aff3beb8de525d2270c2976417e02693e924c7ff67d77e4c939afc65a45fa102",
+    "git_sha": "c778022efaf11362970bd0ec78afc36d732091e4",
+    "width": 34,
+    "height": 35,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/fighters/warthog_lowtech.png",
+    "bytes": 3874,
+    "sha256": "e7282c6c685b477596d2bb81dab6080bc1e497c3537a3e3e56f48f5dd196ecc4",
+    "git_sha": "7d5510fbf1e5917b6a9545de8644a310b62964f1",
+    "width": 30,
+    "height": 28,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/fighters/warthog_lowtech_old.png",
+    "bytes": 2277,
+    "sha256": "fdc17be123bb1e31ea0b70af4a54bd1814b551ec9cc446d95b7891363b695521",
+    "git_sha": "aa342fc1bc245087fa1ac9f5510f61cd9f71963d",
+    "width": 30,
+    "height": 28,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/fighters/xyphos_hightech.png",
+    "bytes": 3507,
+    "sha256": "57fc8dc754b57dae3b821c693c983700d9c3d2495840b50455120b95ae99a289",
+    "git_sha": "a96b853c303d7c5e5e74de3ee8c739d6da54a1a9",
+    "width": 38,
+    "height": 38,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/fighters/xyphos_lowtech.png",
+    "bytes": 3862,
+    "sha256": "a0e22ea12af11600b0020245dbb86375d57c0cdbddcd5a278ea22bd829767087",
+    "git_sha": "458c26630ce82d2d3f80d378cde870dab3f4ede1",
+    "width": 38,
+    "height": 38,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/fighters/xyphos_midline.png",
+    "bytes": 3700,
+    "sha256": "61fd5dd14b083d6c7406c969f4ad0548ede10ee1c09eb910338946a99ca9c06c",
+    "git_sha": "005d833bf66a4297d6de91997ed46cb3d12ce15a",
+    "width": 38,
+    "height": 38,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/frigate_phase_assault.png",
+    "bytes": 11173,
+    "sha256": "383207b798e8cd70971b17bfcd52ac125a1915466750ae40883b6d21a35eb9e9",
+    "git_sha": "3045aaf65812a94ecf0192f62e04c1143c7c6c15",
+    "width": 80,
+    "height": 80,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/frigate_phase_assault_glow.png",
+    "bytes": 2253,
+    "sha256": "262ebb22d86da88a5a6075f06f28905edc8f224b12c58959ee28c9d19a394816",
+    "git_sha": "13e0d69dcf545b60ab5f0280172580890f5b282d",
+    "width": 80,
+    "height": 80,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/frigate_phase_strike.png",
+    "bytes": 28126,
+    "sha256": "112e663c23bffd4963c1a2c6295c747ea6f4d47ee6c9815b6e20aef67cbd1624",
+    "git_sha": "629b14fb0d7ca97cbaee6841a1d824abffefb6a9",
+    "width": 60,
+    "height": 120,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/frigate_phase_strike_glow.png",
+    "bytes": 1838,
+    "sha256": "30395595d35606682ca7c5522cc167e270e77b8f14538fe4c07a6943058406c1",
+    "git_sha": "2b6976aeada5a59cdefb7eb2a3a9ee46f96cdcf2",
+    "width": 60,
+    "height": 120,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/fury/fury.png",
+    "bytes": 66459,
+    "sha256": "700d6d4ed25be9be0d89e33c94d4f5908f2a5054be7310555bf35acb70d4e1e6",
+    "git_sha": "db6ba44e7437a49182beb248bc43050e85bc27c0",
+    "width": 140,
+    "height": 230,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/fury/fury_old.png",
+    "bytes": 58083,
+    "sha256": "8de1b09880683ddc9933f1524353e3de99e7dcbbaddc2a74c6ed9b66c5f58c1e",
+    "git_sha": "930d042d9f39b0e9061652adcbcf677217fe2f89",
+    "width": 140,
+    "height": 230,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/gemini/gemini_base.png",
+    "bytes": 41873,
+    "sha256": "5d9e663a0bda7e26d892e5574b53b7561f21596d95f04730b7e51466ab64f436",
+    "git_sha": "911a3e1cad3bb050e32d6fbb038a5d0309b5bd5f",
+    "width": 140,
+    "height": 160,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/gemini/gemini_old.png",
+    "bytes": 39373,
+    "sha256": "e8e5fe4dbdd4d9c3db3ac0ee8c3c662a807cb64a0617def661f37e5b8b4d2bff",
+    "git_sha": "c33b84ec1f62b159b305b7dd51ea7d19acf71901",
+    "width": 140,
+    "height": 160,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/gryphon/gryphon.png",
+    "bytes": 59788,
+    "sha256": "03cc2901cf6d52c188cd56e351306d7d5a6879d96fd9587fd8ba3d4b6adf2670",
+    "git_sha": "f6415e5c05901afa406ee90905c28268cecb5c2b",
+    "width": 160,
+    "height": 245,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/gryphon/gryphon_old.png",
+    "bytes": 75344,
+    "sha256": "7334008b96afef229165a4758bd8f08a41bb06bee96c05fb87543d35687d6499",
+    "git_sha": "c2e64bd30c26a83c4ea69ad3dc7acabbb416b88a",
+    "width": 160,
+    "height": 245,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/hammerhead/hammerhead_base.png",
+    "bytes": 34919,
+    "sha256": "54c67a9a6bb54297beb17bb5cce68d8c8cbeb18f6a6a11c17a914b732c871e4f",
+    "git_sha": "7fa3670c40bc3fa921b9eb82e1c387a01640a12d",
+    "width": 108,
+    "height": 164,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/hammerhead/hammerhead_damaged.png",
+    "bytes": 52929,
+    "sha256": "4fd99a38685756c08d9e47676d68ba44c738c4e0e010144fa9c83e46c4884773",
+    "git_sha": "03a0a13343b832e396d32a5bf6ac9393c6a417d4",
+    "width": 108,
+    "height": 164,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/hammerhead/hammerhead_lg.png",
+    "bytes": 34189,
+    "sha256": "4733e79354cf37c3537b7efef522684edef9cbc101cf6209ba7c5dc36185e85c",
+    "git_sha": "ce304b609ba700b263fd45ea7d0540674095e1ec",
+    "width": 108,
+    "height": 164,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/hammerhead/hammerhead_old.png",
+    "bytes": 27675,
+    "sha256": "3388b9a2ed0512ee9abe2053172a898ad9c6d79fbae3d12f2e06d97fe02f55b0",
+    "git_sha": "0a8b295ec4f94a162aeb0dda4c1a6922b0c4002b",
+    "width": 108,
+    "height": 164,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/hammerhead_dd.png",
+    "bytes": 27675,
+    "sha256": "3388b9a2ed0512ee9abe2053172a898ad9c6d79fbae3d12f2e06d97fe02f55b0",
+    "git_sha": "0a8b295ec4f94a162aeb0dda4c1a6922b0c4002b",
+    "width": 108,
+    "height": 164,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/harbinger/harbinger.png",
+    "bytes": 55353,
+    "sha256": "48b624fc9379050b61ffc84e6c1da3e50ef29e8b2cafc8d80b734ef852d7bbdf",
+    "git_sha": "8ac1532a1468959a9c124ea02bc63eb6e235a14b",
+    "width": 134,
+    "height": 152,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/harbinger/harbinger_glow1.png",
+    "bytes": 2421,
+    "sha256": "7094a128d9eb3d07da25b2df0af61dc9dec378589b21409a57c5425a13b5e3d6",
+    "git_sha": "6d1d6a440633c8f6d2255e4708d5d8809a3921f1",
+    "width": 134,
+    "height": 152,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/harbinger/harbinger_glow2.png",
+    "bytes": 3553,
+    "sha256": "669ff8796ca9448280b252d23171f9daf5ff320b41525fc89fa95303b9a4eff5",
+    "git_sha": "610443d30491ddb6fe17cc0357be2a43476e56f4",
+    "width": 134,
+    "height": 152,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/hermes/hermes_base.png",
+    "bytes": 10780,
+    "sha256": "69506508ac213c18b62a6d37ad0963937dc876065e19ec1a66e7e8ba9b0c39bc",
+    "git_sha": "302f91d26a120295a5d9d7674a585f647a2de320",
+    "width": 56,
+    "height": 82,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/hermes/hermes_base_old.png",
+    "bytes": 24409,
+    "sha256": "c239af12e3a68e0e69a60f85b7aa26e8be8064b8c75fe0e8729f551c684d3623",
+    "git_sha": "b3ccd5e04331b39bbae7c7ff64857a92972bd7c5",
+    "width": 56,
+    "height": 82,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/hermes/hermes_lights.png",
+    "bytes": 601,
+    "sha256": "e800fa2d19a2a645495981abd22d243db0b3fe0b71318fb20e67dd6f42b9a8ba",
+    "git_sha": "1bc2264af6a212d3240fd1ed5679dabf2ab06250",
+    "width": 56,
+    "height": 82,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/hermes/hermes_substandard.png",
+    "bytes": 24673,
+    "sha256": "6a1fffd3f731651e724dad7a5a237ef50856201879b4b7d56b72632bc3266d68",
+    "git_sha": "5807e9681c4021216d0827b019db0f5778ab66e7",
+    "width": 56,
+    "height": 82,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/heron/heron.png",
+    "bytes": 60049,
+    "sha256": "fde3bf29c2248cd9dad16e91abdca0fcef73566a906e1bc7e4d781885d4fe0a9",
+    "git_sha": "b8114edce3e308f64160c3a7ac023e5b5e88feab",
+    "width": 140,
+    "height": 250,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/heron/heron_old.png",
+    "bytes": 78872,
+    "sha256": "383d809e8032ba0696d82d4c21544b1065de08144f5560768ca15f66befbd1e6",
+    "git_sha": "a2217432efd48af180288f9610797f8a6fb5f001",
+    "width": 140,
+    "height": 250,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/hound/hound_base.png",
+    "bytes": 25374,
+    "sha256": "714235cbc3d636c341f43356d3c9d9599965978f38feb0bbbd5629dedef2f3cf",
+    "git_sha": "a2a4bd1a79d3089e5b690268852dd1975ae08c20",
+    "width": 62,
+    "height": 72,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/hound/hound_hegemony.png",
+    "bytes": 24995,
+    "sha256": "7a38e3bdbbd425cd8b8af8562088e920b8635bc2748c93be449729dba9656266",
+    "git_sha": "a6fe0221fbfd3e088c49ee69010b6dfe8684f00e",
+    "width": 62,
+    "height": 72,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/hound/hound_lights.png",
+    "bytes": 783,
+    "sha256": "6ce860429e939eead089652741581b5ac0016d6687ee9ea94c60a4c73596d81a",
+    "git_sha": "ef3de849db97e0e623c636bca26c91a157002699",
+    "width": 62,
+    "height": 72,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/hound/hound_luddic_church.png",
+    "bytes": 24914,
+    "sha256": "1ce44f90740020ae1da8bd533c7f7517d984cf4de8b70c826241b787d4d78418",
+    "git_sha": "22de8eb054a25b7b46f87824422f2cdb53df421d",
+    "width": 62,
+    "height": 72,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/hound/hound_luddic_path.png",
+    "bytes": 25006,
+    "sha256": "401766162231658004c916b5409d125181fdafaaf3fc5d70bb1d8361a5328814",
+    "git_sha": "dc2a821df34a4b9f567ebd858a3ea860d1093f48",
+    "width": 62,
+    "height": 72,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/hound/hound_pirates.png",
+    "bytes": 24788,
+    "sha256": "339195d93400689b56ec2b1ee53275578c70e263fc0eeeba9f2d09ba2d9cf205",
+    "git_sha": "b432a36143e531949dea2e7cce7986f6e3b4a3b2",
+    "width": 62,
+    "height": 72,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/hound/hound_substandard.png",
+    "bytes": 25016,
+    "sha256": "0bf2e26d19fdb9a2eb00e1109025c2e310ee8cd00b497d44e6f452301fa91665",
+    "git_sha": "db60001806ca42f21dd2c1bab3da522a7b9548c9",
+    "width": 62,
+    "height": 72,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/hound_ff.png",
+    "bytes": 8651,
+    "sha256": "284e7b4977145a702563274e70fa67f087ad0fc93f806638cc23179fff396f5a",
+    "git_sha": "98ffae2e031e0bef54a0b3b7c1251e48440adf16",
+    "width": 62,
+    "height": 72,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/hyperion/hyperion2.png",
+    "bytes": 22410,
+    "sha256": "a5180052697ab9f0955c26dec97af233feef7300936bf67b2fbf1748d2a4c692",
+    "git_sha": "d5f9644a41223292f1bda1cc220eb54840a80496",
+    "width": 112,
+    "height": 98,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/hyperion/hyperion2b.png",
+    "bytes": 16660,
+    "sha256": "9a524f147e280cc01b95c9f43f4db9d4bc5aed991d958dfd788a31d57ffbac5b",
+    "git_sha": "8381b0e6a5e0dd63594d59ff82ed5f4963829d1c",
+    "width": 98,
+    "height": 98,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/hyperion_ff.png",
+    "bytes": 25675,
+    "sha256": "d7e96f1bcd2e2cf0fa22fae5165af35eab6f73f35154b22daed3e846d6430c5f",
+    "git_sha": "c281629ee7aa9a9b41924ee9f01dfd661d3f6810",
+    "width": 76,
+    "height": 72,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/invictus/invictus.png",
+    "bytes": 298762,
+    "sha256": "eb7f7ff51f029455b7e17aedc315cfeb7176863d6a41d32e5bd94000b8b2d7cc",
+    "git_sha": "d4fd8953d8253232a31297ad24d659806d4d68a8",
+    "width": 364,
+    "height": 420,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/khopesh.png",
+    "bytes": 18232,
+    "sha256": "90b3844a24090373a5f77a1a167014a3de137a2f0837317e21057414abe545a4",
+    "git_sha": "bf57aad37426c45d402b78d73718a797185cde52",
+    "width": 38,
+    "height": 36,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/lasher/lasher_base.png",
+    "bytes": 12400,
+    "sha256": "b79bb7c13ba4c836844fb44cdfa479868ead7e453e54c270523bba515b91775a",
+    "git_sha": "1f8203096d7014a64618aec2fa4fb0d5e611e8e8",
+    "width": 68,
+    "height": 96,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/lasher/lasher_base_old.png",
+    "bytes": 12213,
+    "sha256": "510e6ae73fdec6236fa3ad730ba6139476d69f6ece7e4f0ee59ffcd3796580fa",
+    "git_sha": "05d03f72faba0501f59c4621c7cae47ecb38b3d3",
+    "width": 68,
+    "height": 96,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/lasher/lasher_lights.png",
+    "bytes": 1989,
+    "sha256": "292d0982d6504be3522e41bfc18ba9eb1d123ef2ab69614af63a975a7318197c",
+    "git_sha": "8ec66b5894ded7464ba52f3ef9d56aef637810dd",
+    "width": 68,
+    "height": 96,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/lasher/lasher_luddic.png",
+    "bytes": 12575,
+    "sha256": "391feaf5e2865f0b1b3c31e921f1843ee9ff175189509e316c9ec2128aeb73b3",
+    "git_sha": "b543171e673bf25083b37b0d3c74f1a49e25d76b",
+    "width": 68,
+    "height": 96,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/lasher/lasher_pather.png",
+    "bytes": 13709,
+    "sha256": "6da83788110b580f9c053181becbfb4258fd66a7323596c3a1f4cac6ce4a6256",
+    "git_sha": "77f8b02271ecd2d4a6eaeb77d59621114d7c96f5",
+    "width": 68,
+    "height": 96,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/lasher/lasher_substandard.png",
+    "bytes": 15304,
+    "sha256": "e0fd78a02b1df9655067c6081a3863847a8bc1af236d4388285405097108620d",
+    "git_sha": "8a75286bd5e165fe2be47086b77cc246167b5ef6",
+    "width": 68,
+    "height": 96,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/lasher_ff.png",
+    "bytes": 12080,
+    "sha256": "9d07dafa994ad563ee4fe220f3c408f82fe204832f3c81d1c361aa5ca579fbaa",
+    "git_sha": "70baeb3b33ca63a13a77ab1c5b36d46cbab31cf4",
+    "width": 68,
+    "height": 96,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/legion/legion.png",
+    "bytes": 164988,
+    "sha256": "ac841d45392764e93fcd5808ff599e86d87d5807e2d47e273ae9b45f1bc55fec",
+    "git_sha": "a403dafe60dffe33781fc5abfdf879732907fba6",
+    "width": 300,
+    "height": 308,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/legion/legion_xiv.png",
+    "bytes": 161429,
+    "sha256": "1742beb29d96419d9714080bae8ec2ba2b82bed009244548bee1fb56f42513f5",
+    "git_sha": "41932a3dd277dc9b3e96d6d96596e4e5722a2257",
+    "width": 300,
+    "height": 308,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/longbow_intg.png",
+    "bytes": 17287,
+    "sha256": "34e9b5d554387e3443d9518b6422b88adc24e736833978997306cb6807845031",
+    "git_sha": "f58c14264438777f01334aee291ad2563e21feab",
+    "width": 34,
+    "height": 35,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/manticore/manticore_base.png",
+    "bytes": 47973,
+    "sha256": "47c089ab5662f42be54fa590ead47bf499c84b86ac6df6316fb6a04b681e0950",
+    "git_sha": "130ddee40f019e567cba76add6cd8bd1015822b4",
+    "width": 164,
+    "height": 154,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/manticore/manticore_pather.png",
+    "bytes": 45569,
+    "sha256": "ee0e0ee872ca22caabea107b56ca45e0faf1cd9defe35d011281d06e95529194",
+    "git_sha": "57bae07b1d843425c2a283d334ffb074d1a01c35",
+    "width": 164,
+    "height": 154,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/manticore/manticore_pirate.png",
+    "bytes": 45521,
+    "sha256": "8cf9e697b4b218e99cff75f0a1aec3300e6624dfc5ae9d626435aeeed2df7be9",
+    "git_sha": "351b3c430c7eebb09dd311a56b5719af9b27d897",
+    "width": 164,
+    "height": 154,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/medusa/medusa.png",
+    "bytes": 36303,
+    "sha256": "00302e42e00942c7e4bda0077d76c3f22f1c6acbc4cbbc94ed3e7d847677ee4f",
+    "git_sha": "4b04c7826b9e94eaccdb71466a74c27e4dd42f70",
+    "width": 134,
+    "height": 138,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/medusa.png",
+    "bytes": 52269,
+    "sha256": "148d851409d0ed723f2438b3435e1dd54e830445b1ee87c42b5885d39176254d",
+    "git_sha": "4cfc3f0e99251171a20caf37bdcee398552a05db",
+    "width": 134,
+    "height": 138,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/mercury/mercury_base.png",
+    "bytes": 25552,
+    "sha256": "7ac189b7e5e2b4a1413cab9231e38bf1b8520dd6a9fe94f9bcef79cbea5be089",
+    "git_sha": "6f32bbb146646ecf57591d51312199b815710d0a",
+    "width": 58,
+    "height": 75,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/mercury/mercury_lights.png",
+    "bytes": 995,
+    "sha256": "04d52098aa11e49c9f124d8c77479b07a49c403ad90deb73b411f0f08a42d117",
+    "git_sha": "c97034b5362f8b5a122fc085201d432d7f6affd9",
+    "width": 58,
+    "height": 75,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/mercury/mercury_substandard.png",
+    "bytes": 25442,
+    "sha256": "dff9fb8382d45f87b008561f22742a166c5006567ed1ed20c4ca4b3dcab77ff5",
+    "git_sha": "4f3ae99fa43b8879a03e741e41781539cc140feb",
+    "width": 58,
+    "height": 75,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/midtech2x_cv.png",
+    "bytes": 78872,
+    "sha256": "383d809e8032ba0696d82d4c21544b1065de08144f5560768ca15f66befbd1e6",
+    "git_sha": "a2217432efd48af180288f9610797f8a6fb5f001",
+    "width": 140,
+    "height": 250,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/mining_drone.png",
+    "bytes": 2212,
+    "sha256": "f544d94cdb9b81c4700fe1b5a996502ed96c79baff25fe4bd3cf50f2a5e51976",
+    "git_sha": "cc952ef76a67eaf1c94c9fa7e169cd36b4b30ab0",
+    "width": 32,
+    "height": 27,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/monitor_ff2.png",
+    "bytes": 32468,
+    "sha256": "2055f293a3d46fe070ef8f6170ff74dd93bac72dffb563e3c97d4ebc1afd66dd",
+    "git_sha": "e19516780f7ba932028b769ebec43543ef6e42f3",
+    "width": 110,
+    "height": 70,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/mora/mora.png",
+    "bytes": 88571,
+    "sha256": "fbd621ff9e9c60b4c8dd6fa584b381d5aec4771dfc111687d333c0936b9f213d",
+    "git_sha": "ec5f23d6c0ccf96cda8464ca2bdb2fba9df23bf7",
+    "width": 220,
+    "height": 190,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/mudskipper/mudskipper.png",
+    "bytes": 28570,
+    "sha256": "f356d72414c18948a2f7b53a35e51f610b6f3b1a82db3cdbb4ab34675d011222",
+    "git_sha": "96793ded47a21c3930a6d672c892373e10e742a7",
+    "width": 64,
+    "height": 84,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/mudskipper/mudskipper2.png",
+    "bytes": 29771,
+    "sha256": "fc2e2d4edbaa6589c6a3b26a339e1661da3dc39ea886110bd32ecd9f732a866b",
+    "git_sha": "71df900a6db0ea2f60cd329aea77a8c2fe9109ae",
+    "width": 64,
+    "height": 84,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/mule/mule_base.png",
+    "bytes": 41923,
+    "sha256": "fa8294a5f69504b0f6f953ba90c84ade1460c799bd22afd978b1438d6cd11e03",
+    "git_sha": "028c9de88a6070dfc350e4b91eca04d0e4ee808f",
+    "width": 128,
+    "height": 192,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/mule/mule_base_old.png",
+    "bytes": 57293,
+    "sha256": "7a8b53d5fdb8e685ad086d0527c7b0dab9d98970a7effbebf53892e91587756f",
+    "git_sha": "512482ddded199bcf31d8b83efaad9d560ef036f",
+    "width": 128,
+    "height": 192,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/mule/mule_d.png",
+    "bytes": 58293,
+    "sha256": "d9c27ff9bfdf2c5cd93b9aea5475d4a8393b58dca94edea0955e4aa164728015",
+    "git_sha": "e8286dacc7126132625772293855ae49ea9f0480",
+    "width": 128,
+    "height": 192,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/mule/mule_pirates.png",
+    "bytes": 44810,
+    "sha256": "2aee28f9274e99af0975cf1c3e888006c8f28fba73fb0da8eb9f3c24261422c4",
+    "git_sha": "b65fcba313dda698c835df1428b1bb371af5f21f",
+    "width": 128,
+    "height": 192,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/mule/mule_pirates_old.png",
+    "bytes": 58562,
+    "sha256": "02a2a538cb4565a7079ae8659f17f8a2a79806e17d965e08eecf702f3f8c7bf2",
+    "git_sha": "d0ea5108a569d42bf499caeedca9722543ed6ace",
+    "width": 128,
+    "height": 192,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/mule_dd.png",
+    "bytes": 56207,
+    "sha256": "c8770d861087d86840d3fb0ab264b91770fa329aa2bf6d3c74fb1639a8d1848a",
+    "git_sha": "c3f11ef31a33634309295fc0594f5caba5fdb1b4",
+    "width": 128,
+    "height": 192,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/munitions_d1.png",
+    "bytes": 56045,
+    "sha256": "4861b256c3bbbcaef1b2ed8bab29baecc493da58ff6d3b2a5b2c3eb4ba63e444",
+    "git_sha": "18e7ef9955c1791a0694a74f080312381d1904d9",
+    "width": 122,
+    "height": 164,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/munitions_drone.png",
+    "bytes": 5324,
+    "sha256": "bb309f5aba6737698490fe0eaf024a3ca441eaa74708d732295f3f7bbea2473a",
+    "git_sha": "cdb1e0ede19f3eb9a7ea57c0bf5281d9d06a1a1e",
+    "width": 32,
+    "height": 30,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/munitions_f1.png",
+    "bytes": 30325,
+    "sha256": "696e2e6fe348b82e9e4b1b0e5ea833c9173a4b0b7d6c0ca4f4042c8bca0b58bc",
+    "git_sha": "18e905d8985ff2ff4f19db7c63d84456bdb728e7",
+    "width": 78,
+    "height": 92,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/munitions_load.png",
+    "bytes": 5026,
+    "sha256": "1c8bea82af3a91053742e1eb4dcc2028328b92c7597fa3d2064cda4510f458c2",
+    "git_sha": "fa22e394869b093d05252f2b77d5e7be7f1bb861",
+    "width": 27,
+    "height": 27,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/nav_buoy.png",
+    "bytes": 18499,
+    "sha256": "32f516568a620bf2b430376a55e85ac626cf7fafc1dff7d891b09480978e0068",
+    "git_sha": "0504fbf8f7ac09f267a54dbe87bab26a421a9f8a",
+    "width": 64,
+    "height": 64,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/nav_buoy_makeshift.png",
+    "bytes": 18907,
+    "sha256": "9dd6a7c3cbfd1afcee6b8e66065db268bfebb2127b34d5d2487deb6ed5f9be38",
+    "git_sha": "352c705922128717ed683349a85e9e839c6b8c53",
+    "width": 64,
+    "height": 64,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/nav_buoy_old.png",
+    "bytes": 4106,
+    "sha256": "c5452bc577d775268ad9d1b90bfb2cddd3a2d9c375e085fa2f01da4086d1162a",
+    "git_sha": "7d7316008ebff3ec1d341d5618891bf9a530c255",
+    "width": 64,
+    "height": 64,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/nebula/nebula.png",
+    "bytes": 40977,
+    "sha256": "7067474687087688fd0d8fb84cae8d4ccb2e15f5a6a5b35b80e95be977895543",
+    "git_sha": "b018dba8b57a6cb0a57abbdfb2c711efcecfbb87",
+    "width": 120,
+    "height": 200,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/nebula/nebula_old.png",
+    "bytes": 56329,
+    "sha256": "01e603e6d053bc5bfb02bdeb58c6727f469b6708f32c5b64e09d7d51f0efa20a",
+    "git_sha": "341d30b9035c78706a8c11609056a7218ec96a84",
+    "width": 120,
+    "height": 200,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/odyssey.png",
+    "bytes": 121783,
+    "sha256": "913bb23d435cdd79c5518c9db59c0658243785ad5eed796100e58c4365848604",
+    "git_sha": "0d2c9edbdd9af39ebaed8101ae985a6e59285e71",
+    "width": 168,
+    "height": 400,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/omega/iota.png",
+    "bytes": 2863,
+    "sha256": "23d66474da243c389afaa8d972e9daa68983a26eabf93deaf6100edca75a2de1",
+    "git_sha": "e9309bb7d2e57bb089d14bb0b80c9bcd27a510bd",
+    "width": 32,
+    "height": 48,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/omega/omega_cruiser.png",
+    "bytes": 66339,
+    "sha256": "6a4e3db268f806cd2599cde6c3cf826efa348260af7a84fe5e33ab7c4c6b1fb3",
+    "git_sha": "746619bc9afe92c86447908ae8e2516ff64e0cdd",
+    "width": 198,
+    "height": 228,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/omega/omega_destroyer1.png",
+    "bytes": 45182,
+    "sha256": "047708f68a73df62035ff1f0bfbd7bc9d4bdb29257f1bc4f8960b389f713eadf",
+    "git_sha": "a25261c84e3b9fe3f1a6839afb78d3b09c131a70",
+    "width": 147,
+    "height": 192,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/omega/omega_frigate_left.png",
+    "bytes": 15446,
+    "sha256": "413d9db488e31e4570a8e4188a8f0e523dc01e337acfcadf6491de14c81ff4fd",
+    "git_sha": "3fe8e4f7882e8458311e02c95243c8ec00139370",
+    "width": 73,
+    "height": 100,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/omega/omega_frigate_right.png",
+    "bytes": 15692,
+    "sha256": "ddbd849ebe6517341c63536f87a16b119295191c1acf6c7ccc5808542638cf6f",
+    "git_sha": "169f9dd63c765792ef5712fbce85cdc55bed7933",
+    "width": 73,
+    "height": 100,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/omen/omen.png",
+    "bytes": 13721,
+    "sha256": "54ca92245501ed6bb0ffca0aae8bb63b4d199d2c7a44138738d7d3969b4cad28",
+    "git_sha": "d20b8bdf6d2a24e295e8ea47f558252e6f9d90bb",
+    "width": 66,
+    "height": 84,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/omen_ff.png",
+    "bytes": 9546,
+    "sha256": "7d8146e1ac115a55f92f2aba460c8c66c821f1b38cf039c6c294dd6447fc23ca",
+    "git_sha": "6fa281ad204a46ea919bbadb25be8038f8ff6782",
+    "width": 66,
+    "height": 84,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/onslaught/onslaught1.png",
+    "bytes": 183000,
+    "sha256": "47674f280701b66bc956aa9daec22b4c48da4389d840bac704c96a461c80148e",
+    "git_sha": "3d9ba6ace5814212a84e8b129d952a69fccb0548",
+    "width": 288,
+    "height": 384,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/onslaught/onslaught1_armor_left.png",
+    "bytes": 28707,
+    "sha256": "a49c3d9e3ed2c8256a206a5d24f3bb8fb2be3f89b56519e87e85db013d40d6ca",
+    "git_sha": "3ad764fd0bd2f5580ffb176b7700d55c319658ce",
+    "width": 74,
+    "height": 254,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/onslaught/onslaught1_armor_right.png",
+    "bytes": 28596,
+    "sha256": "990502a2427c34d3d989a7259e22b115b22f45a27ec0822736cd6ef2e96a1820",
+    "git_sha": "0ea4d43373e92985a07d095bc46e7fb4cd04025e",
+    "width": 74,
+    "height": 254,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/onslaught/onslaught_base.png",
+    "bytes": 191978,
+    "sha256": "982665f67483c6e254825921fa0aa850d7f8bea736055f14b8161ac629d01903",
+    "git_sha": "eb86734803ecef4248a6e2836e6fbc4323b00424",
+    "width": 288,
+    "height": 384,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/onslaught/onslaught_hegemony.png",
+    "bytes": 174129,
+    "sha256": "0748d477e97991310354ae03cdc1c0292d9c6efacd8d6b3151dd8c9fd05eb633",
+    "git_sha": "b131f1a126c7380404828c0edbbf258db7540260",
+    "width": 288,
+    "height": 384,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/ox/ox2.png",
+    "bytes": 13505,
+    "sha256": "258f96f5f9848e7be585012d1b7a7061b6aa02836db0fd0f7de6400a2daa388c",
+    "git_sha": "b6fff5de209a4e83ba3d0da3f76a6e78a02bf46d",
+    "width": 80,
+    "height": 80,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/ox.png",
+    "bytes": 23341,
+    "sha256": "31f331097b5c63a8e9748d3c2e83794d9d724660983bb172b098c45b7656b6e1",
+    "git_sha": "7b4e0dc0daa0a701fbbaf7273fe93ed114c206b9",
+    "width": 70,
+    "height": 60,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/paragon.png",
+    "bytes": 220666,
+    "sha256": "de1e3e0f14fa204cb0cb5626ba2d06dffa8e498736e0a39018989673d1c080f5",
+    "git_sha": "df75e121f9ba91aed6b95bf0440a8eaed1b8c2e1",
+    "width": 330,
+    "height": 364,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/pegasus/executor.png",
+    "bytes": 179269,
+    "sha256": "877d2aff455a310d5422f93ab9ff4003d4f0c85d9d37ec272695025bf67d8458",
+    "git_sha": "e63f785e1aea221230ab295111f3e3353c764b11",
+    "width": 280,
+    "height": 358,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/pegasus/pegasus.png",
+    "bytes": 159850,
+    "sha256": "cd3ac954646b60fc55bded03da13bbdd54ea6c02cecd5223d424f912ca931da1",
+    "git_sha": "5ec7a199ed6edee205baa6ce47101363c6c0488a",
+    "width": 280,
+    "height": 358,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/perdition_bomber.png",
+    "bytes": 2485,
+    "sha256": "6d9a23272ddf96923ccae5db3e36eda7687a5276b442960d917837c280529889",
+    "git_sha": "3e84d6b57e8cccc933939de105b38e281510b3eb",
+    "width": 40,
+    "height": 40,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/phase/gremlin.png",
+    "bytes": 22109,
+    "sha256": "b3fa316645dd0c3a912cecb7546b194f9a09e4a689af447922f6ad678b3fb2cd",
+    "git_sha": "1a8659d494cfa48f5ec6ee588bdaad9da8589ad5",
+    "width": 92,
+    "height": 92,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/phase/gremlin_glow1.png",
+    "bytes": 3176,
+    "sha256": "f1cfba2cd8d7f46cdb14473be534de8ca14f9e5f9311757f8bf0549b72f4fa39",
+    "git_sha": "33dfb6d409845ef66a300aa736505f67d4663f7c",
+    "width": 92,
+    "height": 92,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/phase/gremlin_glow2.png",
+    "bytes": 4514,
+    "sha256": "a6580604ea1cd8cab7b2fbe304031b0a7653a6f2f44d85c38f23038c4296c36c",
+    "git_sha": "7e5e8110be26480283ee10abf6a9be3c789b3d29",
+    "width": 92,
+    "height": 92,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/phase/gremlin_pather.png",
+    "bytes": 22403,
+    "sha256": "32f92c4398de374076ab1ee5160578103b144e7db387580f847bfe90f6ad6b27",
+    "git_sha": "0a8c345e2426513680dd837b1a01449f48c17d2a",
+    "width": 92,
+    "height": 92,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/phase/gremlin_pather_glow1.png",
+    "bytes": 3176,
+    "sha256": "f1cfba2cd8d7f46cdb14473be534de8ca14f9e5f9311757f8bf0549b72f4fa39",
+    "git_sha": "33dfb6d409845ef66a300aa736505f67d4663f7c",
+    "width": 92,
+    "height": 92,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/phase/gremlin_pather_glow2.png",
+    "bytes": 4514,
+    "sha256": "a6580604ea1cd8cab7b2fbe304031b0a7653a6f2f44d85c38f23038c4296c36c",
+    "git_sha": "7e5e8110be26480283ee10abf6a9be3c789b3d29",
+    "width": 92,
+    "height": 92,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/phase/gremlin_pirates.png",
+    "bytes": 21971,
+    "sha256": "0f8de418f575088aad4807c8ee8ada5d8bc261e9889dccd4fe4755d90c4ded7e",
+    "git_sha": "2adbb9064a53de7748ec254c6ec53b2feb854a83",
+    "width": 92,
+    "height": 92,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/phase/gremlin_pirates_glow1.png",
+    "bytes": 3176,
+    "sha256": "f1cfba2cd8d7f46cdb14473be534de8ca14f9e5f9311757f8bf0549b72f4fa39",
+    "git_sha": "33dfb6d409845ef66a300aa736505f67d4663f7c",
+    "width": 92,
+    "height": 92,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/phase/gremlin_pirates_glow2.png",
+    "bytes": 4514,
+    "sha256": "a6580604ea1cd8cab7b2fbe304031b0a7653a6f2f44d85c38f23038c4296c36c",
+    "git_sha": "7e5e8110be26480283ee10abf6a9be3c789b3d29",
+    "width": 92,
+    "height": 92,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/phase/phantom.png",
+    "bytes": 47363,
+    "sha256": "6eade198cd76e508d8c40e69a87c04c4702f758fcba2bb2d3d15d758aef55d56",
+    "git_sha": "2a631c557cd18c48128502ff8a5179956d3b5b20",
+    "width": 200,
+    "height": 150,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/phase/phantom_glow1.png",
+    "bytes": 7911,
+    "sha256": "292422fa23e576f4aacd9bea3eff0ae5912ba80fbdd22cd32d727a5891a34f1f",
+    "git_sha": "6cea29c6c3023208ec738218d7b81ab09fa8490c",
+    "width": 200,
+    "height": 150,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/phase/phantom_glow2.png",
+    "bytes": 6843,
+    "sha256": "3de72a23fadc3a5e9e9ffd328e0faa16b7d4441927fb4f108abb2c3ad74ca2fe",
+    "git_sha": "5e65b7bdfb8b2e45fa2b8056b2338d349aa3d93b",
+    "width": 200,
+    "height": 150,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/phase/phase_assault_ff.png",
+    "bytes": 12849,
+    "sha256": "d101313f9d576f54f8e15253e2635855e539ca169115f1da7f89011529b8886e",
+    "git_sha": "1065a4cbe07ab93a6c95abf6f731c34b920f936a",
+    "width": 80,
+    "height": 80,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/phase/phase_assault_ff_glow1.png",
+    "bytes": 1966,
+    "sha256": "cd6dace90ff42e19a6f397ff868fef67c33d08027f1cecb5bfed768ad0052d02",
+    "git_sha": "ee95c45bb730ee34caf987f8b985f688fe8ee5ae",
+    "width": 80,
+    "height": 80,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/phase/phase_assault_ff_glow2.png",
+    "bytes": 2358,
+    "sha256": "7bdd523f37083f2760bb8afbb63991603b4b3fbf9fe86d1ab2e95dca7f387908",
+    "git_sha": "755eeb2d1bde0b37130bf6557aeaa840d181ae08",
+    "width": 80,
+    "height": 80,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/phase/phase_ca.png",
+    "bytes": 74811,
+    "sha256": "0d81124152dec620feac0b11df8a234c1b502af2bc9d0f39aa54f4dc40a77a9d",
+    "git_sha": "e9c3c255762bdc35831d5fa049494e7b67fc23e7",
+    "width": 200,
+    "height": 238,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/phase/phase_ca_glow1.png",
+    "bytes": 4178,
+    "sha256": "d93dd7d6f2e8e458ff8c237a4ffc8bc5a55d9613e03c35b0b54fa0cd612e6cde",
+    "git_sha": "3994124dfdc2fe65f42bca8c84bfbd6b84ca9fc5",
+    "width": 200,
+    "height": 238,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/phase/phase_ca_glow2.png",
+    "bytes": 9329,
+    "sha256": "d0cc977ea5bed2d77632472a310fa5050f0cf3209ab1e33e22c6bf28206160ed",
+    "git_sha": "29910b68404391938649dec3fb2887477a485add",
+    "width": 200,
+    "height": 238,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/phase/phase_strike_ff.png",
+    "bytes": 16396,
+    "sha256": "fef157ecc57c46b3d93f3d334e705ed9a2518b93e48be45831b0e0574a0702c9",
+    "git_sha": "98970190cfc227f7e08784342601c2116708b227",
+    "width": 72,
+    "height": 120,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/phase/phase_strike_ff_glow1.png",
+    "bytes": 2181,
+    "sha256": "daeecd9b47c2aa812527832ab3ec63699866672592da0f4721ed2edec77eae46",
+    "git_sha": "dc99e13add328408a433a8123ac21e258b707c0b",
+    "width": 72,
+    "height": 120,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/phase/phase_strike_ff_glow2.png",
+    "bytes": 2768,
+    "sha256": "ada6dd5adc06060417ca2a173722eea4c8e78a915e07ed9d301a8db92dc93307",
+    "git_sha": "74c7f1ccbcd612df53ec26bb5c9ff933159ca128",
+    "width": 72,
+    "height": 120,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/phase/phase_strike_ff_old.png",
+    "bytes": 16097,
+    "sha256": "789741bb821e77d06c146da2cf71ee09ebcfb6e28a2de04ec57b692340a503b8",
+    "git_sha": "f5d13afea00788ae9b98e0587ba43d0c30463c10",
+    "width": 70,
+    "height": 120,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/phase/revenant.png",
+    "bytes": 80379,
+    "sha256": "285955cb62d80bff06dc4ed44c9d2ce254edfb89b183ee9a2e04091f0a6060e9",
+    "git_sha": "df68f9a6402bf448e8ebd78bd01a00ccf5756901",
+    "width": 210,
+    "height": 232,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/phase/revenant_glow1.png",
+    "bytes": 5396,
+    "sha256": "9cc241fdddd996286e50f39af64270ccb18f32e61d7fb4339c75b4b82639a87e",
+    "git_sha": "e3b6b96afb646bbfd90e9f0edc20614ae249b0ef",
+    "width": 210,
+    "height": 232,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/phase/revenant_glow2.png",
+    "bytes": 6642,
+    "sha256": "399e9bd97cd95abcb96049400600db9e220af6696aede30be40474417eaee7ed",
+    "git_sha": "93be2a6e73b6cea5972da447e540aaf8dacce417",
+    "width": 210,
+    "height": 232,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/phase/wendigo.png",
+    "bytes": 76028,
+    "sha256": "6ecb0fc4e743dddb14e0b28719b30b9385efcb72f32fc462d3b7621a4b9e7aae",
+    "git_sha": "6c015f004feeb3a577004369262d02a7af3e0712",
+    "width": 224,
+    "height": 178,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/phase/wendigo_glow1.png",
+    "bytes": 8597,
+    "sha256": "3a0515af6a639f041a09776f05c2991be63aeaef7d4c4df278f038fc17e28b40",
+    "git_sha": "2dbb695137eef2e1964bc7e5bb7aa02abd33029a",
+    "width": 224,
+    "height": 178,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/phase/wendigo_glow2.png",
+    "bytes": 10823,
+    "sha256": "6c521279e46cedec465eec1ec9f143894b9f36165607f835ea9465f5e67247e9",
+    "git_sha": "ffcdffbc87c3bdd9a341e3f8bbdbccd93c07513f",
+    "width": 224,
+    "height": 178,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/phase/zigguraut.png",
+    "bytes": 174790,
+    "sha256": "3c0c7fee53849725cbf176aefac59b52a26e4363d76d0bbbd635dc6e95c39939",
+    "git_sha": "27254fd03288de14fa001612281fcf4778c130d9",
+    "width": 364,
+    "height": 322,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/phase/zigguraut_glow1.png",
+    "bytes": 13212,
+    "sha256": "f80b04cc3946999bb3ce24dcd126dcca6eb5c58887592843d5286e1fe921240d",
+    "git_sha": "f62567e7cc7183e17244a07f552d40026b8888d5",
+    "width": 364,
+    "height": 322,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/phase/zigguraut_glow2.png",
+    "bytes": 18005,
+    "sha256": "8ecfbf822b670c939604175846bfb2f541919567ccf7535f95b1e5ddad1956fb",
+    "git_sha": "3527d105850a185d694bbe82780c76ee68b7710b",
+    "width": 364,
+    "height": 322,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/piranha_bmb.png",
+    "bytes": 2401,
+    "sha256": "19440320eada77aca57a0010fef0e8d0eac7fc9a1e61200f4d24940ed90fc76b",
+    "git_sha": "bd9fce914f05f768b05e8ab3caf2de5111f84188",
+    "width": 30,
+    "height": 34,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/prometheus/prometheus.png",
+    "bytes": 156948,
+    "sha256": "22f27da272f9cc95f5f647c55c0ea49e56abcf8f95e5ab0b11e608b2328d690c",
+    "git_sha": "8a933ba93a5ba83dd169f72e55f732f659c034b6",
+    "width": 248,
+    "height": 360,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/prometheus/prometheus2_base.png",
+    "bytes": 164730,
+    "sha256": "fed0d4c4e0e1e2d333f530ac11d1d0d715d6e541dfb4e18bcab732b4428151d1",
+    "git_sha": "97559cfb5956c4f38d3770a8a971792929ec0115",
+    "width": 236,
+    "height": 360,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/remnants/flare.png",
+    "bytes": 2830,
+    "sha256": "a0ecfa2a4b8b8af1c562a60d67eb93f2c354c1414df65347437ec34a3479afdf",
+    "git_sha": "df88834e3dcb22498cf5eaeafc0b6bff4dbc9aa6",
+    "width": 40,
+    "height": 34,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/remnants/lux.png",
+    "bytes": 2374,
+    "sha256": "441e63c4456c2f6471019ab5f5c4c28bdf3e7fff022727b74f60de03e9c3f1c2",
+    "git_sha": "6e0612404478a0fcc23cd309f7fcb81329683745",
+    "width": 32,
+    "height": 30,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/remnants/remnant_apex.png",
+    "bytes": 97675,
+    "sha256": "d89ecad1f58c03a9f57140262a95d89c8fa8135a47cff802be6e0d3e328d3957",
+    "git_sha": "70e1e28d5637d95247ccee4155af6f69040f2422",
+    "width": 278,
+    "height": 160,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/remnants/remnant_battleship.png",
+    "bytes": 179498,
+    "sha256": "01a0cefc963ccea18ce0bf5aa40ebdfedef9af97bad2db1fcda02109faa66713",
+    "git_sha": "73925ca1930a822fa0a00ff310b1022bf6ada41d",
+    "width": 316,
+    "height": 324,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/remnants/remnant_cruiser1.png",
+    "bytes": 61709,
+    "sha256": "95f144a77632467d67f8d09d0d01f46c2bb38227dfc45e095b7715bc75ced4fa",
+    "git_sha": "d46dd886a5b97d882858d982ee4892c5cbae7a70",
+    "width": 160,
+    "height": 200,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/remnants/remnant_destroyer1.png",
+    "bytes": 42896,
+    "sha256": "480d4daf20b862b4b8fe3c26978b0ba8db2852c9393c18a4bae1c5c551673ed1",
+    "git_sha": "6c56d43f43aade435b8c7ef6cd2a8811effea5f3",
+    "width": 160,
+    "height": 140,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/remnants/remnant_destroyer2.png",
+    "bytes": 60687,
+    "sha256": "ecb46d5b1426de9a5ab0667400364e51c5537221dc32f7fcf628f03810bfff79",
+    "git_sha": "4687d1632626a31c5d553440e9f728a0f10a05a3",
+    "width": 190,
+    "height": 120,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/remnants/remnant_frigate1.png",
+    "bytes": 28000,
+    "sha256": "6f7a2ca09359434ec2c0715257304f563ae8ea69dcaab4c591bf34fd5baa9eb8",
+    "git_sha": "4a36dbf94aaea6bd02ed67ca60cfed2b227050bc",
+    "width": 78,
+    "height": 80,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/remnants/remnant_frigate2.png",
+    "bytes": 33074,
+    "sha256": "c124f1299262ddc81f36398161708d57627d1b92b7c11ee9bb70d7b7ef628771",
+    "git_sha": "f0dc5a3520eb144b1ff6a4a4f818f565eeb2a187",
+    "width": 92,
+    "height": 82,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/remnants/remnant_nova.png",
+    "bytes": 134783,
+    "sha256": "372dbe12b52af7a84dc5e7a0a00d76f802663fbefadb6ad6ae3199920b21c742",
+    "git_sha": "97812b760d9d7326239559f2b6c3b0e7c31b3aef",
+    "width": 204,
+    "height": 320,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/remnants/remnant_station1.png",
+    "bytes": 317274,
+    "sha256": "f0a5ef9f6064ae8ece1ff1f9d6094d60917f8954f517c27d8c30e3dd4f13e0da",
+    "git_sha": "d30336a0e03f7f3f439dc59afd8875376eae2210",
+    "width": 512,
+    "height": 512,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/remnants/remnant_station_armour1.png",
+    "bytes": 8644,
+    "sha256": "c28e7508c95bb1f2e7a308c7dbb77f5773c050454293b58a0d2388e58044203a",
+    "git_sha": "017a9c5cb225c13c289cf46b73263798e342969b",
+    "width": 96,
+    "height": 60,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/remnants/remnant_station_armour2.png",
+    "bytes": 9760,
+    "sha256": "55feb30d710984f01347f1b856c706d96c4438135b5931063203af1f159df592",
+    "git_sha": "a21853594334e8eade72a3bead0a0810065c538a",
+    "width": 132,
+    "height": 36,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/remnants/remnant_station_armour3.png",
+    "bytes": 34604,
+    "sha256": "d548f7e842ba9d8c077ca27d71c653e88a1ae1a4d514ad2cdab572cdedb85999",
+    "git_sha": "8380bc62e2826d8c2893a48c7aa00833fac485f0",
+    "width": 96,
+    "height": 150,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/remnants/remnant_station_hangar1.png",
+    "bytes": 28021,
+    "sha256": "76e136c57d38b2f3a00150669167a190abdb3d76a92b4bd0bb5625cf719f67e2",
+    "git_sha": "0eaa44326934dd3e80ef03b0deaa57518c187328",
+    "width": 164,
+    "height": 108,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/remnants/remnant_station_shield1.png",
+    "bytes": 20669,
+    "sha256": "72f8c2fe1853f2b5d439cc53ba8dcf2c1c5468f21b09cc5f09cfd6f4c41477c6",
+    "git_sha": "55e158afdb14ba568aec190d7b81e7c1e1afe687",
+    "width": 128,
+    "height": 128,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/remnants/remnant_station_shield2.png",
+    "bytes": 15871,
+    "sha256": "01564569ab946373d0e44efab839ecc77d1adce579200caf81a878412a3366ad",
+    "git_sha": "36e8c398888428116a5c4b942861bb3b524d3c56",
+    "width": 96,
+    "height": 96,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/remnants/remnant_weapon_platform1.png",
+    "bytes": 33426,
+    "sha256": "2445a6d463a23b36f8d974962d00e8cbafddeec7d580645901c909279b334eaf",
+    "git_sha": "3a505714e37ef1f72ea69e8e0a1abd6aa5695930",
+    "width": 240,
+    "height": 240,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/remnants/remnant_weapon_platform2.png",
+    "bytes": 31099,
+    "sha256": "9201506b7c84add324f5b409ca6d284d6ba1d421a0f68098b32b601b5f105f0f",
+    "git_sha": "b9b1cb589f187acc02ecb2e659d648cd63662066",
+    "width": 164,
+    "height": 108,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/remnants/remnant_weapon_platform3.png",
+    "bytes": 16984,
+    "sha256": "f68517db40bdd7c58e3fdd2e9f06ab03e45195514a61e13a55fb7d99ef10210f",
+    "git_sha": "d1beee54485fb0f1e1b1c8506ed426c97ba3db99",
+    "width": 96,
+    "height": 96,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/remnants/spark.png",
+    "bytes": 1844,
+    "sha256": "3fb8dc82374fb9811e792ce4708ac4a0cab98995ff9e4f1d56b277d533071724",
+    "git_sha": "fd9872acfd17551b51d89218f1d369f1ca9730b5",
+    "width": 30,
+    "height": 24,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/repair_drone.png",
+    "bytes": 1906,
+    "sha256": "89856d4dd0b796c81871f22c8cefc3e4e19946b63161b4896d0eb034ec3e5baa",
+    "git_sha": "32a221abcd5a1738182fd5d7a6decb14a0ad41d6",
+    "width": 30,
+    "height": 26,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/retribution/retribution.png",
+    "bytes": 129907,
+    "sha256": "793fc379b0030f55d2caf8f4ca6ffc9c7d2c1d22829140cbefc93502e4b9ee05",
+    "git_sha": "ce86a78df0fe8a0d95d19ca957bcbeb61574b879",
+    "width": 204,
+    "height": 328,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/salvage_rig.png",
+    "bytes": 31400,
+    "sha256": "c316585498d148caa2dfecd71f6738269e609d821062dac2705bf4727d915779",
+    "git_sha": "eef8dc4cb1d176ed22fe9e382e13cbdee9b13555",
+    "width": 104,
+    "height": 182,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/sarissa.png",
+    "bytes": 3058,
+    "sha256": "5a7f520262ab4911a3f0b2c082c4337834164dd2d2838a03ef06e77233710f52",
+    "git_sha": "572a92e711657333829509bb573a64efd5374b24",
+    "width": 34,
+    "height": 35,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/scarab/scarab.png",
+    "bytes": 18217,
+    "sha256": "a087ea792577e3f0e68337bbdb84cb34b00e8dd7096d7b4f8312e3fe7508deca",
+    "git_sha": "e5761ac8c25d4afe8130b949a78c3f836cbc49ba",
+    "width": 96,
+    "height": 96,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/sensor_array.png",
+    "bytes": 8394,
+    "sha256": "0cfcc3136fcf48e2694a800cf77f95275548d78892736439c05b263e7ca7c4c8",
+    "git_sha": "bc48b1a44575275b5d768265a603099d472ede9f",
+    "width": 86,
+    "height": 86,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/sensor_array_base.png",
+    "bytes": 29943,
+    "sha256": "0d43b0a19b4a9a57f03781b91256e29a99f60b84457fa4f3267f7a8b114b6015",
+    "git_sha": "9a3531fc7c8d3d1f8ce6b3c9ff26de9cc42bb80c",
+    "width": 222,
+    "height": 103,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/sensor_array_dish.png",
+    "bytes": 2098,
+    "sha256": "138feade535f57508111a35e682e81dcf100b496b63d38fcccf7c71f3c399c19",
+    "git_sha": "73786178765b32b376b14c89b0842e428a70d480",
+    "width": 40,
+    "height": 40,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/sensor_array_makeshift.png",
+    "bytes": 8547,
+    "sha256": "b144cfa593b18b708a6e1456745db9350b7769f31bd9daef230aeed12923f257",
+    "git_sha": "fde9b13d588c0a63ae17bf797a70832ff766216b",
+    "width": 86,
+    "height": 86,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/sensor_array_old.png",
+    "bytes": 28896,
+    "sha256": "7c69e43ab77e88083d12b5c07faa959b3fc323d9a51b2248eed44706163579ee",
+    "git_sha": "56279bbf0cfc507459f1ec53eea6cd294a8a4712",
+    "width": 222,
+    "height": 103,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/sentinel_apbmb.png",
+    "bytes": 2406,
+    "sha256": "35c9c3a6ea68bd089d8f1afae6fb77dd04e5721445e41d738e71713a406b35e4",
+    "git_sha": "d0014b23a0410c19be6ff6ce2dd832cdadad69f9",
+    "width": 30,
+    "height": 34,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/shade/shade_d_pirates.png",
+    "bytes": 14941,
+    "sha256": "02a8e36ac4468c5338621ba0a552cbb299993391b500fa162c0ad110fa07bd46",
+    "git_sha": "e28b706368992071a7342d5a457c4abd17c505c6",
+    "width": 80,
+    "height": 80,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/shade/shade_d_pirates_glow1.png",
+    "bytes": 1966,
+    "sha256": "cd6dace90ff42e19a6f397ff868fef67c33d08027f1cecb5bfed768ad0052d02",
+    "git_sha": "ee95c45bb730ee34caf987f8b985f688fe8ee5ae",
+    "width": 80,
+    "height": 80,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/shade/shade_d_pirates_glow2.png",
+    "bytes": 2358,
+    "sha256": "7bdd523f37083f2760bb8afbb63991603b4b3fbf9fe86d1ab2e95dca7f387908",
+    "git_sha": "755eeb2d1bde0b37130bf6557aeaa840d181ae08",
+    "width": 80,
+    "height": 80,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/shrike/shrike_base.png",
+    "bytes": 42334,
+    "sha256": "a3142e065253d458d7be2acb607be79d0d9189c395a5301536f380cddcaaf06a",
+    "git_sha": "04879d2192d380b138073bc2de2eb1bbcbf9a27c",
+    "width": 110,
+    "height": 170,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/shrike/shrike_p.png",
+    "bytes": 44011,
+    "sha256": "03150ff68425cf0ee0d00a2cb3396a890e979dabfe9ac6d1575bb7806773e90f",
+    "git_sha": "e73004c5203b97a7f4290ac761ac166d36d403ef",
+    "width": 110,
+    "height": 170,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/shroud/branching_structureA.png",
+    "bytes": 29220,
+    "sha256": "0efa4f6f51dd701406dc628e9cde29d48039ead9960af4fea017ce6060b625bb",
+    "git_sha": "c5b65f5ac654f8be1af60bcd718ae015c72494da",
+    "width": 166,
+    "height": 216,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/shroud/clusterA.png",
+    "bytes": 11711,
+    "sha256": "05bfd35f1b98c22c2dbbca20d4e3ddad9502fb62ec1b0b50c29acbf33c651e79",
+    "git_sha": "fdc8201b0621d2a88b19ca6d816f7a7e89aadb7a",
+    "width": 90,
+    "height": 80,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/shroud/clusterB.png",
+    "bytes": 18451,
+    "sha256": "8968a9cc7122e8e0580e2445d6697e58a3248881a4f11e988d57f3208fb6b9d9",
+    "git_sha": "3c404fb8b685dd3f761ea22ec378e4659e86ffe2",
+    "width": 80,
+    "height": 128,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/shroud/coronetA.png",
+    "bytes": 4718,
+    "sha256": "e7f280e316d5231645148907e520f99392cf727dccdb0148d349b55827a23a1a",
+    "git_sha": "fe029086ec7511948df133ece1c7e7c2f0be167a",
+    "width": 128,
+    "height": 96,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/shroud/coronetB.png",
+    "bytes": 2786,
+    "sha256": "745e2dec74c573cfdf9f0bd8f7e391db2808ad0fccbbf41f17f170cb17746a79",
+    "git_sha": "abd79459e54b0f19766e05801350069a32b4c4c4",
+    "width": 92,
+    "height": 70,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/shroud/coronet_stalks.png",
+    "bytes": 15351,
+    "sha256": "b5ad4e749b33d1471cc6e6fdb11c5da96b6c9a57fc277a3e0391f8e2090eb105",
+    "git_sha": "2f9e215944466254b3c2c57fc953653bc0867d48",
+    "width": 160,
+    "height": 96,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/shroud/eyeA.png",
+    "bytes": 819,
+    "sha256": "0ef1f33c4d9b1f36452230a4e0091e6994065e0be48e32fa65ff274603739fa9",
+    "git_sha": "3cee2ba3203253df577ecf434c0a2c98e1feb61c",
+    "width": 20,
+    "height": 20,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/shroud/eyeB.png",
+    "bytes": 1559,
+    "sha256": "9c55f72704661c8965c6d380093570adbd59b7a337603dd7b1afcbf366142e2f",
+    "git_sha": "f62b3fbf5fe8d9c88175ee9c845cd5e905c1a0fa",
+    "width": 28,
+    "height": 28,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/shroud/eyeC.png",
+    "bytes": 782,
+    "sha256": "1390bdb94797e680ffd8f5c6592c96141d1023d1f9866c6cbabcbfd078158b37",
+    "git_sha": "b89d1c05287f4a6b644da7532197e4fc19469695",
+    "width": 20,
+    "height": 20,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/shroud/eye_circle.png",
+    "bytes": 26791,
+    "sha256": "13eee0d7cd949fc059aed4f8a053939a23fafe88d06fcb283a74f989951beb3a",
+    "git_sha": "d0ead5ff2035d701966c18cf79b6e5d1f48313ee",
+    "width": 256,
+    "height": 256,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/shroud/eye_circle2.png",
+    "bytes": 48837,
+    "sha256": "768149b636ec5c2a50534e696650ec27cdb34f787d0ba1576626d75b063bb668",
+    "git_sha": "1f4f5480061732a25a4a45fdb0df8920f35ab499",
+    "width": 232,
+    "height": 232,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/shroud/eye_circle3.png",
+    "bytes": 29540,
+    "sha256": "bd255f2e3056be6b298ee29414155fe29a2e608df65bf3320f5541da276022c3",
+    "git_sha": "61a6a853b420bdded6c1025421f2889ab7581349",
+    "width": 232,
+    "height": 232,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/shroud/eye_circle4.png",
+    "bytes": 95081,
+    "sha256": "92f73253fed3a2c1b9030dc0b53b65948bf9e226cb09d94f22bd311ffb8cd0eb",
+    "git_sha": "3c9fb8e9955fad7107b6604604e3c42473acfef6",
+    "width": 256,
+    "height": 256,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/shroud/eye_circle5.png",
+    "bytes": 99551,
+    "sha256": "04e5068971dc356c708375ad41e3c33dca13f2cd29c9e42f5191feac7c5425e2",
+    "git_sha": "e2de3b09d083c37bad6ca4d9780fa8f1ae61371e",
+    "width": 256,
+    "height": 256,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/shroud/eye_cluster1.png",
+    "bytes": 4235,
+    "sha256": "6869270d07d990084b9e33d90927d400375d16a7d0eb237db51e1ac273b08491",
+    "git_sha": "fbca0db03f9d510b0ec740bf2febba40200e966c",
+    "width": 176,
+    "height": 176,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/shroud/eye_cluster2.png",
+    "bytes": 3973,
+    "sha256": "2c030144b0bbba0e044f8aa51229821481804fc4738027d499411db017aff224",
+    "git_sha": "9b88212a570d3714825ccee719d365033b69c48e",
+    "width": 176,
+    "height": 176,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/shroud/eye_cluster3.png",
+    "bytes": 3408,
+    "sha256": "e22b1cddd5009fa528b2658fc72bff199dea2fadcfb46a65873c9a82b6359d3e",
+    "git_sha": "209f441724c7e5230b6714fee7324956492b0b53",
+    "width": 176,
+    "height": 176,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/shroud/eye_flat.png",
+    "bytes": 98038,
+    "sha256": "5f3c6bb33eda3aaede24d8d89ca600dba310a064b1e8e024eda480b106ed3e6d",
+    "git_sha": "91b575753e656247718d27b5299b09aebf6d4c73",
+    "width": 308,
+    "height": 344,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/shroud/eye_iris.png",
+    "bytes": 48049,
+    "sha256": "c9e3fad6f68349b56cad139cf188296402ea5a9cb4e075223821f32b66f12019",
+    "git_sha": "651be9a24908c50b1f601a67e95837c0284dc8b8",
+    "width": 186,
+    "height": 186,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/shroud/eyeballs.png",
+    "bytes": 20905,
+    "sha256": "9000961a3a218cd550ad1ff9569a2e3492c8566a95a0944c55fb5e88ea713173",
+    "git_sha": "6ef5ab539fce17047169d78db7ffbb3b6dea9e95",
+    "width": 128,
+    "height": 128,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/shroud/eyes0.png",
+    "bytes": 1915,
+    "sha256": "34657c679f4fd5975ebf94af0503235564deeb005102dfd98030ffc4a16ca4ac",
+    "git_sha": "235499a9f87197037ac8ffb9bdfe83e5412801d7",
+    "width": 64,
+    "height": 64,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/shroud/eyes1.png",
+    "bytes": 1878,
+    "sha256": "b89bddb692968ed724464500a722ace0e8a426602e941a8b23b2482a8856e7bf",
+    "git_sha": "2c4d2581e654e2b45f17fff4ef7511ed633c96cb",
+    "width": 64,
+    "height": 64,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/shroud/eyes2.png",
+    "bytes": 1761,
+    "sha256": "0baf608ed76c83d1762c65f69f70361577427a5e65bf23bf4c530f946278a0f3",
+    "git_sha": "1fed9b4a109654c8efb96e7477079643077de65f",
+    "width": 64,
+    "height": 64,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/shroud/eyes3.png",
+    "bytes": 2001,
+    "sha256": "f2111f770589dbbe699e8615db46b6a6476f92f3ba171b199181c5100407ef0b",
+    "git_sha": "402a105d57e723a663e1cc70272811dd970277d3",
+    "width": 64,
+    "height": 64,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/shroud/headA.png",
+    "bytes": 3221,
+    "sha256": "e96fdf950422d09fef4ec6e0e779fa578dc29d58cf7ec5760a6c9adefd57d5be",
+    "git_sha": "93e2446b3025a09b9a424b4bd86dfa6ee2852612",
+    "width": 56,
+    "height": 54,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/shroud/headB.png",
+    "bytes": 2864,
+    "sha256": "fdc22c11a60bed222fee50525897142d5480cb7e712767f4ed949072fd8a71a7",
+    "git_sha": "a9696d520336501c5d06096a2c0439da156bfb1e",
+    "width": 38,
+    "height": 44,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/shroud/maelstrom_base.png",
+    "bytes": 34808,
+    "sha256": "6c1bf11904eeb4181a1b470b5de874b5475a56e17d5f99da78c6f9a9ab4bbb9a",
+    "git_sha": "7c55b62981ee4559a99a7e957d9370bf69c5482d",
+    "width": 128,
+    "height": 128,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/shroud/maelstrom_flat.png",
+    "bytes": 51409,
+    "sha256": "4e31a7279ab71191230d7e48df7bc5d9b1053eda380adb38776bd199b88b9679",
+    "git_sha": "20860cd2f6775425d9ebe0acaa26d47b2214eac0",
+    "width": 240,
+    "height": 240,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/shroud/maw_base.png",
+    "bytes": 156011,
+    "sha256": "1dcc3e10ae13e61204ee02803cd971fe7b32bb2703d5424ce3919dff662b1773",
+    "git_sha": "6057a78b66a037b9a994dfc1021f91dd8f45f137",
+    "width": 384,
+    "height": 256,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/shroud/maw_flat.png",
+    "bytes": 132996,
+    "sha256": "0a04226fa9f0e34474832cd79f87c99c2d9078187717248038645f5f0c11c539",
+    "git_sha": "3ceebed666d413e4e6e3cbe04f018e5a25c46104",
+    "width": 559,
+    "height": 413,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/shroud/maw_glow.png",
+    "bytes": 138050,
+    "sha256": "a54ebef128ffda1b4c3bbf86861823198fb853348ee7a2b506ec54d857b1dae5",
+    "git_sha": "d4121ab2507eeab41365389b01af88b987851605",
+    "width": 768,
+    "height": 512,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/shroud/segmentA.png",
+    "bytes": 3600,
+    "sha256": "a8e3438e383f4f683d7c76bd7a38288d758a150ce43f6cd421f05b4f87bb671f",
+    "git_sha": "1183db05ffc134aaed04b0e55b8fe0b928eb0357",
+    "width": 64,
+    "height": 48,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/shroud/segmentB.png",
+    "bytes": 6540,
+    "sha256": "27119ccb8e5385bbbd98451b095e4a51d75889ea89346930cc36f1d9ddf967d9",
+    "git_sha": "cd221dff9f44ad91382fec682512fffc3b0c3d7d",
+    "width": 42,
+    "height": 70,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/shroud/shroud_bright.png",
+    "bytes": 267772,
+    "sha256": "ac4bb8e1ed6abc5432997fe30be5a719b301ff5e5adcaa41b8aab58e66fbeab5",
+    "git_sha": "41dffeb0fff54118fedc9132ae2fa140ec414ad8",
+    "width": 1024,
+    "height": 1024,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/shroud/shroud_tendril_base.png",
+    "bytes": 40336,
+    "sha256": "60b705cb95d381fdb028a1c99123a856c1d3458d62b48d23e7f73c21ca4a6ae6",
+    "git_sha": "ede724106bb60e7ad2517a75b2e3828300943960",
+    "width": 130,
+    "height": 140,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/shroud/shrouded_blobs.png",
+    "bytes": 77911,
+    "sha256": "dbeb40cd0baf1770baf1d3b12e40ee6dd0994ca068767c2060b6a14afce037bb",
+    "git_sha": "3e255463fe41f945e3a64e9ebb683cb1342ae8e7",
+    "width": 256,
+    "height": 256,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/shroud/spot_cluster.png",
+    "bytes": 8983,
+    "sha256": "8077f6a83cdf6a2e1d2763080b810de1580930bea4ada599172b5d1c9de41def",
+    "git_sha": "000eef0bf4ca48ad56782be01d87183cd9ee7353",
+    "width": 200,
+    "height": 164,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/shroud/tendril_base.png",
+    "bytes": 48559,
+    "sha256": "c7dd23c535eb97b1801b955d770887449985b2137a7294fd450b28bdc1950462",
+    "git_sha": "369a730af3b03444a0bac80b95789809293fc078",
+    "width": 175,
+    "height": 240,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/shroud/vortex1.png",
+    "bytes": 10924,
+    "sha256": "43dccb138f544d63b90a1dedd1e6845ac9e592b2ba93736ad7c8e4d57222e3da",
+    "git_sha": "674394d677dac6912ae601639842580914e3e45d",
+    "width": 64,
+    "height": 96,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/shroud/vortex2.png",
+    "bytes": 17323,
+    "sha256": "e17dbc5c9d4f586fb55969eefad3ebe72395932121999f54241f7aefc60b4dfb",
+    "git_sha": "bcf6c7e63e66cdef0d5d2d897a409ee506f91823",
+    "width": 96,
+    "height": 96,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/shroud/vortex3.png",
+    "bytes": 17687,
+    "sha256": "1ef63c789271951309f921b8ddf69f97b8e164a2dd042c08896655f6fcbef4fe",
+    "git_sha": "c6b69470a7af25af9e3a1a881bfee0dff16bda5e",
+    "width": 96,
+    "height": 96,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/shroud/vortex_flat.png",
+    "bytes": 26678,
+    "sha256": "d816c5e649067fb2eeed7a8341c71271d404ee95596ff44e40c74e427bf8c51e",
+    "git_sha": "db73f9953fe8046121c6ffec50dcdfac9c64ff1e",
+    "width": 128,
+    "height": 128,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/shuttle.png",
+    "bytes": 1131,
+    "sha256": "9efa065f8a57985238c92ffd470de3a6b7cd108b4d3c525b964fc45201bb97e7",
+    "git_sha": "eb769ea9dd5c188f3946a1569d17d038d4ef2f03",
+    "width": 18,
+    "height": 22,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/shuttle2.png",
+    "bytes": 946,
+    "sha256": "7adfd7522e97b3123c4af62c3f55ed8ea23d88d084322a51cb6ea12d914aaa58",
+    "git_sha": "384e2b73a58b1d6ffd28871378903cbb68837a22",
+    "width": 18,
+    "height": 22,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/starliner/starliner.png",
+    "bytes": 76200,
+    "sha256": "4464321fac9ace5c4c63de57d3f9676896e6e8c4da18861a77a53a1d623c58f4",
+    "git_sha": "8fe36b1437b8ecb3501a0bfb6311a0e2d70dd7a6",
+    "width": 126,
+    "height": 284,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/gargoyle.png",
+    "bytes": 20186,
+    "sha256": "57bcc984e480fa6dbb2fd2dc908e7246288bc582069e44da8a04393067ebab01",
+    "git_sha": "511593c0b419e6f76656abf25d68ff42fdb17e2e",
+    "width": 92,
+    "height": 120,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/merlon.png",
+    "bytes": 17925,
+    "sha256": "43e787fa34781520cbdf371888cbdb05306d153590553e546b75fc282dcd21fe",
+    "git_sha": "b6f835f8c21c30e634e5dab5840f6d682f5b07da",
+    "width": 92,
+    "height": 120,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/module_blocker1.png",
+    "bytes": 13975,
+    "sha256": "a789d7217cb73c57c2d5dd8b6041ac9709b29b605b108c42aaf5efeb068e2939",
+    "git_sha": "7e8f0c3a35a3fea7c2b9ff8521d5554f859c087a",
+    "width": 48,
+    "height": 128,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/module_blocker2.png",
+    "bytes": 16254,
+    "sha256": "16ac2d8dede1d62946954bc3a9f6c56cf607b00be999f065ad910d499c367b29",
+    "git_sha": "4adee005da47296602dc84cd230cd1c78304cf48",
+    "width": 48,
+    "height": 164,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/module_blocker2_hightech.png",
+    "bytes": 16830,
+    "sha256": "c5842ba9b5a2436f0c1ed25175de368912fcd762404163d325ef1b75c2754ca0",
+    "git_sha": "20a2583abd56bba852c2de5e64e1faa07ac1a4bf",
+    "width": 48,
+    "height": 164,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/module_blocker2_hightech2.png",
+    "bytes": 21323,
+    "sha256": "bd23ffd6726d00bc78273c4b591bd9056e80d530518bd804525950a8cf2ffaf2",
+    "git_sha": "897eb33044f14a93c763dad690e17ba3011f472b",
+    "width": 90,
+    "height": 104,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/module_blocker2_midline.png",
+    "bytes": 17749,
+    "sha256": "bbc16cab5bc36d009e9294716a469c3deff41155c49e40d4c037872ed397df79",
+    "git_sha": "4e6a75890069a2e8cad5cbd5babacc5e4e994c11",
+    "width": 48,
+    "height": 164,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/module_citadel1_combat.png",
+    "bytes": 74571,
+    "sha256": "c3ed512d08c31d1a1880e09d57205d751e2bf189de6bec0a674214b783cf7479",
+    "git_sha": "09770f16577f86b2b2871a33ee437a21cffc72e9",
+    "width": 280,
+    "height": 184,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/module_citadel1_lowtech.png",
+    "bytes": 94527,
+    "sha256": "cd62f47efbfc0b7e4a149055205c75f6a8cf1aaf6defe27d78c05a69c429a3e8",
+    "git_sha": "3e6735f0ddf3832904e6518262cad11fc71fce2d",
+    "width": 276,
+    "height": 184,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/module_comm_mast1.png",
+    "bytes": 7562,
+    "sha256": "b5214b0d70b2e85792a735484248c626a4c9f1bde217c2f3d18741a90efc4022",
+    "git_sha": "34dc657a221e5587db1b211be7c7add27316a065",
+    "width": 32,
+    "height": 164,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/module_decor3.png",
+    "bytes": 65275,
+    "sha256": "c8068d8b4f3019e6f4b135ae36cf0743548d24ca38a57e8e7d78e4c6e439d39c",
+    "git_sha": "206242200cb7362bfdc098606f0d52123623bbfa",
+    "width": 200,
+    "height": 220,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/module_decor_giant0.png",
+    "bytes": 218985,
+    "sha256": "7637fc150423ca0ad926c8b2de2260b6864b7ce1e922aff606154ac46c0d72a2",
+    "git_sha": "3787ab706b345187ca531ce87b27705e88dc3880",
+    "width": 512,
+    "height": 512,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/module_decor_giant1.png",
+    "bytes": 102144,
+    "sha256": "8141ca641c4a7a527800e601b6387349bdf32de6c09af191e13070cbbd4fae33",
+    "git_sha": "1052125dbcf08962602c36e80a5deda8a6baec47",
+    "width": 380,
+    "height": 300,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/module_decor_industrial1.png",
+    "bytes": 30627,
+    "sha256": "cc5baf1eae3a52389af9f804fdbbc02024e9a4b476edb26816338eed3e0ef892",
+    "git_sha": "62cdbb5142c4e1a04d5e3bd408451d28ee3668d6",
+    "width": 186,
+    "height": 210,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/module_decor_midline1.png",
+    "bytes": 85833,
+    "sha256": "3e3be02147084812f0d93f5e258e15b0835599ec43d56998f4af8e0508311358",
+    "git_sha": "6d99d36b7d13a4fb2cb9de3aed5427c11caab04b",
+    "width": 256,
+    "height": 208,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/module_decor_midline2.png",
+    "bytes": 29520,
+    "sha256": "925124f4e00149947f54904fc792c378ff9e097e38694367d9ff8b9d5c07bdaa",
+    "git_sha": "a70d40ba05e39a60057fc78f251e2848c63e5467",
+    "width": 128,
+    "height": 128,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/module_decor_midline3.png",
+    "bytes": 50081,
+    "sha256": "aa33441c5b795e4563f9b75bd2158eab8209f88c60127d3c4c9b2f6292c43e51",
+    "git_sha": "2a7185d2683aca4b176561bbd85da5d0de24da9d",
+    "width": 120,
+    "height": 160,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/module_decor_panels1.png",
+    "bytes": 43091,
+    "sha256": "e0f101f013d998ffcce796d4234b7f0d8cacde81a60cd04799bd1ccccddf574a",
+    "git_sha": "f8d3ba43ea839b1a57ff00c0c3857e3cdb99421a",
+    "width": 190,
+    "height": 164,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/module_hightech_armour.png",
+    "bytes": 55941,
+    "sha256": "2f320d14a836839b3300eaae3a06c661a9d251a67ce74988c379040d829b769e",
+    "git_sha": "ed6d84f95ccc1a32c25e58f34d41432c6dfc6f5b",
+    "width": 300,
+    "height": 112,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/module_hightech_attack.png",
+    "bytes": 86170,
+    "sha256": "c7b1d44e1f1a34b1d42ded77f3eb47091d89401302309584c35fe75c63ff2b6f",
+    "git_sha": "d678338aa8999e8f3b72894aa92a475c6f2fe8ea",
+    "width": 330,
+    "height": 160,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/module_hightech_citadel.png",
+    "bytes": 77262,
+    "sha256": "dffa5ca0c7cf65c8e2fc17b5f22472b0417255c5f25da8a1ee1ae89c103f2b01",
+    "git_sha": "3830e1b927a825934ba80b66aae7f9bc72cbf45f",
+    "width": 192,
+    "height": 192,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/module_hightech_decor1.png",
+    "bytes": 16136,
+    "sha256": "2735c3f6734e2c4c5098e90dddd863791d81f15d6495649929084e2171787698",
+    "git_sha": "58c163a605c5ac670931f00effcc3abf7a8af8ae",
+    "width": 128,
+    "height": 128,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/module_hightech_hangar.png",
+    "bytes": 135824,
+    "sha256": "332b7ea2b41958e200f2fc1c1adf280e1f4f92a14443ea5163e73de307235d97",
+    "git_sha": "e1308b99cb3a387438c728902e88751c989d9c73",
+    "width": 440,
+    "height": 220,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/module_hightech_shield.png",
+    "bytes": 20242,
+    "sha256": "9a8c6d8a807685815015fa40b362d17bc4ab19c628d841e65b1e7a2261742ff0",
+    "git_sha": "dc04f796484ba2d75504371751061022f993aa7a",
+    "width": 128,
+    "height": 100,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/module_hightech_understrut.png",
+    "bytes": 48355,
+    "sha256": "259834df0dcd9236daa975a866f89fcd1256d860b240adcb88eb5e09cc284a8b",
+    "git_sha": "6e725cdfa9967c956a96d18a871604616c2d818f",
+    "width": 160,
+    "height": 224,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/module_large1_combat.png",
+    "bytes": 131494,
+    "sha256": "db027dcf0788fa8fd332cf793b533b3d9e8bc3dcf21ea688d77b65c9f34bb8bd",
+    "git_sha": "7ae79c6fa39f9fffd6d1ab7f8ddb42598d159e2f",
+    "width": 480,
+    "height": 200,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/module_large1_lowtech.png",
+    "bytes": 136778,
+    "sha256": "494083e8c966c5434d7485dc58f4deb9dc0ba1aa573cc3be6a6fd37640da3e15",
+    "git_sha": "c29e23c58bfa234ff656814c6be4378fe5c6e782",
+    "width": 480,
+    "height": 200,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/module_large2_lowtech.png",
+    "bytes": 73360,
+    "sha256": "4569d79f2e3edd070ae6843865c427036f2e20fdde8b9c49da516926ea91dc86",
+    "git_sha": "4599024f36cf37b52e79e3398025e437041f7baa",
+    "width": 320,
+    "height": 140,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/module_large2_support.png",
+    "bytes": 73970,
+    "sha256": "c13c92c872dde10fcf7a16f995c3069d937220107065bf72c6598303f1c942f5",
+    "git_sha": "188eede2764d7e94d5b415d3b29930d1ce574091",
+    "width": 320,
+    "height": 140,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/module_large_shield1.png",
+    "bytes": 45257,
+    "sha256": "e726a8e2c705d0281bd624795795ea368abca52316cb1021494728383a017366",
+    "git_sha": "7c38d39dd2e33280c6f668a4db46b41dfb5f68a6",
+    "width": 100,
+    "height": 168,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/module_medium_gunnery1.png",
+    "bytes": 26012,
+    "sha256": "0f52d0ee31f0d6d1cc380e3d51b5cb1f6401472c938dcbc252ecb4cf6935621e",
+    "git_sha": "337460f84ce62da988237c4417247b773a9fa54f",
+    "width": 140,
+    "height": 102,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/module_medium_hangar1.png",
+    "bytes": 42241,
+    "sha256": "9f802d9f888f450eec60c4d95a9143049a7cd1be94f9f096e2da1b2ec072de08",
+    "git_sha": "1ee420dba4bfb63685805e5a8cc5dfc1ed310040",
+    "width": 124,
+    "height": 160,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/module_medium_missile1.png",
+    "bytes": 41554,
+    "sha256": "61567eba7dd07cc0245b413224ec09ff24fd96d8f82bc4ae819e74f60f043135",
+    "git_sha": "29d6c558bb575c67e7cbbfbe062a50cd9661ff54",
+    "width": 136,
+    "height": 100,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/module_medium_pd1.png",
+    "bytes": 29522,
+    "sha256": "701c00cd8a6c50b9e6e104e5da7ca9c8e4707e17aa98bccd22249b0ed73e3ee7",
+    "git_sha": "e59808b032b7eb3c02994f3fb6f1fa86be30b0b9",
+    "width": 160,
+    "height": 124,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/module_medium_pd1_lowtech.png",
+    "bytes": 44040,
+    "sha256": "02c5a99df437c874bca83b945f80e078386f22f4a308dbc2b0e926b6f3a6db99",
+    "git_sha": "f11d6d699f70416ee9d3f33e362e9cea501262ae",
+    "width": 160,
+    "height": 160,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/module_medium_shield1.png",
+    "bytes": 34608,
+    "sha256": "52da0f921e071b8c7b2dd719459c9173f793a781c714e7ec9199b943ecda1a43",
+    "git_sha": "e71743b465fe0011d3faa0b7ca27802445e72911",
+    "width": 88,
+    "height": 112,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/module_midline_bastion.png",
+    "bytes": 35814,
+    "sha256": "e9c3bb6084d77a333ce9d3ca7c05311e8aaee720c3d7e276f423f9cc21662ccc",
+    "git_sha": "43278b0bad709776210a5288800b7bb8c675c5b2",
+    "width": 162,
+    "height": 116,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/module_midline_broadside.png",
+    "bytes": 101175,
+    "sha256": "c4ab335aa1cdb2585f50298f95c29bdac5bff1124d281433cbf7f7c52da5d222",
+    "git_sha": "a86a6c4f91e85584e7ffe83237a2e06712cceb5b",
+    "width": 420,
+    "height": 180,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/module_midline_citadel.png",
+    "bytes": 35084,
+    "sha256": "bf523377a6a079bec4b2eef9b36e5f70c032e48f8a3372bf2fb9ed3021f85b12",
+    "git_sha": "a9c5a46257ee967b2a648651a3c50717abecab5e",
+    "width": 150,
+    "height": 128,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/module_midline_citadel_left.png",
+    "bytes": 39887,
+    "sha256": "c6af1786f3ecee913822b9e391ba065e434c1c496e37dc9fdd43e03c46304a11",
+    "git_sha": "bd6d155d4893d51e3f303447519c4202f4c533cb",
+    "width": 174,
+    "height": 124,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/module_midline_citadel_right.png",
+    "bytes": 40405,
+    "sha256": "7c4ca23ecf579ce8901c8ec4ad69986b92050678dac7156411128a40ea79fbde",
+    "git_sha": "b7f2d4d4e70a773b0a33dc81901dcb8cde203df8",
+    "width": 174,
+    "height": 124,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/module_midline_hangar.png",
+    "bytes": 59284,
+    "sha256": "eeec5d4aa5db75e6048a6f82cd512e7b735bce5d4097320486ac025021a6b253",
+    "git_sha": "2ae0b9c4f0087b70eeb29cafd6e430e7ec3790ed",
+    "width": 308,
+    "height": 124,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/module_small_decor1.png",
+    "bytes": 5902,
+    "sha256": "42a04fcc08d04f79e839b44007710d2062c06e130682a80b505ee5fc039ac8b5",
+    "git_sha": "9304ab32ba8541ea14faef0e7869a452afb19594",
+    "width": 66,
+    "height": 54,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/module_small_decor2.png",
+    "bytes": 5006,
+    "sha256": "14951f0e75cd1751309413b8f66d8712fa7017e5bff98d080139b8ff5c2a86ee",
+    "git_sha": "a96b1af8a889f0e61cfbffc4978c30a39f655eb5",
+    "width": 52,
+    "height": 52,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/module_small_gunnery1.png",
+    "bytes": 33933,
+    "sha256": "192113fb7d2a48982e08355f95f2fac128d6412d5a55f76559b5e1c9b882f8d4",
+    "git_sha": "5bab511ab04abb98baeb89c3b671bd7e9130d697",
+    "width": 86,
+    "height": 110,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/module_small_hangar1.png",
+    "bytes": 28716,
+    "sha256": "3e0840ae05119057db13b52e19980704d86af663ec8f36ae18e701dcc4b9f512",
+    "git_sha": "0fd9ca37d428468ff9a40ea62260e570783907d3",
+    "width": 70,
+    "height": 128,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/module_small_missile1.png",
+    "bytes": 33163,
+    "sha256": "4762b886319919181d7979c89d22b9799a79c5abe913c90ae070e28968cf121a",
+    "git_sha": "1104c7feb086a97e635184da919cd72a4b3e5c20",
+    "width": 110,
+    "height": 100,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/module_small_pd1.png",
+    "bytes": 13376,
+    "sha256": "032acbfd4829298a5daff087e152458578c04de6d45b7923355bd7fab1df7ec4",
+    "git_sha": "1352d7a1e364681b3bc02cd0978367cca20a0d66",
+    "width": 44,
+    "height": 116,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/module_small_pd2.png",
+    "bytes": 8109,
+    "sha256": "6c3e19002513d17c1425a947070647d465892ed4645f63922f70a453aab75a5d",
+    "git_sha": "739d678a2e9d539a235da843c538bd9c36a2b2c3",
+    "width": 88,
+    "height": 80,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/module_small_shield1.png",
+    "bytes": 21200,
+    "sha256": "2bddeeea9e46bbb963c4fd45f4141123b0e4ad91bb90e4c83fcbacfbae9b4d66",
+    "git_sha": "b7dd7fb0728a8a8606654ecd4a258471a82334fc",
+    "width": 38,
+    "height": 80,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/module_small_shield2.png",
+    "bytes": 10832,
+    "sha256": "266c4cece074896cf40fa8b687da3cf192c03364dfaf1692a4475e475bf15cd0",
+    "git_sha": "c71f89931f51e6a397097a8f351cb696c08c42c1",
+    "width": 52,
+    "height": 124,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/orbital_platform1.png",
+    "bytes": 21367,
+    "sha256": "f41a552fe616c2b6dcfb952aef6c0a6f51fdb5d5a6bf56a4e7823da529d93aef",
+    "git_sha": "ece5c493a7c6062f0d05dbdf7f864a0c7867c41d",
+    "width": 160,
+    "height": 160,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/ravelin.png",
+    "bytes": 12553,
+    "sha256": "058af5429f9c46bb607728c7e733b7f537263eb828ed3894070f1e070b6b946c",
+    "git_sha": "818cb261242be4f483eb98e8cb79b84ced83a0b3",
+    "width": 92,
+    "height": 120,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/ravelin2.png",
+    "bytes": 19966,
+    "sha256": "ee9c3ceee27de7b69481381205587d44b34bb8ededd7f74dbee65b9cddaa112a",
+    "git_sha": "d3eac5c989713b9d40fd3b0966323283721e8ad1",
+    "width": 120,
+    "height": 120,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/station_armour1.png",
+    "bytes": 9807,
+    "sha256": "7bdfe0b02768eb16a60cebf513a36dd795344b469d2f9fb0dc26fd1582572340",
+    "git_sha": "092b29d38ebf8d189e1eb82c9d773c68b532e45b",
+    "width": 86,
+    "height": 34,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/station_armour2.png",
+    "bytes": 16918,
+    "sha256": "f907679f5a04836415ea3ac47ad289759cfc305c62ab07deb739307856cdfcc9",
+    "git_sha": "a2faef7d48cea620a66c275f8f9eb0321675a869",
+    "width": 146,
+    "height": 62,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/station_armour3.png",
+    "bytes": 25896,
+    "sha256": "df81baabd55b8b5699f45cb4b749a4b2c2d79bfe29af142eee4491684cdeb39a",
+    "git_sha": "4e325b75131a53381f3e8deddce537b7ffaab419",
+    "width": 90,
+    "height": 140,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/station_armour3b.png",
+    "bytes": 31921,
+    "sha256": "1d9a878d8360b372622226948edc16e0c011785d1df5379b62973a9736b8a0b5",
+    "git_sha": "d9451a3be69158fcd8997c7036a39ed7fb29dcd8",
+    "width": 100,
+    "height": 140,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/station_armour4.png",
+    "bytes": 20064,
+    "sha256": "186151fc4ce11994aed8dea4862117365e786d67453ee1e56539c3ce03acc6bb",
+    "git_sha": "1d4aa58fdaca2674c0a976e7f3fd0f7a3921e956",
+    "width": 90,
+    "height": 142,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/station_armour4b.png",
+    "bytes": 18594,
+    "sha256": "aaf42154f7791ebde528498b9990d359b3abf4f892f3c6614c4c615d33c7b978",
+    "git_sha": "1ad62efef1285af072ce92cce692084038b0901d",
+    "width": 90,
+    "height": 142,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/station_level1_hightech.png",
+    "bytes": 415225,
+    "sha256": "27eb41ad4e7366ef2d29070d9ac5c368d867f8d70e13d2bd741be9409fc0dab1",
+    "git_sha": "8ec1c97145500cf34ca40ac3b97c50b00cf300d9",
+    "width": 512,
+    "height": 512,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/station_level1_lowtech.png",
+    "bytes": 320344,
+    "sha256": "a5bb528d97aaa4d5498ea605c4d7b5af8297f81e6dcd088bbf0bec5d81d3e12f",
+    "git_sha": "5132ec35d5c85157761f3762cf66a4ecda7cfd84",
+    "width": 440,
+    "height": 440,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/station_level1_midline.png",
+    "bytes": 317184,
+    "sha256": "34fcb7491499d998fe89a04e0240ff31c6e37d4749435b36ebb06f86ca76242b",
+    "git_sha": "59a33be40599184ba80bec0b626aaa1cbd902f0b",
+    "width": 512,
+    "height": 512,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/station_level2_lowtech.png",
+    "bytes": 372391,
+    "sha256": "b3a42ab0f6b910a6785c50642245814e6536b32d23360f5c7113e16d7dcf4a11",
+    "git_sha": "0ed0885396db93119655b9d7e0b0c92bfe58411e",
+    "width": 512,
+    "height": 512,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/station_level3_lowtech.png",
+    "bytes": 454918,
+    "sha256": "28fcbac91eccd66d97c5dbd10814fcec2a0e2ac3e0eede44176fcc436da3364c",
+    "git_sha": "faedace2806b15ed55e142774a48bcf7003cf192",
+    "width": 512,
+    "height": 512,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/station_module_generic.png",
+    "bytes": 22506,
+    "sha256": "9933f9b6dfde2c7dbba9da718f7090f9b9a089d177057376f4c0bc113253d41c",
+    "git_sha": "22fcb482dd118b2fda9e6f3a0913d891400a739a",
+    "width": 200,
+    "height": 96,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/station_small_base.png",
+    "bytes": 132286,
+    "sha256": "5ff8a2ceb30ad9d829312adf932a5c514013eb25a7bd492005e8a5758b122d36",
+    "git_sha": "663242424bef0dd21622fc2e273b9b56c2d00576",
+    "width": 300,
+    "height": 300,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/stations/station_small_full.png",
+    "bytes": 213218,
+    "sha256": "0e89144aff130dcfabd9502069e55afde6fd559484ded769bb4a5b7ed6592c6c",
+    "git_sha": "3cc4af234b2bccb5792d67b64f7d27461488805d",
+    "width": 512,
+    "height": 512,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/sunder/sunder.png",
+    "bytes": 34430,
+    "sha256": "650de6cb3d7a17e558e0148e23cddbe29d263b4861174143080b7a4568d075bc",
+    "git_sha": "695c4d00b6349bc40d3ab40c5777767e501ecf9d",
+    "width": 112,
+    "height": 192,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/sunder/sunder_lg.png",
+    "bytes": 29023,
+    "sha256": "2a580116afab4d8d56b12723428bc8a889b4fec2eecf943b714922c8af767417",
+    "git_sha": "e97ddefdae8efa6ee36f4b09aae69dbcef22e532",
+    "width": 112,
+    "height": 192,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/sunder/sunder_old.png",
+    "bytes": 21975,
+    "sha256": "fdc0c91bb94a746a08a7c8b1114632c6f37de93f8f4c555fa493ef3866cc0342",
+    "git_sha": "a4d369f1523c2cc6ae21b9ed739720822a99f9fc",
+    "width": 112,
+    "height": 192,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/sunder/sunder_old2.png",
+    "bytes": 28676,
+    "sha256": "8264414a66885aa5a7c7f300870d5d684ec159d39df8b7ecb3b7e65b5a8c0be8",
+    "git_sha": "6ef9dc158b55de169069352c099d3cb2456788af",
+    "width": 112,
+    "height": 192,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/sunder_ca.png",
+    "bytes": 21975,
+    "sha256": "fdc0c91bb94a746a08a7c8b1114632c6f37de93f8f4c555fa493ef3866cc0342",
+    "git_sha": "a4d369f1523c2cc6ae21b9ed739720822a99f9fc",
+    "width": 112,
+    "height": 192,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/superhound.png",
+    "bytes": 18877,
+    "sha256": "8f72a1b8d12b9fbf9fe656d46fa482f73ff9a012107e1ae948de67dcacc12ebc",
+    "git_sha": "7d666ab1ab112d55d6b259071000c7e1100e45cc",
+    "width": 80,
+    "height": 100,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/talon/talon.png",
+    "bytes": 1353,
+    "sha256": "61ec148b93fb6969061b079c956df9541ff10f22dfedb1c1cc2c5d0eb6030235",
+    "git_sha": "05597b11e37991dea3fa98b745def19336940107",
+    "width": 24,
+    "height": 24,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/talon/talon_glow1.png",
+    "bytes": 1353,
+    "sha256": "61ec148b93fb6969061b079c956df9541ff10f22dfedb1c1cc2c5d0eb6030235",
+    "git_sha": "05597b11e37991dea3fa98b745def19336940107",
+    "width": 24,
+    "height": 24,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/talon/talon_glow2.png",
+    "bytes": 1353,
+    "sha256": "61ec148b93fb6969061b079c956df9541ff10f22dfedb1c1cc2c5d0eb6030235",
+    "git_sha": "05597b11e37991dea3fa98b745def19336940107",
+    "width": 24,
+    "height": 24,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/talon/talon_tritachyon.png",
+    "bytes": 1457,
+    "sha256": "a80efa8f8e2bf99ef8c290a8defd34747971a4f26de0756ec771a653de9afffb",
+    "git_sha": "11dfe15d373e196c5419d80dccc92bcd2f2ac41f",
+    "width": 24,
+    "height": 24,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/talon/talon_tritachyon_glow1.png",
+    "bytes": 1457,
+    "sha256": "a80efa8f8e2bf99ef8c290a8defd34747971a4f26de0756ec771a653de9afffb",
+    "git_sha": "11dfe15d373e196c5419d80dccc92bcd2f2ac41f",
+    "width": 24,
+    "height": 24,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/talon/talon_tritachyon_glow2.png",
+    "bytes": 1457,
+    "sha256": "a80efa8f8e2bf99ef8c290a8defd34747971a4f26de0756ec771a653de9afffb",
+    "git_sha": "11dfe15d373e196c5419d80dccc92bcd2f2ac41f",
+    "width": 24,
+    "height": 24,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/tanker_large.png",
+    "bytes": 160203,
+    "sha256": "43c6a2c1d78bd9af6717aaddbe6e28db6a98f3513e1654bdb039a9d407a01687",
+    "git_sha": "358ff1bc96b4f65752d8ddc300d2caae5d4727ca",
+    "width": 248,
+    "height": 360,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/tanker_large_old.png",
+    "bytes": 166588,
+    "sha256": "2484a7df65557e7009f6503a3e03a9c74f3903035449eb4ae259147b1cf685de",
+    "git_sha": "971301e9373b4c9fa14f71c9a2cec189d792bf4c",
+    "width": 248,
+    "height": 360,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/tanker_medium.png",
+    "bytes": 55025,
+    "sha256": "58e140d903b35617af49901dc56b249e197f0c635b006e5e2c15fbff220d1c15",
+    "git_sha": "0535dff0ddc454fa32f65d310d6572a55dfd9f37",
+    "width": 120,
+    "height": 234,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/tanker_medium_old.png",
+    "bytes": 69866,
+    "sha256": "b76f28152369a88b528654b6ce66918d15509743ff35c52854e3191600575131",
+    "git_sha": "1ee21204e585b5ccc1ed7f17531836bdf67eefe6",
+    "width": 120,
+    "height": 234,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/tanker_small.png",
+    "bytes": 23827,
+    "sha256": "053c0977150d4cd59b9beb3661515aaa9c3e7532ed55d859e999a2933fa04173",
+    "git_sha": "2840af24e9000890e5ac2766e854075c77a4e16c",
+    "width": 90,
+    "height": 132,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/tanker_small_old.png",
+    "bytes": 36351,
+    "sha256": "52fcc8a7a7aad5b9948cbc549bc76f539ed79d0842ae08bbe1993fdd4952b0d3",
+    "git_sha": "682da04aab4edef5015660459861593bac3d771a",
+    "width": 90,
+    "height": 132,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/tarsus/tarsus_base.png",
+    "bytes": 42458,
+    "sha256": "ee8d0ec223d6f34302eee6f347b27e2b5c5123ba76f1a442fe4685fe11a822e2",
+    "git_sha": "6f42b77c768335d751e9f73a2f10c8ca5b83a4c3",
+    "width": 106,
+    "height": 204,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/tarsus/tarsus_old.png",
+    "bytes": 30384,
+    "sha256": "ec0a61c3c3515b82addfbe4376d1c10b5adbcdd956f17974684426e99a18d751",
+    "git_sha": "90a5a856d54f7e7c98b996813877bdf23b9a8a57",
+    "width": 105,
+    "height": 204,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/tarsus/tarsus_old2.png",
+    "bytes": 58270,
+    "sha256": "fd4f34b779e45e97d1ec271312662189dca9568d4b4bb00a30e6459419e3c4fd",
+    "git_sha": "42be9a35f97fc00c2aba8b4d17fc2b3caee8f965",
+    "width": 106,
+    "height": 204,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/tarsus/tarsus_substandard.png",
+    "bytes": 56846,
+    "sha256": "0d16ac968d8943e741db25abe7d2f87df2956d1dbebbb97fb51bd3d6fe4bc726",
+    "git_sha": "43ea958eaf8897d2dcb51d461c8e6ec465c9e970",
+    "width": 106,
+    "height": 204,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/tarsus.png",
+    "bytes": 29615,
+    "sha256": "6257dd041a325c309386fca7eea86857978a8aa1a3209eebe88c56bf7de99cc4",
+    "git_sha": "9aa5ef1eb986fc3b16430d61940f0e736700b9db",
+    "width": 105,
+    "height": 204,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/tempest.png",
+    "bytes": 10819,
+    "sha256": "b1811fa2e74ac737e94479f097025bab8e3a5d0c8b6c04128561001babecfc36",
+    "git_sha": "bb5e2989909e37e5e869b8f0e45bb72c1ad46dc2",
+    "width": 64,
+    "height": 92,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/threat/fabricator.png",
+    "bytes": 261468,
+    "sha256": "8b79db5628ba933b1a24e15b783eb3e3f737c259f5f99303081b7c0b287f894f",
+    "git_sha": "f8823fe339fee4109693a67b8d2f619497c79e46",
+    "width": 380,
+    "height": 370,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/threat/fragment_single.png",
+    "bytes": 3509,
+    "sha256": "56d0ae7ebd18715b0336ca651c1d70cc11be0a13abb690a9b311d528b7d44f6d",
+    "git_sha": "860a0534df9041edcf01197b5d991901b50fe0b8",
+    "width": 44,
+    "height": 44,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/threat/fragment_swarm.png",
+    "bytes": 40735,
+    "sha256": "e2f17cada396fed8f2ee6ca9a5592aec9fff1f004e6a79f724d4d9150dfb9746",
+    "git_sha": "58790d6c5f65fbdecaa74054df0b7f77c8bd7128",
+    "width": 139,
+    "height": 139,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/threat/overseer.png",
+    "bytes": 57656,
+    "sha256": "fce8f03ffc4c28977648059191d1582a4e738e08b61cfcbd0ce85495e338c38d",
+    "git_sha": "8ab516602ea62eebae422f572116d9eb4474f688",
+    "width": 148,
+    "height": 160,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/threat/threat_assault_unit.png",
+    "bytes": 53062,
+    "sha256": "334c82990103b3ea8d8967bf27df1c73013010446264ed399f047903a2a5b2d9",
+    "git_sha": "4584659679e497d11d537bb2655bc7cadc6a28d3",
+    "width": 160,
+    "height": 154,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/threat/threat_fragments.png",
+    "bytes": 25414,
+    "sha256": "a9aee4f0fd10f930d4e571960c44c8688b9d091d27360f9068dd84be1d12c3e4",
+    "git_sha": "dceaae95fdfdbf36cfacec77cdc390549e8bdf9a",
+    "width": 128,
+    "height": 128,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/threat/threat_hive.png",
+    "bytes": 104683,
+    "sha256": "7dc6ca1e198fc7cf16d06ff49e10e284828d8347c338cd9dd4499d26842e4643",
+    "git_sha": "1f7dfe3d1dd708976e1dd335178f2215c6aaec81",
+    "width": 212,
+    "height": 280,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/threat/threat_skirmish.png",
+    "bytes": 26289,
+    "sha256": "0f07676ed39936424ca95f9cdf3acf0981dc1ea21b23a923004f0e1753a67d0c",
+    "git_sha": "0dc181b9fd3a8dfd01c2628932b43fdbc6cda3f3",
+    "width": 84,
+    "height": 86,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/threat/threat_standoff_unit.png",
+    "bytes": 89839,
+    "sha256": "78ae354e66f404388008f658ae7a9dcddba460cd733c29bebcd89f759722ab79",
+    "git_sha": "4ca9f2f741b6a36f29abdf8b6036daef182a10fd",
+    "width": 248,
+    "height": 164,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/thunder.png",
+    "bytes": 17046,
+    "sha256": "52ecaff4ae15e0164fd32a918023b17c470c98ecd9f27b9204ed6f7b121a4743",
+    "git_sha": "75b2e925987eea6432fc8c67ac760b9e139c255a",
+    "width": 26,
+    "height": 43,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/thunder2.png",
+    "bytes": 2315,
+    "sha256": "446bf7ec1ef6d264f48a81be30fee7daa579b0f42629983fd8bac536451baf1f",
+    "git_sha": "1bb9be3cda22b650dc2ce626cad7cc8b4d9e78e1",
+    "width": 26,
+    "height": 43,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/thunder3.png",
+    "bytes": 2471,
+    "sha256": "7487b25d46beaaca72d668c13528f26ce2655628c2deef11f22fe182bcea2725",
+    "git_sha": "be9ea35d19912b9d2b3eb08645771bbeeff5edd9",
+    "width": 26,
+    "height": 43,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/trident.png",
+    "bytes": 2757,
+    "sha256": "a9fe628de53a3fdd4b42751a3f9de01cbe34de655d283585bb421355f24277ba",
+    "git_sha": "d38cb4716fc4c078d24693b18d0aff4fa2dd9091",
+    "width": 38,
+    "height": 34,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/valkyrie/valkyrie_ap.png",
+    "bytes": 45243,
+    "sha256": "a1eeeabcf0800f98910909635ee48b942fe51ad6e9031920a4f6895693e80938",
+    "git_sha": "6d7a3e679eb4a6bb0529c0fcc28ece8052792445",
+    "width": 84,
+    "height": 264,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/valkyrie/valkyrie_ap_old.png",
+    "bytes": 60616,
+    "sha256": "7261477b42ef2ee6f12910a8d2efd087d5ae870fb94ae8674eff2d70028bfc48",
+    "git_sha": "c3cf1900f086a26452e8e827725853fe9d93b283",
+    "width": 80,
+    "height": 260,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/vanguard/vanguard_base.png",
+    "bytes": 27260,
+    "sha256": "4392db93867a64b1f3bfc746aad410fc452cfbb8f794b8fe8071a78d29ce3af8",
+    "git_sha": "c54e5751094f2ce2145c538f5d9f1a282d704670",
+    "width": 104,
+    "height": 104,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/vanguard/vanguard_pirate.png",
+    "bytes": 24940,
+    "sha256": "57eb81a0499bcce1ad8a76a3dd349638bece750f58adec7dbd06b997658ad836",
+    "git_sha": "fb0095baf3d31a6a5b71cb806d3808f5d10ac914",
+    "width": 104,
+    "height": 104,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/venture/venture.png",
+    "bytes": 67914,
+    "sha256": "098bbc5fe0c9a8cb4c3a00e90816d8e9dbc6c1975bf492f788ace2a6644f9279",
+    "git_sha": "7dde5339239ca1caaf2d37b73a5660e8514fba21",
+    "width": 194,
+    "height": 190,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/venture/venture_lp.png",
+    "bytes": 66830,
+    "sha256": "cb23b4a42fedc1cdb70709960a0ad16eb0c5ef0f497ba591da41f8ed6df54642",
+    "git_sha": "9286f7ffa64afc18ea8a5989e90b45f1605349d8",
+    "width": 194,
+    "height": 190,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/venture/venture_old.png",
+    "bytes": 58043,
+    "sha256": "754f7e07684ccec00d1e20e59eb674236c040c35bf66ad11c71cb5e1ac24edd1",
+    "git_sha": "56f9af37e135de43d01ee160f1fa79dc72398e16",
+    "width": 194,
+    "height": 190,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/venture/venture_p.png",
+    "bytes": 70563,
+    "sha256": "752cc48a1ce8824107fcba082bc73287e1764fd8d9a9c522df383292147729bf",
+    "git_sha": "7e2a3b4810287f4510a3b517e7212b69c46e3e51",
+    "width": 194,
+    "height": 190,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/vigilance.png",
+    "bytes": 17740,
+    "sha256": "018da96836bb8f5ec96da037ab4314fe5918ee25f0f3a4f779239b9c942fb329",
+    "git_sha": "a1a56abf36d67f79c20bd82b08d2a9966dd390be",
+    "width": 64,
+    "height": 102,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/vigilance_old.png",
+    "bytes": 28196,
+    "sha256": "896d0c3c141a61065cf37862771d592c21313ae36d74b0b4fd9403871be25702",
+    "git_sha": "7d85b210bb8d22c1c188792e425e8f6adbe23cfa",
+    "width": 63,
+    "height": 101,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/wasp_ftr.png",
+    "bytes": 15547,
+    "sha256": "793bf72a4fe09eb103348ae081a7079f1e6bc2f41a14960d327145ed83228e9c",
+    "git_sha": "fe5230805e16e51b2d4bf0002b15145a774769dd",
+    "width": 18,
+    "height": 21,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/wayfarer/wayfarer.png",
+    "bytes": 21946,
+    "sha256": "52572397228fe48cd10e1c03c74212c04fc9b5d552280b7d624b8ba36b6226bd",
+    "git_sha": "c0a3264ba2fc8458b2cd92e7b242983ce08ba5d8",
+    "width": 86,
+    "height": 108,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/wolf/wolf_base.png",
+    "bytes": 10952,
+    "sha256": "942f45eebef271ebd310b2e97737cc6fdf31d0da1faf3e879cad96917e7a7716",
+    "git_sha": "3130da8b88aa9be4433a72666d7d029dbbfbbbb4",
+    "width": 52,
+    "height": 96,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/wolf/wolf_d.png",
+    "bytes": 13857,
+    "sha256": "e3c9bdc2fd2d15c1ac56dc4b8a71cde62ffd607dfbc461dd8b6b0ef382a88083",
+    "git_sha": "faf454bc244df6364edbfc814d376400c078dfcc",
+    "width": 52,
+    "height": 96,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/wolf/wolf_hegemony.png",
+    "bytes": 11732,
+    "sha256": "d25fe16f7a05190a1be6b90841b03ae36d39959f2fcc9341e559c5a8aaad0b88",
+    "git_sha": "b8726fb5c758f066631e9edcf846f74f2d322aa2",
+    "width": 52,
+    "height": 96,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/wolf/wolf_pirates.png",
+    "bytes": 11498,
+    "sha256": "124be070b658693548577060e4f25e6611648741a5cad1a505cd7d2393d06e03",
+    "git_sha": "a0055c91b55103afdd732193a76d3d3d94f1d51c",
+    "width": 52,
+    "height": 96,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/wolf_ff.png",
+    "bytes": 8275,
+    "sha256": "8922a51c5f9356f65487f1ffc1cb544ac98117b9f09fd3bfd2fbec45bd52cca7",
+    "git_sha": "8bdf71c71eee5a35d743471bfe6a6816ef989b71",
+    "width": 52,
+    "height": 96,
+    "mode": "RGBA"
+  },
+  {
+    "path": "assets/source/ships/xyphos.png",
+    "bytes": 3507,
+    "sha256": "57fc8dc754b57dae3b821c693c983700d9c3d2495840b50455120b95ae99a289",
+    "git_sha": "a96b853c303d7c5e5e74de3ee8c739d6da54a1a9",
+    "width": 38,
+    "height": 38,
+    "mode": "RGBA"
+  },
+  {
+    "path": "graphics/portraits/convergence/candidates/sudanese_man_revised/bound.png",
+    "bytes": 557900,
+    "sha256": "5c3160ba1cd0f1f1f25d2f57e2ac24e96a40a7c4051a74eef865c6e341c0c38f",
+    "git_sha": "68450898476fb4ca23a9ea529038898598e96f12",
+    "width": 724,
+    "height": 724,
+    "mode": "RGB"
+  },
+  {
+    "path": "graphics/portraits/convergence/candidates/sudanese_man_revised/converged.png",
+    "bytes": 579823,
+    "sha256": "d8a33d5c036d7e8d99277b09384c4d1c9cb4f325957f36633611161fc2cf4939",
+    "git_sha": "7e988a534f6f28c3657acfd45ddfac9a2aa59bb0",
+    "width": 724,
+    "height": 724,
+    "mode": "RGB"
+  },
+  {
+    "path": "graphics/portraits/convergence/candidates/sudanese_man_revised/taken.png",
+    "bytes": 526931,
+    "sha256": "114bbb0ef84ac94cbbc3f77d68702a797d67015e9d5f647d22d379d81c433ddd",
+    "git_sha": "99b2ae03d61f927b18b6cbf6077550a3f50dab53",
+    "width": 724,
+    "height": 724,
+    "mode": "RGB"
+  },
+  {
+    "path": "graphics/portraits/convergence/candidates/sudanese_woman_revised/bound.png",
+    "bytes": 576352,
+    "sha256": "2b33cca555fdbf7b275086516bcd314f6234eb07800e5139963534a3f99f1288",
+    "git_sha": "08287a6cf8caaa0af55097cfb014e2ce29a07f5a",
+    "width": 724,
+    "height": 724,
+    "mode": "RGB"
+  },
+  {
+    "path": "graphics/portraits/convergence/candidates/sudanese_woman_revised/converged.png",
+    "bytes": 588011,
+    "sha256": "d6058c346d86614eefeac39d1ed6643507a517f378866da652c06f93f38c626a",
+    "git_sha": "253a637e734be529dba468dcdcae7f3ed745a40e",
+    "width": 724,
+    "height": 724,
+    "mode": "RGB"
+  },
+  {
+    "path": "graphics/portraits/convergence/candidates/sudanese_woman_revised/taken.png",
+    "bytes": 550639,
+    "sha256": "21d1de512e2e91887e6ce55b588a06e4208bd25bd9bc40f50077ac3000a6dbb4",
+    "git_sha": "7a6b4676a721c4dec82d029b3d60f60644dc5b69",
+    "width": 724,
+    "height": 724,
+    "mode": "RGB"
+  },
+  {
+    "path": "graphics/portraits/convergence/complete/captain_bearded_man/bound.png",
+    "bytes": 353921,
+    "sha256": "c7c3afc27ec52322a15dd3689d04c23cdfd1b78eb494782fe6cd81c9488d7d27",
+    "git_sha": "566c6df85a4f5748d1daee07b10eb7e4bf5fb274",
+    "width": 512,
+    "height": 512,
+    "mode": "RGB"
+  },
+  {
+    "path": "graphics/portraits/convergence/complete/captain_bearded_man/converged.png",
+    "bytes": 369773,
+    "sha256": "450f8f756f3154d68f12807eae55ade64ac516b9c721f1c885779a937d070016",
+    "git_sha": "58e5611ac26c02ef39073c404041cc7b78659318",
+    "width": 512,
+    "height": 512,
+    "mode": "RGB"
+  },
+  {
+    "path": "graphics/portraits/convergence/complete/captain_bearded_man/taken.png",
+    "bytes": 344824,
+    "sha256": "4d3836e7a5d5f58a7d873f7f9e2a85877936c199e15778a226c562677767d62b",
+    "git_sha": "a2bd6b993a1f268ddb132ca322cc449e021f358f",
+    "width": 512,
+    "height": 512,
+    "mode": "RGB"
+  },
+  {
+    "path": "graphics/portraits/convergence/complete/captain_black_woman/bound.png",
+    "bytes": 356408,
+    "sha256": "4039b26f2643b1f3cd1a8a143cad31b12f5fce6e0483d5f6ed380fc48fe4c7bd",
+    "git_sha": "bd01fe5fd7520b8a19a0d2b6c61e9c7777a741e6",
+    "width": 512,
+    "height": 512,
+    "mode": "RGB"
+  },
+  {
+    "path": "graphics/portraits/convergence/complete/captain_black_woman/converged.png",
+    "bytes": 377958,
+    "sha256": "e872f5de7452d10fadad3ff27bfb68801c2097c5d454937540b4c54c151374c7",
+    "git_sha": "400f1104cd3f10b5e3d006ac86525baf3c72421d",
+    "width": 512,
+    "height": 512,
+    "mode": "RGB"
+  },
+  {
+    "path": "graphics/portraits/convergence/complete/captain_black_woman/taken.png",
+    "bytes": 333133,
+    "sha256": "1f2ff56d305bf7411170d125023f147afa853ea571ee0deed70e5ee4cbf976b7",
+    "git_sha": "794104b64b41a0f7471b0be95ca3a760bf521531",
+    "width": 512,
+    "height": 512,
+    "mode": "RGB"
+  },
+  {
+    "path": "graphics/portraits/convergence/complete/captain_dark_haired_woman/bound.png",
+    "bytes": 352378,
+    "sha256": "0c87725ecfa85ff2c0d70f639e62a79f0a40f0171c2892bf6d9418eb9de3edfd",
+    "git_sha": "b240129d2f413a43c6542156df28d8863cd9d441",
+    "width": 512,
+    "height": 512,
+    "mode": "RGB"
+  },
+  {
+    "path": "graphics/portraits/convergence/complete/captain_dark_haired_woman/converged.png",
+    "bytes": 367607,
+    "sha256": "f7faceba3b700e0a0650ecfe86d28de16651602f06edd076aa45ffeb2cced6f9",
+    "git_sha": "ab92de22fc95774cb7f71acf361d56cb62f1d329",
+    "width": 512,
+    "height": 512,
+    "mode": "RGB"
+  },
+  {
+    "path": "graphics/portraits/convergence/complete/captain_dark_haired_woman/taken.png",
+    "bytes": 326313,
+    "sha256": "4db80862b9f348a5ff6d44ed437d0fdee2371cd57f1f3b3f8df45c6a39b6e26a",
+    "git_sha": "9eb8cb82011498c3787759c6e5b527cfbe5d1d94",
+    "width": 512,
+    "height": 512,
+    "mode": "RGB"
+  },
+  {
+    "path": "graphics/portraits/convergence/complete/captain_east_asian_man/bound.png",
+    "bytes": 363427,
+    "sha256": "06f952f9e14675f42aa27f60fc53879688700ab87e9d3fcdeb45ad1e021d8f0d",
+    "git_sha": "32ba1202b22998efea509485170bbe8af8b1a342",
+    "width": 512,
+    "height": 512,
+    "mode": "RGB"
+  },
+  {
+    "path": "graphics/portraits/convergence/complete/captain_east_asian_man/converged.png",
+    "bytes": 380050,
+    "sha256": "c38a6f386897429b5ca678701e34890a5edc460cac4ea55cc4a525fe1d07ed0e",
+    "git_sha": "90c5089b52114f6a59e7799cb5909741b98eb70e",
+    "width": 512,
+    "height": 512,
+    "mode": "RGB"
+  },
+  {
+    "path": "graphics/portraits/convergence/complete/captain_east_asian_man/taken.png",
+    "bytes": 345729,
+    "sha256": "72e699be1b26ee23c69b6ff776a5fdd1e429ec6e721b8dff5d10d8598d7c518b",
+    "git_sha": "081298addc8ca36a49b7920f7b221e1f2678b7d3",
+    "width": 512,
+    "height": 512,
+    "mode": "RGB"
+  },
+  {
+    "path": "graphics/portraits/convergence/unmatched/a_cinematic_painterly_sci_fi_portrait_close_up.png",
+    "bytes": 2295087,
+    "sha256": "516018c0f7f015a4e7751fb95f9ec17d2a795ef849861066181fc58e4813c72b",
+    "git_sha": "21e795af00a9971c0a94257fa66bfb9166e87f07",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGB"
+  },
+  {
+    "path": "graphics/portraits/convergence/unmatched/a_detailed_cinematic_sci_fi_portrait_scene_close.png",
+    "bytes": 2143422,
+    "sha256": "bf8a078eb93948930adc441c52c97817d635f2b3a6d1347aa191f4e0da1c43db",
+    "git_sha": "900f995dcc3bbff639cb0e134c4fbc9ac7b2d632",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGB"
+  },
+  {
+    "path": "graphics/portraits/convergence/unmatched/a_detailed_grim_sci_fi_portrait_close_up_head_and.png",
+    "bytes": 2365669,
+    "sha256": "8f3d28124506f7ba63e3d8cbe8f97d6b1d155d01662c6ccae46c2f024e9f91dc",
+    "git_sha": "152f3841509d585a33430a7a91271f4788a6496e",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGB"
+  },
+  {
+    "path": "graphics/portraits/convergence/unmatched/a_highly_detailed_cinematic_grimdark_sci_fi_portra.png",
+    "bytes": 2188920,
+    "sha256": "262451b109b2f971d4d62b5c77c1a888ad97b9425a8994f1f9abd707019fc16d",
+    "git_sha": "0993f1173e4faa78c1c1ff95295859948cd0cce0",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGB"
+  },
+  {
+    "path": "graphics/portraits/convergence/unmatched/a_highly_detailed_cinematic_realistic_digital_po.png",
+    "bytes": 2164640,
+    "sha256": "7aec2196937733d54bc5b2aee4b9f9e0c9b141d05b0d52578da066288952fd6c",
+    "git_sha": "9bed262b7f8331c58ba79c7321c742cebee4bfe2",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGB"
+  },
+  {
+    "path": "graphics/portraits/convergence/unmatched/a_highly_detailed_digital_portrait_cinematic_conc.png",
+    "bytes": 2207330,
+    "sha256": "620c7dc2b6d39d4f0240fd829fae1c5a8b054da144673409d2b4dd46a06a91b8",
+    "git_sha": "f4b2ea1bd3948e4cb29d99b79c97fa42e88ec007",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGB"
+  },
+  {
+    "path": "graphics/portraits/convergence/unmatched/detailed_sci_fi_portrait_close_up_head_and_shoul.png",
+    "bytes": 2369146,
+    "sha256": "af58db181b74eefec57d14c51e4e637deb171b5b76674b190485030fded9346d",
+    "git_sha": "0637e1c3d43ac310d039db628ce2bea781bf247a",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGB"
+  },
+  {
+    "path": "graphics/portraits/convergence/unmatched/digital_painting_portrait_close_up_of_a_young_ad.png",
+    "bytes": 1803842,
+    "sha256": "52aac8a63d910ce2ecc5fe84a53879bde94ea08b59a815128c9a62f876ac6f43",
+    "git_sha": "b23864d8a2c3972af5aad95378225464ef6f08c1",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGB"
+  },
+  {
+    "path": "graphics/portraits/convergence/unmatched/digital_painting_portrait_of_a_woman_asian_appea.png",
+    "bytes": 2023383,
+    "sha256": "ca74467e4f845c5b43869c1a369aef8d64290f9641563c47383ec955d1d01079",
+    "git_sha": "eff8fcd5403579cbbca60832bd4b469a616aebf0",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGB"
+  },
+  {
+    "path": "graphics/portraits/convergence/unmatched/high_detail_digital_sci_fi_portrait_a_close_up_h.png",
+    "bytes": 2326561,
+    "sha256": "5da21912a0720d0c17a99a9eadcb9b17be9f7d02a5d7d775b183f5fe2e02803d",
+    "git_sha": "6f315374173b915a5d3214aecb04feb7cce7d56b",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGB"
+  },
+  {
+    "path": "graphics/portraits/convergence/unmatched/highly_detailed_dark_sci_fi_portrait_of_an_east_a.png",
+    "bytes": 2519291,
+    "sha256": "e0714fd2c9d69725512c8e1441b19fcf0329df53fd04ab52b3bb7e3060ffade4",
+    "git_sha": "4cbd9ed50356f4a0fc6954a97d2dea2e1be372b4",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGB"
+  },
+  {
+    "path": "graphics/portraits/convergence/unmatched/hyper_detailed_close_up_portrait_a_distressed_mi.png",
+    "bytes": 2304258,
+    "sha256": "2bc94924093c3b406ebcbf15d9357041dcf5760e669fc22690846ac7186756d1",
+    "git_sha": "df8e7d095d082275872b3284e6016761cb47c866",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGB"
+  },
+  {
+    "path": "graphics/portraits/convergence/unmatched/portrait_of_a_young_adult_east_asian_woman_with_d.png",
+    "bytes": 1832782,
+    "sha256": "f6c7c0caec0836e1643ee72835474bc211be2a04d873adc8a28ce6823cb0fd0d",
+    "git_sha": "d46e3b99fec0286b5f43174c282dab438e339841",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGB"
+  },
+  {
+    "path": "graphics/portraits/convergence/unmatched/portrait_of_an_adult_east_asian_woman_pale_and_b.png",
+    "bytes": 2272530,
+    "sha256": "3f20d45be34474797cf1df4af9cf10971ef64d60b26b4bbe65ea70b4f050ae88",
+    "git_sha": "91d192ac465fcbd7a6b0a778a61ec630fdab111d",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGB"
+  },
+  {
+    "path": "graphics/portraits/convergence/unmatched/portrait_style_hyperrealistic_sci_fi_cybernetic_m.png",
+    "bytes": 2271043,
+    "sha256": "8e20aacaf1089402541d10802d5fe5265b08a6576dd207fbd583712077064da0",
+    "git_sha": "1436d10df6bf0869f0d2fe7d289b6f8dbdccf617",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGB"
+  }
+]
