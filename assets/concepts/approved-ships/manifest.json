@@ -1,0 +1,922 @@
+[
+  {
+    "path": "assets/concepts/approved-ships/eagle-cruiser-clean-to-converged.png",
+    "source_name": "Eagle Cruiser: Clean to Converged.png",
+    "library_file_id": "libfile_247cab9c02a081918214d0e3633e01b0",
+    "size_bytes": 2379821,
+    "sha256": "093a1018a66b59665e578235daf4bc41eeb7fb01eabff14b85c9b5e94290fbf0",
+    "git_blob_sha": "d7b8ea6987397926acf9bfb1d62c1ebf695d81ec"
+  },
+  {
+    "path": "assets/concepts/approved-ships/dominator-cruiser-evolution-sheet.png",
+    "source_name": "Dominator cruiser evolution sheet.png",
+    "library_file_id": "libfile_4fa3ded44f288191a68c13af4ace2590",
+    "size_bytes": 2042079,
+    "sha256": "3fe6fe7f7c8d298c09c05741b5b0b6500a5616b7f75cf1ba53433b6e9e56dc9d",
+    "git_blob_sha": "ea36424bd8f77a59cf8546299fc909a5bb7f049c"
+  },
+  {
+    "path": "assets/concepts/approved-ships/aurora-cruiser-transformation-progression-sheet.png",
+    "source_name": "Aurora cruiser transformation progression sheet.png",
+    "library_file_id": "libfile_cb6984958c008191bd272857882a2480",
+    "size_bytes": 2525299,
+    "sha256": "8e0555a80bc5c50aa7c84ed61c97db68c79dc0ccb68eb6c776f7ac0c670c83b0",
+    "git_blob_sha": "61c84e9a8f891394a11c08a2fcf654e66631628e"
+  },
+  {
+    "path": "assets/concepts/approved-ships/falcon-cruiser-four-stage-conversion-sheet.png",
+    "source_name": "Falcon cruiser four-stage conversion sheet.png",
+    "library_file_id": "libfile_f67c1d4afed88191afb87ba8e401dd2f",
+    "size_bytes": 2304145,
+    "sha256": "ff56d26b1d656cb77a217915459954f337412755dcd4ae616248aeefc10b46f0",
+    "git_blob_sha": "c4c9f9cdbaea40830add2c8e7cf647b71e185fba"
+  },
+  {
+    "path": "assets/concepts/approved-ships/apogee-cruiser-evolution-progression-sheet.png",
+    "source_name": "Apogee Cruiser Evolution Progression Sheet.png",
+    "library_file_id": "libfile_5f73b8e1155481918e791993f102c8a9",
+    "size_bytes": 2548249,
+    "sha256": "3c06f16f9e09fb99f272bf51eeb2a47327ce0b9f6290e78a43462851a6d4b755",
+    "git_blob_sha": "2e0545460ba3cabeed453cf190f52010ce5a0bf3"
+  },
+  {
+    "path": "assets/concepts/approved-ships/gryphon-cruiser-from-clean-to-converged.png",
+    "source_name": "Gryphon Cruiser: From Clean to Converged.png",
+    "library_file_id": "libfile_6c4559846b5481919cb041e740a4f309",
+    "size_bytes": 2607220,
+    "sha256": "98cddfa2a7f7e423377cee8fc0125b82cafe690ab889966436a639646ac15b32",
+    "git_blob_sha": "d32c6c5696dc46cd739816f915c93c441b173a30"
+  },
+  {
+    "path": "assets/concepts/approved-ships/champion-cruiser-biomechanical-conversion-progression.png",
+    "source_name": "Champion cruiser biomechanical conversion progression.png",
+    "library_file_id": "libfile_b5c37721915c8191bc08e63fe55f6bb7",
+    "size_bytes": 2559841,
+    "sha256": "0e4a84f19c6cfc559fa21ec5c00b323507e3aa8e21dbe17b0f14ddc2fd9c3193",
+    "git_blob_sha": "c2b13a4db738845923af4177933ef02dd26119c9"
+  },
+  {
+    "path": "assets/concepts/approved-ships/fury-cruiser-conversion-progression.png",
+    "source_name": "Fury Cruiser Conversion Progression.png",
+    "library_file_id": "libfile_48ee4acd22bc819192f36ccf9540a9b6",
+    "size_bytes": 2266255,
+    "sha256": "6161b52277d96aae795efdedcbfe6e710f20e0f093068810f89c72b29fe7ab43",
+    "git_blob_sha": "667074428aa8a7801f8ff02124c57ecb16c48295"
+  },
+  {
+    "path": "assets/concepts/approved-ships/eradicator-cruiser-clean-to-converged.png",
+    "source_name": "Eradicator cruiser: Clean to converged.png",
+    "library_file_id": "libfile_185a2a8c9e388191b9d6f6198847fdae",
+    "size_bytes": 2402143,
+    "sha256": "43706beea417ab573844adba49d3494dc22f0838fd72750323ebb4384509a5f0",
+    "git_blob_sha": "da6f12d36241cf1307ea88d37cd78e434018a56f"
+  },
+  {
+    "path": "assets/concepts/approved-ships/conquest-battlecruiser-clean-to-converged.png",
+    "source_name": "Conquest Battlecruiser: Clean to Converged.png",
+    "library_file_id": "libfile_72c62347553081918a1ee83d37abbbe0",
+    "size_bytes": 2944422,
+    "sha256": "5b9e7ef72040aa98cc103defc502e456dd7d552d4712002e22ad12cd87add3f9",
+    "git_blob_sha": "8a1e34ad87d782f4a368b302679d5e3273748877"
+  },
+  {
+    "path": "assets/concepts/approved-ships/paragon-battleship-four-stage-hull-evolution.png",
+    "source_name": "Paragon battleship: four-stage hull evolution.png",
+    "library_file_id": "libfile_51fc96c1d9e48191a5281cc6eac8bb2c",
+    "size_bytes": 2534964,
+    "sha256": "234943a1712b176c28d202e08f3a37cd8227700684f7d54d79ebf0867ef6424a",
+    "git_blob_sha": "bfff373921ec6b749dfe515aab4c07c31f890fb3"
+  },
+  {
+    "path": "assets/concepts/approved-ships/onslaught-four-stage-transformation-sheet.png",
+    "source_name": "Onslaught four-stage transformation sheet.png",
+    "library_file_id": "libfile_efb4928fe77c819189e41acc55367392",
+    "size_bytes": 2094339,
+    "sha256": "91b5fbc3a576c913320ce93fd27de495d75227fdb61de0f57e3f69faa028e28a",
+    "git_blob_sha": "50d051da839918f360586d281ab46d42e58ba948"
+  },
+  {
+    "path": "assets/concepts/approved-ships/hammerhead-destroyer-transformation-lineup.png",
+    "source_name": "Hammerhead destroyer transformation lineup.png",
+    "library_file_id": "libfile_37008d5824a48191a150b2a828ed2645",
+    "size_bytes": 2319455,
+    "sha256": "e4acb640d1deaa5160b30e4c7a24df72598d28e9bfaa66719329bca38c86d289",
+    "git_blob_sha": "ac0af7406f3b770c00c95b8652d12a62fb14a5f3"
+  },
+  {
+    "path": "assets/concepts/approved-ships/enforcer-destroyer-biomechanical-progression.png",
+    "source_name": "Enforcer Destroyer Biomechanical Progression.png",
+    "library_file_id": "libfile_533837c9e4ac81919e456cecee39bda6",
+    "size_bytes": 1979075,
+    "sha256": "6b07735d41ae80d66d261c9b6384a74bbc545087573ba659b8a0918391aaf88a",
+    "git_blob_sha": "b54c3ced075bb0b528512e076147d05eb1a53b0f"
+  },
+  {
+    "path": "assets/concepts/approved-ships/sunder-destroyer-biomechanical-progression.png",
+    "source_name": "Sunder Destroyer Biomechanical Progression.png",
+    "library_file_id": "libfile_c46c230a9a108191bdd777528826d684",
+    "size_bytes": 2248525,
+    "sha256": "68c5f047d21c1c920a1b71c9dc3a0a05b1b3153dd8d22277d9d0df6e5101df28",
+    "git_blob_sha": "1aea4130f5af430e1c8512d879cfd81833d4b305"
+  },
+  {
+    "path": "assets/concepts/approved-ships/medusa-four-stage-sheet-with-restored-cyan-engines.png",
+    "source_name": "Medusa four-stage sheet with restored cyan engines.png",
+    "library_file_id": "libfile_ed04de14407881918ab31d3ae371eeed",
+    "size_bytes": 2052089,
+    "sha256": "59e5b8e9d8616b4f2962bf47f2b24e370dfac31a5d1f2715da84e0c2a24b8eed",
+    "git_blob_sha": "c52847a6984cb73acaabb7f8344002ee82a6cdf8"
+  },
+  {
+    "path": "assets/concepts/approved-ships/cyan-engine-light-restoration.png",
+    "source_name": "Cyan Engine Light Restoration.png",
+    "library_file_id": "libfile_c6e65ab1047481918b909dfdebd8cff2",
+    "size_bytes": 2503763,
+    "sha256": "ac6db3be1e06246befaa6361d26b0f9a9f84d220d6e92863365c907e7bd2bb14",
+    "git_blob_sha": "2360588180fbefdaafb5d700d2fee8c92264e205"
+  },
+  {
+    "path": "assets/concepts/approved-ships/manticore-destroyer-clean-to-converged.png",
+    "source_name": "Manticore Destroyer: Clean to Converged.png",
+    "library_file_id": "libfile_9f3fc295f0088191863028b95652e9d5",
+    "size_bytes": 1887767,
+    "sha256": "453efc6438e3e5b3ec49406a2d40688ec186719325f60805cbf88e67c5ff8946",
+    "git_blob_sha": "b6b649104963a4b35278f62699eb9b32ff798153"
+  },
+  {
+    "path": "assets/concepts/approved-ships/mora-carrier-s-evolving-biomechanical-decks.png",
+    "source_name": "Mora carrier's evolving biomechanical decks.png",
+    "library_file_id": "libfile_8815db6d8e108191bf8c1fe53f3fa03e",
+    "size_bytes": 2341012,
+    "sha256": "ef3767396a95279e83ff0f0ca64d8615196bd288e6319d3170bba47b4f11728d",
+    "git_blob_sha": "50900daafc60e45aac2edbdc324b5a9c3d39ded4"
+  },
+  {
+    "path": "assets/concepts/approved-ships/heron-carrier-deck-evolution.png",
+    "source_name": "Heron carrier deck evolution.png",
+    "library_file_id": "libfile_0fc7e1385f508191a5d701083fdb4ff1",
+    "size_bytes": 2604525,
+    "sha256": "bea8c2156ba89838acfba4176f7421c929cc0af2734a1238d14b6d6d7ee0a303",
+    "git_blob_sha": "e64b8f58f30a58236e014b58918ce72e34c3247d"
+  },
+  {
+    "path": "assets/concepts/approved-ships/astral-carrier-biomechanical-deck-evolution.png",
+    "source_name": "Astral carrier biomechanical deck evolution.png",
+    "library_file_id": "libfile_4b43fc5cea5c819198997a2924cb049d",
+    "size_bytes": 2344114,
+    "sha256": "3adcdf4fd926a32d32dcf9d1c41587f5522d18d32a8bbae027f5399ce47fbf96",
+    "git_blob_sha": "543e8e3398ad6dae3d7906cbc11688282740167d"
+  },
+  {
+    "path": "assets/concepts/approved-ships/legion-carrier-deck-assimilation-progression.png",
+    "source_name": "Legion carrier deck assimilation progression.png",
+    "library_file_id": "libfile_212ebfd8d81c81918b17753656b202e2",
+    "size_bytes": 2368965,
+    "sha256": "6d9d47d86504c027e00da355000a2c4b71339bf08040f9f9aef621058827df40",
+    "git_blob_sha": "96d19d72cd7f6003a04732c5f4a17597ff6c6f00"
+  },
+  {
+    "path": "assets/concepts/approved-ships/drover-carrier-deck-transformation-stages.png",
+    "source_name": "Drover carrier deck transformation stages.png",
+    "library_file_id": "libfile_0903b4b2036c819192451020a6725432",
+    "size_bytes": 2257204,
+    "sha256": "f0e8e67b7e2e92accb9361379299b9d416fa430a5563257e4392cad2192037ae",
+    "git_blob_sha": "42770d22c99524ca675a1f1bedd68bd6d59b9dd7"
+  },
+  {
+    "path": "assets/concepts/approved-ships/odyssey-carrier-biomechanical-deck-evolution.png",
+    "source_name": "Odyssey carrier biomechanical deck evolution.png",
+    "library_file_id": "libfile_f74e45cb5f908191b9142b3e37cb90cc",
+    "size_bytes": 2696537,
+    "sha256": "8c772f0a4c8ba32b06905d3399f0e2bfbc52589659987a7820f91b84ac46764c",
+    "git_blob_sha": "7d0892f7a1a7a241bbe17b98a80f85a43e317b5e"
+  },
+  {
+    "path": "assets/concepts/approved-ships/venture-carrier-deck-assimilation-progression.png",
+    "source_name": "Venture Carrier Deck Assimilation Progression.png",
+    "library_file_id": "libfile_5de4680530e88191bb3cd5ef2bc0eda9",
+    "size_bytes": 2270295,
+    "sha256": "583ac83976d8628a0bda96cb5e8a18d194a241815c23a5f10fd156a0684fd69b",
+    "git_blob_sha": "97abe9df00771c0e8c0f54c60f7353fe2bea277f"
+  },
+  {
+    "path": "assets/concepts/approved-ships/condor-carrier-s-deck-and-hangar-evolution.png",
+    "source_name": "Condor carrier’s deck and hangar evolution.png",
+    "library_file_id": "libfile_e7a961dd8ed8819194cb70b7c3679fe9",
+    "size_bytes": 2406675,
+    "sha256": "6a30dd4ddd126c80ee50596d4442fbb5db48821c0f1b43ccb1fcc4adc19232cf",
+    "git_blob_sha": "5038bc10eb4c10f9b6587da71cac4cc466840e3c"
+  },
+  {
+    "path": "assets/concepts/approved-ships/harbinger-phase-machine-corruption-progression.png",
+    "source_name": "Harbinger phase-machine corruption progression.png",
+    "library_file_id": "libfile_479ef8ac88108191967c17dbfb4a6448",
+    "size_bytes": 2499309,
+    "sha256": "43e2b88a2cc10b1dabdeeebb1aea299118f705880b7d853971d163777291e8e9",
+    "git_blob_sha": "77cda91d9f7be8d6ae1241791e6381be77fd3f8a"
+  },
+  {
+    "path": "assets/concepts/approved-ships/lasher-frigate-biomechanical-progression.png",
+    "source_name": "Lasher Frigate Biomechanical Progression.png",
+    "library_file_id": "libfile_e0fe93d56bf081919d855d3d32c3f5b4",
+    "size_bytes": 1912842,
+    "sha256": "1ebdce82adaf3f43225039f51de7249d8c4d164b4ca12ab8da0d7cc2aa941181",
+    "git_blob_sha": "07cf78e0f7c26b1824070744605e7ee6068b8f00"
+  },
+  {
+    "path": "assets/concepts/approved-ships/brawler-frigate-four-stage-biomechanical-evolution.png",
+    "source_name": "Brawler frigate: four-stage biomechanical evolution.png",
+    "library_file_id": "libfile_36863b3a385c8191971c0595beecf46d",
+    "size_bytes": 1673925,
+    "sha256": "8873bb71b0ddbe096ce2aeba24e0770650b47bdd2716fef21fa52dc1c8298592",
+    "git_blob_sha": "06fbb4d720dfce15cc32734c848bd36e06dcea17"
+  },
+  {
+    "path": "assets/concepts/approved-ships/wolf-frigate-assimilation-progression.png",
+    "source_name": "Wolf Frigate Assimilation Progression.png",
+    "library_file_id": "libfile_97d2d1ccec488191bf6db85299b3baf7",
+    "size_bytes": 2112419,
+    "sha256": "b20a693bbbb1ad590b8a29bc894a37c67b7d0fad8ed412c0eeb74950c56403dc",
+    "git_blob_sha": "78962376261067e34aaec84144aa148961c6b87a"
+  },
+  {
+    "path": "assets/concepts/approved-ships/tempest-frigate-four-stage-biomechanical-evolution.png",
+    "source_name": "Tempest frigate four-stage biomechanical evolution.png",
+    "library_file_id": "libfile_293965de2860819199c5ca7c803b9156",
+    "size_bytes": 1803081,
+    "sha256": "1ff4b2e3c98c0d2ac563abab402e45942f62ecd299a631eae98e6265c41780ba",
+    "git_blob_sha": "4e0e31adefe845233479e7d6e6cd12a1e86d5ec0"
+  },
+  {
+    "path": "assets/concepts/approved-ships/omen-frigate-four-stage-biomechanical-progression.png",
+    "source_name": "Omen frigate four-stage biomechanical progression.png",
+    "library_file_id": "libfile_e5f862ed7c248191b333ca0b1e0d10b3",
+    "size_bytes": 1810762,
+    "sha256": "e9e24d4b06373afb71ab0568d7b0a0825dbb8a4567ddcdc3695b6f21f800bb0a",
+    "git_blob_sha": "d244929771a47951d92a2d71aad15cb02032be7d"
+  },
+  {
+    "path": "assets/concepts/approved-ships/vigilance-frigate-four-stage-hull-evolution.png",
+    "source_name": "Vigilance Frigate: Four-Stage Hull Evolution.png",
+    "library_file_id": "libfile_15140fb4d2c08191b5cc33ecef043033",
+    "size_bytes": 2144479,
+    "sha256": "bbb4f243eb8e55eb1ca7b1d5e62c7a0c033f06089070d7a91d5826b00c38800e",
+    "git_blob_sha": "fdb11ae0df9c46b83f935a030ea14f7a66c353a2"
+  },
+  {
+    "path": "assets/concepts/approved-ships/invictus-battleship-four-stage-progression.png",
+    "source_name": "Invictus battleship four-stage progression.png",
+    "library_file_id": "libfile_9010c828b8848191b4f72129ec055a30",
+    "size_bytes": 2996471,
+    "sha256": "b9abde52a7f9e30484939834b2b1c0b08ae54f03d334f4b79b8c351cf616d84a",
+    "git_blob_sha": "de0822f96c4d1cea5d7c83b2d0b707d7c4510dba"
+  },
+  {
+    "path": "assets/concepts/approved-ships/pegasus-battleship-clean-to-converged.png",
+    "source_name": "Pegasus Battleship: Clean to Converged.png",
+    "library_file_id": "libfile_a67ffa9ca94081918f92a6714a09a12d",
+    "size_bytes": 1938315,
+    "sha256": "8116d655755e9cca0528bfed0f733515aa5ed9c5b7f0f8dc59e1c953fc29c1bc",
+    "git_blob_sha": "bb5ee27ac4499c73fb57e92f8978893a60987498"
+  },
+  {
+    "path": "assets/concepts/approved-ships/retribution-s-four-stage-biomechanical-progression.png",
+    "source_name": "Retribution’s four-stage biomechanical progression.png",
+    "library_file_id": "libfile_f51bb97be3048191af60e49c668da14e",
+    "size_bytes": 2608266,
+    "sha256": "c9fcdfccb4bfde811de233a84f5d50d8b77b88109f26c68958644a4da5da979e",
+    "git_blob_sha": "d4842f6f576fe47587e1077d1b96e63510ae9de5"
+  },
+  {
+    "path": "assets/concepts/approved-ships/executor-battleship-transformation-stages.png",
+    "source_name": "Executor battleship transformation stages.png",
+    "library_file_id": "libfile_54bd6b6bf2548191b1e6c65187452e36",
+    "size_bytes": 2576951,
+    "sha256": "14c3c1c7d00c6c2e95313d6f830e92753b98934e78f59b28971b3316d05393f5",
+    "git_blob_sha": "633f870315418c779c6c1d83b095e9232432ed83"
+  },
+  {
+    "path": "assets/concepts/approved-ships/hyperion-four-stage-assimilation-progression.png",
+    "source_name": "Hyperion four-stage assimilation progression.png",
+    "library_file_id": "libfile_bae9066ada20819190b9e2929cbdada1",
+    "size_bytes": 1739259,
+    "sha256": "7bf5798449b29405410c8610c796126c38cda811d94e1abc21b1bbaaeb9f9a3c",
+    "git_blob_sha": "6cea738d0d423ca6d53bb2d9b5f7e0b9d729347d"
+  },
+  {
+    "path": "assets/concepts/approved-ships/scarab-frigate-four-stage-progression.png",
+    "source_name": "Scarab frigate four-stage progression.png",
+    "library_file_id": "libfile_4f92debd180c8191987a9ba8637a93d4",
+    "size_bytes": 1879194,
+    "sha256": "3f762c9cc98b772e4f3736930bae248d5aa986f19e6b3cfbcb10377c16c1a41e",
+    "git_blob_sha": "a04f5d49a10f29e7f070afc3813e46e1fd0b82a8"
+  },
+  {
+    "path": "assets/concepts/approved-ships/centurion-frigate-clean-to-converged.png",
+    "source_name": "Centurion Frigate: Clean to Converged.png",
+    "library_file_id": "libfile_cecce0455afc81918633fd7eaeea0aa3",
+    "size_bytes": 1935960,
+    "sha256": "49cf775166c02ed2b1eec9f30f7104f78cafe58afd256b2b9bd001455cfe0015",
+    "git_blob_sha": "33b67cbddfb6001d601560d5a9051470026d8932"
+  },
+  {
+    "path": "assets/concepts/approved-ships/four-stage-monitor-frigate-transformation.png",
+    "source_name": "Four-stage Monitor frigate transformation.png",
+    "library_file_id": "libfile_73f023d74e308191a713bde8f441fe50",
+    "size_bytes": 1889323,
+    "sha256": "2a484b7fc4943295bdb63e321ca94169f29bcfdd222718d69e8f955b87afcd57",
+    "git_blob_sha": "82498dbf8e60c6adfe3d9bfb2a703753add2da71"
+  },
+  {
+    "path": "assets/concepts/approved-ships/vanguard-frigate-clean-to-converged.png",
+    "source_name": "Vanguard frigate, clean to converged.png",
+    "library_file_id": "libfile_9026aa1551c08191b270aedc5799d926",
+    "size_bytes": 2034393,
+    "sha256": "fad006965e48ae27bbe8e8e90ceaafccbdc756d0fdcc5e0fdea4835140870760",
+    "git_blob_sha": "9056da290e5e9df568ee58e40f835660dc7ef0a6"
+  },
+  {
+    "path": "assets/concepts/approved-ships/afflictor-frigate-four-stage-biomechanical-progression.png",
+    "source_name": "Afflictor frigate four-stage biomechanical progression.png",
+    "library_file_id": "libfile_77943028e3688191b3f936cd272da89a",
+    "size_bytes": 2054483,
+    "sha256": "9219427402d8e16118f6c5a37be636f3e20f49157f1f105eb2935150f702a999",
+    "git_blob_sha": "0eca6f81044efd277547fa1210197f3763fe9e50"
+  },
+  {
+    "path": "assets/concepts/approved-ships/shade-frigate-corruption-progression-sheet.png",
+    "source_name": "Shade frigate corruption progression sheet.png",
+    "library_file_id": "libfile_72a64cfab94081918d89c111d04f4f4f",
+    "size_bytes": 2118427,
+    "sha256": "6e4a2014b3733729274ce48a6778eb158baf0d1f8eb0fe218734e786a0857e78",
+    "git_blob_sha": "4bf3682d43ed530030ce72fc23d9a8f2d618d497"
+  },
+  {
+    "path": "assets/concepts/approved-ships/gremlin-phase-frigate-four-stage-transformation.png",
+    "source_name": "Gremlin Phase Frigate: Four-Stage Transformation.png",
+    "library_file_id": "libfile_1137bf9df8dc8191a4d394e614738a69",
+    "size_bytes": 2103238,
+    "sha256": "c5f1126564435815f32a3742b11a8634a5c37dd97f43df67bc6086e19862c756",
+    "git_blob_sha": "9d4448dd9a8be9efb120e51999c715b6229c4f54"
+  },
+  {
+    "path": "assets/concepts/approved-ships/doom-phase-cruiser-four-stage-convergence.png",
+    "source_name": "Doom Phase Cruiser: Four-Stage Convergence.png",
+    "library_file_id": "libfile_31e266746acc8191b664083d9150dc0c",
+    "size_bytes": 2087521,
+    "sha256": "5db1c500c4d32fd14c4010173106e6c2179078eb04190c9021f031132febb245",
+    "git_blob_sha": "22aa3cd3580a37e397054e2ed157f5863a3b3501"
+  },
+  {
+    "path": "assets/concepts/approved-ships/phantom-phase-hull-evolution.png",
+    "source_name": "Phantom Phase Hull Evolution.png",
+    "library_file_id": "libfile_8e9acbf8d6488191b0e95423a7688f42",
+    "size_bytes": 1602378,
+    "sha256": "d9d9d4ce5fe09c8e2d21acbf41cafe54322b62836ee23a91db3e6e25c2e0cc02",
+    "git_blob_sha": "9108f07facc60e3a4872ed416a6130e97393637b"
+  },
+  {
+    "path": "assets/concepts/approved-ships/revenant-clean-to-converged.png",
+    "source_name": "Revenant: Clean to Converged.png",
+    "library_file_id": "libfile_19fdc965b57881919a1158b78aeee573",
+    "size_bytes": 2246339,
+    "sha256": "e0d49b97ff2ae01b0a9b53992e010b85b0694db84f4067d379e88f9d7eda5009",
+    "git_blob_sha": "e96b5cba40f4daa059db618b62a87241f0a4e57d"
+  },
+  {
+    "path": "assets/concepts/approved-ships/gemini-carrier-clean-to-converged.png",
+    "source_name": "Gemini Carrier: Clean to Converged.png",
+    "library_file_id": "libfile_ebb78a931ec48191b92485b0ef3f3657",
+    "size_bytes": 2294744,
+    "sha256": "a61ec26892f996fa7b075caa55fb6de2bf9ce523b74c14fd979e32c97ff1c15d",
+    "git_blob_sha": "d81370580cddd90ce10483b26c927e4578b3f450"
+  },
+  {
+    "path": "assets/concepts/approved-ships/mule-freighter-clean-to-converged.png",
+    "source_name": "Mule freighter: clean to converged.png",
+    "library_file_id": "libfile_1cef5d9260c08191b80089dbd4456268",
+    "size_bytes": 2404936,
+    "sha256": "08635fb50bbf0e2df878c76731d1aab8580a9b92e91295f10fe4616ed34903bf",
+    "git_blob_sha": "f71e337eefefc2a05c127a2185eebd8502a3d323"
+  },
+  {
+    "path": "assets/concepts/approved-ships/cerberus-four-stage-hull-evolution.png",
+    "source_name": "Cerberus Four-Stage Hull Evolution.png",
+    "library_file_id": "libfile_4c4d74034cf8819181ab0fe22657b056",
+    "size_bytes": 1917073,
+    "sha256": "9fb2aecbcdcaa0c651a764ceb5bb556a554aa01d89e5415be110ca4ea0f523b3",
+    "git_blob_sha": "79476d462e0c37889e940414d444618778ff620f"
+  },
+  {
+    "path": "assets/concepts/approved-ships/hound-frigate-corruption-progression.png",
+    "source_name": "Hound frigate corruption progression.png",
+    "library_file_id": "libfile_e30f883b17848191be5f70753cd1bbb7",
+    "size_bytes": 1958497,
+    "sha256": "7f51e0744fa7d6ed82efd2fa91087676df36fa5e8820931c18a6f785a9e07a6c",
+    "git_blob_sha": "06becca52444740745a5d129b97f0c8c6319c81b"
+  },
+  {
+    "path": "assets/concepts/approved-ships/nebula-transport-four-stage-metamorphosis.png",
+    "source_name": "Nebula transport four-stage metamorphosis.png",
+    "library_file_id": "libfile_8718eb0068448191b4a7cfe53fb7dd9c",
+    "size_bytes": 2359945,
+    "sha256": "86af4903f68868cd9932714cfe37ca177cceb47f8610faaf972e96e69ca70431",
+    "git_blob_sha": "e1a4cb43abfdc99f48b27d5cec921ebd45523141"
+  },
+  {
+    "path": "assets/concepts/approved-ships/wayfarer-four-stage-sheet-with-amber-nozzles.png",
+    "source_name": "Wayfarer four-stage sheet with amber nozzles.png",
+    "library_file_id": "libfile_af7b2c48c5a4819183529727ed8f8b2e",
+    "size_bytes": 2377050,
+    "sha256": "d89b1cc74c2f34bf129a8855d89c4b734430fab63968c408e5d76bbad801d68c",
+    "git_blob_sha": "0141f7ea84f946e9e1353154257b053a28c5568a"
+  },
+  {
+    "path": "assets/concepts/approved-ships/atlas-superfreighter-clean-to-converged.png",
+    "source_name": "Atlas superfreighter: Clean to converged.png",
+    "library_file_id": "libfile_0e2e10f15ee88191a89aa40301c59d21",
+    "size_bytes": 2559720,
+    "sha256": "638188d0716430a8831899cb916573382b925212f2b98011fbe15df7d16b5262",
+    "git_blob_sha": "d600847d013761576617dcc48c3c75d228ea5ac2"
+  },
+  {
+    "path": "assets/concepts/approved-ships/colossus-freighter-four-stage-biomechanical-evolution.png",
+    "source_name": "Colossus Freighter: Four-Stage Biomechanical Evolution.png",
+    "library_file_id": "libfile_272b152492148191abde53f48d21010f",
+    "size_bytes": 2108775,
+    "sha256": "defb4c398f2b4954fadc6e7accd5ac33c78dae220d01835e7fc49bcaf32b4ec6",
+    "git_blob_sha": "bc3fa5ec57d7f4cbfd831f8c1995097a59a00d18"
+  },
+  {
+    "path": "assets/concepts/approved-ships/buffalo-freighter-four-stage-biomechanical-conversion.png",
+    "source_name": "Buffalo freighter: Four-stage biomechanical conversion.png",
+    "library_file_id": "libfile_54aa51107f548191911242dc5b6a1a6d",
+    "size_bytes": 2247140,
+    "sha256": "d091bb17706dbaa5308340decf7cee705f578c5fc9565ecdc54162874e97cb76",
+    "git_blob_sha": "2cebe584e9f286055a93b3ea283f7f3f2c7113ae"
+  },
+  {
+    "path": "assets/concepts/approved-ships/tarsus-freighter-evolution-clean-to-converged.png",
+    "source_name": "Tarsus freighter evolution: clean to converged.png",
+    "library_file_id": "libfile_95edcb065dd4819182c0d2dd334331f9",
+    "size_bytes": 2299413,
+    "sha256": "9a86cb701a1c96d49d03b3ce787c79cce0dc00c79b94cb0ab9e12c2b3f80b36a",
+    "git_blob_sha": "14b670c3c6ccf2c12bff632c3aa8c4c82fbdf75b"
+  },
+  {
+    "path": "assets/concepts/approved-ships/valkyrie-hulls-clean-to-converged.png",
+    "source_name": "Valkyrie hulls, clean to converged.png",
+    "library_file_id": "libfile_078bec5562cc8191b7ae0d685eb6360c",
+    "size_bytes": 2322595,
+    "sha256": "4ca5a76bf6bc22da6de9309c24e162d9284347f38cdf7bb4904195179469cf62",
+    "git_blob_sha": "5ac908c4be7e17e2fb7d4ec994480eaa3774397b"
+  },
+  {
+    "path": "assets/concepts/approved-ships/starliner-four-stage-assimilation.png",
+    "source_name": "Starliner four-stage assimilation.png",
+    "library_file_id": "libfile_10efe80101908191b1162b3f11f47466",
+    "size_bytes": 2410659,
+    "sha256": "7973b5c4647cdc7909e4059b5ad7ff161355722d72d4c7875f7ded908a41ea59",
+    "git_blob_sha": "c0456abdb426808cab03e89bbcab08a55c1a996b"
+  },
+  {
+    "path": "assets/concepts/approved-ships/hermes-shuttle-transformation-progression-sheet.png",
+    "source_name": "Hermes shuttle transformation progression sheet.png",
+    "library_file_id": "libfile_573a581a3c508191aa2f9f2747065b2a",
+    "size_bytes": 2032561,
+    "sha256": "1fec90a5a50c24a37d09b5a84c97f37728b62f6a953244eb91a7aa6352068ebe",
+    "git_blob_sha": "95a6358a791637fbd31797f764c33768d5ef4bd1"
+  },
+  {
+    "path": "assets/concepts/approved-ships/mercury-shuttle-four-stage-conversion-sheet.png",
+    "source_name": "Mercury Shuttle Four-Stage Conversion Sheet.png",
+    "library_file_id": "libfile_54e01fb326a48191a85ad1421acaadd4",
+    "size_bytes": 2156622,
+    "sha256": "6054beac811f58fe6c7a18dbcf05ff4f5e012c65285c0ee80681b3979b97bd76",
+    "git_blob_sha": "acd1c4465aac8c23620d1239adf30afd07861cb1"
+  },
+  {
+    "path": "assets/concepts/approved-ships/mudskipper-shuttle-clean-to-converged.png",
+    "source_name": "Mudskipper shuttle: clean to converged.png",
+    "library_file_id": "libfile_0592f6108dec819187f5a635743e32f2",
+    "size_bytes": 2074781,
+    "sha256": "eef17b671f46a58fc3b4eb356f88115c3b9f6c95db981f68940b5483aaed8cc6",
+    "git_blob_sha": "c8497284be17ac3a71f799799b0c5523c2cab0b4"
+  },
+  {
+    "path": "assets/concepts/approved-ships/prometheus-supertanker-clean-to-converged.png",
+    "source_name": "Prometheus supertanker: clean to converged.png",
+    "library_file_id": "libfile_f561d34e3a0c8191818159e89bf6dc9d",
+    "size_bytes": 2451607,
+    "sha256": "b7888ba76035060a573669fc8c2b95f681dd7596d3c8522ceffc616268babef4",
+    "git_blob_sha": "314fb512ca6dcaee68c5060938d752da9bf0a732"
+  },
+  {
+    "path": "assets/concepts/approved-ships/phaeton-tanker-four-stage-biomechanical-evolution.png",
+    "source_name": "Phaeton tanker four-stage biomechanical evolution.png",
+    "library_file_id": "libfile_35b1b2a9f64c8191ad07b5e1ab92f9c9",
+    "size_bytes": 2365652,
+    "sha256": "0b8af16e37b2b0ae7db6d4834db6169367289537c8ea28d7101398d3e1bf4b89",
+    "git_blob_sha": "b0a52466390b8e68a44542b1dfab019820fa03ed"
+  },
+  {
+    "path": "assets/concepts/approved-ships/dram-tanker-biomechanical-transformation-progression.png",
+    "source_name": "Dram Tanker Biomechanical Transformation Progression.png",
+    "library_file_id": "libfile_a6201201eae48191ad38f738b45cd979",
+    "size_bytes": 2007254,
+    "sha256": "7f584192402fdc7ba14628bef297d7bd0712f7ddcadab51456357650c91d0499",
+    "git_blob_sha": "6741fcc53d9ee26921c57a78ef51490a2bb65492"
+  },
+  {
+    "path": "assets/concepts/approved-ships/ox-tug-four-stage-hull-progression.png",
+    "source_name": "Ox Tug: Four-Stage Hull Progression.png",
+    "library_file_id": "libfile_184656392a8c8191b0b6e033d526279f",
+    "size_bytes": 1850835,
+    "sha256": "974be8a47d29bbb8201b64714be9d489ae8694971806e785a0633ef9d1f402c3",
+    "git_blob_sha": "cb50db2c42150f3622fd9660a4530646cb9cf241"
+  },
+  {
+    "path": "assets/concepts/approved-ships/atlas-mk-ii-four-stage-biomechanical-convergence.png",
+    "source_name": "Atlas Mk II: Four-Stage Biomechanical Convergence.png",
+    "library_file_id": "libfile_d4adaed974d48191b5eefad4486de706",
+    "size_bytes": 2594933,
+    "sha256": "dfb4854e67316faeed33299a24fbc1196573f070c47d00595f9934fd44bd9586",
+    "git_blob_sha": "f13724e5c695c8feaa57761168d2cab5801dfc68"
+  },
+  {
+    "path": "assets/concepts/approved-ships/prometheus-mk-ii-four-stage-combat-evolution.png",
+    "source_name": "Prometheus Mk II four-stage combat evolution.png",
+    "library_file_id": "libfile_331714b622a88191bbeb9ea86c4d9af7",
+    "size_bytes": 2534078,
+    "sha256": "03e34d8cfffe1e58002bb64046c994da463375e348f117ff8dde90dc09cefbb5",
+    "git_blob_sha": "b7615f814aab7ea5ac47e47ce109607213060fe3"
+  },
+  {
+    "path": "assets/concepts/approved-ships/colossus-mk-ii-four-stage-progression.png",
+    "source_name": "Colossus Mk II four-stage progression.png",
+    "library_file_id": "libfile_392d9181a75c81919e1fd2811c63e1db",
+    "size_bytes": 2394054,
+    "sha256": "1a31f24390e50c5a51a185bca26f830180feb65e8a28134182907f9df673e2eb",
+    "git_blob_sha": "7bdfbe7eeba4a1ff75e92bf9a09532af00f67eb6"
+  },
+  {
+    "path": "assets/concepts/approved-ships/colossus-mk-iii-four-stage-conversion.png",
+    "source_name": "Colossus Mk III Four-Stage Conversion.png",
+    "library_file_id": "libfile_2e9b5e224c0c8191892079ae4e497f2f",
+    "size_bytes": 2262676,
+    "sha256": "3eb4e1cf6649d52d9c65d3290be3489c9f63440fde685b7ac0c62846d5af787d",
+    "git_blob_sha": "a38e00745f8ee4696bed3128e17c87f182248298"
+  },
+  {
+    "path": "assets/concepts/approved-ships/buffalo-mk-ii-conversion-progression.png",
+    "source_name": "Buffalo Mk II conversion progression.png",
+    "library_file_id": "libfile_acaf7cf0b0e88191bc328c5179f49d55",
+    "size_bytes": 2224513,
+    "sha256": "f54b450c0cd8499ddda7b7785cc1515452eeabf6f84d4a74848cd714b488fa30",
+    "git_blob_sha": "667c219da04533a8eb65e58c673dc7496a7355a2"
+  },
+  {
+    "path": "assets/concepts/approved-ships/mudskipper-mk-ii-four-stage-hull-conversion.png",
+    "source_name": "Mudskipper Mk II Four-Stage Hull Conversion.png",
+    "library_file_id": "libfile_769d9baa4f088191bcf801a0ab32b912",
+    "size_bytes": 2313119,
+    "sha256": "0125c8e5dffb786d0b90c814b2a93374c9f458e860d3801d5ef6216974ec0fe6",
+    "git_blob_sha": "681d1d8d6fab8b669c5fb28b41762652bd2c25df"
+  },
+  {
+    "path": "assets/concepts/approved-ships/pirate-falcon-four-stage-biomechanical-evolution.png",
+    "source_name": "Pirate Falcon four-stage biomechanical evolution.png",
+    "library_file_id": "libfile_343fdfa43b488191a6bfea677b4f8d5e",
+    "size_bytes": 2242940,
+    "sha256": "472345f6cd766ac49b856e363e0552f79df336c05b4ee56a5cbac6f6eb443676",
+    "git_blob_sha": "698388b00466ce1a040948e647e2108d50f4fee8"
+  },
+  {
+    "path": "assets/concepts/approved-ships/venture-lp-combat-conversion-stages.png",
+    "source_name": "Venture LP Combat Conversion Stages.png",
+    "library_file_id": "libfile_6b75a4f4396c81918fd447ac10e547d6",
+    "size_bytes": 1998615,
+    "sha256": "98e73ae124f43b960dcd5c21759deb8f084399e6f4092de0d5852c28b80ba38c",
+    "git_blob_sha": "5b3703e5633737224caaf9b6d56d3285519d0d05"
+  },
+  {
+    "path": "assets/concepts/approved-ships/legion-xiv-clean-to-converged.png",
+    "source_name": "Legion XIV: Clean to Converged.png",
+    "library_file_id": "libfile_a3f23c0667d48191a255f683d29dbd81",
+    "size_bytes": 1821523,
+    "sha256": "849ed3981b667689dde28d08696c77ebefb93e596fedfb7e8e7a574449c717e7",
+    "git_blob_sha": "1d8e1427c28d2bd302f462a8314e164038410932"
+  },
+  {
+    "path": "assets/concepts/approved-ships/onslaught-xiv-four-stage-transformation.png",
+    "source_name": "Onslaught XIV Four-Stage Transformation.png",
+    "library_file_id": "libfile_9a6dc4a599b881918186515ba8639192",
+    "size_bytes": 2009051,
+    "sha256": "1761a3728856a391a44064ecc54a8526b8a4364bd3d5c091ae3af241b49d5a21",
+    "git_blob_sha": "72a99e91f54a44d950c882d24d1ca8c1b2b13334"
+  },
+  {
+    "path": "assets/concepts/approved-ships/dominator-xiv-clean-to-converged.png",
+    "source_name": "Dominator XIV: Clean to Converged.png",
+    "library_file_id": "libfile_cdd756ec30ac8191a9e09cda4d78769e",
+    "size_bytes": 2102552,
+    "sha256": "d931b69cc438cb88e96e58b4d6d283e93ee1e8cb7758451225a04fcec6fd0c69",
+    "git_blob_sha": "320739ee1da08f22d497201093e6ab8660b13f8b"
+  },
+  {
+    "path": "assets/concepts/approved-ships/eagle-xiv-four-stage-biomechanical-convergence.png",
+    "source_name": "Eagle XIV: Four-Stage Biomechanical Convergence.png",
+    "library_file_id": "libfile_f875d2a3690081919492fd9623cc96a2",
+    "size_bytes": 2269614,
+    "sha256": "7008005f6e92e39bc6c9d6bfec81aed28e23c57508c3190d36ff2df9a204caa3",
+    "git_blob_sha": "84847f4d26cf43264bc18d173dbc812bc401443c"
+  },
+  {
+    "path": "assets/concepts/approved-ships/falcon-xiv-four-stage-biomechanical-evolution.png",
+    "source_name": "Falcon XIV four-stage biomechanical evolution.png",
+    "library_file_id": "libfile_524bdd78ed2481919a4fabdf913942b3",
+    "size_bytes": 2236201,
+    "sha256": "51bb4e3d914bdfd69d81809748b7d9366227c4c1d8ed422a4bcaffdf5e5245d5",
+    "git_blob_sha": "7f8e9f0984db1e57e0426f4f3c21e1927f20edd9"
+  },
+  {
+    "path": "assets/concepts/approved-ships/enforcer-xiv-four-stage-corruption-progression.png",
+    "source_name": "Enforcer XIV: Four-stage corruption progression.png",
+    "library_file_id": "libfile_3bc8cdfc040c8191b36c14e849a97124",
+    "size_bytes": 2067024,
+    "sha256": "6c904f36b6d552590420c986da1d07087abeda9627bb758e32e31eb3ffe9dbde",
+    "git_blob_sha": "4ceef4173e2913e8c3c80e3ebf262d9ee38a04d8"
+  },
+  {
+    "path": "assets/concepts/approved-ships/pirate-eradicator-cruiser-evolution-sheet.png",
+    "source_name": "Pirate eradicator cruiser evolution sheet.png",
+    "library_file_id": "libfile_4846161e7f5081919b842185412fcbc8",
+    "size_bytes": 2464231,
+    "sha256": "088285bb464f516c74d95fe2a024fe01d223152086980ef261e44c4fa9cdd400",
+    "git_blob_sha": "edf54d257e96d5b84db6e393239d0bee45e99b63"
+  },
+  {
+    "path": "assets/concepts/approved-ships/pirate-shrike-four-stage-biomechanical-progression.png",
+    "source_name": "Pirate Shrike four-stage biomechanical progression.png",
+    "library_file_id": "libfile_8aaaba5f562081918cfdac701e872e80",
+    "size_bytes": 2389366,
+    "sha256": "4f29f309fbb30813b4dd19390a5e96a0491206fd283c62ca9f98905fb51875b8",
+    "git_blob_sha": "e08c362955fbacd4b2a04514b3352ebdf0bf312b"
+  },
+  {
+    "path": "assets/concepts/approved-ships/pirate-mule-four-stage-biomechanical-evolution.png",
+    "source_name": "Pirate Mule Four-Stage Biomechanical Evolution.png",
+    "library_file_id": "libfile_16256e106a308191bdf6b584eb333e4a",
+    "size_bytes": 2410025,
+    "sha256": "f2b93170eac40aa751a208a12c066aa772dd1d3d4462b35687c7dec2632358f4",
+    "git_blob_sha": "be704377cd22d2ff0273ee168997e46b8be5fe00"
+  },
+  {
+    "path": "assets/concepts/approved-ships/pirate-enforcer-four-stage-biomechanical-evolution.png",
+    "source_name": "Pirate Enforcer four-stage biomechanical evolution.png",
+    "library_file_id": "libfile_519142ad82288191a4d566dc2f7d9a61",
+    "size_bytes": 2568259,
+    "sha256": "a4a58c9fd1655eec9004e78369c5cf1e7fadf53a819e811951787046f2a960a5",
+    "git_blob_sha": "3c0886a5b2bbeca1ed2085dd3bfa8beb7ae8e1ee"
+  },
+  {
+    "path": "assets/concepts/approved-ships/four-stage-pirate-cerberus-transformation-sheet.png",
+    "source_name": "Four-stage Pirate Cerberus transformation sheet.png",
+    "library_file_id": "libfile_e0e0811cef948191b45ddecd29c60a36",
+    "size_bytes": 2668300,
+    "sha256": "193dc1a21c25611f4067aebba076afa63625c311818606dafc801e0b5903f540",
+    "git_blob_sha": "1cc44062b2d435f9bc455a9a761c6ed563457cf6"
+  },
+  {
+    "path": "assets/concepts/approved-ships/pirate-hound-four-stages-of-convergence.png",
+    "source_name": "Pirate Hound: Four Stages of Convergence.png",
+    "library_file_id": "libfile_fbc9313411648191bdfb3ec6b2b5723f",
+    "size_bytes": 2143113,
+    "sha256": "d01437c31ef93f60808f2968b3197bf3bbd0abbe55180cbb57a9957809319e95",
+    "git_blob_sha": "99504ae667ec24e4bd4390822f5370ae9c96a676"
+  },
+  {
+    "path": "assets/concepts/approved-ships/brawler-frigate-clean-to-converged.png",
+    "source_name": "Brawler frigate: clean to converged.png",
+    "library_file_id": "libfile_d3a68ea9a4f88191aad95e7d5d302b2f",
+    "size_bytes": 1619403,
+    "sha256": "a96a2eb103f7a7e4188492d7dfc623af52d0895a6a8120cd478177dd76570a98",
+    "git_blob_sha": "441fc856bbefbd689820075b467cf68444036632"
+  },
+  {
+    "path": "assets/concepts/approved-ships/lasher-frigate-four-stage-biomechanical-progression.png",
+    "source_name": "Lasher frigate four-stage biomechanical progression.png",
+    "library_file_id": "libfile_9ad69b09f99c8191b365d120ce5a0c08",
+    "size_bytes": 2251001,
+    "sha256": "d5db8ac76b9c6ea48f62e62963f29fe75555e96d9ae356a05c178ec582f28d29",
+    "git_blob_sha": "b9ae0bea895a7d7fb39a7d25d4f5d39138105786"
+  },
+  {
+    "path": "assets/concepts/approved-ships/manticore-s-four-stage-biomechanical-progression.png",
+    "source_name": "Manticore's four-stage biomechanical progression.png",
+    "library_file_id": "libfile_60f697695948819181d5245261adae0a",
+    "size_bytes": 1898381,
+    "sha256": "1316d7395c37b09c3cff80e0f6b415a88a628e0a46ed77988e8fd5430decc7f6",
+    "git_blob_sha": "c4570b07dd431599f4fd52f0be59d052aaf382ea"
+  },
+  {
+    "path": "assets/concepts/approved-ships/cerberus-lp-clean-to-converged.png",
+    "source_name": "Cerberus LP: Clean to Converged.png",
+    "library_file_id": "libfile_76b9a69b860881918d571ac29800784d",
+    "size_bytes": 2103342,
+    "sha256": "a38a611f8e9ef5a433cec36b19666bd483f461eb485de88dc5ef62589350bd3a",
+    "git_blob_sha": "fe7873137a092e3f7f6d463b0df71cffcc0e75c5"
+  },
+  {
+    "path": "assets/concepts/approved-ships/hound-frigate-clean-to-converged.png",
+    "source_name": "Hound Frigate: Clean to Converged.png",
+    "library_file_id": "libfile_23770083e3d4819182124cd391922a4e",
+    "size_bytes": 2250819,
+    "sha256": "7ed9a3282698a570d771f9decc9a0f5caf22dfe515f4e97c5403ae6796bc4e96",
+    "git_blob_sha": "47d49d3dd7e323ab2b43609315761946a442626e"
+  },
+  {
+    "path": "assets/concepts/approved-ships/buffalo-freighter-clean-to-converged.png",
+    "source_name": "Buffalo freighter: clean to converged.png",
+    "library_file_id": "libfile_01376132a49881918fd863fde70ca1c6",
+    "size_bytes": 2579240,
+    "sha256": "ae7e6451ed3e7b15f08b4863e96ec184f308078ae1403e40348c2db252fe51fd",
+    "git_blob_sha": "5e4248dd67234c15d8229781c9ada5bef0c83985"
+  },
+  {
+    "path": "assets/concepts/approved-ships/gremlin-frigate-s-four-stage-biomechanical-evolution.png",
+    "source_name": "Gremlin frigate’s four-stage biomechanical evolution.png",
+    "library_file_id": "libfile_68c22f8e707c8191b9e2d4de6f7f4a46",
+    "size_bytes": 2728878,
+    "sha256": "57f6c5282719b2ed830f40f349d277b4d863792c889a418bc1ab71dfcfabc1b2",
+    "git_blob_sha": "75608f2a2fbbd5d167df17c662135c1ce9401f4d"
+  },
+  {
+    "path": "assets/concepts/approved-ships/pirate-gremlin-phase-evolution.png",
+    "source_name": "Pirate Gremlin phase evolution.png",
+    "library_file_id": "libfile_9de91014449881919c647a01016df4a5",
+    "size_bytes": 2532372,
+    "sha256": "254f86f8c9e5efca2362c77a112e27dcbd814d8b8f9761a9dcb1533dfc897074",
+    "git_blob_sha": "af84b0715add366ae21c9bec8006f04d5efd4920"
+  },
+  {
+    "path": "assets/concepts/approved-ships/four-stage-pirate-manticore-evolution.png",
+    "source_name": "Four-Stage Pirate Manticore Evolution.png",
+    "library_file_id": "libfile_07f1e59ba9fc81918d981927a0b525cc",
+    "size_bytes": 2107921,
+    "sha256": "33f44cf268e55ffd6c1d626a2596bb9b7086afdb488423bcbf8fe44ff46e1a4c",
+    "git_blob_sha": "d13dabca29bf4d1a2c2f4812d6feb2d1670f8de6"
+  },
+  {
+    "path": "assets/concepts/approved-ships/pirate-wolf-biomechanical-progression.png",
+    "source_name": "Pirate Wolf biomechanical progression.png",
+    "library_file_id": "libfile_8365403eab508191915cce9b7277dde9",
+    "size_bytes": 2253676,
+    "sha256": "5eeef56d84f38a614495d2b64457dcafbfccbf507b3bfdb9b689a721fbb60ee2",
+    "git_blob_sha": "d4fc4d39547c308949c5da165caa37c90e828f87"
+  },
+  {
+    "path": "assets/concepts/approved-ships/pirate-buffalo-clean-to-converged.png",
+    "source_name": "Pirate Buffalo: Clean to Converged.png",
+    "library_file_id": "libfile_799e6e16e6548191816833ce878374ee",
+    "size_bytes": 2583945,
+    "sha256": "8e380db7b75df7b61c5d4820629dddf0700e1deea0ec35be11674d92a2b2dfe5",
+    "git_blob_sha": "fd472d32efabc1d092d6bbe2ec297166069f3ea0"
+  },
+  {
+    "path": "assets/concepts/approved-ships/hegemony-wolf-frigate-four-stage-transformation.png",
+    "source_name": "Hegemony Wolf Frigate: Four-Stage Transformation.png",
+    "library_file_id": "libfile_68575146068081919a31d1b3e78ac47f",
+    "size_bytes": 2090019,
+    "sha256": "f0c8d60297cb5b2ab6c7bea1f282d49d46519a17786cf50cdb1d1efd1c01a7b1",
+    "git_blob_sha": "8cdefa06bed2cc5d77a30e9fe6ee44b73def3bde"
+  },
+  {
+    "path": "assets/concepts/approved-ships/brawler-frigate-clean-to-converged-1.png",
+    "source_name": "Brawler Frigate: Clean to Converged(1).png",
+    "library_file_id": "libfile_373253f9990c819180f966253f49b396",
+    "size_bytes": 1665507,
+    "sha256": "83cb3f103ec21608cc6a6f4045717ac36662623cd8ad78f29913a33b937b2d4c",
+    "git_blob_sha": "dd215dd0e5bb058f150ecf3a70d2f0cfdb3ff2f8"
+  },
+  {
+    "path": "assets/concepts/approved-ships/hegemony-buffalo-four-stage-biomechanical-evolution.png",
+    "source_name": "Hegemony Buffalo four-stage biomechanical evolution.png",
+    "library_file_id": "libfile_1b43f4364a808191b9a45f152e121662",
+    "size_bytes": 2682542,
+    "sha256": "103435e3ffdefe93de55e4c3752a6fb1d4eb9c7f9c2a5daaf1b14196ee47de67",
+    "git_blob_sha": "ab9f31c035963fd4ce386e09907db6221eab1d69"
+  },
+  {
+    "path": "assets/concepts/approved-ships/hegemony-hound-biomechanical-progression.png",
+    "source_name": "Hegemony Hound biomechanical progression.png",
+    "library_file_id": "libfile_623aa05581e08191b34a2440b3c98440",
+    "size_bytes": 2315216,
+    "sha256": "fb545f4dbea9b9a4ab5d018ad62d4e98bbc0bbe32b8eafa0724511cae45e9025",
+    "git_blob_sha": "f3b7d20145c0b8757e64bffe0041acb3d0afd0ef"
+  },
+  {
+    "path": "assets/concepts/approved-ships/four-stage-brawler-frigate-evolution.png",
+    "source_name": "Four-stage Brawler frigate evolution.png",
+    "library_file_id": "libfile_2def0bc71544819182b421897579a7e8",
+    "size_bytes": 1668484,
+    "sha256": "2e2f42f1a08756a9bdf5be7fd88f0919dc421d6deb35109590b038f6b7080c91",
+    "git_blob_sha": "bc440579f40f65d8c84e38f74d0940b5d333a394"
+  },
+  {
+    "path": "assets/concepts/approved-ships/tri-tachyon-buffalo-four-stage-hull-evolution.png",
+    "source_name": "Tri-Tachyon Buffalo: Four-Stage Hull Evolution.png",
+    "library_file_id": "libfile_c66f9815ef988191a78825e8b8890a39",
+    "size_bytes": 2693928,
+    "sha256": "1949f8c1483627bba4f4cd385029ffb45c0115bf7964826b2cfdbcbbff1f1495",
+    "git_blob_sha": "d8c8bf62471327165f8ff722ecc681d94050cc86"
+  },
+  {
+    "path": "assets/concepts/approved-ships/lasher-frigate-clean-to-converged.png",
+    "source_name": "Lasher frigate: clean to converged.png",
+    "library_file_id": "libfile_792395a388008191b3df9fe616a50851",
+    "size_bytes": 2358736,
+    "sha256": "0757e450cd29800c501c936dee77aba4a70fbfc8e69aee028f08f3fbea858974",
+    "git_blob_sha": "654ae80ffb4b4639ce467a6d8680f1af3a11bb0f"
+  },
+  {
+    "path": "assets/concepts/approved-ships/buffalo-freighter-four-stage-biomechanical-progression.png",
+    "source_name": "Buffalo freighter four-stage biomechanical progression.png",
+    "library_file_id": "libfile_468aa74cf26c8191a7c2ad0573f1b459",
+    "size_bytes": 2480027,
+    "sha256": "936af706d16f0b1dc38460f6d90a1dbf4087daa434ae8d225f54aad9d7ef3ce7",
+    "git_blob_sha": "5b932788c99925282c0a373bc8a01a7e7b2bfced"
+  },
+  {
+    "path": "assets/concepts/approved-ships/hound-frigate-four-stage-biomechanical-transformation.png",
+    "source_name": "Hound frigate: four-stage biomechanical transformation.png",
+    "library_file_id": "libfile_4011fa11a6e481919cf9e2cdfb5cab1e",
+    "size_bytes": 1878526,
+    "sha256": "af270118d63dc272b8df231e151dab27d32c9be9b850ab4bef08362271a1e421",
+    "git_blob_sha": "b8d8916498382031a00748a364633fa56d6fc181"
+  },
+  {
+    "path": "assets/concepts/approved-ships/hammerhead-destroyer-four-stage-biomechanical-convergence.png",
+    "source_name": "Hammerhead Destroyer: Four-Stage Biomechanical Convergence.png",
+    "library_file_id": "libfile_8893875fc80c8191909324af687effc2",
+    "size_bytes": 2306990,
+    "sha256": "f21bfed880de691897079616b54b3ef0df995fdfd3863b47445600edb5465cf3",
+    "git_blob_sha": "f9461ec8b1d16543aaef7ea0a64b4a9872695163"
+  },
+  {
+    "path": "assets/concepts/approved-ships/brawler-frigate-four-stage-biomechanical-evolution-1.png",
+    "source_name": "Brawler frigate: four-stage biomechanical evolution(1).png",
+    "library_file_id": "libfile_86889a8ffdf081918b49fe8bfc8ef380",
+    "size_bytes": 1820360,
+    "sha256": "6ef504fff921fa2faa5292ddd3684d67350b973a8d985d20a7169af36b9c47cd",
+    "git_blob_sha": "9a2a5ea9dd2444aa276b71cfd9b3f6796b685e8b"
+  },
+  {
+    "path": "assets/concepts/approved-ships/centurion-lg-four-stage-progression-sheet.png",
+    "source_name": "Centurion LG Four-Stage Progression Sheet.png",
+    "library_file_id": "libfile_86bc39ee8fa081919924064d56e1e47c",
+    "size_bytes": 2130702,
+    "sha256": "105097477f7395257854a47c54954d84462f53d212db7ec5bfe5edb33845dcdc",
+    "git_blob_sha": "a5dbada80312c65a52f19c4945d6295a5a8dbd81"
+  },
+  {
+    "path": "assets/concepts/approved-ships/eagle-lg-four-stage-biomechanical-progression.png",
+    "source_name": "Eagle LG four-stage biomechanical progression.png",
+    "library_file_id": "libfile_49a155757a4c8191a111d87a49505ed8",
+    "size_bytes": 2309031,
+    "sha256": "77237199595c6d3d3060bc9a4df97d8ea735ab508a9583b5c82a32e4f6d84c6d",
+    "git_blob_sha": "c79fd90b65eff906d25e1c34580c9fd2b96656ea"
+  },
+  {
+    "path": "assets/concepts/approved-ships/falcon-cruiser-clean-to-converged.png",
+    "source_name": "Falcon Cruiser: Clean to Converged.png",
+    "library_file_id": "libfile_53d6da88765c8191a94609a8f1eaf348",
+    "size_bytes": 2371699,
+    "sha256": "6c520e089efdabd4506364cf9345200a6814be89a3fc5f19fb1e360e7383eff5",
+    "git_blob_sha": "1f78cb84f7dedbc075a77a2a567b89052171eeda"
+  },
+  {
+    "path": "assets/concepts/approved-ships/sunder-destroyer-four-stage-biomechanical-progression.png",
+    "source_name": "Sunder Destroyer Four-Stage Biomechanical Progression.png",
+    "library_file_id": "libfile_8a255970e8ac8191a934ecba490ce8c2",
+    "size_bytes": 2248241,
+    "sha256": "de07b8c71ad34ace3c7e45b4a61beec7d7060d9c8100df9ae4baf51244a6e0a4",
+    "git_blob_sha": "3a87bb7330ded8e7ab265e0d741cf45f339af059"
+  },
+  {
+    "path": "assets/concepts/approved-ships/pirate-vanguard-s-four-stage-evolution.png",
+    "source_name": "Pirate Vanguard’s Four-Stage Evolution.png",
+    "library_file_id": "libfile_db18418ec6708191ac1f2b99fcd2751c",
+    "size_bytes": 2377384,
+    "sha256": "bbb4743f965d156f39aeb138074da622a9ceb9de15b293212aa8a3bae713bf9d",
+    "git_blob_sha": "bc68e25f26068520a0f277151920ee930a400099"
+  },
+  {
+    "path": "assets/concepts/approved-ships/pirate-venture-four-stage-biomechanical-evolution.png",
+    "source_name": "Pirate Venture: Four-Stage Biomechanical Evolution.png",
+    "library_file_id": "libfile_2fd4e1ea9fb08191b3d889effecb86f9",
+    "size_bytes": 2171061,
+    "sha256": "49dae87a433a3981f2dbd87de4d13094e13affb19cb669918f62b61b10a0df8a",
+    "git_blob_sha": "eb176c5976a68fdcd574718f2aad698d9711329e"
+  }
+]
