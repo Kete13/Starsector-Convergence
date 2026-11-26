@@ -1,0 +1,111 @@
+{
+	"id":"convergence",
+	"displayName":"Convergence",
+	"displayNameWithArticle":"the Convergence",
+	"displayNameLong":"The Convergence",
+	"displayNameLongWithArticle":"the Convergence",
+	"displayNameIsOrAre":"is",
+	"entityNamePrefix":"",
+	"personNamePrefix":"Convergence",
+	"personNamePrefixAOrAn":"a",
+
+	# Placeholder: game-sized exports of the banner (logo ~410x256, square crest) are still to be made.
+	"logo":"graphics/factions/convergence_banner.png",
+	"crest":"graphics/factions/convergence_banner.png",
+
+	"color":[169,43,40,255],
+	"baseUIColor":[206,87,79,255],
+	"darkUIColor":[35,4,5,175],
+	"gridUIColor":[110,30,28,75],
+	"brightUIColor":[230,120,110,255],
+	"secondaryUIColor":[35,4,5,255],
+	"secondarySegments":2,
+
+	"showInIntelTab":false,
+
+	"shipNamePrefix":"",
+	"shipNameSources":{
+		"GENERIC":1
+	},
+	"names":{
+		"modern":1
+	},
+
+	# Placeholder: the four complete portrait sets at Stage III. Random portraits
+	# should eventually be replaced by identity-driven assignment, so that every
+	# Convergence captain is a specific, recoverable person.
+	"portraits":{
+		"standard_male":[
+			"graphics/portraits/convergence/complete/captain_bearded_man/converged.png",
+			"graphics/portraits/convergence/complete/captain_east_asian_man/converged.png"
+		],
+		"standard_female":[
+			"graphics/portraits/convergence/complete/captain_black_woman/converged.png",
+			"graphics/portraits/convergence/complete/captain_dark_haired_woman/converged.png"
+		]
+	},
+
+	"fleetTypeNames":{
+		"patrolSmall":"Drift",
+		"patrolMedium":"Gathering",
+		"patrolLarge":"Convergence",
+		"taskForce":"Convergence",
+		"stationDefenders":"Reliquary Guard"
+	},
+
+	"knownShips":{
+		"tags":["conv_stage_hull"],
+		"hulls":[
+			"conv_paragon_taken",
+			"conv_paragon_bound",
+			"conv_paragon_converged"
+		]
+	},
+	"priorityShips":{
+		"tags":[],
+		"hulls":[]
+	},
+	"knownFighters":{
+		"tags":[],
+		"fighters":[]
+	},
+	"knownWeapons":{
+		"tags":["base_bp","midline_bp","lowtech_bp","hightech_bp"],
+		"weapons":[]
+	},
+	"knownHullMods":{
+		"tags":["base_bp"],
+		"hullMods":[]
+	},
+
+	"factionDoctrine":{
+		"warships":5,
+		"carriers":1,
+		"phaseShips":1,
+		"officerQuality":2,
+		"shipQuality":2,
+		"numShips":3,
+		"shipSize":4,
+		"aggression":5,
+		"combatFreighterProbability":0,
+		"autofitRandomizeProbability":0.2,
+		"commanderSkillsShuffleProbability":0,
+		"commanderSkills":[]
+	},
+
+	"custom":{
+		"offersCommissions":false,
+		"engagesInHostilities":true,
+		"buysAICores":false,
+		"AICoreValueMult":0,
+		"AICoreRepMult":0,
+		"buysSurveyData":false,
+		"hostilityImpactOnGrowth":false,
+		"caresAboutAtrocities":false,
+		"punitiveExpeditionData":{"canBePunished":false},
+		"postsNoBounties":true,
+		"exemptFromFoodShortages":true,
+		"allowsTransponderOffTrade":false,
+		"decentralized":true
+	}
+}
