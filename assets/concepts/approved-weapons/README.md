@@ -1,6 +1,6 @@
 # Approved weapon art
 
-11 approved weapon progression sheets: Original → Bound → Converged.
+15 approved weapon progression sheets: Original → Bound → Converged.
 
 - Ballistic: predominantly silver metal, exposed machinery, restrained dark crimson nodes.
 - Energy: pale red emissive chambers and conduits, brighter near-white red cores.
@@ -17,5 +17,9 @@
 - [assault-chaingun](assault-chaingun.png)
 - [pulse-laser](pulse-laser.png)
 - [squall-mlrs](squall-mlrs.png)
+- [gauss-cannon](gauss-cannon.png)
+- [railgun](railgun.png)
+- [graviton-beam](graviton-beam.png)
+- [hurricane-mirv-launcher](hurricane-mirv-launcher.png)
 
-Original PNGs preserved. Pulse Laser uses the corrected complete framing. These are concept sheets; game sprite exports and registration remain implementation work. Projectile concepts are outside this upload.
+Original PNGs preserved. Pulse Laser uses corrected complete framing. These are concept sheets; game sprite exports and registration remain implementation work. Projectile concepts are outside this upload.

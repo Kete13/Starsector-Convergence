@@ -75,5 +75,33 @@
     "size": 2157359,
     "sha256": "da30571a531447486e6ec52c9a72633106c489dadc9b8ca1fba02b60d9e2835b",
     "sha": "24f9069fb2d68e0ec0ed7a4d83e0fa9cad4a1c3b"
+  },
+  {
+    "name": "gauss-cannon",
+    "path": "assets/concepts/approved-weapons/gauss-cannon.png",
+    "size": 1946050,
+    "sha256": "f9bcd80b8a821d9d93721fa749830d2cc02cfbd367e7591b7f8cf58ddcfc19a5",
+    "sha": "b8f09244939e4f9d1d6ead79c326011d64169fe3"
+  },
+  {
+    "name": "railgun",
+    "path": "assets/concepts/approved-weapons/railgun.png",
+    "size": 1822528,
+    "sha256": "58794596ec0da400ec6f529fb7aa1ca02df8dde5e957cdce602c0461cbb91640",
+    "sha": "396ad5a1dbf950424a1c9c7528055f5d3335e815"
+  },
+  {
+    "name": "graviton-beam",
+    "path": "assets/concepts/approved-weapons/graviton-beam.png",
+    "size": 1952354,
+    "sha256": "c66d1e8986e261a0b2b19021575966c78d0d6d40b5785a58e2ba9aeb1a866264",
+    "sha": "07260f4c6ca23ca7ed738e81ce228bc88eac9736"
+  },
+  {
+    "name": "hurricane-mirv-launcher",
+    "path": "assets/concepts/approved-weapons/hurricane-mirv-launcher.png",
+    "size": 1766902,
+    "sha256": "9a35605b9cb781ecd2170ab14d8c11b09dad85a110dc98a9e44d9122a73f197c",
+    "sha": "1a15baf80160722b5a5c931cf2816db4c1d33059"
   }
 ]
