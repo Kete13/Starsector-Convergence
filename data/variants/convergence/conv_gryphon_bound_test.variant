@@ -1,0 +1,60 @@
+{
+	"variantId": "conv_gryphon_bound_test",
+	"hullId": "conv_gryphon_bound",
+	"displayName": "Convergence Test",
+	"fluxCapacitors": 0,
+	"fluxVents": 3,
+	"hullMods": [
+		"reinforcedhull",
+		"heavyarmor"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 001": "hurricane"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 002": "heavymauler"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 008": "pilum",
+				"WS 009": "pilum"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 003": "lightac",
+				"WS 004": "lightac",
+				"WS 005": "lightac",
+				"WS 006": "lightac",
+				"WS 007": "lightac"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 010": "harpoon",
+				"WS 011": "harpoon",
+				"WS 012": "harpoon"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

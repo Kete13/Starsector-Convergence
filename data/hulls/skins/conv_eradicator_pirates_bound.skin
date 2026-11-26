@@ -1,0 +1,27 @@
+{
+	"baseHullId": "eradicator",
+	"skinHullId": "conv_eradicator_pirates_bound",
+	"hullName": "Eradicator (P, Bound)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "eradicator",
+	"descriptionPrefix": "Ribs of dark chitin and tendon have grown through the frame, binding hull and lattice together. The silhouette is still recognisable; little else about it is.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_2"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/eradicator_pirate/bound.png",
+	"restoreToBaseHull": false,
+	"systemId": "burndrive",
+	"baseValueMult": 0.75,
+	"suppliesToRecover": 18,
+	"suppliesPerMonth": 18,
+	"removeWeaponSlots": [],
+	"removeEngineSlots": [],
+	"removeBuiltInMods": [],
+	"removeBuiltInWeapons": [],
+	"builtInWeapons": {},
+	"builtInMods": [
+		"conv_lattice_2"
+	]
+}

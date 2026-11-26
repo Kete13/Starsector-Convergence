@@ -1,0 +1,24 @@
+{
+	"baseHullId": "buffalo",
+	"skinHullId": "conv_buffalo_hegemony_bound",
+	"hullName": "Buffalo (A, Bound)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "buffalo",
+	"descriptionPrefix": "Ribs of dark chitin and tendon have grown through the frame, binding hull and lattice together. The silhouette is still recognisable; little else about it is.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_2"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/buffalo_hegemony/bound.png",
+	"restoreToBaseHull": false,
+	"baseValueMult": 1.5,
+	"removeWeaponSlots": [],
+	"removeEngineSlots": [],
+	"removeBuiltInWeapons": [],
+	"builtInWeapons": {},
+	"builtInMods": [
+		"militarized_subsystems",
+		"conv_lattice_2"
+	]
+}

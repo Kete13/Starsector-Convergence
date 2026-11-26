@@ -1,0 +1,26 @@
+{
+	"baseHullId": "hound",
+	"skinHullId": "conv_hound_luddic_path_bound",
+	"hullName": "Hound (LP, Bound)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "hound",
+	"descriptionPrefix": "Ribs of dark chitin and tendon have grown through the frame, binding hull and lattice together. The silhouette is still recognisable; little else about it is.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_2"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/hound_luddic_path/bound.png",
+	"restoreToBaseHull": false,
+	"baseValueMult": 0.9,
+	"removeWeaponSlots": [],
+	"removeEngineSlots": [],
+	"removeBuiltInMods": [],
+	"removeBuiltInWeapons": [],
+	"builtInWeapons": {},
+	"builtInMods": [
+		"safetyoverrides",
+		"ill_advised",
+		"conv_lattice_2"
+	]
+}

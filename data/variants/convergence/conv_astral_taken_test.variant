@@ -1,0 +1,58 @@
+{
+	"variantId": "conv_astral_taken_test",
+	"hullId": "conv_astral_taken",
+	"displayName": "Convergence Test",
+	"fluxCapacitors": 0,
+	"fluxVents": 50,
+	"hullMods": [
+		"reinforcedhull",
+		"heavyarmor"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [
+		"talon_wing",
+		"talon_wing",
+		"talon_wing",
+		"talon_wing",
+		"talon_wing",
+		"talon_wing"
+	],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 011": "hurricane",
+				"WS 012": "hurricane"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 013": "pulselaser",
+				"WS 014": "pulselaser",
+				"WS 015": "pulselaser",
+				"WS 023": "pulselaser",
+				"WS 024": "pulselaser"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "pdlaser",
+				"WS 002": "pdlaser",
+				"WS 003": "pdlaser",
+				"WS 004": "pdlaser",
+				"WS 005": "pdlaser",
+				"WS 006": "pdlaser",
+				"WS 007": "pdlaser",
+				"WS 008": "pdlaser"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

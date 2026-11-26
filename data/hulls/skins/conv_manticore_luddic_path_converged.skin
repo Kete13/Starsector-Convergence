@@ -1,0 +1,39 @@
+{
+	"baseHullId": "manticore",
+	"skinHullId": "conv_manticore_luddic_path_converged",
+	"hullName": "Manticore (LP, Converged)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "manticore",
+	"descriptionPrefix": "A dark carapace and a dense neural lattice have subsumed almost all of the original architecture. Only the ship's outline remembers what it was.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_3"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/manticore_pather/converged.png",
+	"restoreToBaseHull": false,
+	"suppliesToRecover": 14,
+	"suppliesPerMonth": 14,
+	"removeWeaponSlots": [],
+	"removeEngineSlots": [],
+	"removeBuiltInMods": [
+		"ballistic_rangefinder"
+	],
+	"removeBuiltInWeapons": [],
+	"weaponSlotChanges": {
+		"WS 000": {
+			"type": "MISSILE"
+		},
+		"WS 004": {
+			"type": "BALLISTIC"
+		},
+		"WS 005": {
+			"type": "BALLISTIC"
+		}
+	},
+	"builtInMods": [
+		"safetyoverrides",
+		"ill_advised",
+		"conv_lattice_3"
+	]
+}

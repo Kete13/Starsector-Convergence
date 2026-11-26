@@ -1,0 +1,28 @@
+{
+	"baseHullId": "cerberus",
+	"skinHullId": "conv_cerberus_luddic_path_converged",
+	"hullName": "Cerberus (LP, Converged)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "cerberus",
+	"descriptionPrefix": "A dark carapace and a dense neural lattice have subsumed almost all of the original architecture. Only the ship's outline remembers what it was.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_3"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/cerberus_luddic_path/converged.png",
+	"restoreToBaseHull": false,
+	"systemId": "ammofeed",
+	"baseValueMult": 0.8,
+	"removeWeaponSlots": [],
+	"removeEngineSlots": [],
+	"removeBuiltInMods": [],
+	"removeBuiltInWeapons": [],
+	"builtInWeapons": {},
+	"addHints": [],
+	"builtInMods": [
+		"safetyoverrides",
+		"ill_advised",
+		"conv_lattice_3"
+	]
+}

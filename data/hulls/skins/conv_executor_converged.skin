@@ -1,0 +1,67 @@
+{
+	"baseHullId": "pegasus",
+	"skinHullId": "conv_executor_converged",
+	"hullName": "Executor (Converged)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "executor",
+	"descriptionPrefix": "A dark carapace and a dense neural lattice have subsumed almost all of the original architecture. Only the ship's outline remembers what it was.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_3"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/executor/converged.png",
+	"restoreToBaseHull": false,
+	"systemId": "highenergyfocus",
+	"ordnancePoints": 350,
+	"baseValueMult": 1.25,
+	"removeWeaponSlots": [],
+	"removeEngineSlots": [],
+	"removeBuiltInMods": [],
+	"removeBuiltInWeapons": [],
+	"builtInWeapons": {},
+	"weaponSlotChanges": {
+		"WS 000": {
+			"type": "ENERGY",
+			"size": "LARGE"
+		},
+		"WS 001": {
+			"type": "ENERGY",
+			"size": "LARGE"
+		}
+	},
+	"engineSlotChanges": {
+		"3": {
+			"length": 64,
+			"width": 20
+		},
+		"4": {
+			"length": 64,
+			"width": 20
+		},
+		"5": {
+			"length": 64,
+			"width": 20
+		},
+		"6": {
+			"length": 64,
+			"width": 20
+		},
+		"7": {
+			"length": 64,
+			"width": 20
+		},
+		"8": {
+			"length": 64,
+			"width": 20
+		}
+	},
+	"builtInWings": [],
+	"fighterBays": 0,
+	"builtInMods": [
+		"solar_shielding",
+		"andrada_mods",
+		"coherer",
+		"conv_lattice_3"
+	]
+}

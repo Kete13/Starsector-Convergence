@@ -1,0 +1,38 @@
+{
+	"variantId": "conv_drover_bound_test",
+	"hullId": "conv_drover_bound",
+	"displayName": "Convergence Test",
+	"fluxCapacitors": 0,
+	"fluxVents": 20,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [
+		"talon_wing",
+		"talon_wing"
+	],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 000": "lightac",
+				"WS 001": "lightac"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 002": "harpoon",
+				"WS 003": "harpoon",
+				"WS 004": "harpoon",
+				"WS 005": "harpoon"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

@@ -1,0 +1,38 @@
+{
+	"variantId": "conv_enforcer_d_pirates_converged_test",
+	"hullId": "conv_enforcer_d_pirates_converged",
+	"displayName": "Convergence Test",
+	"fluxCapacitors": 0,
+	"fluxVents": 7,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "heavymauler",
+				"WS 002": "heavymauler",
+				"WS 003": "heavymauler",
+				"WS 004": "heavymauler",
+				"WS 005": "heavymauler"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 006": "harpoon",
+				"WS 007": "harpoon",
+				"WS 008": "harpoon",
+				"WS 009": "harpoon"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

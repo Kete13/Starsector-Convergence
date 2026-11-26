@@ -1,0 +1,40 @@
+{
+	"variantId": "conv_heron_bound_test",
+	"hullId": "conv_heron_bound",
+	"displayName": "Convergence Test",
+	"fluxCapacitors": 0,
+	"fluxVents": 20,
+	"hullMods": [
+		"reinforcedhull",
+		"heavyarmor"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [
+		"talon_wing",
+		"talon_wing",
+		"talon_wing"
+	],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 005": "heavymauler"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "pdlaser",
+				"WS 002": "pdlaser",
+				"WS 003": "pdlaser",
+				"WS 004": "pdlaser",
+				"WS 009": "pdlaser"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

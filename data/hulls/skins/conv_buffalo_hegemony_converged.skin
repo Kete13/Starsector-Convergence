@@ -1,0 +1,24 @@
+{
+	"baseHullId": "buffalo",
+	"skinHullId": "conv_buffalo_hegemony_converged",
+	"hullName": "Buffalo (A, Converged)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "buffalo",
+	"descriptionPrefix": "A dark carapace and a dense neural lattice have subsumed almost all of the original architecture. Only the ship's outline remembers what it was.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_3"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/buffalo_hegemony/converged.png",
+	"restoreToBaseHull": false,
+	"baseValueMult": 1.5,
+	"removeWeaponSlots": [],
+	"removeEngineSlots": [],
+	"removeBuiltInWeapons": [],
+	"builtInWeapons": {},
+	"builtInMods": [
+		"militarized_subsystems",
+		"conv_lattice_3"
+	]
+}

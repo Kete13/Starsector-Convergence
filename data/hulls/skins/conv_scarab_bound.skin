@@ -1,0 +1,18 @@
+{
+	"baseHullId": "scarab",
+	"skinHullId": "conv_scarab_bound",
+	"hullName": "Scarab (Bound)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "scarab",
+	"descriptionPrefix": "Ribs of dark chitin and tendon have grown through the frame, binding hull and lattice together. The silhouette is still recognisable; little else about it is.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_2"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/scarab/bound.png",
+	"restoreToBaseHull": false,
+	"builtInMods": [
+		"conv_lattice_2"
+	]
+}

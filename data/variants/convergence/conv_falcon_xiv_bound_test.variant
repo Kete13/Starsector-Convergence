@@ -1,0 +1,52 @@
+{
+	"variantId": "conv_falcon_xiv_bound_test",
+	"hullId": "conv_falcon_xiv_bound",
+	"displayName": "Convergence Test",
+	"fluxCapacitors": 0,
+	"fluxVents": 9,
+	"hullMods": [
+		"reinforcedhull",
+		"heavyarmor"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 005": "pulselaser",
+				"WS 006": "pulselaser"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 007": "heavymauler",
+				"WS 008": "heavymauler"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 001": "harpoon",
+				"WS 002": "harpoon"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 003": "pdlaser",
+				"WS 004": "pdlaser",
+				"WS 009": "pdlaser",
+				"WS 010": "pdlaser"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

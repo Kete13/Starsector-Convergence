@@ -1,0 +1,18 @@
+{
+	"baseHullId": "colossus2",
+	"skinHullId": "conv_colossus2_bound",
+	"hullName": "Colossus Mk.II (Bound)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "colossus2",
+	"descriptionPrefix": "Ribs of dark chitin and tendon have grown through the frame, binding hull and lattice together. The silhouette is still recognisable; little else about it is.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_2"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/colossus2_pather/bound.png",
+	"restoreToBaseHull": false,
+	"builtInMods": [
+		"conv_lattice_2"
+	]
+}

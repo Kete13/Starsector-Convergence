@@ -1,0 +1,49 @@
+{
+	"variantId": "conv_buffalo2_bound_test",
+	"hullId": "conv_buffalo2_bound",
+	"displayName": "Convergence Test",
+	"fluxCapacitors": 0,
+	"fluxVents": 12,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 008": "pilum"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "pdlaser",
+				"WS 007": "pdlaser"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 002": "lightac",
+				"WS 003": "lightac"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 004": "harpoon",
+				"WS 005": "harpoon",
+				"WS 006": "harpoon"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

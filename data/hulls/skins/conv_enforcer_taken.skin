@@ -1,0 +1,18 @@
+{
+	"baseHullId": "enforcer",
+	"skinHullId": "conv_enforcer_taken",
+	"hullName": "Enforcer (Taken)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "enforcer",
+	"descriptionPrefix": "Cables, implants and red neural conduits have been threaded through this ship's systems. Most of the original vessel is still there, and so, perhaps, is some of its crew.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_1"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/enforcer_base/taken.png",
+	"restoreToBaseHull": false,
+	"builtInMods": [
+		"conv_lattice_1"
+	]
+}

@@ -1,0 +1,56 @@
+{
+	"variantId": "conv_apogee_taken_test",
+	"hullId": "conv_apogee_taken",
+	"displayName": "Convergence Test",
+	"fluxCapacitors": 0,
+	"fluxVents": 15,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 008": "hil"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 009": "hurricane"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "pulselaser",
+				"WS 002": "pulselaser",
+				"WS 006": "pulselaser"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 003": "pdlaser",
+				"WS 004": "pdlaser",
+				"WS 007": "pdlaser"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 005": "harpoon"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

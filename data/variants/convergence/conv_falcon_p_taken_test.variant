@@ -1,0 +1,50 @@
+{
+	"variantId": "conv_falcon_p_taken_test",
+	"hullId": "conv_falcon_p_taken",
+	"displayName": "Convergence Test",
+	"fluxCapacitors": 0,
+	"fluxVents": 16,
+	"hullMods": [
+		"reinforcedhull",
+		"heavyarmor"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 005": "heavymauler",
+				"WS 006": "heavymauler"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 007": "pilum",
+				"WS 008": "pilum"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 001": "harpoon",
+				"WS 002": "harpoon"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 009": "pdlaser",
+				"WS 010": "pdlaser"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

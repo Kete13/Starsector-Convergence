@@ -1,0 +1,16 @@
+{
+	"variantId": "conv_phantom_taken_test",
+	"hullId": "conv_phantom_taken",
+	"displayName": "Convergence Test",
+	"fluxCapacitors": 0,
+	"fluxVents": 15,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [],
+	"goalVariant": false,
+	"quality": 0
+}

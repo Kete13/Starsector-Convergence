@@ -1,0 +1,32 @@
+{
+	"variantId": "conv_omen_bound_test",
+	"hullId": "conv_omen_bound",
+	"displayName": "Convergence Test",
+	"fluxCapacitors": 0,
+	"fluxVents": 10,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "pdlaser",
+				"WS 002": "pdlaser"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 003": "harpoon"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

@@ -1,0 +1,18 @@
+{
+	"baseHullId": "colossus2",
+	"skinHullId": "conv_colossus2_taken",
+	"hullName": "Colossus Mk.II (Taken)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "colossus2",
+	"descriptionPrefix": "Cables, implants and red neural conduits have been threaded through this ship's systems. Most of the original vessel is still there, and so, perhaps, is some of its crew.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_1"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/colossus2_pather/taken.png",
+	"restoreToBaseHull": false,
+	"builtInMods": [
+		"conv_lattice_1"
+	]
+}

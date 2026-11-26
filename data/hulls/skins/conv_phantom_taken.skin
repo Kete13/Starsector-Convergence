@@ -1,0 +1,18 @@
+{
+	"baseHullId": "phantom",
+	"skinHullId": "conv_phantom_taken",
+	"hullName": "Phantom (Taken)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "phantom",
+	"descriptionPrefix": "Cables, implants and red neural conduits have been threaded through this ship's systems. Most of the original vessel is still there, and so, perhaps, is some of its crew.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_1"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/phantom/taken.png",
+	"restoreToBaseHull": false,
+	"builtInMods": [
+		"conv_lattice_1"
+	]
+}

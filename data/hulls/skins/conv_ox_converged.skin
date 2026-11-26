@@ -1,0 +1,18 @@
+{
+	"baseHullId": "ox",
+	"skinHullId": "conv_ox_converged",
+	"hullName": "Ox (Converged)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "ox",
+	"descriptionPrefix": "A dark carapace and a dense neural lattice have subsumed almost all of the original architecture. Only the ship's outline remembers what it was.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_3"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/ox2/converged.png",
+	"restoreToBaseHull": false,
+	"builtInMods": [
+		"conv_lattice_3"
+	]
+}

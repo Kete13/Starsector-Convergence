@@ -1,0 +1,23 @@
+{
+	"baseHullId": "enforcer",
+	"skinHullId": "conv_enforcer_d_pirates_bound",
+	"hullName": "Enforcer (P, Bound)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "enforcer",
+	"descriptionPrefix": "Ribs of dark chitin and tendon have grown through the frame, binding hull and lattice together. The silhouette is still recognisable; little else about it is.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_2"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/enforcer_pirates/bound.png",
+	"restoreToBaseHull": false,
+	"removeWeaponSlots": [],
+	"removeEngineSlots": [],
+	"removeBuiltInMods": [],
+	"removeBuiltInWeapons": [],
+	"builtInWeapons": {},
+	"builtInMods": [
+		"conv_lattice_2"
+	]
+}

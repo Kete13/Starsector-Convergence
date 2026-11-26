@@ -1,0 +1,33 @@
+{
+	"variantId": "conv_gremlin_taken_test",
+	"hullId": "conv_gremlin_taken",
+	"displayName": "Convergence Test",
+	"fluxCapacitors": 0,
+	"fluxVents": 7,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 000": "lightac",
+				"WS 001": "lightac"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 002": "harpoon",
+				"WS 003": "harpoon"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

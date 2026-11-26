@@ -1,0 +1,30 @@
+{
+	"variantId": "conv_scarab_taken_test",
+	"hullId": "conv_scarab_taken",
+	"displayName": "Convergence Test",
+	"fluxCapacitors": 0,
+	"fluxVents": 10,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "pdlaser",
+				"WS 002": "pdlaser",
+				"WS 003": "pdlaser",
+				"WS 005": "pdlaser",
+				"WS 008": "pdlaser",
+				"WS 009": "pdlaser",
+				"WS 010": "pdlaser"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

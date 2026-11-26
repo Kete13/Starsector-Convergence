@@ -1,0 +1,18 @@
+{
+	"baseHullId": "conquest",
+	"skinHullId": "conv_conquest_converged",
+	"hullName": "Conquest (Converged)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "conquest",
+	"descriptionPrefix": "A dark carapace and a dense neural lattice have subsumed almost all of the original architecture. Only the ship's outline remembers what it was.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_3"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/conquest/converged.png",
+	"restoreToBaseHull": false,
+	"builtInMods": [
+		"conv_lattice_3"
+	]
+}

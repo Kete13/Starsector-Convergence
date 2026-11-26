@@ -1,0 +1,27 @@
+{
+	"baseHullId": "dominator",
+	"skinHullId": "conv_dominator_xiv_converged",
+	"hullName": "Dominator (XIV, Converged)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "dominator",
+	"descriptionPrefix": "A dark carapace and a dense neural lattice have subsumed almost all of the original architecture. Only the ship's outline remembers what it was.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_3"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/dominator_hegemony/converged.png",
+	"restoreToBaseHull": false,
+	"ordnancePoints": 210,
+	"fleetPoints": 18,
+	"baseValueMult": 1.5,
+	"removeWeaponSlots": [],
+	"removeEngineSlots": [],
+	"removeBuiltInMods": [],
+	"removeBuiltInWeapons": [],
+	"builtInWeapons": {},
+	"builtInMods": [
+		"fourteenth",
+		"conv_lattice_3"
+	]
+}

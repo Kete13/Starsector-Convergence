@@ -1,0 +1,75 @@
+{
+	"variantId": "conv_conquest_bound_test",
+	"hullId": "conv_conquest_bound",
+	"displayName": "Convergence Test",
+	"fluxCapacitors": 0,
+	"fluxVents": 13,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 001": "hurricane",
+				"WS 002": "hurricane"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 011": "hephag",
+				"WS 012": "hephag",
+				"WS 013": "hephag",
+				"WS 014": "hephag"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 015": "heavymauler",
+				"WS 016": "heavymauler",
+				"WS 017": "heavymauler",
+				"WS 018": "heavymauler"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 019": "pilum",
+				"WS 020": "pilum"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 022": "pulselaser",
+				"WS 023": "pulselaser"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 003": "pdlaser",
+				"WS 004": "pdlaser",
+				"WS 005": "pdlaser",
+				"WS 006": "pdlaser",
+				"WS 007": "pdlaser",
+				"WS 008": "pdlaser",
+				"WS 009": "pdlaser",
+				"WS 010": "pdlaser"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

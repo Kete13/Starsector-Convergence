@@ -1,0 +1,26 @@
+{
+	"baseHullId": "lasher",
+	"skinHullId": "conv_lasher_pather_converged",
+	"hullName": "Lasher (LP, Converged)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "lasher",
+	"descriptionPrefix": "A dark carapace and a dense neural lattice have subsumed almost all of the original architecture. Only the ship's outline remembers what it was.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_3"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/lasher_pather/converged.png",
+	"restoreToBaseHull": false,
+	"baseValueMult": 0.8,
+	"removeWeaponSlots": [],
+	"removeEngineSlots": [],
+	"removeBuiltInMods": [],
+	"removeBuiltInWeapons": [],
+	"builtInWeapons": {},
+	"builtInMods": [
+		"safetyoverrides",
+		"ill_advised",
+		"conv_lattice_3"
+	]
+}

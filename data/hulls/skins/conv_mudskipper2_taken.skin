@@ -1,0 +1,39 @@
+{
+	"baseHullId": "mudskipper",
+	"skinHullId": "conv_mudskipper2_taken",
+	"hullName": "Mudskipper Mk.II (Taken)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "mudskipper",
+	"descriptionPrefix": "Cables, implants and red neural conduits have been threaded through this ship's systems. Most of the original vessel is still there, and so, perhaps, is some of its crew.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_1"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/mudskipper2/taken.png",
+	"restoreToBaseHull": false,
+	"ordnancePoints": 30,
+	"fleetPoints": 4,
+	"baseValueMult": 2,
+	"removeWeaponSlots": [
+		"WS 003"
+	],
+	"removeEngineSlots": [],
+	"removeBuiltInWeapons": [],
+	"builtInWeapons": {},
+	"weaponSlotChanges": {
+		"WS 002": {
+			"mount": "HARDPOINT",
+			"size": "LARGE",
+			"type": "BALLISTIC"
+		}
+	},
+	"removeHints": [
+		"CIVILIAN"
+	],
+	"builtInMods": [
+		"ill_advised",
+		"comp_storage",
+		"conv_lattice_1"
+	]
+}

@@ -1,0 +1,47 @@
+{
+	"variantId": "conv_venture_p_converged_test",
+	"hullId": "conv_venture_p_converged",
+	"displayName": "Convergence Test",
+	"fluxCapacitors": 0,
+	"fluxVents": 13,
+	"hullMods": [],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 009": "hurricane"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "heavymauler",
+				"WS 003": "heavymauler",
+				"WS 005": "heavymauler",
+				"WS 006": "heavymauler"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 002": "pulselaser"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 004": "harpoon",
+				"WS 007": "harpoon"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

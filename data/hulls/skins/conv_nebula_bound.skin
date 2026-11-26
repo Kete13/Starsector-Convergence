@@ -1,0 +1,18 @@
+{
+	"baseHullId": "nebula",
+	"skinHullId": "conv_nebula_bound",
+	"hullName": "Nebula (Bound)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "nebula",
+	"descriptionPrefix": "Ribs of dark chitin and tendon have grown through the frame, binding hull and lattice together. The silhouette is still recognisable; little else about it is.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_2"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/nebula/bound.png",
+	"restoreToBaseHull": false,
+	"builtInMods": [
+		"conv_lattice_2"
+	]
+}

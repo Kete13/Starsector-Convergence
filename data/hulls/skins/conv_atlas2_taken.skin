@@ -1,0 +1,18 @@
+{
+	"baseHullId": "atlas2",
+	"skinHullId": "conv_atlas2_taken",
+	"hullName": "Atlas Mk.II (Taken)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "atlas2",
+	"descriptionPrefix": "Cables, implants and red neural conduits have been threaded through this ship's systems. Most of the original vessel is still there, and so, perhaps, is some of its crew.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_1"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/atlas_mk2_base/taken.png",
+	"restoreToBaseHull": false,
+	"builtInMods": [
+		"conv_lattice_1"
+	]
+}

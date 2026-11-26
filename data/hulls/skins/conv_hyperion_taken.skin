@@ -1,0 +1,18 @@
+{
+	"baseHullId": "hyperion",
+	"skinHullId": "conv_hyperion_taken",
+	"hullName": "Hyperion (Taken)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "hyperion",
+	"descriptionPrefix": "Cables, implants and red neural conduits have been threaded through this ship's systems. Most of the original vessel is still there, and so, perhaps, is some of its crew.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_1"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/hyperion2/taken.png",
+	"restoreToBaseHull": false,
+	"builtInMods": [
+		"conv_lattice_1"
+	]
+}

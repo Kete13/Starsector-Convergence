@@ -1,0 +1,32 @@
+{
+	"variantId": "conv_tempest_taken_test",
+	"hullId": "conv_tempest_taken",
+	"displayName": "Convergence Test",
+	"fluxCapacitors": 0,
+	"fluxVents": 10,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "pulselaser",
+				"WS 002": "pulselaser"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 003": "harpoon"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

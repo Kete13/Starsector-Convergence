@@ -1,0 +1,24 @@
+{
+	"baseHullId": "lasher",
+	"skinHullId": "conv_lasher_luddic_church_taken",
+	"hullName": "Lasher (LC, Taken)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "lasher",
+	"descriptionPrefix": "Cables, implants and red neural conduits have been threaded through this ship's systems. Most of the original vessel is still there, and so, perhaps, is some of its crew.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_1"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/lasher_luddic/taken.png",
+	"restoreToBaseHull": false,
+	"baseValueMult": 1,
+	"removeWeaponSlots": [],
+	"removeEngineSlots": [],
+	"removeBuiltInMods": [],
+	"removeBuiltInWeapons": [],
+	"builtInWeapons": {},
+	"builtInMods": [
+		"conv_lattice_1"
+	]
+}

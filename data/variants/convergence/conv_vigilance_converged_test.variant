@@ -1,0 +1,31 @@
+{
+	"variantId": "conv_vigilance_converged_test",
+	"hullId": "conv_vigilance_converged",
+	"displayName": "Convergence Test",
+	"fluxCapacitors": 0,
+	"fluxVents": 10,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "heavymauler"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 002": "pilum"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

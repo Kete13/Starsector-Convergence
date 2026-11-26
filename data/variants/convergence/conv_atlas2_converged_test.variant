@@ -1,0 +1,55 @@
+{
+	"variantId": "conv_atlas2_converged_test",
+	"hullId": "conv_atlas2_converged",
+	"displayName": "Convergence Test",
+	"fluxCapacitors": 0,
+	"fluxVents": 12,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 008": "hephag",
+				"WS 009": "hephag"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 012": "hurricane",
+				"WS 013": "hurricane"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 014": "heavymauler",
+				"WS 015": "heavymauler",
+				"WS 017": "heavymauler",
+				"WS 018": "heavymauler"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "lightac",
+				"WS 002": "lightac",
+				"WS 010": "lightac",
+				"WS 011": "lightac",
+				"WS 020": "lightac",
+				"WS 021": "lightac"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

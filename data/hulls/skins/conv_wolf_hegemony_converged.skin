@@ -1,0 +1,23 @@
+{
+	"baseHullId": "wolf",
+	"skinHullId": "conv_wolf_hegemony_converged",
+	"hullName": "Wolf (H, Converged)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "wolf",
+	"descriptionPrefix": "A dark carapace and a dense neural lattice have subsumed almost all of the original architecture. Only the ship's outline remembers what it was.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_3"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/wolf_hegemony/converged.png",
+	"restoreToBaseHull": false,
+	"removeWeaponSlots": [],
+	"removeEngineSlots": [],
+	"removeBuiltInMods": [],
+	"removeBuiltInWeapons": [],
+	"builtInWeapons": {},
+	"builtInMods": [
+		"conv_lattice_3"
+	]
+}

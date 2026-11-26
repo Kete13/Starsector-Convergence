@@ -1,0 +1,18 @@
+{
+	"baseHullId": "condor",
+	"skinHullId": "conv_condor_bound",
+	"hullName": "Condor (Bound)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "condor",
+	"descriptionPrefix": "Ribs of dark chitin and tendon have grown through the frame, binding hull and lattice together. The silhouette is still recognisable; little else about it is.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_2"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/condor_base/bound.png",
+	"restoreToBaseHull": false,
+	"builtInMods": [
+		"conv_lattice_2"
+	]
+}

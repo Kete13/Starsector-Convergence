@@ -1,0 +1,23 @@
+{
+	"baseHullId": "enforcer",
+	"skinHullId": "conv_enforcer_d_pirates_converged",
+	"hullName": "Enforcer (P, Converged)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "enforcer",
+	"descriptionPrefix": "A dark carapace and a dense neural lattice have subsumed almost all of the original architecture. Only the ship's outline remembers what it was.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_3"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/enforcer_pirates/converged.png",
+	"restoreToBaseHull": false,
+	"removeWeaponSlots": [],
+	"removeEngineSlots": [],
+	"removeBuiltInMods": [],
+	"removeBuiltInWeapons": [],
+	"builtInWeapons": {},
+	"builtInMods": [
+		"conv_lattice_3"
+	]
+}

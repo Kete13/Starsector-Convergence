@@ -1,0 +1,36 @@
+{
+	"variantId": "conv_centurion_LG_taken_test",
+	"hullId": "conv_centurion_LG_taken",
+	"displayName": "Convergence Test",
+	"fluxCapacitors": 0,
+	"fluxVents": 10,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "pdlaser",
+				"WS 002": "pdlaser",
+				"WS 004": "pdlaser",
+				"WS 005": "pdlaser",
+				"WS 006": "pdlaser",
+				"WS 007": "pdlaser"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 003": "harpoon"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

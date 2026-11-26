@@ -1,0 +1,36 @@
+{
+	"variantId": "conv_prometheus_bound_test",
+	"hullId": "conv_prometheus_bound",
+	"displayName": "Convergence Test",
+	"fluxCapacitors": 0,
+	"fluxVents": 19,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 003": "heavymauler"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "lightac",
+				"WS 002": "lightac",
+				"WS 004": "lightac",
+				"WS 005": "lightac",
+				"WS 006": "lightac",
+				"WS 007": "lightac"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

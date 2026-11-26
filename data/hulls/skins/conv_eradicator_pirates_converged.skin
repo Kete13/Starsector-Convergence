@@ -1,0 +1,27 @@
+{
+	"baseHullId": "eradicator",
+	"skinHullId": "conv_eradicator_pirates_converged",
+	"hullName": "Eradicator (P, Converged)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "eradicator",
+	"descriptionPrefix": "A dark carapace and a dense neural lattice have subsumed almost all of the original architecture. Only the ship's outline remembers what it was.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_3"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/eradicator_pirate/converged.png",
+	"restoreToBaseHull": false,
+	"systemId": "burndrive",
+	"baseValueMult": 0.75,
+	"suppliesToRecover": 18,
+	"suppliesPerMonth": 18,
+	"removeWeaponSlots": [],
+	"removeEngineSlots": [],
+	"removeBuiltInMods": [],
+	"removeBuiltInWeapons": [],
+	"builtInWeapons": {},
+	"builtInMods": [
+		"conv_lattice_3"
+	]
+}

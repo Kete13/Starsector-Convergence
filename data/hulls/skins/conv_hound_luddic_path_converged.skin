@@ -1,0 +1,26 @@
+{
+	"baseHullId": "hound",
+	"skinHullId": "conv_hound_luddic_path_converged",
+	"hullName": "Hound (LP, Converged)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "hound",
+	"descriptionPrefix": "A dark carapace and a dense neural lattice have subsumed almost all of the original architecture. Only the ship's outline remembers what it was.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_3"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/hound_luddic_path/converged.png",
+	"restoreToBaseHull": false,
+	"baseValueMult": 0.9,
+	"removeWeaponSlots": [],
+	"removeEngineSlots": [],
+	"removeBuiltInMods": [],
+	"removeBuiltInWeapons": [],
+	"builtInWeapons": {},
+	"builtInMods": [
+		"safetyoverrides",
+		"ill_advised",
+		"conv_lattice_3"
+	]
+}

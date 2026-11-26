@@ -1,0 +1,18 @@
+{
+	"baseHullId": "ox",
+	"skinHullId": "conv_ox_bound",
+	"hullName": "Ox (Bound)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "ox",
+	"descriptionPrefix": "Ribs of dark chitin and tendon have grown through the frame, binding hull and lattice together. The silhouette is still recognisable; little else about it is.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_2"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/ox2/bound.png",
+	"restoreToBaseHull": false,
+	"builtInMods": [
+		"conv_lattice_2"
+	]
+}

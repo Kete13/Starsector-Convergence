@@ -1,0 +1,32 @@
+{
+	"baseHullId": "falcon",
+	"skinHullId": "conv_falcon_xiv_bound",
+	"hullName": "Falcon (XIV, Bound)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "falcon",
+	"descriptionPrefix": "Ribs of dark chitin and tendon have grown through the frame, binding hull and lattice together. The silhouette is still recognisable; little else about it is.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_2"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/falcon_hegemony/bound.png",
+	"restoreToBaseHull": false,
+	"ordnancePoints": 130,
+	"fleetPoints": 14,
+	"baseValueMult": 1.75,
+	"removeEngineSlots": [],
+	"removeBuiltInMods": [],
+	"removeBuiltInWeapons": [],
+	"builtInWeapons": {},
+	"coversColor": [
+		255,
+		255,
+		255,
+		255
+	],
+	"builtInMods": [
+		"fourteenth",
+		"conv_lattice_2"
+	]
+}

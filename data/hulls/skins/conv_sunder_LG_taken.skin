@@ -1,0 +1,39 @@
+{
+	"baseHullId": "sunder",
+	"skinHullId": "conv_sunder_LG_taken",
+	"hullName": "Sunder (LG, Taken)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "sunder",
+	"descriptionPrefix": "Cables, implants and red neural conduits have been threaded through this ship's systems. Most of the original vessel is still there, and so, perhaps, is some of its crew.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_1"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/sunder_lg/taken.png",
+	"restoreToBaseHull": false,
+	"ordnancePoints": 90,
+	"baseValueMult": 1,
+	"removeWeaponSlots": [],
+	"removeEngineSlots": [],
+	"removeBuiltInMods": [],
+	"removeBuiltInWeapons": [],
+	"builtInWeapons": {},
+	"weaponSlotChanges": {
+		"WS 006": {
+			"type": "HYBRID"
+		},
+		"WS 007": {
+			"type": "HYBRID"
+		},
+		"WS 008": {
+			"type": "HYBRID"
+		}
+	},
+	"builtInMods": [
+		"andrada_mods",
+		"solar_shielding",
+		"coherer",
+		"conv_lattice_1"
+	]
+}

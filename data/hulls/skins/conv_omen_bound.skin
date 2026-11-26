@@ -1,0 +1,18 @@
+{
+	"baseHullId": "omen",
+	"skinHullId": "conv_omen_bound",
+	"hullName": "Omen (Bound)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "omen",
+	"descriptionPrefix": "Ribs of dark chitin and tendon have grown through the frame, binding hull and lattice together. The silhouette is still recognisable; little else about it is.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_2"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/omen/bound.png",
+	"restoreToBaseHull": false,
+	"builtInMods": [
+		"conv_lattice_2"
+	]
+}

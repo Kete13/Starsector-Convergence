@@ -1,0 +1,71 @@
+{
+	"variantId": "conv_paragon_converged_test",
+	"hullId": "conv_paragon_converged",
+	"displayName": "Convergence Test",
+	"fluxCapacitors": 0,
+	"fluxVents": 29,
+	"hullMods": [
+		"reinforcedhull",
+		"heavyarmor"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "hil",
+				"WS 002": "hil",
+				"WS 003": "hil",
+				"WS 004": "hil"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 005": "pulselaser",
+				"WS 006": "pulselaser",
+				"WS 009": "pulselaser",
+				"WS 010": "pulselaser"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 007": "heavymauler",
+				"WS 008": "heavymauler"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 011": "pdlaser",
+				"WS 013": "pdlaser",
+				"WS 015": "pdlaser",
+				"WS 016": "pdlaser",
+				"WS 017": "pdlaser",
+				"WS 019": "pdlaser",
+				"WS 021": "pdlaser",
+				"WS 022": "pdlaser",
+				"WS 023": "pdlaser"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 012": "harpoon",
+				"WS 014": "harpoon",
+				"WS 018": "harpoon",
+				"WS 020": "harpoon"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}
