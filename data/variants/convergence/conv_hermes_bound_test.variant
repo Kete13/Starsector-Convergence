@@ -1,0 +1,26 @@
+{
+	"variantId": "conv_hermes_bound_test",
+	"hullId": "conv_hermes_bound",
+	"displayName": "Convergence Test",
+	"fluxCapacitors": 0,
+	"fluxVents": 6,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "lightac",
+				"WS 002": "lightac",
+				"WS 003": "lightac"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

@@ -1,0 +1,34 @@
+{
+	"variantId": "conv_gemini_converged_test",
+	"hullId": "conv_gemini_converged",
+	"displayName": "Convergence Test",
+	"fluxCapacitors": 0,
+	"fluxVents": 20,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [
+		"talon_wing"
+	],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "heavymauler",
+				"WS 002": "heavymauler"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 003": "pilum"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

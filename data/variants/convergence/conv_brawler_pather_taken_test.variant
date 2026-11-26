@@ -1,0 +1,33 @@
+{
+	"variantId": "conv_brawler_pather_taken_test",
+	"hullId": "conv_brawler_pather_taken",
+	"displayName": "Convergence Test",
+	"fluxCapacitors": 0,
+	"fluxVents": 7,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "heavymauler",
+				"WS 002": "heavymauler"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 003": "lightac",
+				"WS 004": "lightac"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

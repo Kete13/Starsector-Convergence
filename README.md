@@ -38,6 +38,8 @@ Run `STARSECTOR_CORE=/path/to/starsector-core ./build.sh` to compile `jars/conve
 - `data/hullmods/hull_mods.csv`: `conv_lattice_1` to `conv_lattice_3` (placeholder values)
 - `graphics/ships/convergence/<sprite>/{taken,bound,converged}.png`: stage sprites cut from the approved sheets, 115 hulls and variants. Each uses its vanilla sprite's exact alpha channel, so outlines and collision are unchanged.
 - `tools/generate_stage_hulls.py <vanilla data/hulls>`: regenerates the 339 stage skins, `stage_hulls.csv` and the faction's known-ships list from the vanilla hull files. Faction variants (e.g. Hound (A)) keep their slot, system and built-in changes.
+- `data/variants/convergence/`: TEMPORARY test loadouts (`<stage hull>_test`, plus `conv_test_<hull>` for the test mission's player ships), rebuilt by `tools/generate_test_variants.py <vanilla data/hulls>`.
+- `data/missions/conv_test/`: "Convergence: Stage Test" mission. A vanilla fleet faces twelve Convergence ships across all three stages.
 - `tools/convert_sheets.py`: regenerates those sprites. `tools/sheet_sprites.csv` pairs each sheet with its vanilla sprite; `tools/convert_report.csv` records the fit quality.
 - `src/kete/convergence/`: mod plugin, stage tables, saved registry, ship/captain stage changes, hullmods, debug commands
 

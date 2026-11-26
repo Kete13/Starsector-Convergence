@@ -1,0 +1,34 @@
+{
+	"variantId": "conv_afflictor_taken_test",
+	"hullId": "conv_afflictor_taken",
+	"displayName": "Convergence Test",
+	"fluxCapacitors": 0,
+	"fluxVents": 10,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 001": "harpoon",
+				"WS 004": "harpoon"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 002": "lightac",
+				"WS 003": "lightac",
+				"WS 006": "lightac"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

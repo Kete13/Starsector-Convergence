@@ -1,0 +1,14 @@
+{
+	"variantId": "conv_ox_converged_test",
+	"hullId": "conv_ox_converged",
+	"displayName": "Convergence Test",
+	"fluxCapacitors": 0,
+	"fluxVents": 4,
+	"hullMods": [],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [],
+	"goalVariant": false,
+	"quality": 0
+}

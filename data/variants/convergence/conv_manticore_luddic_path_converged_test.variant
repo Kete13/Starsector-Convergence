@@ -1,0 +1,41 @@
+{
+	"variantId": "conv_manticore_luddic_path_converged_test",
+	"hullId": "conv_manticore_luddic_path_converged",
+	"displayName": "Convergence Test",
+	"fluxCapacitors": 0,
+	"fluxVents": 11,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 000": "hurricane"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 004": "heavymauler",
+				"WS 005": "heavymauler"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "lightac",
+				"WS 002": "lightac",
+				"WS 003": "lightac"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

@@ -1,0 +1,32 @@
+{
+	"variantId": "conv_hyperion_converged_test",
+	"hullId": "conv_hyperion_converged",
+	"displayName": "Convergence Test",
+	"fluxCapacitors": 0,
+	"fluxVents": 10,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "pulselaser",
+				"WS 002": "pulselaser"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 003": "heavymauler"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}
