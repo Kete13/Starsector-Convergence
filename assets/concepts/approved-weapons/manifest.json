@@ -159,5 +159,49 @@
     "size": 1885000,
     "sha256": "79d0b2709b4714f4fd1620ee779fea075c5e8fc5e4967332ba439544750f9b94",
     "sha": "5ec81129b93ce443532fbcf3ffd6e05e1fcf1223"
+  },
+  {
+    "name": "heavy-machine-gun",
+    "path": "assets/concepts/approved-weapons/heavy-machine-gun.png",
+    "size": 1534207,
+    "sha256": "0fa7c14bcffd6c8be3d761af323e65c210ed98ff6b58d7dd835c77d207f376c7",
+    "sha": "d264ecbf2eb528366c0e1a334ea67cdbc1aab180",
+    "stages": [
+      "original",
+      "converged"
+    ]
+  },
+  {
+    "name": "high-intensity-laser",
+    "path": "assets/concepts/approved-weapons/high-intensity-laser.png",
+    "size": 1660453,
+    "sha256": "04708fc15ab83e6d06e70415b85a396a7f5b6c948602c868811c80e5b761f572",
+    "sha": "909f83b3a3794027e3079202fddcd5821a767dd2",
+    "stages": [
+      "original",
+      "converged"
+    ]
+  },
+  {
+    "name": "tactical-laser",
+    "path": "assets/concepts/approved-weapons/tactical-laser.png",
+    "size": 1468562,
+    "sha256": "355dd9a5fbb54d229884ea685e4a6aca1216c8ecd5e7119ce4e520c9a0b5bfc3",
+    "sha": "d06a731ef2517d79fcaefc37dba641b5911cab83",
+    "stages": [
+      "original",
+      "converged"
+    ]
+  },
+  {
+    "name": "locust-srm-launcher",
+    "path": "assets/concepts/approved-weapons/locust-srm-launcher.png",
+    "size": 1851805,
+    "sha256": "fae2691e1b6a58d8a5d556e9c89e72b681689a93e5df4e9633a73cfe9b6b7ae0",
+    "sha": "5fa60417705e110224415dacb8b2e2296f6e0002",
+    "stages": [
+      "original",
+      "converged"
+    ]
   }
 ]

@@ -1,8 +1,8 @@
 # Approved weapon art
 
-23 approved weapon progression sheets.
+27 approved weapon sheets.
 
-Existing sheets: Original → Bound → Converged. Future review sheets use only Original (clean) → Converged, as requested.
+Earlier sheets use Original → Bound → Converged. Recent and future review sheets use only Original (clean) → Converged.
 
 - Ballistic: predominantly silver metal, exposed machinery, restrained dark crimson nodes.
 - Energy: pale red emissive chambers and conduits, brighter near-white red cores.
@@ -32,5 +32,9 @@ Existing sheets: Original → Bound → Converged. Future review sheets use only
 - [antimatter-blaster](antimatter-blaster.png)
 - [heavy-blaster](heavy-blaster.png)
 - [cyclone-reaper-launcher](cyclone-reaper-launcher.png)
+- [heavy-machine-gun](heavy-machine-gun.png)
+- [high-intensity-laser](high-intensity-laser.png)
+- [tactical-laser](tactical-laser.png)
+- [locust-srm-launcher](locust-srm-launcher.png)
 
 Original PNGs preserved. Pulse Laser uses corrected framing. Concept sheets require game sprite exports and registration. Projectile concepts are outside this upload.
