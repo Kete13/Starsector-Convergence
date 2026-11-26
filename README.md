@@ -22,9 +22,20 @@ The Convergence is an **exceptionally rare exploration threat**, not a conventio
 - Optional integration with Captains, Crews & Consciousness; no hard dependency.
 
 ## Documents
+- [Design decisions](docs/design-decisions.md) — takes precedence over earlier proposals
 - [Faction and encounters](docs/faction-and-encounters.md)
 - [Assimilation and assets](docs/assimilation-and-assets.md)
 - [Recovery and rehabilitation](docs/recovery-and-rehabilitation.md)
 - [Implementation roadmap](docs/implementation-roadmap.md)
+
+## Building
+Run `STARSECTOR_CORE=/path/to/starsector-core ./build.sh` to compile `jars/convergence.jar`. See the script header for where that folder lives on each OS. Debug commands (`conv_status`, `conv_shipstage`, `conv_captainstage`) are built only if Console Commands is installed. It is optional, and the mod runs without it.
+
+## Layout
+- `data/config/convergence/stage_hulls.csv`: base hull to stage hulls (Paragon only so far)
+- `data/config/convergence/captain_identities.csv`: captain identity to stage portraits
+- `data/hulls/skins/`: stage hulls, one skin per stage, each with its stage hullmod built in
+- `data/hullmods/hull_mods.csv`: `conv_lattice_1` to `conv_lattice_3` (placeholder values)
+- `src/kete/convergence/`: mod plugin, stage tables, saved registry, ship/captain stage changes, hullmods, debug commands
 
 Concept art is reference material, **not** finished Starsector assets. No binary artwork has been committed yet.

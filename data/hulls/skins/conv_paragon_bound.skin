@@ -1,0 +1,18 @@
+{
+	"baseHullId": "paragon",
+	"skinHullId": "conv_paragon_bound",
+	"hullName": "Paragon (Bound)",
+	"descriptionId": "paragon",
+	"descriptionPrefix": "Ribs of dark chitin and tendon have grown through this Paragon's frame. The hull is still recognisable; little else about it is.",
+	"spriteName": "graphics/ships/paragon.png",
+	"manufacturer": "Convergence",
+	"restoreToBaseHull": false,
+	"builtInMods": [
+		"conv_lattice_2"
+	],
+	"removeHints": [],
+	"addHints": [],
+	"tags": [
+		"conv_stage_hull"
+	]
+}

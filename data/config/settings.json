@@ -1,0 +1,18 @@
+{
+	"graphics": {
+		"characters": {
+			"conv_captain_bearded_man_taken": "graphics/portraits/convergence/complete/captain_bearded_man/taken.png",
+			"conv_captain_bearded_man_bound": "graphics/portraits/convergence/complete/captain_bearded_man/bound.png",
+			"conv_captain_bearded_man_converged": "graphics/portraits/convergence/complete/captain_bearded_man/converged.png",
+			"conv_captain_black_woman_taken": "graphics/portraits/convergence/complete/captain_black_woman/taken.png",
+			"conv_captain_black_woman_bound": "graphics/portraits/convergence/complete/captain_black_woman/bound.png",
+			"conv_captain_black_woman_converged": "graphics/portraits/convergence/complete/captain_black_woman/converged.png",
+			"conv_captain_dark_haired_woman_taken": "graphics/portraits/convergence/complete/captain_dark_haired_woman/taken.png",
+			"conv_captain_dark_haired_woman_bound": "graphics/portraits/convergence/complete/captain_dark_haired_woman/bound.png",
+			"conv_captain_dark_haired_woman_converged": "graphics/portraits/convergence/complete/captain_dark_haired_woman/converged.png",
+			"conv_captain_east_asian_man_taken": "graphics/portraits/convergence/complete/captain_east_asian_man/taken.png",
+			"conv_captain_east_asian_man_bound": "graphics/portraits/convergence/complete/captain_east_asian_man/bound.png",
+			"conv_captain_east_asian_man_converged": "graphics/portraits/convergence/complete/captain_east_asian_man/converged.png"
+		}
+	}
+}

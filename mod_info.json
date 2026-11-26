@@ -1,0 +1,10 @@
+{
+	"id":"convergence",
+	"name":"The Convergence",
+	"author":"Kete",
+	"version":"0.1.0",
+	"description":"An ancient, hidden Domain-era biomechanical collective that assimilates ships and people. Pre-alpha scaffold: not yet playable.",
+	"gameVersion":"0.98.5a-RC8",
+	"jars":["jars/convergence.jar"],
+	"modPlugin":"kete.convergence.ConvergenceModPlugin"
+}
