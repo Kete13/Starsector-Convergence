@@ -47,5 +47,33 @@
     "size": 1890222,
     "sha256": "73b5eace2e8a94b004227137caf4eb1258bc10e14a249ff3a36d735814010194",
     "sha": "7947ea2d703c1d27231d88552d4f2769d364e461"
+  },
+  {
+    "name": "arbalest-autocannon",
+    "path": "assets/concepts/approved-weapons/arbalest-autocannon.png",
+    "size": 1993079,
+    "sha256": "263fdcc08ac5a5f7e1f034e921953bf5a02b769fd2fa20ac35aed4b657f6e769",
+    "sha": "c08978031e1dedfdf40f39a8b7a12782eed12a1b"
+  },
+  {
+    "name": "assault-chaingun",
+    "path": "assets/concepts/approved-weapons/assault-chaingun.png",
+    "size": 1930916,
+    "sha256": "ed9daabc63cdde221f49bf9aea239eec698421f530a63550cdebdf9b93411f6d",
+    "sha": "6fef166f19c1693bca3ece0e860f81f49ae59ffc"
+  },
+  {
+    "name": "pulse-laser",
+    "path": "assets/concepts/approved-weapons/pulse-laser.png",
+    "size": 1731842,
+    "sha256": "83ca16f9f7ed653fa683597491fd76def8a6301f0bd6f8631179e165dbc2c341",
+    "sha": "869e32de10229e3642d55eabd4d3589735de0049"
+  },
+  {
+    "name": "squall-mlrs",
+    "path": "assets/concepts/approved-weapons/squall-mlrs.png",
+    "size": 2157359,
+    "sha256": "da30571a531447486e6ec52c9a72633106c489dadc9b8ca1fba02b60d9e2835b",
+    "sha": "24f9069fb2d68e0ec0ed7a4d83e0fa9cad4a1c3b"
   }
 ]
