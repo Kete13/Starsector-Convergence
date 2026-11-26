@@ -1,0 +1,51 @@
+[
+  {
+    "name": "hellbore-cannon",
+    "path": "assets/concepts/approved-weapons/hellbore-cannon.png",
+    "size": 1812001,
+    "sha256": "09c9796c525ca7ac969b2fefad29431badb316118aee7c74565431a960d276b2",
+    "sha": "956ed107441c8dd5b81768cfe91f79215c34a02e"
+  },
+  {
+    "name": "autopulse-laser",
+    "path": "assets/concepts/approved-weapons/autopulse-laser.png",
+    "size": 1567015,
+    "sha256": "d8cf541fff0d128931d7eb351f078ef962de00766fecab1d2523de98b1b8eb12",
+    "sha": "2928d5a5f55422295d7be84c3fcb1d10d2b072aa"
+  },
+  {
+    "name": "annihilator-rocket-launcher",
+    "path": "assets/concepts/approved-weapons/annihilator-rocket-launcher.png",
+    "size": 1982501,
+    "sha256": "cd272d3eca34425b46c7a091ec6206ed015f2f6dd53dc2b527df3cf2f4c17749",
+    "sha": "2fa5b7830f4d10a58f6ca2724f48da2491b9730f"
+  },
+  {
+    "name": "heavy-mortar",
+    "path": "assets/concepts/approved-weapons/heavy-mortar.png",
+    "size": 2234672,
+    "sha256": "e131ed393d4cbbbf3ca6c4cc7105f8e339eb35f8f7efc4520dfed2e9040fe6a3",
+    "sha": "1e58c4c894f57a2e125b2bbc2f8f06d4d58effb0"
+  },
+  {
+    "name": "plasma-cannon",
+    "path": "assets/concepts/approved-weapons/plasma-cannon.png",
+    "size": 2117907,
+    "sha256": "b9dfa5039609bdb0ba403d2892e72863908e3d7407ea1e3fda4f8a82137732cd",
+    "sha": "5f04d2f1cf30cf29a957e96c2053d867122a4e1f"
+  },
+  {
+    "name": "tachyon-lance",
+    "path": "assets/concepts/approved-weapons/tachyon-lance.png",
+    "size": 1866134,
+    "sha256": "f1c990053ddc25f734a4f7f808db8c314e8c517c7785f05222f6c337bd7ad55e",
+    "sha": "5f6c608e4266936d489fb5c10cb68ba44613b748"
+  },
+  {
+    "name": "typhoon-reaper-launcher",
+    "path": "assets/concepts/approved-weapons/typhoon-reaper-launcher.png",
+    "size": 1890222,
+    "sha256": "73b5eace2e8a94b004227137caf4eb1258bc10e14a249ff3a36d735814010194",
+    "sha": "7947ea2d703c1d27231d88552d4f2769d364e461"
+  }
+]
