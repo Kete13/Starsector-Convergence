@@ -131,5 +131,33 @@
     "size": 2081733,
     "sha256": "2f034801effc73779eee7b5f5bf5141d33473aa871c7276ed2803a13399519e7",
     "sha": "4c2538d641a2f2d8e334b2d2d97e68d72ec43141"
+  },
+  {
+    "name": "dual-flak-cannon",
+    "path": "assets/concepts/approved-weapons/dual-flak-cannon.png",
+    "size": 1707771,
+    "sha256": "26a9d5fd8a0862796ffff6a19bc8a30689b26418e3bebff0417da32f59a49fb4",
+    "sha": "aaa7c1e90fa3835739de1cef7fa59d9e8b7aecde"
+  },
+  {
+    "name": "antimatter-blaster",
+    "path": "assets/concepts/approved-weapons/antimatter-blaster.png",
+    "size": 1756812,
+    "sha256": "0e551e9040476dd2754071437c99dfeb7eba8d411e8ce9c1b8d53646cb74cc42",
+    "sha": "bf454e98b91d502895c3a48e48f9f13b3610aba4"
+  },
+  {
+    "name": "heavy-blaster",
+    "path": "assets/concepts/approved-weapons/heavy-blaster.png",
+    "size": 2013164,
+    "sha256": "7545b0f1ef2ea8e3505acc896b2cf6a971bf62b5dc7f422c76531b95e43c6f66",
+    "sha": "082b5387bca16b8d8dd8534b26be306c9a82c7e0"
+  },
+  {
+    "name": "cyclone-reaper-launcher",
+    "path": "assets/concepts/approved-weapons/cyclone-reaper-launcher.png",
+    "size": 1885000,
+    "sha256": "79d0b2709b4714f4fd1620ee779fea075c5e8fc5e4967332ba439544750f9b94",
+    "sha": "5ec81129b93ce443532fbcf3ffd6e05e1fcf1223"
   }
 ]

@@ -1,11 +1,13 @@
 # Approved weapon art
 
-19 approved weapon progression sheets: Original → Bound → Converged.
+23 approved weapon progression sheets.
+
+Existing sheets: Original → Bound → Converged. Future review sheets use only Original (clean) → Converged, as requested.
 
 - Ballistic: predominantly silver metal, exposed machinery, restrained dark crimson nodes.
 - Energy: pale red emissive chambers and conduits, brighter near-white red cores.
 - Missile: dark graphite segmented armour, ivory payloads and launch tubes, small amber lights.
-- Pilum: exactly three long rockets, preserved through all stages; rejected multi-cell draft excluded.
+- Pilum: exactly three long rockets; rejected multi-cell draft excluded.
 
 - [hellbore-cannon](hellbore-cannon.png)
 - [autopulse-laser](autopulse-laser.png)
@@ -26,5 +28,9 @@
 - [flak-cannon](flak-cannon.png)
 - [ion-cannon](ion-cannon.png)
 - [pilum-lrm-launcher](pilum-lrm-launcher.png)
+- [dual-flak-cannon](dual-flak-cannon.png)
+- [antimatter-blaster](antimatter-blaster.png)
+- [heavy-blaster](heavy-blaster.png)
+- [cyclone-reaper-launcher](cyclone-reaper-launcher.png)
 
 Original PNGs preserved. Pulse Laser uses corrected framing. Concept sheets require game sprite exports and registration. Projectile concepts are outside this upload.
