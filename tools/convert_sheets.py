@@ -18,6 +18,7 @@ Writes tools/convert_report.csv with fit quality per stage.
 import csv
 import json
 import os
+import shutil
 import sys
 from multiprocessing import Pool
 
@@ -59,7 +60,28 @@ def convert(row):
         Image.fromarray(out, "RGBA").save(path, optimize=True)
         results.append(dict(sheet=sheet, source_sprite=rel, stage=stage,
                             output=os.path.relpath(path, ROOT), **stats))
+    copy_companions(rel, key)
     return results
+
+
+# Layers the game finds by adding a suffix to the sprite's file name
+# (phase cloak glows). They share the sprite's frame, so the vanilla files
+# line up with the stage sprites unchanged.
+COMPANION_SUFFIXES = ["_glow1", "_glow2"]
+
+
+def copy_companions(rel, key):
+    base = os.path.splitext(os.path.join(SOURCES, rel))[0]
+    copied = []
+    for suffix in COMPANION_SUFFIXES:
+        src = base + suffix + ".png"
+        if not os.path.exists(src):
+            continue
+        for stage in STAGE_NAMES:
+            dst = os.path.join(OUT, key, f"{stage}{suffix}.png")
+            shutil.copyfile(src, dst)
+            copied.append(dst)
+    return copied
 
 
 def main():
