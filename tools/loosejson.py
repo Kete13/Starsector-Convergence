@@ -2,6 +2,7 @@
 import json, re
 
 def _fix(chunk):
+    chunk = chunk.replace(';', ',')  # vanilla typo tolerance, e.g. squall.wpn
     chunk = re.sub(r'(^|[:\[,\s])(-?)\.(\d)', r'\1\g<2>0.\3', chunk)
     chunk = re.sub(r'(^|[:\[,])(\s*)([A-Za-z_][A-Za-z0-9_]*)(?=\s*([,}\]]|$))',
                    lambda m: m.group(1) + m.group(2) + (m.group(3) if m.group(3) in ('true', 'false', 'null') else '"%s"' % m.group(3)), chunk)

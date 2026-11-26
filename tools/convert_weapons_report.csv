@@ -1,0 +1,47 @@
+sheet,weapon_id,mount,layers,iou,clipped_pct,fill_pct
+annihilator-rocket-launcher,annihilator,hardpoint,base,0.8704,4.86,8.91
+annihilator-rocket-launcher,annihilator,turret,base,0.8804,5.45,7.25
+antimatter-blaster,amblaster,hardpoint, _glow,0.8746,10.47,2.57
+antimatter-blaster,amblaster,turret, _glow,0.8896,7.24,4.41
+arbalest-autocannon,arbalest,hardpoint, _gun,0.8189,10.73,9.17
+arbalest-autocannon,arbalest,turret, _gun,0.8092,12.5,8.51
+assault-chaingun,chaingun,hardpoint,00 01 02 03,0.6957,20.32,15.43
+assault-chaingun,chaingun,turret,00 01 02 03,0.7079,18.3,15.86
+autopulse-laser,autopulse,hardpoint, _glow,0.8353,14.63,2.52
+autopulse-laser,autopulse,turret, _glow,0.8522,12.42,3.06
+cyclone-reaper-launcher,cyclone,hardpoint,base,0.8563,9.7,5.7
+cyclone-reaper-launcher,cyclone,turret,base,0.8715,6.28,7.45
+dual-flak-cannon,dualflak,hardpoint, _gun,0.7056,24.02,9.18
+dual-flak-cannon,dualflak,turret, _gun,0.7738,14.04,11.43
+flak-cannon,flak,hardpoint, _gun,0.7651,13.61,13.01
+flak-cannon,flak,turret, _gun,0.7817,16.11,8.03
+gauss-cannon,gauss,hardpoint, _glow,0.7637,11.98,14.77
+gauss-cannon,gauss,turret, _glow,0.7894,10.96,12.56
+graviton-beam,gravitonbeam,hardpoint, _glow,0.8054,14.87,6.28
+graviton-beam,gravitonbeam,turret, _glow,0.8779,8.28,4.65
+heavy-autocannon,heavyac,hardpoint, _gun,0.7536,14.92,13.17
+heavy-autocannon,heavyac,turret, _gun,0.7665,12.28,14.14
+heavy-blaster,heavyblaster,hardpoint, _glow,0.9085,6.58,2.93
+heavy-blaster,heavyblaster,turret, _glow,0.8937,6.63,4.58
+heavy-mortar,heavymortar,hardpoint, _gun,0.7974,13.68,8.72
+heavy-mortar,heavymortar,turret, _gun,0.8211,9.82,9.82
+hellbore-cannon,hellbore,hardpoint, _gun,0.8089,8.92,12.15
+hellbore-cannon,hellbore,turret, _gun,0.8491,6.91,9.38
+hurricane-mirv-launcher,hurricane,hardpoint,base,0.7131,23.64,8.5
+hurricane-mirv-launcher,hurricane,turret,base,0.7808,19.23,4.08
+ion-cannon,ioncannon,hardpoint, _glow,0.7771,14.69,10.29
+ion-cannon,ioncannon,turret, _glow,0.8129,10.64,10.0
+pilum-lrm-launcher,pilum,hardpoint,base,0.8424,7.1,9.96
+pilum-lrm-launcher,pilum,turret,base,0.8462,11.77,4.61
+plasma-cannon,plasma,hardpoint, _glow,0.8,10.67,11.55
+plasma-cannon,plasma,turret, _glow,0.878,9.74,3.01
+pulse-laser,pulselaser,hardpoint, _glow,0.832,12.43,5.65
+pulse-laser,pulselaser,turret, _glow,0.8051,16.32,4.5
+railgun,railgun,hardpoint, _glow,0.7664,3.61,21.1
+railgun,railgun,turret, _glow,0.7531,5.26,21.4
+squall-mlrs,squall,hardpoint, _under,0.839,9.77,7.71
+squall-mlrs,squall,turret, _under,0.8334,10.66,7.45
+tachyon-lance,tachyonlance,hardpoint, _glow,0.7732,17.82,7.11
+tachyon-lance,tachyonlance,turret, _glow,0.7679,16.7,9.24
+typhoon-reaper-launcher,typhoon,hardpoint,base,0.8327,8.85,9.41
+typhoon-reaper-launcher,typhoon,turret,base,0.8147,12.24,8.09
