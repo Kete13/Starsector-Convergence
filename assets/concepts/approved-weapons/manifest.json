@@ -103,5 +103,33 @@
     "size": 1766902,
     "sha256": "9a35605b9cb781ecd2170ab14d8c11b09dad85a110dc98a9e44d9122a73f197c",
     "sha": "1a15baf80160722b5a5c931cf2816db4c1d33059"
+  },
+  {
+    "name": "heavy-autocannon",
+    "path": "assets/concepts/approved-weapons/heavy-autocannon.png",
+    "size": 1784717,
+    "sha256": "ce7a84dc721f5f5fb0bfc738e644e90e6ec8a144aecabcec78c0a15bac81148e",
+    "sha": "e6371dd541a3b1025b678238ebd59ff9e81a9433"
+  },
+  {
+    "name": "flak-cannon",
+    "path": "assets/concepts/approved-weapons/flak-cannon.png",
+    "size": 1657380,
+    "sha256": "edd9bf3e4754c49aa57b97dbdb8ee813a9349f53202dbd88df1649d38aafd718",
+    "sha": "8e3de8b7591859a8a13c2c81e0ebe3bc301683f7"
+  },
+  {
+    "name": "ion-cannon",
+    "path": "assets/concepts/approved-weapons/ion-cannon.png",
+    "size": 1906932,
+    "sha256": "a1dc8eb7a0af4cff1cd6d52a9b4d7b8c725c1863e8e5e6df62d5c5dcffc46115",
+    "sha": "7ac4eb32247faf2d67630d06b2c34f9e4a7ea2c3"
+  },
+  {
+    "name": "pilum-lrm-launcher",
+    "path": "assets/concepts/approved-weapons/pilum-lrm-launcher.png",
+    "size": 2081733,
+    "sha256": "2f034801effc73779eee7b5f5bf5141d33473aa871c7276ed2803a13399519e7",
+    "sha": "4c2538d641a2f2d8e334b2d2d97e68d72ec43141"
   }
 ]
