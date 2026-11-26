@@ -247,5 +247,49 @@
       "original",
       "converged"
     ]
+  },
+  {
+    "name": "light-dual-autocannon",
+    "path": "assets/concepts/approved-weapons/light-dual-autocannon.png",
+    "size": 1729521,
+    "sha256": "2a1c28482de6d25aeabb2003c4aafa8ae71199063a2208a55838e2c7b157ebe2",
+    "sha": "c6fa1faf5ec6f6d17df2f257ab3b9e3e5d41d060",
+    "stages": [
+      "original",
+      "converged"
+    ]
+  },
+  {
+    "name": "pd-laser",
+    "path": "assets/concepts/approved-weapons/pd-laser.png",
+    "size": 1583284,
+    "sha256": "69bcf496c9c7892b6e22bf88c4c645bf97eacee21a51d2f666ff5484326e97d5",
+    "sha": "bafed269fab0a8f2c82c1023a9d90afeeaec34f5",
+    "stages": [
+      "original",
+      "converged"
+    ]
+  },
+  {
+    "name": "phase-lance",
+    "path": "assets/concepts/approved-weapons/phase-lance.png",
+    "size": 1599332,
+    "sha256": "a7515b75c0129a162abf2f11c44599dce0acc7af26f70a7e0788fcb2d798ae59",
+    "sha": "75a2e525dc2d7289d9f3ad2b460ed82033c41148",
+    "stages": [
+      "original",
+      "converged"
+    ]
+  },
+  {
+    "name": "swarmer-srm-launcher",
+    "path": "assets/concepts/approved-weapons/swarmer-srm-launcher.png",
+    "size": 2210270,
+    "sha256": "e6555b2d72ceb76e6b5196e38bbec13621122eea0555dd5a3b44a69d5f7d0f1a",
+    "sha": "5f124ac94b61dc2fab2ff850f1ef603466ea6dae",
+    "stages": [
+      "original",
+      "converged"
+    ]
   }
 ]

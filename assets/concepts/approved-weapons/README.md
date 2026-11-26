@@ -1,6 +1,6 @@
 # Approved weapon art
 
-31 approved weapon sheets.
+35 approved weapon sheets.
 
 Earlier sheets use Original → Bound → Converged. Recent and future review sheets use only Original (clean) → Converged.
 
@@ -40,5 +40,9 @@ Earlier sheets use Original → Bound → Converged. Recent and future review sh
 - [light-machine-gun](light-machine-gun.png)
 - [ir-pulse-laser](ir-pulse-laser.png)
 - [reaper-torpedo-launcher](reaper-torpedo-launcher.png)
+- [light-dual-autocannon](light-dual-autocannon.png)
+- [pd-laser](pd-laser.png)
+- [phase-lance](phase-lance.png)
+- [swarmer-srm-launcher](swarmer-srm-launcher.png)
 
 Original PNGs preserved. Pulse Laser uses corrected framing. Concept sheets require game sprite exports and registration. Projectile concepts are outside this upload.
