@@ -29,7 +29,11 @@ The Convergence is an **exceptionally rare exploration threat**, not a conventio
 - [Implementation roadmap](docs/implementation-roadmap.md)
 
 ## Building
-Run `STARSECTOR_CORE=/path/to/starsector-core ./build.sh` to compile `jars/convergence.jar`. See the script header for where that folder lives on each OS. Debug commands (`conv_status`, `conv_shipstage`, `conv_captainstage`) are built only if Console Commands is installed. It is optional, and the mod runs without it.
+`jars/convergence.jar` is committed, so the mod runs straight from a clone with no build step. **Rebuild it whenever `src/` changes:**
+
+    STARSECTOR_CORE=/path/to/starsector-core ./build.sh
+
+That needs a JDK (17 or newer) and the game's `starfarer.api.jar`, `json.jar` and `log4j-1.2.9.jar`; see the script header for where the core folder lives on each OS. Debug commands (`conv_status`, `conv_shipstage`, `conv_captainstage`) are built only if Console Commands is installed. They are optional; the mod runs without them.
 
 ## Layout
 - `data/config/convergence/stage_hulls.csv`: base hull to stage hulls (113 hulls and faction variants)
