@@ -203,5 +203,49 @@
       "original",
       "converged"
     ]
+  },
+  {
+    "name": "vulcan-cannon",
+    "path": "assets/concepts/approved-weapons/vulcan-cannon.png",
+    "size": 1950226,
+    "sha256": "0ab3e74cedac8f8912f5a8ba2dd798c051a33309f7753f836e6df09871e2a0c5",
+    "sha": "087327884686c0f2c6c1b1a0ce275db5bcbca12d",
+    "stages": [
+      "original",
+      "converged"
+    ]
+  },
+  {
+    "name": "light-machine-gun",
+    "path": "assets/concepts/approved-weapons/light-machine-gun.png",
+    "size": 1449283,
+    "sha256": "cb70cc590e2e9f9dbbab6d878bbb2450b3365135f34daa5a71f5f8a798d49078",
+    "sha": "3f8305e9a6bfe1d59e2ca4842bb281b87a689241",
+    "stages": [
+      "original",
+      "converged"
+    ]
+  },
+  {
+    "name": "ir-pulse-laser",
+    "path": "assets/concepts/approved-weapons/ir-pulse-laser.png",
+    "size": 1452445,
+    "sha256": "3ba36f25181b282701814aa2d2f95e3a9498a3dbd09190e03ac2b3b7908fa0d9",
+    "sha": "6b5688986ee242002eecf27b75a0a5a756dfa949",
+    "stages": [
+      "original",
+      "converged"
+    ]
+  },
+  {
+    "name": "reaper-torpedo-launcher",
+    "path": "assets/concepts/approved-weapons/reaper-torpedo-launcher.png",
+    "size": 1440493,
+    "sha256": "7b2e6dc9ccd3fc0222a4798a23c1cbbdf9c4cb7adadb457a254a76d90abd910b",
+    "sha": "38e434e8d2584b8a7946b67888a2ef09ac6b8f5a",
+    "stages": [
+      "original",
+      "converged"
+    ]
   }
 ]
