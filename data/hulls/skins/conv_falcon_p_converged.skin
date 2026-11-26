@@ -1,0 +1,45 @@
+{
+	"baseHullId": "falcon",
+	"skinHullId": "conv_falcon_p_converged",
+	"hullName": "Falcon (P, Converged)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "falcon",
+	"descriptionPrefix": "A dark carapace and a dense neural lattice have subsumed almost all of the original architecture. Only the ship's outline remembers what it was.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_3"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/falcon_p/converged.png",
+	"restoreToBaseHull": false,
+	"baseValueMult": 1.25,
+	"suppliesToRecover": 20,
+	"suppliesPerMonth": 20,
+	"removeWeaponSlots": [
+		"WS 003",
+		"WS 004"
+	],
+	"removeEngineSlots": [],
+	"removeBuiltInMods": [],
+	"removeBuiltInWeapons": [],
+	"builtInWeapons": {},
+	"weaponSlotChanges": {
+		"WS 005": {
+			"type": "COMPOSITE"
+		},
+		"WS 006": {
+			"type": "COMPOSITE"
+		},
+		"WS 007": {
+			"type": "MISSILE"
+		},
+		"WS 008": {
+			"type": "MISSILE"
+		}
+	},
+	"builtInMods": [
+		"augmentedengines",
+		"unstable_injector",
+		"conv_lattice_3"
+	]
+}

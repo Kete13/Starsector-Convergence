@@ -1,0 +1,18 @@
+{
+	"baseHullId": "mora",
+	"skinHullId": "conv_mora_bound",
+	"hullName": "Mora (Bound)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "mora",
+	"descriptionPrefix": "Ribs of dark chitin and tendon have grown through the frame, binding hull and lattice together. The silhouette is still recognisable; little else about it is.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_2"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/mora/bound.png",
+	"restoreToBaseHull": false,
+	"builtInMods": [
+		"conv_lattice_2"
+	]
+}

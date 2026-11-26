@@ -1,0 +1,56 @@
+{
+	"baseHullId": "legion",
+	"skinHullId": "conv_legion_xiv_converged",
+	"hullName": "Legion (XIV, Converged)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "legion",
+	"descriptionPrefix": "A dark carapace and a dense neural lattice have subsumed almost all of the original architecture. Only the ship's outline remembers what it was.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_3"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/legion_xiv/converged.png",
+	"restoreToBaseHull": false,
+	"ordnancePoints": 310,
+	"fleetPoints": 30,
+	"baseValueMult": 1.75,
+	"removeWeaponSlots": [],
+	"removeEngineSlots": [],
+	"removeBuiltInMods": [],
+	"removeBuiltInWeapons": [],
+	"builtInWeapons": {},
+	"weaponSlotChanges": {
+		"WS 000": {
+			"type": "MISSILE"
+		},
+		"WS 001": {
+			"type": "MISSILE"
+		},
+		"WS 002": {
+			"type": "BALLISTIC"
+		},
+		"WS 003": {
+			"type": "BALLISTIC"
+		},
+		"WS 004": {
+			"type": "BALLISTIC"
+		},
+		"WS 005": {
+			"type": "BALLISTIC"
+		},
+		"WS 007": {
+			"type": "BALLISTIC"
+		}
+	},
+	"coversColor": [
+		255,
+		255,
+		255,
+		255
+	],
+	"builtInMods": [
+		"fourteenth",
+		"conv_lattice_3"
+	]
+}

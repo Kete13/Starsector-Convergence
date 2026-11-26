@@ -1,0 +1,67 @@
+{
+	"baseHullId": "brawler",
+	"skinHullId": "conv_brawler_tritachyon_converged",
+	"hullName": "Brawler (TT, Converged)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "brawler",
+	"descriptionPrefix": "A dark carapace and a dense neural lattice have subsumed almost all of the original architecture. Only the ship's outline remembers what it was.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_3"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/brawler_tritachyon/converged.png",
+	"restoreToBaseHull": false,
+	"systemId": "plasmajets",
+	"ordnancePoints": 60,
+	"baseValueMult": 1.5,
+	"removeWeaponSlots": [],
+	"removeEngineSlots": [],
+	"removeBuiltInMods": [],
+	"removeBuiltInWeapons": [],
+	"builtInWeapons": {},
+	"weaponSlotChanges": {
+		"WS 001": {
+			"type": "ENERGY"
+		},
+		"WS 002": {
+			"type": "ENERGY"
+		},
+		"WS 003": {
+			"type": "SYNERGY"
+		},
+		"WS 004": {
+			"type": "SYNERGY"
+		}
+	},
+	"engineSlotChanges": {
+		"0": {
+			"style": "HIGH_TECH"
+		},
+		"1": {
+			"style": "HIGH_TECH"
+		},
+		"2": {
+			"style": "HIGH_TECH"
+		},
+		"3": {
+			"style": "HIGH_TECH"
+		},
+		"4": {
+			"style": "HIGH_TECH"
+		},
+		"5": {
+			"style": "HIGH_TECH"
+		},
+		"6": {
+			"style": "HIGH_TECH"
+		},
+		"7": {
+			"style": "HIGH_TECH"
+		}
+	},
+	"builtInMods": [
+		"insulatedengine",
+		"conv_lattice_3"
+	]
+}

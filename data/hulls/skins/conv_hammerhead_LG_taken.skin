@@ -1,0 +1,44 @@
+{
+	"baseHullId": "hammerhead",
+	"skinHullId": "conv_hammerhead_LG_taken",
+	"hullName": "Hammerhead (LG, Taken)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "hammerhead",
+	"descriptionPrefix": "Cables, implants and red neural conduits have been threaded through this ship's systems. Most of the original vessel is still there, and so, perhaps, is some of its crew.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_1"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/hammerhead_lg/taken.png",
+	"restoreToBaseHull": false,
+	"systemId": "highenergyfocus",
+	"baseValueMult": 1,
+	"suppliesToRecover": 9,
+	"suppliesPerMonth": 9,
+	"removeWeaponSlots": [],
+	"removeEngineSlots": [],
+	"removeBuiltInMods": [],
+	"removeBuiltInWeapons": [],
+	"builtInWeapons": {},
+	"weaponSlotChanges": {
+		"WS 001": {
+			"type": "ENERGY"
+		},
+		"WS 002": {
+			"type": "ENERGY"
+		},
+		"WS 003": {
+			"type": "SYNERGY"
+		},
+		"WS 004": {
+			"type": "SYNERGY"
+		}
+	},
+	"builtInMods": [
+		"andrada_mods",
+		"solar_shielding",
+		"coherer",
+		"conv_lattice_1"
+	]
+}

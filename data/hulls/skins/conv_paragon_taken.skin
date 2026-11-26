@@ -2,17 +2,17 @@
 	"baseHullId": "paragon",
 	"skinHullId": "conv_paragon_taken",
 	"hullName": "Paragon (Taken)",
+	"incompatibleWithBaseHull": true,
 	"descriptionId": "paragon",
-	"descriptionPrefix": "Cables and red neural conduits thread through this Paragon's systems. Most of the original ship is still there, and so, perhaps, is some of its crew.",
-	"spriteName": "graphics/ships/paragon.png",
-	"manufacturer": "Convergence",
+	"descriptionPrefix": "Cables, implants and red neural conduits have been threaded through this ship's systems. Most of the original vessel is still there, and so, perhaps, is some of its crew.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_1"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/paragon/taken.png",
 	"restoreToBaseHull": false,
 	"builtInMods": [
 		"conv_lattice_1"
-	],
-	"removeHints": [],
-	"addHints": [],
-	"tags": [
-		"conv_stage_hull"
 	]
 }

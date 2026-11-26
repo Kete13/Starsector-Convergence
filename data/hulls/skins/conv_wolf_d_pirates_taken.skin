@@ -1,0 +1,31 @@
+{
+	"baseHullId": "wolf",
+	"skinHullId": "conv_wolf_d_pirates_taken",
+	"hullName": "Wolf (P, Taken)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "wolf",
+	"descriptionPrefix": "Cables, implants and red neural conduits have been threaded through this ship's systems. Most of the original vessel is still there, and so, perhaps, is some of its crew.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_1"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/wolf_pirates/taken.png",
+	"restoreToBaseHull": false,
+	"systemId": "displacer_degraded",
+	"ordnancePoints": 45,
+	"baseValueMult": 0.8,
+	"suppliesToRecover": 4,
+	"suppliesPerMonth": 4,
+	"removeWeaponSlots": [
+		"WS 002",
+		"WS 003"
+	],
+	"removeEngineSlots": [],
+	"removeBuiltInMods": [],
+	"removeBuiltInWeapons": [],
+	"builtInWeapons": {},
+	"builtInMods": [
+		"conv_lattice_1"
+	]
+}

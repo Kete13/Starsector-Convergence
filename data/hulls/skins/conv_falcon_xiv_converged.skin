@@ -1,0 +1,32 @@
+{
+	"baseHullId": "falcon",
+	"skinHullId": "conv_falcon_xiv_converged",
+	"hullName": "Falcon (XIV, Converged)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "falcon",
+	"descriptionPrefix": "A dark carapace and a dense neural lattice have subsumed almost all of the original architecture. Only the ship's outline remembers what it was.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_3"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/falcon_hegemony/converged.png",
+	"restoreToBaseHull": false,
+	"ordnancePoints": 130,
+	"fleetPoints": 14,
+	"baseValueMult": 1.75,
+	"removeEngineSlots": [],
+	"removeBuiltInMods": [],
+	"removeBuiltInWeapons": [],
+	"builtInWeapons": {},
+	"coversColor": [
+		255,
+		255,
+		255,
+		255
+	],
+	"builtInMods": [
+		"fourteenth",
+		"conv_lattice_3"
+	]
+}

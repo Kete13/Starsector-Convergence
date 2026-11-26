@@ -1,0 +1,18 @@
+{
+	"baseHullId": "colossus",
+	"skinHullId": "conv_colossus_converged",
+	"hullName": "Colossus (Converged)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "colossus",
+	"descriptionPrefix": "A dark carapace and a dense neural lattice have subsumed almost all of the original architecture. Only the ship's outline remembers what it was.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_3"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/colossus/converged.png",
+	"restoreToBaseHull": false,
+	"builtInMods": [
+		"conv_lattice_3"
+	]
+}

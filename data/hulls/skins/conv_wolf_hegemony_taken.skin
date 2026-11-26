@@ -1,0 +1,23 @@
+{
+	"baseHullId": "wolf",
+	"skinHullId": "conv_wolf_hegemony_taken",
+	"hullName": "Wolf (H, Taken)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "wolf",
+	"descriptionPrefix": "Cables, implants and red neural conduits have been threaded through this ship's systems. Most of the original vessel is still there, and so, perhaps, is some of its crew.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_1"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/wolf_hegemony/taken.png",
+	"restoreToBaseHull": false,
+	"removeWeaponSlots": [],
+	"removeEngineSlots": [],
+	"removeBuiltInMods": [],
+	"removeBuiltInWeapons": [],
+	"builtInWeapons": {},
+	"builtInMods": [
+		"conv_lattice_1"
+	]
+}

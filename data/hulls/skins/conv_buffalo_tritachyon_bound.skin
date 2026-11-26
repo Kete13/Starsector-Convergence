@@ -1,0 +1,44 @@
+{
+	"baseHullId": "buffalo",
+	"skinHullId": "conv_buffalo_tritachyon_bound",
+	"hullName": "Buffalo (TT, Bound)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "buffalo",
+	"descriptionPrefix": "Ribs of dark chitin and tendon have grown through the frame, binding hull and lattice together. The silhouette is still recognisable; little else about it is.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_2"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/buffalo_tritachyon/bound.png",
+	"restoreToBaseHull": false,
+	"fleetPoints": 5,
+	"removeWeaponSlots": [],
+	"removeEngineSlots": [],
+	"removeBuiltInMods": [],
+	"removeBuiltInWeapons": [],
+	"builtInWeapons": {},
+	"engineSlotChanges": {
+		"0": {
+			"style": "HIGH_TECH"
+		},
+		"1": {
+			"style": "HIGH_TECH"
+		},
+		"2": {
+			"style": "HIGH_TECH"
+		},
+		"3": {
+			"style": "HIGH_TECH"
+		},
+		"4": {
+			"style": "HIGH_TECH"
+		},
+		"5": {
+			"style": "HIGH_TECH"
+		}
+	},
+	"builtInMods": [
+		"conv_lattice_2"
+	]
+}

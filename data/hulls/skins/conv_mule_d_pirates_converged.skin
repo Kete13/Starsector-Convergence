@@ -1,0 +1,30 @@
+{
+	"baseHullId": "mule",
+	"skinHullId": "conv_mule_d_pirates_converged",
+	"hullName": "Mule (P, Converged)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "mule",
+	"descriptionPrefix": "A dark carapace and a dense neural lattice have subsumed almost all of the original architecture. Only the ship's outline remembers what it was.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_3"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/mule_pirates/converged.png",
+	"restoreToBaseHull": false,
+	"baseValueMult": 1.2,
+	"removeWeaponSlots": [],
+	"removeEngineSlots": [],
+	"removeBuiltInMods": [],
+	"removeBuiltInWeapons": [],
+	"builtInWeapons": {},
+	"weaponSlotChanges": {
+		"WS 003": {
+			"type": "UNIVERSAL"
+		}
+	},
+	"builtInMods": [
+		"shielded_holds",
+		"conv_lattice_3"
+	]
+}

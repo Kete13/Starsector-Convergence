@@ -1,0 +1,39 @@
+{
+	"baseHullId": "manticore",
+	"skinHullId": "conv_manticore_luddic_path_taken",
+	"hullName": "Manticore (LP, Taken)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "manticore",
+	"descriptionPrefix": "Cables, implants and red neural conduits have been threaded through this ship's systems. Most of the original vessel is still there, and so, perhaps, is some of its crew.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_1"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/manticore_pather/taken.png",
+	"restoreToBaseHull": false,
+	"suppliesToRecover": 14,
+	"suppliesPerMonth": 14,
+	"removeWeaponSlots": [],
+	"removeEngineSlots": [],
+	"removeBuiltInMods": [
+		"ballistic_rangefinder"
+	],
+	"removeBuiltInWeapons": [],
+	"weaponSlotChanges": {
+		"WS 000": {
+			"type": "MISSILE"
+		},
+		"WS 004": {
+			"type": "BALLISTIC"
+		},
+		"WS 005": {
+			"type": "BALLISTIC"
+		}
+	},
+	"builtInMods": [
+		"safetyoverrides",
+		"ill_advised",
+		"conv_lattice_1"
+	]
+}

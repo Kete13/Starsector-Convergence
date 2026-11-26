@@ -1,0 +1,44 @@
+{
+	"baseHullId": "buffalo",
+	"skinHullId": "conv_buffalo_tritachyon_converged",
+	"hullName": "Buffalo (TT, Converged)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "buffalo",
+	"descriptionPrefix": "A dark carapace and a dense neural lattice have subsumed almost all of the original architecture. Only the ship's outline remembers what it was.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_3"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/buffalo_tritachyon/converged.png",
+	"restoreToBaseHull": false,
+	"fleetPoints": 5,
+	"removeWeaponSlots": [],
+	"removeEngineSlots": [],
+	"removeBuiltInMods": [],
+	"removeBuiltInWeapons": [],
+	"builtInWeapons": {},
+	"engineSlotChanges": {
+		"0": {
+			"style": "HIGH_TECH"
+		},
+		"1": {
+			"style": "HIGH_TECH"
+		},
+		"2": {
+			"style": "HIGH_TECH"
+		},
+		"3": {
+			"style": "HIGH_TECH"
+		},
+		"4": {
+			"style": "HIGH_TECH"
+		},
+		"5": {
+			"style": "HIGH_TECH"
+		}
+	},
+	"builtInMods": [
+		"conv_lattice_3"
+	]
+}

@@ -1,0 +1,30 @@
+{
+	"baseHullId": "shrike",
+	"skinHullId": "conv_shrike_pirates_taken",
+	"hullName": "Shrike (P, Taken)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "shrike",
+	"descriptionPrefix": "Cables, implants and red neural conduits have been threaded through this ship's systems. Most of the original vessel is still there, and so, perhaps, is some of its crew.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_1"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/shrike_p/taken.png",
+	"restoreToBaseHull": false,
+	"ordnancePoints": 75,
+	"baseValueMult": 1,
+	"removeWeaponSlots": [],
+	"removeEngineSlots": [],
+	"removeBuiltInMods": [],
+	"removeBuiltInWeapons": [],
+	"builtInWeapons": {},
+	"weaponSlotChanges": {
+		"WS 001": {
+			"type": "HYBRID"
+		}
+	},
+	"builtInMods": [
+		"conv_lattice_1"
+	]
+}

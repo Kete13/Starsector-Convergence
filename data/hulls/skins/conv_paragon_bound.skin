@@ -2,17 +2,17 @@
 	"baseHullId": "paragon",
 	"skinHullId": "conv_paragon_bound",
 	"hullName": "Paragon (Bound)",
+	"incompatibleWithBaseHull": true,
 	"descriptionId": "paragon",
-	"descriptionPrefix": "Ribs of dark chitin and tendon have grown through this Paragon's frame. The hull is still recognisable; little else about it is.",
-	"spriteName": "graphics/ships/paragon.png",
-	"manufacturer": "Convergence",
+	"descriptionPrefix": "Ribs of dark chitin and tendon have grown through the frame, binding hull and lattice together. The silhouette is still recognisable; little else about it is.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_2"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/paragon/bound.png",
 	"restoreToBaseHull": false,
 	"builtInMods": [
 		"conv_lattice_2"
-	],
-	"removeHints": [],
-	"addHints": [],
-	"tags": [
-		"conv_stage_hull"
 	]
 }

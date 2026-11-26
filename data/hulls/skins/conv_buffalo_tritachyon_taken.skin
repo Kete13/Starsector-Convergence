@@ -1,0 +1,44 @@
+{
+	"baseHullId": "buffalo",
+	"skinHullId": "conv_buffalo_tritachyon_taken",
+	"hullName": "Buffalo (TT, Taken)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "buffalo",
+	"descriptionPrefix": "Cables, implants and red neural conduits have been threaded through this ship's systems. Most of the original vessel is still there, and so, perhaps, is some of its crew.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_1"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/buffalo_tritachyon/taken.png",
+	"restoreToBaseHull": false,
+	"fleetPoints": 5,
+	"removeWeaponSlots": [],
+	"removeEngineSlots": [],
+	"removeBuiltInMods": [],
+	"removeBuiltInWeapons": [],
+	"builtInWeapons": {},
+	"engineSlotChanges": {
+		"0": {
+			"style": "HIGH_TECH"
+		},
+		"1": {
+			"style": "HIGH_TECH"
+		},
+		"2": {
+			"style": "HIGH_TECH"
+		},
+		"3": {
+			"style": "HIGH_TECH"
+		},
+		"4": {
+			"style": "HIGH_TECH"
+		},
+		"5": {
+			"style": "HIGH_TECH"
+		}
+	},
+	"builtInMods": [
+		"conv_lattice_1"
+	]
+}

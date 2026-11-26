@@ -1,0 +1,18 @@
+{
+	"baseHullId": "apogee",
+	"skinHullId": "conv_apogee_bound",
+	"hullName": "Apogee (Bound)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "apogee",
+	"descriptionPrefix": "Ribs of dark chitin and tendon have grown through the frame, binding hull and lattice together. The silhouette is still recognisable; little else about it is.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_2"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/apogee/bound.png",
+	"restoreToBaseHull": false,
+	"builtInMods": [
+		"conv_lattice_2"
+	]
+}

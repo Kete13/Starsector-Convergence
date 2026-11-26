@@ -1,0 +1,28 @@
+{
+	"baseHullId": "cerberus",
+	"skinHullId": "conv_cerberus_luddic_path_bound",
+	"hullName": "Cerberus (LP, Bound)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "cerberus",
+	"descriptionPrefix": "Ribs of dark chitin and tendon have grown through the frame, binding hull and lattice together. The silhouette is still recognisable; little else about it is.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_2"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/cerberus_luddic_path/bound.png",
+	"restoreToBaseHull": false,
+	"systemId": "ammofeed",
+	"baseValueMult": 0.8,
+	"removeWeaponSlots": [],
+	"removeEngineSlots": [],
+	"removeBuiltInMods": [],
+	"removeBuiltInWeapons": [],
+	"builtInWeapons": {},
+	"addHints": [],
+	"builtInMods": [
+		"safetyoverrides",
+		"ill_advised",
+		"conv_lattice_2"
+	]
+}

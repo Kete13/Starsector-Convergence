@@ -1,0 +1,18 @@
+{
+	"baseHullId": "sunder",
+	"skinHullId": "conv_sunder_bound",
+	"hullName": "Sunder (Bound)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "sunder",
+	"descriptionPrefix": "Ribs of dark chitin and tendon have grown through the frame, binding hull and lattice together. The silhouette is still recognisable; little else about it is.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_2"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/sunder/bound.png",
+	"restoreToBaseHull": false,
+	"builtInMods": [
+		"conv_lattice_2"
+	]
+}

@@ -1,0 +1,18 @@
+{
+	"baseHullId": "prometheus",
+	"skinHullId": "conv_prometheus_converged",
+	"hullName": "Prometheus (Converged)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "prometheus",
+	"descriptionPrefix": "A dark carapace and a dense neural lattice have subsumed almost all of the original architecture. Only the ship's outline remembers what it was.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_3"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/tanker_large/converged.png",
+	"restoreToBaseHull": false,
+	"builtInMods": [
+		"conv_lattice_3"
+	]
+}

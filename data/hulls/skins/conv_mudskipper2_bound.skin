@@ -1,0 +1,39 @@
+{
+	"baseHullId": "mudskipper",
+	"skinHullId": "conv_mudskipper2_bound",
+	"hullName": "Mudskipper Mk.II (Bound)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "mudskipper",
+	"descriptionPrefix": "Ribs of dark chitin and tendon have grown through the frame, binding hull and lattice together. The silhouette is still recognisable; little else about it is.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_2"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/mudskipper2/bound.png",
+	"restoreToBaseHull": false,
+	"ordnancePoints": 30,
+	"fleetPoints": 4,
+	"baseValueMult": 2,
+	"removeWeaponSlots": [
+		"WS 003"
+	],
+	"removeEngineSlots": [],
+	"removeBuiltInWeapons": [],
+	"builtInWeapons": {},
+	"weaponSlotChanges": {
+		"WS 002": {
+			"mount": "HARDPOINT",
+			"size": "LARGE",
+			"type": "BALLISTIC"
+		}
+	},
+	"removeHints": [
+		"CIVILIAN"
+	],
+	"builtInMods": [
+		"ill_advised",
+		"comp_storage",
+		"conv_lattice_2"
+	]
+}

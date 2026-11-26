@@ -1,0 +1,40 @@
+{
+	"baseHullId": "venture",
+	"skinHullId": "conv_venture_pather_taken",
+	"hullName": "Venture (LP, Taken)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "venture",
+	"descriptionPrefix": "Cables, implants and red neural conduits have been threaded through this ship's systems. Most of the original vessel is still there, and so, perhaps, is some of its crew.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_1"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/venture_lp/taken.png",
+	"restoreToBaseHull": false,
+	"systemId": "orion_device",
+	"fleetPoints": 12,
+	"baseValueMult": 1,
+	"removeWeaponSlots": [
+		"WS 008",
+		"WS 009"
+	],
+	"removeEngineSlots": [],
+	"builtInWeapons": {
+		"WS 011": "pusherplate_lt_small"
+	},
+	"weaponSlotChanges": {
+		"WS 005": {
+			"type": "COMPOSITE"
+		},
+		"WS 006": {
+			"type": "COMPOSITE"
+		}
+	},
+	"builtInWings": [],
+	"fighterBays": 0,
+	"builtInMods": [
+		"ill_advised",
+		"conv_lattice_1"
+	]
+}

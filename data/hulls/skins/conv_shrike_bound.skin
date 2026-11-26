@@ -1,0 +1,18 @@
+{
+	"baseHullId": "shrike",
+	"skinHullId": "conv_shrike_bound",
+	"hullName": "Shrike (Bound)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "shrike",
+	"descriptionPrefix": "Ribs of dark chitin and tendon have grown through the frame, binding hull and lattice together. The silhouette is still recognisable; little else about it is.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_2"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/shrike_base/bound.png",
+	"restoreToBaseHull": false,
+	"builtInMods": [
+		"conv_lattice_2"
+	]
+}

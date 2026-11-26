@@ -2,17 +2,17 @@
 	"baseHullId": "paragon",
 	"skinHullId": "conv_paragon_converged",
 	"hullName": "Paragon (Converged)",
+	"incompatibleWithBaseHull": true,
 	"descriptionId": "paragon",
-	"descriptionPrefix": "A black carapace and a dense neural lattice have all but subsumed this Paragon. Only its outline remembers what it was.",
-	"spriteName": "graphics/ships/paragon.png",
-	"manufacturer": "Convergence",
+	"descriptionPrefix": "A dark carapace and a dense neural lattice have subsumed almost all of the original architecture. Only the ship's outline remembers what it was.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_3"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/paragon/converged.png",
 	"restoreToBaseHull": false,
 	"builtInMods": [
 		"conv_lattice_3"
-	],
-	"removeHints": [],
-	"addHints": [],
-	"tags": [
-		"conv_stage_hull"
 	]
 }

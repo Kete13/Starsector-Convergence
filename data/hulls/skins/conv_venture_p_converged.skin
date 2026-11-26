@@ -1,0 +1,45 @@
+{
+	"baseHullId": "venture",
+	"skinHullId": "conv_venture_p_converged",
+	"hullName": "Venture Mk.II (Converged)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "venture",
+	"descriptionPrefix": "A dark carapace and a dense neural lattice have subsumed almost all of the original architecture. Only the ship's outline remembers what it was.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_3"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/venture_p/converged.png",
+	"restoreToBaseHull": false,
+	"ordnancePoints": 115,
+	"fleetPoints": 12,
+	"baseValueMult": 1,
+	"removeWeaponSlots": [
+		"WS 008"
+	],
+	"removeEngineSlots": [],
+	"builtInWeapons": {},
+	"weaponSlotChanges": {
+		"WS 005": {
+			"type": "BALLISTIC"
+		},
+		"WS 006": {
+			"type": "BALLISTIC"
+		},
+		"WS 009": {
+			"mount": "HARDPOINT",
+			"size": "LARGE",
+			"type": "MISSILE"
+		}
+	},
+	"builtInWings": [],
+	"fighterBays": 0,
+	"removeHints": [
+		"CIVILIAN"
+	],
+	"builtInMods": [
+		"comp_storage",
+		"conv_lattice_3"
+	]
+}

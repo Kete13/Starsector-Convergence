@@ -1,0 +1,18 @@
+{
+	"baseHullId": "buffalo2",
+	"skinHullId": "conv_buffalo2_converged",
+	"hullName": "Buffalo Mk.II (Converged)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "buffalo2",
+	"descriptionPrefix": "A dark carapace and a dense neural lattice have subsumed almost all of the original architecture. Only the ship's outline remembers what it was.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_3"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/buffalo_dd/converged.png",
+	"restoreToBaseHull": false,
+	"builtInMods": [
+		"conv_lattice_3"
+	]
+}

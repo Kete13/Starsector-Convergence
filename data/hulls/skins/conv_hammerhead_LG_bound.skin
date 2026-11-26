@@ -1,0 +1,44 @@
+{
+	"baseHullId": "hammerhead",
+	"skinHullId": "conv_hammerhead_LG_bound",
+	"hullName": "Hammerhead (LG, Bound)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "hammerhead",
+	"descriptionPrefix": "Ribs of dark chitin and tendon have grown through the frame, binding hull and lattice together. The silhouette is still recognisable; little else about it is.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_2"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/hammerhead_lg/bound.png",
+	"restoreToBaseHull": false,
+	"systemId": "highenergyfocus",
+	"baseValueMult": 1,
+	"suppliesToRecover": 9,
+	"suppliesPerMonth": 9,
+	"removeWeaponSlots": [],
+	"removeEngineSlots": [],
+	"removeBuiltInMods": [],
+	"removeBuiltInWeapons": [],
+	"builtInWeapons": {},
+	"weaponSlotChanges": {
+		"WS 001": {
+			"type": "ENERGY"
+		},
+		"WS 002": {
+			"type": "ENERGY"
+		},
+		"WS 003": {
+			"type": "SYNERGY"
+		},
+		"WS 004": {
+			"type": "SYNERGY"
+		}
+	},
+	"builtInMods": [
+		"andrada_mods",
+		"solar_shielding",
+		"coherer",
+		"conv_lattice_2"
+	]
+}

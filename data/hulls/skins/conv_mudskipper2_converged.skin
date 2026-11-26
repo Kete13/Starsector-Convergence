@@ -1,0 +1,39 @@
+{
+	"baseHullId": "mudskipper",
+	"skinHullId": "conv_mudskipper2_converged",
+	"hullName": "Mudskipper Mk.II (Converged)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "mudskipper",
+	"descriptionPrefix": "A dark carapace and a dense neural lattice have subsumed almost all of the original architecture. Only the ship's outline remembers what it was.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_3"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/mudskipper2/converged.png",
+	"restoreToBaseHull": false,
+	"ordnancePoints": 30,
+	"fleetPoints": 4,
+	"baseValueMult": 2,
+	"removeWeaponSlots": [
+		"WS 003"
+	],
+	"removeEngineSlots": [],
+	"removeBuiltInWeapons": [],
+	"builtInWeapons": {},
+	"weaponSlotChanges": {
+		"WS 002": {
+			"mount": "HARDPOINT",
+			"size": "LARGE",
+			"type": "BALLISTIC"
+		}
+	},
+	"removeHints": [
+		"CIVILIAN"
+	],
+	"builtInMods": [
+		"ill_advised",
+		"comp_storage",
+		"conv_lattice_3"
+	]
+}

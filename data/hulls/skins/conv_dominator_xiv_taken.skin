@@ -1,0 +1,27 @@
+{
+	"baseHullId": "dominator",
+	"skinHullId": "conv_dominator_xiv_taken",
+	"hullName": "Dominator (XIV, Taken)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "dominator",
+	"descriptionPrefix": "Cables, implants and red neural conduits have been threaded through this ship's systems. Most of the original vessel is still there, and so, perhaps, is some of its crew.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_1"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/dominator_hegemony/taken.png",
+	"restoreToBaseHull": false,
+	"ordnancePoints": 210,
+	"fleetPoints": 18,
+	"baseValueMult": 1.5,
+	"removeWeaponSlots": [],
+	"removeEngineSlots": [],
+	"removeBuiltInMods": [],
+	"removeBuiltInWeapons": [],
+	"builtInWeapons": {},
+	"builtInMods": [
+		"fourteenth",
+		"conv_lattice_1"
+	]
+}

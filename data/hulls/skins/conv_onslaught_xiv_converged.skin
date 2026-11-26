@@ -1,0 +1,44 @@
+{
+	"baseHullId": "onslaught",
+	"skinHullId": "conv_onslaught_xiv_converged",
+	"hullName": "Onslaught (XIV, Converged)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "onslaught",
+	"descriptionPrefix": "A dark carapace and a dense neural lattice have subsumed almost all of the original architecture. Only the ship's outline remembers what it was.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_3"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/onslaught_hegemony/converged.png",
+	"restoreToBaseHull": false,
+	"ordnancePoints": 350,
+	"fleetPoints": 35,
+	"baseValueMult": 1.75,
+	"suppliesToRecover": 45,
+	"suppliesPerMonth": 45,
+	"removeWeaponSlots": [],
+	"removeEngineSlots": [],
+	"removeBuiltInMods": [],
+	"removeBuiltInWeapons": [],
+	"builtInWeapons": {},
+	"weaponSlotChanges": {
+		"WS 021": {
+			"type": "COMPOSITE"
+		},
+		"WS 022": {
+			"type": "COMPOSITE"
+		},
+		"WS 023": {
+			"type": "COMPOSITE"
+		},
+		"WS 024": {
+			"type": "COMPOSITE"
+		}
+	},
+	"builtInMods": [
+		"fourteenth",
+		"armoredweapons",
+		"conv_lattice_3"
+	]
+}

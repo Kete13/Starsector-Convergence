@@ -32,10 +32,13 @@ The Convergence is an **exceptionally rare exploration threat**, not a conventio
 Run `STARSECTOR_CORE=/path/to/starsector-core ./build.sh` to compile `jars/convergence.jar`. See the script header for where that folder lives on each OS. Debug commands (`conv_status`, `conv_shipstage`, `conv_captainstage`) are built only if Console Commands is installed. It is optional, and the mod runs without it.
 
 ## Layout
-- `data/config/convergence/stage_hulls.csv`: base hull to stage hulls (Paragon only so far)
+- `data/config/convergence/stage_hulls.csv`: base hull to stage hulls (113 hulls and faction variants)
 - `data/config/convergence/captain_identities.csv`: captain identity to stage portraits
 - `data/hulls/skins/`: stage hulls, one skin per stage, each with its stage hullmod built in
 - `data/hullmods/hull_mods.csv`: `conv_lattice_1` to `conv_lattice_3` (placeholder values)
+- `graphics/ships/convergence/<sprite>/{taken,bound,converged}.png`: stage sprites cut from the approved sheets, 115 hulls and variants. Each uses its vanilla sprite's exact alpha channel, so outlines and collision are unchanged.
+- `tools/generate_stage_hulls.py <vanilla data/hulls>`: regenerates the 339 stage skins, `stage_hulls.csv` and the faction's known-ships list from the vanilla hull files. Faction variants (e.g. Hound (A)) keep their slot, system and built-in changes.
+- `tools/convert_sheets.py`: regenerates those sprites. `tools/sheet_sprites.csv` pairs each sheet with its vanilla sprite; `tools/convert_report.csv` records the fit quality.
 - `src/kete/convergence/`: mod plugin, stage tables, saved registry, ship/captain stage changes, hullmods, debug commands
 
 Concept art is reference material, **not** finished Starsector assets. No binary artwork has been committed yet.

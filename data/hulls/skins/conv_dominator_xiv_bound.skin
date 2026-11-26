@@ -1,0 +1,27 @@
+{
+	"baseHullId": "dominator",
+	"skinHullId": "conv_dominator_xiv_bound",
+	"hullName": "Dominator (XIV, Bound)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "dominator",
+	"descriptionPrefix": "Ribs of dark chitin and tendon have grown through the frame, binding hull and lattice together. The silhouette is still recognisable; little else about it is.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_2"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/dominator_hegemony/bound.png",
+	"restoreToBaseHull": false,
+	"ordnancePoints": 210,
+	"fleetPoints": 18,
+	"baseValueMult": 1.5,
+	"removeWeaponSlots": [],
+	"removeEngineSlots": [],
+	"removeBuiltInMods": [],
+	"removeBuiltInWeapons": [],
+	"builtInWeapons": {},
+	"builtInMods": [
+		"fourteenth",
+		"conv_lattice_2"
+	]
+}

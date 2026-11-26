@@ -1,0 +1,31 @@
+{
+	"baseHullId": "buffalo",
+	"skinHullId": "conv_buffalo_pirates_taken",
+	"hullName": "Buffalo (P, Taken)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "buffalo",
+	"descriptionPrefix": "Cables, implants and red neural conduits have been threaded through this ship's systems. Most of the original vessel is still there, and so, perhaps, is some of its crew.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_1"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/buffalo_pirates/taken.png",
+	"restoreToBaseHull": false,
+	"removeWeaponSlots": [],
+	"removeEngineSlots": [],
+	"removeBuiltInMods": [
+		"degraded_engines"
+	],
+	"removeBuiltInWeapons": [],
+	"builtInWeapons": {},
+	"weaponSlotChanges": {
+		"WS 001": {
+			"type": "BALLISTIC"
+		}
+	},
+	"builtInMods": [
+		"shielded_holds",
+		"conv_lattice_1"
+	]
+}
