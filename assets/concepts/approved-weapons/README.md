@@ -1,6 +1,6 @@
 # Approved weapon art
 
-35 approved weapon sheets.
+39 approved weapon sheets.
 
 Earlier sheets use Original → Bound → Converged. Recent and future review sheets use only Original (clean) → Converged.
 
@@ -44,5 +44,9 @@ Earlier sheets use Original → Bound → Converged. Recent and future review sh
 - [pd-laser](pd-laser.png)
 - [phase-lance](phase-lance.png)
 - [swarmer-srm-launcher](swarmer-srm-launcher.png)
+- [light-mortar](light-mortar.png)
+- [dual-light-machine-gun](dual-light-machine-gun.png)
+- [burst-pd-laser](burst-pd-laser.png)
+- [mining-laser](mining-laser.png)
 
 Original PNGs preserved. Pulse Laser uses corrected framing. Concept sheets require game sprite exports and registration. Projectile concepts are outside this upload.

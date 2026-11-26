@@ -291,5 +291,49 @@
       "original",
       "converged"
     ]
+  },
+  {
+    "name": "light-mortar",
+    "path": "assets/concepts/approved-weapons/light-mortar.png",
+    "size": 1948662,
+    "sha256": "7c1e530951e08b881258be249898659a7ebe6624c52656be6151189e1c456afe",
+    "sha": "1c051d5b0d141f75c1a1f87735caf8d0728fa178",
+    "stages": [
+      "original",
+      "converged"
+    ]
+  },
+  {
+    "name": "dual-light-machine-gun",
+    "path": "assets/concepts/approved-weapons/dual-light-machine-gun.png",
+    "size": 1893889,
+    "sha256": "0938d3108815b261cc4cb23c8be80d6153269b74adcf62d8e09ba7ded4b15043",
+    "sha": "06fe8b4f039fb65549e1c2b4d2a9e5d31f2b12ba",
+    "stages": [
+      "original",
+      "converged"
+    ]
+  },
+  {
+    "name": "burst-pd-laser",
+    "path": "assets/concepts/approved-weapons/burst-pd-laser.png",
+    "size": 1573399,
+    "sha256": "2955ff6c3101c338d1b1b8a3130f43a4ca5457d073a356f07e2e6d1da70b9d3d",
+    "sha": "ad78c44cbaa209668465ddbbc3ad6d0d6246b154",
+    "stages": [
+      "original",
+      "converged"
+    ]
+  },
+  {
+    "name": "mining-laser",
+    "path": "assets/concepts/approved-weapons/mining-laser.png",
+    "size": 1698769,
+    "sha256": "bd792016577009dc412b753acee85e83d295f746d6b09ca83d8e43dfad0f089c",
+    "sha": "374b49667a898e26cfc6d2acdfc242574414a28d",
+    "stages": [
+      "original",
+      "converged"
+    ]
   }
 ]
