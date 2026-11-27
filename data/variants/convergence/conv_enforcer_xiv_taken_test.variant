@@ -3,7 +3,7 @@
 	"hullId": "conv_enforcer_xiv_taken",
 	"displayName": "Convergence Test",
 	"fluxCapacitors": 0,
-	"fluxVents": 11,
+	"fluxVents": 20,
 	"hullMods": [
 		"reinforcedhull"
 	],
@@ -15,21 +15,21 @@
 			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "heavymauler",
-				"WS 002": "heavymauler",
-				"WS 003": "heavymauler",
-				"WS 004": "heavymauler",
-				"WS 005": "heavymauler"
+				"WS 001": "heavymortar",
+				"WS 002": "heavymortar",
+				"WS 003": "heavymortar",
+				"WS 004": "heavymortar",
+				"WS 005": "heavymortar"
 			}
 		},
 		{
 			"autofire": false,
 			"mode": "ALTERNATING",
 			"weapons": {
-				"WS 006": "harpoon",
-				"WS 007": "harpoon",
-				"WS 008": "harpoon",
-				"WS 009": "harpoon"
+				"WS 006": "annihilator",
+				"WS 007": "annihilator",
+				"WS 008": "annihilator",
+				"WS 009": "annihilator"
 			}
 		}
 	],

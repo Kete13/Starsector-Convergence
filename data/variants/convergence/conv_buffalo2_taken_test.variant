@@ -3,7 +3,7 @@
 	"hullId": "conv_buffalo2_taken",
 	"displayName": "Convergence Test",
 	"fluxCapacitors": 0,
-	"fluxVents": 12,
+	"fluxVents": 0,
 	"hullMods": [
 		"reinforcedhull"
 	],
@@ -19,28 +19,28 @@
 			}
 		},
 		{
-			"autofire": true,
+			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "pdlaser",
-				"WS 007": "pdlaser"
+				"WS 001": "amblaster",
+				"WS 007": "amblaster"
 			}
 		},
 		{
 			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 002": "lightac",
-				"WS 003": "lightac"
+				"WS 002": "railgun",
+				"WS 003": "railgun"
 			}
 		},
 		{
 			"autofire": false,
 			"mode": "ALTERNATING",
 			"weapons": {
-				"WS 004": "harpoon",
-				"WS 005": "harpoon",
-				"WS 006": "harpoon"
+				"WS 004": "annihilator",
+				"WS 005": "annihilator",
+				"WS 006": "annihilator"
 			}
 		}
 	],

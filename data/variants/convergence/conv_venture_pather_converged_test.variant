@@ -3,9 +3,10 @@
 	"hullId": "conv_venture_pather_converged",
 	"displayName": "Convergence Test",
 	"fluxCapacitors": 0,
-	"fluxVents": 17,
+	"fluxVents": 19,
 	"hullMods": [
-		"reinforcedhull"
+		"reinforcedhull",
+		"heavyarmor"
 	],
 	"permaMods": [],
 	"sMods": [],
@@ -15,25 +16,25 @@
 			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "heavymauler",
-				"WS 003": "heavymauler",
-				"WS 005": "heavymauler",
-				"WS 006": "heavymauler"
+				"WS 001": "conv_heavymortar",
+				"WS 003": "conv_heavymortar",
+				"WS 005": "conv_heavymortar",
+				"WS 006": "conv_heavymortar"
 			}
 		},
 		{
 			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 002": "pulselaser"
+				"WS 002": "conv_pulselaser"
 			}
 		},
 		{
 			"autofire": false,
 			"mode": "ALTERNATING",
 			"weapons": {
-				"WS 004": "harpoon",
-				"WS 007": "harpoon"
+				"WS 004": "conv_annihilator",
+				"WS 007": "conv_annihilator"
 			}
 		}
 	],

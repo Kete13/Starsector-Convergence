@@ -1,0 +1,79 @@
+{
+	"variantId": "conv_test_conquest",
+	"hullId": "conquest",
+	"displayName": "Test",
+	"fluxCapacitors": 0,
+	"fluxVents": 2,
+	"hullMods": [],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 001": "cyclone",
+				"WS 002": "cyclone"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 011": "gauss",
+				"WS 012": "gauss",
+				"WS 013": "gauss",
+				"WS 014": "gauss"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 015": "heavymortar",
+				"WS 016": "heavymortar",
+				"WS 017": "heavymortar",
+				"WS 018": "heavymortar"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 019": "pilum",
+				"WS 020": "pilum"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 022": "gravitonbeam",
+				"WS 023": "gravitonbeam"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 003": "amblaster",
+				"WS 004": "amblaster",
+				"WS 005": "amblaster",
+				"WS 006": "amblaster",
+				"WS 007": "amblaster",
+				"WS 008": "amblaster",
+				"WS 009": "amblaster"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 010": "ioncannon"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

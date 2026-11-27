@@ -3,7 +3,7 @@
 	"hullId": "sunder",
 	"displayName": "Test",
 	"fluxCapacitors": 0,
-	"fluxVents": 16,
+	"fluxVents": 13,
 	"hullMods": [
 		"reinforcedhull"
 	],
@@ -15,7 +15,7 @@
 			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 003": "hil"
+				"WS 003": "autopulse"
 			}
 		},
 		{
@@ -30,17 +30,17 @@
 			"autofire": false,
 			"mode": "ALTERNATING",
 			"weapons": {
-				"WS 001": "harpoon",
-				"WS 005": "harpoon"
+				"WS 001": "annihilator",
+				"WS 005": "annihilator"
 			}
 		},
 		{
 			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 006": "lightac",
-				"WS 007": "lightac",
-				"WS 008": "lightac"
+				"WS 006": "railgun",
+				"WS 007": "railgun",
+				"WS 008": "railgun"
 			}
 		}
 	],

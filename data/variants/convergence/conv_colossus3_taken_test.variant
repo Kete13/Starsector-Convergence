@@ -3,7 +3,7 @@
 	"hullId": "conv_colossus3_taken",
 	"displayName": "Convergence Test",
 	"fluxCapacitors": 0,
-	"fluxVents": 1,
+	"fluxVents": 0,
 	"hullMods": [],
 	"permaMods": [],
 	"sMods": [],
@@ -13,18 +13,13 @@
 			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "lightac",
-				"WS 002": "lightac",
-				"WS 003": "lightac",
-				"WS 004": "lightac",
-				"WS 009": "lightac",
-				"WS 010": "lightac",
-				"WS 011": "lightac",
-				"WS 012": "lightac",
-				"WS 013": "lightac",
-				"WS 014": "lightac",
-				"WS 015": "lightac",
-				"WS 016": "lightac"
+				"WS 001": "railgun",
+				"WS 002": "railgun",
+				"WS 003": "railgun",
+				"WS 004": "railgun",
+				"WS 009": "railgun",
+				"WS 010": "railgun",
+				"WS 011": "railgun"
 			}
 		}
 	],

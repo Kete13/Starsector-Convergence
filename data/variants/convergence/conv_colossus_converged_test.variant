@@ -3,7 +3,7 @@
 	"hullId": "conv_colossus_converged",
 	"displayName": "Convergence Test",
 	"fluxCapacitors": 0,
-	"fluxVents": 15,
+	"fluxVents": 3,
 	"hullMods": [
 		"reinforcedhull"
 	],
@@ -15,10 +15,10 @@
 			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "lightac",
-				"WS 002": "lightac",
-				"WS 003": "lightac",
-				"WS 004": "lightac"
+				"WS 001": "conv_railgun",
+				"WS 002": "conv_railgun",
+				"WS 003": "conv_railgun",
+				"WS 004": "conv_railgun"
 			}
 		}
 	],

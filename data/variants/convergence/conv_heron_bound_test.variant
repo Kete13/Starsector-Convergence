@@ -3,7 +3,7 @@
 	"hullId": "conv_heron_bound",
 	"displayName": "Convergence Test",
 	"fluxCapacitors": 0,
-	"fluxVents": 20,
+	"fluxVents": 10,
 	"hullMods": [
 		"reinforcedhull",
 		"heavyarmor"
@@ -20,18 +20,18 @@
 			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 005": "heavymauler"
+				"WS 005": "conv_dualflak"
 			}
 		},
 		{
-			"autofire": true,
+			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "pdlaser",
-				"WS 002": "pdlaser",
-				"WS 003": "pdlaser",
-				"WS 004": "pdlaser",
-				"WS 009": "pdlaser"
+				"WS 001": "conv_ioncannon",
+				"WS 002": "conv_ioncannon",
+				"WS 003": "conv_ioncannon",
+				"WS 004": "conv_ioncannon",
+				"WS 009": "conv_ioncannon"
 			}
 		}
 	],

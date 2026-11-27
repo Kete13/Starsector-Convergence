@@ -3,7 +3,7 @@
 	"hullId": "conv_invictus_bound",
 	"displayName": "Convergence Test",
 	"fluxCapacitors": 0,
-	"fluxVents": 0,
+	"fluxVents": 1,
 	"hullMods": [],
 	"permaMods": [],
 	"sMods": [],
@@ -13,29 +13,21 @@
 			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 000": "hephag",
-				"WS 001": "hephag",
-				"WS 002": "hephag",
-				"WS 003": "hephag",
-				"WS 005": "hephag",
-				"WS 006": "hephag",
-				"WS 008": "hephag",
-				"WS 009": "hephag"
+				"WS 000": "conv_gauss",
+				"WS 001": "conv_gauss",
+				"WS 002": "conv_gauss",
+				"WS 003": "conv_gauss",
+				"WS 005": "conv_gauss",
+				"WS 006": "conv_gauss",
+				"WS 008": "conv_gauss"
 			}
 		},
 		{
 			"autofire": false,
 			"mode": "ALTERNATING",
 			"weapons": {
-				"WS 004": "hurricane",
-				"WS 007": "hurricane"
-			}
-		},
-		{
-			"autofire": false,
-			"mode": "LINKED",
-			"weapons": {
-				"WS 010": "heavymauler"
+				"WS 004": "conv_hurricane",
+				"WS 007": "conv_hurricane"
 			}
 		}
 	],

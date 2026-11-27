@@ -18,18 +18,18 @@
 			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 000": "lightac",
-				"WS 001": "lightac"
+				"WS 000": "railgun",
+				"WS 001": "railgun"
 			}
 		},
 		{
 			"autofire": false,
 			"mode": "ALTERNATING",
 			"weapons": {
-				"WS 002": "harpoon",
-				"WS 003": "harpoon",
-				"WS 004": "harpoon",
-				"WS 005": "harpoon"
+				"WS 002": "annihilator",
+				"WS 003": "annihilator",
+				"WS 004": "annihilator",
+				"WS 005": "annihilator"
 			}
 		}
 	],

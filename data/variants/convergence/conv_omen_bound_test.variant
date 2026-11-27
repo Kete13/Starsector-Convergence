@@ -3,7 +3,7 @@
 	"hullId": "conv_omen_bound",
 	"displayName": "Convergence Test",
 	"fluxCapacitors": 0,
-	"fluxVents": 10,
+	"fluxVents": 8,
 	"hullMods": [
 		"reinforcedhull"
 	],
@@ -12,18 +12,18 @@
 	"wings": [],
 	"weaponGroups": [
 		{
-			"autofire": true,
+			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "pdlaser",
-				"WS 002": "pdlaser"
+				"WS 001": "conv_amblaster",
+				"WS 002": "conv_amblaster"
 			}
 		},
 		{
 			"autofire": false,
 			"mode": "ALTERNATING",
 			"weapons": {
-				"WS 003": "harpoon"
+				"WS 003": "conv_annihilator"
 			}
 		}
 	],

@@ -4,9 +4,7 @@
 	"displayName": "Convergence Test",
 	"fluxCapacitors": 0,
 	"fluxVents": 8,
-	"hullMods": [
-		"reinforcedhull"
-	],
+	"hullMods": [],
 	"permaMods": [],
 	"sMods": [],
 	"wings": [],
@@ -15,10 +13,10 @@
 			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "lightac",
-				"WS 002": "lightac",
-				"WS 003": "lightac",
-				"WS 004": "lightac"
+				"WS 001": "railgun",
+				"WS 002": "railgun",
+				"WS 003": "railgun",
+				"WS 004": "railgun"
 			}
 		}
 	],

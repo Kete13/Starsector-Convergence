@@ -1,0 +1,58 @@
+{
+	"variantId": "conv_test_dominator",
+	"hullId": "dominator",
+	"displayName": "Test",
+	"fluxCapacitors": 0,
+	"fluxVents": 10,
+	"hullMods": [
+		"reinforcedhull",
+		"heavyarmor"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 012": "hellbore",
+				"WS 013": "hellbore"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 010": "flak",
+				"WS 011": "flak"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 014": "pilum",
+				"WS 015": "pilum",
+				"WS 016": "pilum"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "railgun",
+				"WS 002": "railgun",
+				"WS 003": "railgun",
+				"WS 004": "railgun",
+				"WS 005": "railgun",
+				"WS 006": "railgun",
+				"WS 007": "railgun",
+				"WS 008": "railgun",
+				"WS 009": "railgun"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

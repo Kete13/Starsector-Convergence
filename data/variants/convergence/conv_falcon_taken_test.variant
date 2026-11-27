@@ -3,7 +3,7 @@
 	"hullId": "conv_falcon_taken",
 	"displayName": "Convergence Test",
 	"fluxCapacitors": 0,
-	"fluxVents": 4,
+	"fluxVents": 2,
 	"hullMods": [
 		"reinforcedhull",
 		"heavyarmor"
@@ -16,34 +16,34 @@
 			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 005": "pulselaser",
-				"WS 006": "pulselaser"
+				"WS 005": "heavyblaster",
+				"WS 006": "heavyblaster"
 			}
 		},
 		{
 			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 007": "heavymauler",
-				"WS 008": "heavymauler"
+				"WS 007": "flak",
+				"WS 008": "flak"
 			}
 		},
 		{
 			"autofire": false,
 			"mode": "ALTERNATING",
 			"weapons": {
-				"WS 001": "harpoon",
-				"WS 002": "harpoon"
+				"WS 001": "annihilator",
+				"WS 002": "annihilator"
 			}
 		},
 		{
-			"autofire": true,
+			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 003": "pdlaser",
-				"WS 004": "pdlaser",
-				"WS 009": "pdlaser",
-				"WS 010": "pdlaser"
+				"WS 003": "ioncannon",
+				"WS 004": "ioncannon",
+				"WS 009": "ioncannon",
+				"WS 010": "ioncannon"
 			}
 		}
 	],

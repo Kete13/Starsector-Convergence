@@ -3,7 +3,7 @@
 	"hullId": "conv_paragon_bound",
 	"displayName": "Convergence Test",
 	"fluxCapacitors": 0,
-	"fluxVents": 29,
+	"fluxVents": 5,
 	"hullMods": [
 		"reinforcedhull",
 		"heavyarmor"
@@ -16,53 +16,53 @@
 			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "hil",
-				"WS 002": "hil",
-				"WS 003": "hil",
-				"WS 004": "hil"
+				"WS 001": "conv_plasma",
+				"WS 002": "conv_plasma",
+				"WS 003": "conv_plasma",
+				"WS 004": "conv_plasma"
 			}
 		},
 		{
 			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 005": "pulselaser",
-				"WS 006": "pulselaser",
-				"WS 009": "pulselaser",
-				"WS 010": "pulselaser"
+				"WS 005": "conv_gravitonbeam",
+				"WS 006": "conv_gravitonbeam",
+				"WS 009": "conv_gravitonbeam",
+				"WS 010": "conv_gravitonbeam"
 			}
 		},
 		{
 			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 007": "heavymauler",
-				"WS 008": "heavymauler"
+				"WS 007": "conv_heavymortar",
+				"WS 008": "conv_heavymortar"
 			}
 		},
 		{
-			"autofire": true,
+			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 011": "pdlaser",
-				"WS 013": "pdlaser",
-				"WS 015": "pdlaser",
-				"WS 016": "pdlaser",
-				"WS 017": "pdlaser",
-				"WS 019": "pdlaser",
-				"WS 021": "pdlaser",
-				"WS 022": "pdlaser",
-				"WS 023": "pdlaser"
+				"WS 011": "conv_ioncannon",
+				"WS 013": "conv_ioncannon",
+				"WS 015": "conv_ioncannon",
+				"WS 016": "conv_ioncannon",
+				"WS 017": "conv_ioncannon",
+				"WS 019": "conv_ioncannon",
+				"WS 021": "conv_ioncannon",
+				"WS 022": "conv_ioncannon",
+				"WS 023": "conv_ioncannon"
 			}
 		},
 		{
 			"autofire": false,
 			"mode": "ALTERNATING",
 			"weapons": {
-				"WS 012": "harpoon",
-				"WS 014": "harpoon",
-				"WS 018": "harpoon",
-				"WS 020": "harpoon"
+				"WS 012": "conv_annihilator",
+				"WS 014": "conv_annihilator",
+				"WS 018": "conv_annihilator",
+				"WS 020": "conv_annihilator"
 			}
 		}
 	],

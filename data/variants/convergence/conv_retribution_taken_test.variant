@@ -3,7 +3,7 @@
 	"hullId": "conv_retribution_taken",
 	"displayName": "Convergence Test",
 	"fluxCapacitors": 0,
-	"fluxVents": 39,
+	"fluxVents": 25,
 	"hullMods": [
 		"reinforcedhull",
 		"heavyarmor"
@@ -16,44 +16,44 @@
 			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 000": "hephag",
-				"WS 001": "hephag",
-				"WS 002": "hephag"
+				"WS 000": "gauss",
+				"WS 001": "gauss",
+				"WS 002": "gauss"
 			}
 		},
 		{
 			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 003": "heavymauler",
-				"WS 004": "heavymauler",
-				"WS 005": "heavymauler",
-				"WS 006": "heavymauler"
+				"WS 003": "flak",
+				"WS 004": "flak",
+				"WS 005": "flak",
+				"WS 006": "flak"
 			}
 		},
 		{
 			"autofire": false,
 			"mode": "ALTERNATING",
 			"weapons": {
-				"WS 007": "harpoon",
-				"WS 008": "harpoon",
-				"WS 009": "harpoon",
-				"WS 010": "harpoon",
-				"WS 020": "harpoon",
-				"WS 021": "harpoon"
+				"WS 007": "annihilator",
+				"WS 008": "annihilator",
+				"WS 009": "annihilator",
+				"WS 010": "annihilator",
+				"WS 020": "annihilator",
+				"WS 021": "annihilator"
 			}
 		},
 		{
 			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 011": "lightac",
-				"WS 012": "lightac",
-				"WS 013": "lightac",
-				"WS 014": "lightac",
-				"WS 015": "lightac",
-				"WS 016": "lightac",
-				"WS 017": "lightac"
+				"WS 011": "railgun",
+				"WS 012": "railgun",
+				"WS 013": "railgun",
+				"WS 014": "railgun",
+				"WS 015": "railgun",
+				"WS 016": "railgun",
+				"WS 017": "railgun"
 			}
 		}
 	],

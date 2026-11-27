@@ -21,33 +21,33 @@
 			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 000": "hephag",
-				"WS 001": "hephag"
+				"WS 000": "gauss",
+				"WS 001": "gauss"
 			}
 		},
 		{
 			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 002": "heavymauler",
-				"WS 003": "heavymauler",
-				"WS 004": "heavymauler",
-				"WS 005": "heavymauler",
-				"WS 007": "heavymauler"
+				"WS 002": "flak",
+				"WS 003": "flak",
+				"WS 004": "flak",
+				"WS 005": "flak",
+				"WS 007": "flak"
 			}
 		},
 		{
 			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 008": "lightac",
-				"WS 009": "lightac",
-				"WS 014": "lightac",
-				"WS 015": "lightac",
-				"WS 018": "lightac",
-				"WS 019": "lightac",
-				"WS 020": "lightac",
-				"WS 021": "lightac"
+				"WS 008": "railgun",
+				"WS 009": "railgun",
+				"WS 014": "railgun",
+				"WS 015": "railgun",
+				"WS 018": "railgun",
+				"WS 019": "railgun",
+				"WS 020": "railgun",
+				"WS 021": "railgun"
 			}
 		}
 	],

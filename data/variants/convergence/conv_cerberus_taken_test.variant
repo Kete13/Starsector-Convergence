@@ -15,16 +15,16 @@
 			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 004": "heavymauler"
+				"WS 004": "arbalest"
 			}
 		},
 		{
 			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "lightac",
-				"WS 002": "lightac",
-				"WS 003": "lightac"
+				"WS 001": "railgun",
+				"WS 002": "railgun",
+				"WS 003": "railgun"
 			}
 		}
 	],

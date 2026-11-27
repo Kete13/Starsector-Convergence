@@ -3,7 +3,7 @@
 	"hullId": "conv_brawler_pather_converged",
 	"displayName": "Convergence Test",
 	"fluxCapacitors": 0,
-	"fluxVents": 7,
+	"fluxVents": 1,
 	"hullMods": [
 		"reinforcedhull"
 	],
@@ -15,16 +15,16 @@
 			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "heavymauler",
-				"WS 002": "heavymauler"
+				"WS 001": "conv_dualflak",
+				"WS 002": "conv_dualflak"
 			}
 		},
 		{
 			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 003": "lightac",
-				"WS 004": "lightac"
+				"WS 003": "conv_railgun",
+				"WS 004": "conv_railgun"
 			}
 		}
 	],

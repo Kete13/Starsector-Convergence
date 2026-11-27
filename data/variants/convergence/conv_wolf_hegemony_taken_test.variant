@@ -3,10 +3,8 @@
 	"hullId": "conv_wolf_hegemony_taken",
 	"displayName": "Convergence Test",
 	"fluxCapacitors": 0,
-	"fluxVents": 10,
-	"hullMods": [
-		"reinforcedhull"
-	],
+	"fluxVents": 5,
+	"hullMods": [],
 	"permaMods": [],
 	"sMods": [],
 	"wings": [],
@@ -15,24 +13,24 @@
 			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 004": "pulselaser"
+				"WS 004": "gravitonbeam"
 			}
 		},
 		{
-			"autofire": true,
+			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "pdlaser",
-				"WS 002": "pdlaser",
-				"WS 003": "pdlaser"
+				"WS 001": "amblaster",
+				"WS 002": "amblaster",
+				"WS 003": "amblaster"
 			}
 		},
 		{
 			"autofire": false,
 			"mode": "ALTERNATING",
 			"weapons": {
-				"WS 005": "harpoon",
-				"WS 006": "harpoon"
+				"WS 005": "annihilator",
+				"WS 006": "annihilator"
 			}
 		}
 	],

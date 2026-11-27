@@ -3,10 +3,9 @@
 	"hullId": "conv_aurora_converged",
 	"displayName": "Convergence Test",
 	"fluxCapacitors": 0,
-	"fluxVents": 30,
+	"fluxVents": 13,
 	"hullMods": [
-		"reinforcedhull",
-		"heavyarmor"
+		"reinforcedhull"
 	],
 	"permaMods": [],
 	"sMods": [],
@@ -16,25 +15,25 @@
 			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 006": "pulselaser",
-				"WS 007": "pulselaser",
-				"WS 008": "pulselaser",
-				"WS 009": "pulselaser"
+				"WS 006": "conv_gravitonbeam",
+				"WS 007": "conv_gravitonbeam",
+				"WS 008": "conv_gravitonbeam",
+				"WS 009": "conv_gravitonbeam"
 			}
 		},
 		{
-			"autofire": true,
+			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "pdlaser",
-				"WS 002": "pdlaser",
-				"WS 003": "pdlaser",
-				"WS 004": "pdlaser",
-				"WS 005": "pdlaser",
-				"WS 010": "pdlaser",
-				"WS 011": "pdlaser",
-				"WS 012": "pdlaser",
-				"WS 013": "pdlaser"
+				"WS 001": "conv_amblaster",
+				"WS 002": "conv_amblaster",
+				"WS 003": "conv_amblaster",
+				"WS 004": "conv_amblaster",
+				"WS 005": "conv_amblaster",
+				"WS 010": "conv_amblaster",
+				"WS 011": "conv_amblaster",
+				"WS 012": "conv_amblaster",
+				"WS 013": "conv_amblaster"
 			}
 		}
 	],

@@ -17,15 +17,15 @@
 			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "heavymauler",
-				"WS 002": "heavymauler"
+				"WS 001": "chaingun",
+				"WS 002": "chaingun"
 			}
 		},
 		{
 			"autofire": false,
 			"mode": "ALTERNATING",
 			"weapons": {
-				"WS 003": "pilum"
+				"WS 003": "typhoon"
 			}
 		}
 	],

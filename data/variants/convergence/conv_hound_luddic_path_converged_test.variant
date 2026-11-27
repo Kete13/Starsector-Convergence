@@ -3,7 +3,7 @@
 	"hullId": "conv_hound_luddic_path_converged",
 	"displayName": "Convergence Test",
 	"fluxCapacitors": 0,
-	"fluxVents": 10,
+	"fluxVents": 9,
 	"hullMods": [
 		"reinforcedhull"
 	],
@@ -15,14 +15,14 @@
 			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "heavymauler"
+				"WS 001": "conv_dualflak"
 			}
 		},
 		{
 			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 002": "lightac"
+				"WS 002": "conv_railgun"
 			}
 		}
 	],

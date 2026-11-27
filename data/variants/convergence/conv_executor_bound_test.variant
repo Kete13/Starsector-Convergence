@@ -3,7 +3,7 @@
 	"hullId": "conv_executor_bound",
 	"displayName": "Convergence Test",
 	"fluxCapacitors": 0,
-	"fluxVents": 30,
+	"fluxVents": 40,
 	"hullMods": [
 		"reinforcedhull",
 		"heavyarmor"
@@ -16,48 +16,48 @@
 			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 000": "hil",
-				"WS 001": "hil"
+				"WS 000": "conv_tachyonlance",
+				"WS 001": "conv_tachyonlance"
 			}
 		},
 		{
 			"autofire": false,
 			"mode": "ALTERNATING",
 			"weapons": {
-				"WS 012": "hurricane",
-				"WS 013": "hurricane"
+				"WS 012": "conv_squall",
+				"WS 013": "conv_squall"
 			}
 		},
 		{
 			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 002": "pulselaser",
-				"WS 003": "pulselaser",
-				"WS 006": "pulselaser",
-				"WS 007": "pulselaser"
+				"WS 002": "conv_gravitonbeam",
+				"WS 003": "conv_gravitonbeam",
+				"WS 006": "conv_gravitonbeam",
+				"WS 007": "conv_gravitonbeam"
 			}
 		},
 		{
 			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 004": "heavymauler",
-				"WS 005": "heavymauler",
-				"WS 008": "heavymauler",
-				"WS 009": "heavymauler",
-				"WS 010": "heavymauler",
-				"WS 011": "heavymauler"
+				"WS 004": "conv_chaingun",
+				"WS 005": "conv_chaingun",
+				"WS 008": "conv_chaingun",
+				"WS 009": "conv_chaingun",
+				"WS 010": "conv_chaingun",
+				"WS 011": "conv_chaingun"
 			}
 		},
 		{
-			"autofire": true,
+			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 014": "pdlaser",
-				"WS 015": "pdlaser",
-				"WS 016": "pdlaser",
-				"WS 017": "pdlaser"
+				"WS 014": "conv_ioncannon",
+				"WS 015": "conv_ioncannon",
+				"WS 016": "conv_ioncannon",
+				"WS 017": "conv_ioncannon"
 			}
 		}
 	],
