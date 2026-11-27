@@ -25,6 +25,7 @@ import sys
 
 import numpy as np
 from PIL import Image
+from scipy import ndimage
 
 sys.path.insert(0, os.path.dirname(__file__))
 import loosejson  # noqa: E402
@@ -48,6 +49,36 @@ def frame_paths(path, n):
         return [path]
     assert stem.endswith("00"), path
     return [f"{stem[:-2]}{i:02d}{ext}" for i in range(n)]
+
+
+def tone(crop, fg, opts):
+    """Levels + midtone lift on the weapon's luminance, keeping its colours.
+
+    opts: {"black": percentile mapped to black, "white": percentile mapped to
+    near-white, "gamma": <1 brightens midtones, "strength": 0..1 blend}.
+    Used to bring out the silver on weapons whose Converged art is very dark.
+    """
+    rgb = crop.astype(float)
+    lum = rgb @ np.array([0.299, 0.587, 0.114])
+    vals = lum[fg]
+    lo = np.percentile(vals, opts.get("black", 2))
+    hi = np.percentile(vals, opts.get("white", 99.5))
+    t = np.clip((lum - lo) / max(1.0, hi - lo), 0, 1) ** opts.get("gamma", 0.8)
+    new_lum = t * 245.0
+    ratio = (new_lum + 1) / (lum + 1)
+    out = np.clip(rgb * ratio[..., None], 0, 255)
+    # pull colour towards neutral silver (the sheets' ballistic metal is warm-grey)
+    desat = opts.get("desaturate", 0.0)
+    if desat:
+        grey = out.mean(2, keepdims=True)
+        out = out * (1 - desat) + grey * desat
+    # local contrast: unsharp mask so ribs and sockets separate at sprite size
+    amt = opts.get("local_contrast", 0.0)
+    if amt:
+        blur = ndimage.gaussian_filter(out, sigma=(6, 6, 0))
+        out = np.clip(out + amt * (out - blur), 0, 255)
+    k = opts.get("strength", 1.0)
+    return rgb * (1 - k) + out * k
 
 
 def recolour_glow(g):
@@ -114,6 +145,8 @@ def main():
     flt = sys.argv[3] if len(sys.argv) > 3 else ""
     rects_path = os.path.join(ROOT, "tools/weapon_rects.json")
     rects = json.load(open(rects_path)) if os.path.exists(rects_path) else {}
+    tones_path = os.path.join(ROOT, "tools/weapon_tone.json")
+    tones = json.load(open(tones_path)) if os.path.exists(tones_path) else {}
     with open(os.path.join(ROOT, "tools/weapon_sheets.csv")) as f:
         rows = [r for r in csv.DictReader(f) if flt in r["sheet"]]
     report = []
@@ -123,6 +156,8 @@ def main():
         sprites = {k: v for k, v in d.items() if k.endswith("Sprite") and v}
         img = load_rgb(os.path.join(SHEETS, r["sheet"] + ".png"))
         crop, fg, _ = converged_weapon(img, rects.get(r["sheet"]))
+        if wid in tones:
+            crop = tone(crop, fg, tones[wid])
         os.makedirs(os.path.join(OUT, wid), exist_ok=True)
         for mount in ("turret", "hardpoint"):
             layers, stats = convert_mount(crop, fg, gfx_root, sprites, mount, d.get("numFrames"))

@@ -23,6 +23,7 @@ def converged_weapon(img, rect=None, iters=6):
     h, w, _ = img.shape
     fx0, fy0, fx1, fy1 = rect or (0.675, 0.13, 0.985, 0.93)
     r = (int(fx0 * w), int(fy0 * h), int((fx1 - fx0) * w), int((fy1 - fy0) * h))
+    cv2.setRNGSeed(0)  # GrabCut's colour model init is random; keep cuts reproducible
     bgr = cv2.cvtColor(img.astype(np.uint8), cv2.COLOR_RGB2BGR)
     mask = np.zeros((h, w), np.uint8)
     bgm, fgm = np.zeros((1, 65), np.float64), np.zeros((1, 65), np.float64)

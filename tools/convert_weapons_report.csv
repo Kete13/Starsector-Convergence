@@ -3,8 +3,8 @@ annihilator-rocket-launcher,annihilator,hardpoint,base,0.8704,4.86,8.91
 annihilator-rocket-launcher,annihilator,turret,base,0.8804,5.45,7.25
 antimatter-blaster,amblaster,hardpoint, _glow,0.8746,10.47,2.57
 antimatter-blaster,amblaster,turret, _glow,0.8896,7.24,4.41
-arbalest-autocannon,arbalest,hardpoint, _gun,0.8189,10.73,9.17
-arbalest-autocannon,arbalest,turret, _gun,0.8092,12.5,8.51
+arbalest-autocannon,arbalest,hardpoint, _gun,0.798,11.33,11.14
+arbalest-autocannon,arbalest,turret, _gun,0.7918,11.62,11.62
 assault-chaingun,chaingun,hardpoint,00 01 02 03,0.6957,20.32,15.43
 assault-chaingun,chaingun,turret,00 01 02 03,0.7079,18.3,15.86
 autopulse-laser,autopulse,hardpoint, _glow,0.8353,14.63,2.52
@@ -23,7 +23,7 @@ heavy-autocannon,heavyac,hardpoint, _gun,0.7536,14.92,13.17
 heavy-autocannon,heavyac,turret, _gun,0.7665,12.28,14.14
 heavy-blaster,heavyblaster,hardpoint, _glow,0.9085,6.58,2.93
 heavy-blaster,heavyblaster,turret, _glow,0.8937,6.63,4.58
-heavy-mortar,heavymortar,hardpoint, _gun,0.7974,13.68,8.72
+heavy-mortar,heavymortar,hardpoint, _gun,0.7985,10.92,11.49
 heavy-mortar,heavymortar,turret, _gun,0.8211,9.82,9.82
 hellbore-cannon,hellbore,hardpoint, _gun,0.8089,8.92,12.15
 hellbore-cannon,hellbore,turret, _gun,0.8491,6.91,9.38

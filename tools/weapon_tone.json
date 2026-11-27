@@ -1,0 +1,5 @@
+{
+	"arbalest":    {"black": 1, "white": 98, "gamma": 0.55, "desaturate": 0.35, "local_contrast": 0.6},
+	"heavyac":     {"black": 1, "white": 98, "gamma": 0.55, "desaturate": 0.35, "local_contrast": 0.6},
+	"heavymortar": {"black": 1, "white": 98, "gamma": 0.58, "desaturate": 0.35, "local_contrast": 0.6}
+}
