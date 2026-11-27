@@ -1,8 +1,8 @@
 # Approved weapon art
 
-23 approved weapon progression sheets.
+39 approved weapon sheets.
 
-Existing sheets: Original → Bound → Converged. Future review sheets use only Original (clean) → Converged, as requested.
+Earlier sheets use Original → Bound → Converged. Recent and future review sheets use only Original (clean) → Converged.
 
 - Ballistic: predominantly silver metal, exposed machinery, restrained dark crimson nodes.
 - Energy: pale red emissive chambers and conduits, brighter near-white red cores.
@@ -32,5 +32,21 @@ Existing sheets: Original → Bound → Converged. Future review sheets use only
 - [antimatter-blaster](antimatter-blaster.png)
 - [heavy-blaster](heavy-blaster.png)
 - [cyclone-reaper-launcher](cyclone-reaper-launcher.png)
+- [heavy-machine-gun](heavy-machine-gun.png)
+- [high-intensity-laser](high-intensity-laser.png)
+- [tactical-laser](tactical-laser.png)
+- [locust-srm-launcher](locust-srm-launcher.png)
+- [vulcan-cannon](vulcan-cannon.png)
+- [light-machine-gun](light-machine-gun.png)
+- [ir-pulse-laser](ir-pulse-laser.png)
+- [reaper-torpedo-launcher](reaper-torpedo-launcher.png)
+- [light-dual-autocannon](light-dual-autocannon.png)
+- [pd-laser](pd-laser.png)
+- [phase-lance](phase-lance.png)
+- [swarmer-srm-launcher](swarmer-srm-launcher.png)
+- [light-mortar](light-mortar.png)
+- [dual-light-machine-gun](dual-light-machine-gun.png)
+- [burst-pd-laser](burst-pd-laser.png)
+- [mining-laser](mining-laser.png)
 
 Original PNGs preserved. Pulse Laser uses corrected framing. Concept sheets require game sprite exports and registration. Projectile concepts are outside this upload.

@@ -159,5 +159,181 @@
     "size": 1885000,
     "sha256": "79d0b2709b4714f4fd1620ee779fea075c5e8fc5e4967332ba439544750f9b94",
     "sha": "5ec81129b93ce443532fbcf3ffd6e05e1fcf1223"
+  },
+  {
+    "name": "heavy-machine-gun",
+    "path": "assets/concepts/approved-weapons/heavy-machine-gun.png",
+    "size": 1534207,
+    "sha256": "0fa7c14bcffd6c8be3d761af323e65c210ed98ff6b58d7dd835c77d207f376c7",
+    "sha": "d264ecbf2eb528366c0e1a334ea67cdbc1aab180",
+    "stages": [
+      "original",
+      "converged"
+    ]
+  },
+  {
+    "name": "high-intensity-laser",
+    "path": "assets/concepts/approved-weapons/high-intensity-laser.png",
+    "size": 1660453,
+    "sha256": "04708fc15ab83e6d06e70415b85a396a7f5b6c948602c868811c80e5b761f572",
+    "sha": "909f83b3a3794027e3079202fddcd5821a767dd2",
+    "stages": [
+      "original",
+      "converged"
+    ]
+  },
+  {
+    "name": "tactical-laser",
+    "path": "assets/concepts/approved-weapons/tactical-laser.png",
+    "size": 1468562,
+    "sha256": "355dd9a5fbb54d229884ea685e4a6aca1216c8ecd5e7119ce4e520c9a0b5bfc3",
+    "sha": "d06a731ef2517d79fcaefc37dba641b5911cab83",
+    "stages": [
+      "original",
+      "converged"
+    ]
+  },
+  {
+    "name": "locust-srm-launcher",
+    "path": "assets/concepts/approved-weapons/locust-srm-launcher.png",
+    "size": 1851805,
+    "sha256": "fae2691e1b6a58d8a5d556e9c89e72b681689a93e5df4e9633a73cfe9b6b7ae0",
+    "sha": "5fa60417705e110224415dacb8b2e2296f6e0002",
+    "stages": [
+      "original",
+      "converged"
+    ]
+  },
+  {
+    "name": "vulcan-cannon",
+    "path": "assets/concepts/approved-weapons/vulcan-cannon.png",
+    "size": 1950226,
+    "sha256": "0ab3e74cedac8f8912f5a8ba2dd798c051a33309f7753f836e6df09871e2a0c5",
+    "sha": "087327884686c0f2c6c1b1a0ce275db5bcbca12d",
+    "stages": [
+      "original",
+      "converged"
+    ]
+  },
+  {
+    "name": "light-machine-gun",
+    "path": "assets/concepts/approved-weapons/light-machine-gun.png",
+    "size": 1449283,
+    "sha256": "cb70cc590e2e9f9dbbab6d878bbb2450b3365135f34daa5a71f5f8a798d49078",
+    "sha": "3f8305e9a6bfe1d59e2ca4842bb281b87a689241",
+    "stages": [
+      "original",
+      "converged"
+    ]
+  },
+  {
+    "name": "ir-pulse-laser",
+    "path": "assets/concepts/approved-weapons/ir-pulse-laser.png",
+    "size": 1452445,
+    "sha256": "3ba36f25181b282701814aa2d2f95e3a9498a3dbd09190e03ac2b3b7908fa0d9",
+    "sha": "6b5688986ee242002eecf27b75a0a5a756dfa949",
+    "stages": [
+      "original",
+      "converged"
+    ]
+  },
+  {
+    "name": "reaper-torpedo-launcher",
+    "path": "assets/concepts/approved-weapons/reaper-torpedo-launcher.png",
+    "size": 1440493,
+    "sha256": "7b2e6dc9ccd3fc0222a4798a23c1cbbdf9c4cb7adadb457a254a76d90abd910b",
+    "sha": "38e434e8d2584b8a7946b67888a2ef09ac6b8f5a",
+    "stages": [
+      "original",
+      "converged"
+    ]
+  },
+  {
+    "name": "light-dual-autocannon",
+    "path": "assets/concepts/approved-weapons/light-dual-autocannon.png",
+    "size": 1729521,
+    "sha256": "2a1c28482de6d25aeabb2003c4aafa8ae71199063a2208a55838e2c7b157ebe2",
+    "sha": "c6fa1faf5ec6f6d17df2f257ab3b9e3e5d41d060",
+    "stages": [
+      "original",
+      "converged"
+    ]
+  },
+  {
+    "name": "pd-laser",
+    "path": "assets/concepts/approved-weapons/pd-laser.png",
+    "size": 1583284,
+    "sha256": "69bcf496c9c7892b6e22bf88c4c645bf97eacee21a51d2f666ff5484326e97d5",
+    "sha": "bafed269fab0a8f2c82c1023a9d90afeeaec34f5",
+    "stages": [
+      "original",
+      "converged"
+    ]
+  },
+  {
+    "name": "phase-lance",
+    "path": "assets/concepts/approved-weapons/phase-lance.png",
+    "size": 1599332,
+    "sha256": "a7515b75c0129a162abf2f11c44599dce0acc7af26f70a7e0788fcb2d798ae59",
+    "sha": "75a2e525dc2d7289d9f3ad2b460ed82033c41148",
+    "stages": [
+      "original",
+      "converged"
+    ]
+  },
+  {
+    "name": "swarmer-srm-launcher",
+    "path": "assets/concepts/approved-weapons/swarmer-srm-launcher.png",
+    "size": 2210270,
+    "sha256": "e6555b2d72ceb76e6b5196e38bbec13621122eea0555dd5a3b44a69d5f7d0f1a",
+    "sha": "5f124ac94b61dc2fab2ff850f1ef603466ea6dae",
+    "stages": [
+      "original",
+      "converged"
+    ]
+  },
+  {
+    "name": "light-mortar",
+    "path": "assets/concepts/approved-weapons/light-mortar.png",
+    "size": 1948662,
+    "sha256": "7c1e530951e08b881258be249898659a7ebe6624c52656be6151189e1c456afe",
+    "sha": "1c051d5b0d141f75c1a1f87735caf8d0728fa178",
+    "stages": [
+      "original",
+      "converged"
+    ]
+  },
+  {
+    "name": "dual-light-machine-gun",
+    "path": "assets/concepts/approved-weapons/dual-light-machine-gun.png",
+    "size": 1893889,
+    "sha256": "0938d3108815b261cc4cb23c8be80d6153269b74adcf62d8e09ba7ded4b15043",
+    "sha": "06fe8b4f039fb65549e1c2b4d2a9e5d31f2b12ba",
+    "stages": [
+      "original",
+      "converged"
+    ]
+  },
+  {
+    "name": "burst-pd-laser",
+    "path": "assets/concepts/approved-weapons/burst-pd-laser.png",
+    "size": 1573399,
+    "sha256": "2955ff6c3101c338d1b1b8a3130f43a4ca5457d073a356f07e2e6d1da70b9d3d",
+    "sha": "ad78c44cbaa209668465ddbbc3ad6d0d6246b154",
+    "stages": [
+      "original",
+      "converged"
+    ]
+  },
+  {
+    "name": "mining-laser",
+    "path": "assets/concepts/approved-weapons/mining-laser.png",
+    "size": 1698769,
+    "sha256": "bd792016577009dc412b753acee85e83d295f746d6b09ca83d8e43dfad0f089c",
+    "sha": "374b49667a898e26cfc6d2acdfc242574414a28d",
+    "stages": [
+      "original",
+      "converged"
+    ]
   }
 ]
