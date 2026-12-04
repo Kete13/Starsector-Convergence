@@ -5,6 +5,8 @@ import com.fs.starfarer.api.campaign.CampaignFleetAPI;
 import com.fs.starfarer.api.campaign.FactionAPI;
 import com.fs.starfarer.api.characters.PersonAPI;
 import com.fs.starfarer.api.combat.ShipHullSpecAPI;
+import com.fs.starfarer.api.combat.ShipVariantAPI;
+import com.fs.starfarer.api.loading.VariantSource;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.ids.Factions;
 import com.fs.starfarer.api.impl.campaign.ids.MemFlags;
@@ -17,6 +19,7 @@ import kete.convergence.campaign.CaptainIdentity;
 import org.apache.log4j.Logger;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
@@ -30,18 +33,23 @@ public final class FleetBuilder {
     private static final Logger log = Global.getLogger(FleetBuilder.class);
     /** Variant id suffix of the (temporary) generated loadouts. */
     private static final String VARIANT_SUFFIX = "_test";
+    /** Prefix of the vanilla-hull disguise variants impostors show until revealed. */
+    private static final String DISGUISE_PREFIX = "conv_disguise_";
 
     public static final String MEM_CONVERGENCE = "$convergence";
     public static final String MEM_KIND = "$conv_kind";
 
     private static final class Candidate {
         final String variantId;
+        /** The original hull's look-alike, or null if there is none. */
+        final String disguiseVariantId;
         final AssimilationStage stage;
         final int fp;
         final boolean civilian;
 
-        Candidate(String variantId, AssimilationStage stage, int fp, boolean civilian) {
+        Candidate(String variantId, String disguiseVariantId, AssimilationStage stage, int fp, boolean civilian) {
             this.variantId = variantId;
+            this.disguiseVariantId = disguiseVariantId;
             this.stage = stage;
             this.fp = fp;
             this.civilian = civilian;
@@ -64,7 +72,9 @@ public final class FleetBuilder {
                 if (!Global.getSettings().doesVariantExist(variant)) continue;
                 ShipHullSpecAPI spec = Global.getSettings().getHullSpec(hull);
                 if (spec.getFleetPoints() <= 0) continue;
-                p.add(new Candidate(variant, st, spec.getFleetPoints(), spec.isCivilianNonCarrier()));
+                String disguise = DISGUISE_PREFIX + e.baseHullId;
+                if (!Global.getSettings().doesVariantExist(disguise)) disguise = null;
+                p.add(new Candidate(variant, disguise, st, spec.getFleetPoints(), spec.isCivilianNonCarrier()));
             }
         }
         log.info("Convergence: fleet builder has " + p.size() + " stage-hull variants");
@@ -78,12 +88,16 @@ public final class FleetBuilder {
         public final PersonAPI captain;
         public final CaptainIdentity identity;
         public final AssimilationStage captainStage;
+        /** Disguised fleets: fleet member id -> the stage variant it really is. */
+        public final Map<String, String> swaps;
 
-        Built(CampaignFleetAPI fleet, PersonAPI captain, CaptainIdentity identity, AssimilationStage captainStage) {
+        Built(CampaignFleetAPI fleet, PersonAPI captain, CaptainIdentity identity, AssimilationStage captainStage,
+              Map<String, String> swaps) {
             this.fleet = fleet;
             this.captain = captain;
             this.identity = identity;
             this.captainStage = captainStage;
+            this.swaps = swaps;
         }
     }
 
@@ -97,39 +111,45 @@ public final class FleetBuilder {
                 : kind == FleetKind.IMPOSTOR ? SpawnConfig.impostorFP : SpawnConfig.salvageFP;
         float budget = (fpRange[0] + (fpRange[1] - fpRange[0]) * remoteness) * (0.85f + 0.3f * rng.nextFloat());
 
-        String factionId = disguised ? Factions.INDEPENDENT : ConvIds.FACTION;
-        String name = disguised
-                ? SpawnConfig.impostorNames.get(rng.nextInt(SpawnConfig.impostorNames.size()))
-                : "Convergence";
+        String factionId = disguised ? SpawnConfig.pickDisguiseFaction(rng) : ConvIds.FACTION;
+        boolean asIndependent = Factions.INDEPENDENT.equals(factionId);
+        String name = !disguised ? "Convergence"
+                : asIndependent ? SpawnConfig.impostorNames.get(rng.nextInt(SpawnConfig.impostorNames.size()))
+                : SpawnConfig.factionDisguiseNames.get(rng.nextInt(SpawnConfig.factionDisguiseNames.size()));
         CampaignFleetAPI fleet = Global.getFactory().createEmptyFleet(factionId, name, true);
-        fleet.setNoFactionInName(disguised);
+        // independents read "Survey Expedition"; faction disguises read e.g. "Hegemony Patrol"
+        fleet.setNoFactionInName(!disguised || asIndependent);
 
         Map<AssimilationStage, Float> mix = SpawnConfig.stageMix.get(kind);
         float remaining = budget;
         int ships = 0;
+        Map<String, String> swaps = new HashMap<>();
         while (ships < SpawnConfig.maxShipsPerFleet) {
-            Candidate c = pick(rng, mix, remaining);
+            Candidate c = pick(rng, mix, remaining, disguised);
             if (c == null) break;
-            addShip(fleet, c, rng);
+            addShip(fleet, c, disguised, swaps, rng);
             remaining -= c.fp;
             ships++;
         }
         if (ships == 0) {
-            addShip(fleet, cheapest(mix), rng);
+            addShip(fleet, cheapest(mix, disguised), disguised, swaps, rng);
+            ships = 1;
         }
         fleet.getFleetData().sort();
         FleetMemberAPI flagship = fleet.getFleetData().getMembersListCopy().get(0);
         fleet.getFleetData().setFlagship(flagship);
 
-        // the captain: an ordinary person of the Sector, taken
-        FactionAPI indep = Global.getSector().getFaction(Factions.INDEPENDENT);
-        PersonAPI captain = indep.createRandomPerson(rng);
+        // the captain: an ordinary person of the Sector (of the disguise's faction), taken
+        FactionAPI origin = Global.getSector().getFaction(disguised ? factionId : Factions.INDEPENDENT);
+        PersonAPI captain = origin.createRandomPerson(rng);
         // a disguised captain still answers as an independent; revealed captains belong to the Convergence
-        captain.setFaction(disguised ? Factions.INDEPENDENT : ConvIds.FACTION);
+        captain.setFaction(disguised ? factionId : ConvIds.FACTION);
         String portraitSet = randomPortraitSet(rng);
         CaptainIdentity identity = CaptainAssimilation.bind(captain, portraitSet);
         identity.origin = disguised ? "Commanding the " + name : null;
-        AssimilationStage captainStage = StageOf.member(flagship);
+        AssimilationStage captainStage = disguised
+                ? StageHullTable.stageOf(Global.getSettings().getVariant(swaps.get(flagship.getId())).getHullSpec().getHullId())
+                : StageOf.member(flagship);
         if (captainStage == AssimilationStage.ORIGINAL) captainStage = AssimilationStage.TAKEN;
         if (!disguised) {
             CaptainAssimilation.setStage(captain, identity, captainStage, "spawned as " + kind.key());
@@ -142,12 +162,35 @@ public final class FleetBuilder {
         if (!disguised) {
             applyRevealedFlags(fleet, kind);
             fleet.setName(revealedName(ships));
+        } else {
+            // attacking what looks like a patrol must not cost the player standing with that faction
+            fleet.getMemoryWithoutUpdate().set(MemFlags.MEMORY_KEY_NO_REP_IMPACT, true);
         }
         fleet.getFleetData().syncIfNeeded();
         fleet.forceSync();
         log.info("Convergence: built " + kind.key() + (disguised ? " (disguised)" : "") + " fleet, "
                 + ships + " ships, " + fleet.getFleetPoints() + " FP (budget " + Math.round(budget) + ")");
-        return new Built(fleet, captain, identity, captainStage);
+        return new Built(fleet, captain, identity, captainStage, swaps);
+    }
+
+    /**
+     * Turns a disguised fleet's ships into what they really are: each member gets
+     * its stage variant (stage hull and Convergence or vanilla weapons). The fleet
+     * entity, its position, its ships' names and the captain stay the same.
+     */
+    public static void unmask(CampaignFleetAPI fleet, Map<String, String> swaps) {
+        for (FleetMemberAPI m : fleet.getFleetData().getMembersListCopy()) {
+            String target = swaps.get(m.getId());
+            if (target == null || !Global.getSettings().doesVariantExist(target)) continue;
+            ShipVariantAPI v = Global.getSettings().getVariant(target).clone();
+            v.setSource(VariantSource.REFIT);
+            m.setVariant(v, false, true);
+            m.updateStats();
+            m.getRepairTracker().setCR(m.getRepairTracker().getMaxCR());
+        }
+        fleet.getFleetData().syncIfNeeded();
+        fleet.forceSync();
+        fleet.updateFleetView();
     }
 
     public static String revealedName(int ships) {
@@ -166,21 +209,22 @@ public final class FleetBuilder {
         }
     }
 
-    private static void addShip(CampaignFleetAPI fleet, Candidate c, Random rng) {
-        FleetMemberAPI m = fleet.getFleetData().addFleetMember(c.variantId);
+    private static void addShip(CampaignFleetAPI fleet, Candidate c, boolean disguised, Map<String, String> swaps, Random rng) {
+        FleetMemberAPI m = fleet.getFleetData().addFleetMember(disguised ? c.disguiseVariantId : c.variantId);
+        if (disguised) swaps.put(m.getId(), c.variantId);
         String shipName = fleet.getFaction().pickRandomShipName(rng);
         if (shipName != null) m.setShipName(shipName);
         m.getRepairTracker().setCR(m.getRepairTracker().getMaxCR());
     }
 
-    private static Candidate pick(Random rng, Map<AssimilationStage, Float> mix, float remaining) {
+    private static Candidate pick(Random rng, Map<AssimilationStage, Float> mix, float remaining, boolean disguised) {
         AssimilationStage stage = pickStage(rng, mix);
-        Candidate c = pickOfStage(rng, stage, remaining);
+        Candidate c = pickOfStage(rng, stage, remaining, disguised);
         if (c != null) return c;
         // nothing of that stage fits: try the other stages that have weight
         for (AssimilationStage st : mix.keySet()) {
             if (st == stage || mix.get(st) <= 0f) continue;
-            c = pickOfStage(rng, st, remaining);
+            c = pickOfStage(rng, st, remaining, disguised);
             if (c != null) return c;
         }
         return null;
@@ -197,11 +241,12 @@ public final class FleetBuilder {
         return AssimilationStage.TAKEN;
     }
 
-    private static Candidate pickOfStage(Random rng, AssimilationStage stage, float remaining) {
+    private static Candidate pickOfStage(Random rng, AssimilationStage stage, float remaining, boolean disguised) {
         List<Candidate> fits = new ArrayList<>();
         float total = 0f;
         for (Candidate c : pool()) {
             if (c.stage != stage || c.fp > remaining) continue;
+            if (disguised && c.disguiseVariantId == null) continue;
             fits.add(c);
             total += c.civilian ? SpawnConfig.civilianWeight : 1f;
         }
@@ -214,11 +259,12 @@ public final class FleetBuilder {
         return fits.get(fits.size() - 1);
     }
 
-    private static Candidate cheapest(Map<AssimilationStage, Float> mix) {
+    private static Candidate cheapest(Map<AssimilationStage, Float> mix, boolean disguised) {
         Candidate best = null;
         for (Candidate c : pool()) {
             Float w = mix.get(c.stage);
             if (w == null || w <= 0f) continue;
+            if (disguised && c.disguiseVariantId == null) continue;
             if (best == null || c.fp < best.fp) best = c;
         }
         return best != null ? best : pool().get(0);

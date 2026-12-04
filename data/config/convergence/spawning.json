@@ -36,7 +36,9 @@
 		"lifetimeDays":120
 	},
 
-	# Fleets that look like ordinary independents and close on the player.
+	# Fleets that look like ordinary fleets and close on the player. Until revealed they show
+	# the original vanilla ships (vanilla weapons too); on reveal every ship turns into its
+	# real stage, so any stage can hide in an impostor.
 	"impostor":{
 		"fleetPoints":[25, 70],
 		"lifetimeDays":45,
@@ -44,14 +46,19 @@
 		"detectChance":0.15,
 		# the disguise drops when the fleet gets this close to the player (map units)
 		"revealRange":450,
-		"names":["Survey Expedition", "Salvage Fleet", "Independent Trader", "Prospector Convoy", "Mercenary Patrol", "Relief Convoy"]
+		# what impostors pretend to be, by weight (factions missing from the game are skipped)
+		"disguiseFactions":{"independent":4, "hegemony":1, "tritachyon":1, "luddic_church":1, "persean":1, "sindrian_diktat":1},
+		# fleet names when posing as independents
+		"names":["Survey Expedition", "Salvage Fleet", "Independent Trader", "Prospector Convoy", "Mercenary Patrol", "Relief Convoy"],
+		# fleet names when posing as a faction; shown after the faction name, e.g. "Hegemony Patrol"
+		"factionDisguiseNames":["Patrol", "Survey Fleet", "Picket", "Expedition"]
 	},
 
 	# Share of each stage when filling a fleet. Stage III stays rare away from bases.
 	"stageMix":{
 		"ambush":   {"taken":0.45, "bound":0.45, "converged":0.10},
 		"sleeper":  {"taken":0.30, "bound":0.55, "converged":0.15},
-		"impostor": {"taken":0.80, "bound":0.20, "converged":0.0}
+		"impostor": {"taken":0.50, "bound":0.35, "converged":0.15}
 	},
 
 	"maxShipsPerFleet":10,

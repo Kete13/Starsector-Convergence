@@ -1,0 +1,33 @@
+{
+	"variantId": "conv_disguise_brawler_tritachyon",
+	"hullId": "brawler_tritachyon",
+	"displayName": "Unknown",
+	"fluxCapacitors": 0,
+	"fluxVents": 10,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "gravitonbeam",
+				"WS 002": "gravitonbeam"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 003": "amblaster",
+				"WS 004": "amblaster"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

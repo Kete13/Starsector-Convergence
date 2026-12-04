@@ -1,0 +1,62 @@
+{
+	"variantId": "conv_disguise_retribution",
+	"hullId": "retribution",
+	"displayName": "Unknown",
+	"fluxCapacitors": 0,
+	"fluxVents": 25,
+	"hullMods": [
+		"reinforcedhull",
+		"heavyarmor"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 000": "gauss",
+				"WS 001": "gauss",
+				"WS 002": "gauss"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 003": "flak",
+				"WS 004": "flak",
+				"WS 005": "flak",
+				"WS 006": "flak"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 007": "annihilator",
+				"WS 008": "annihilator",
+				"WS 009": "annihilator",
+				"WS 010": "annihilator",
+				"WS 020": "annihilator",
+				"WS 021": "annihilator"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 011": "railgun",
+				"WS 012": "railgun",
+				"WS 013": "railgun",
+				"WS 014": "railgun",
+				"WS 015": "railgun",
+				"WS 016": "railgun",
+				"WS 017": "railgun"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

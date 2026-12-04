@@ -1,0 +1,60 @@
+{
+	"variantId": "conv_disguise_pegasus",
+	"hullId": "pegasus",
+	"displayName": "Unknown",
+	"fluxCapacitors": 0,
+	"fluxVents": 50,
+	"hullMods": [
+		"reinforcedhull",
+		"heavyarmor"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 000": "hurricane",
+				"WS 001": "hurricane",
+				"WS 012": "hurricane",
+				"WS 013": "hurricane"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 002": "heavyblaster",
+				"WS 003": "heavyblaster",
+				"WS 006": "heavyblaster",
+				"WS 007": "heavyblaster"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 004": "flak",
+				"WS 005": "flak",
+				"WS 008": "flak",
+				"WS 009": "flak",
+				"WS 010": "flak",
+				"WS 011": "flak"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 014": "ioncannon",
+				"WS 015": "ioncannon",
+				"WS 016": "ioncannon",
+				"WS 017": "ioncannon"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

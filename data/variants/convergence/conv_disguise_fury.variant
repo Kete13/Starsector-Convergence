@@ -1,0 +1,45 @@
+{
+	"variantId": "conv_disguise_fury",
+	"hullId": "fury",
+	"displayName": "Unknown",
+	"fluxCapacitors": 0,
+	"fluxVents": 16,
+	"hullMods": [
+		"reinforcedhull",
+		"heavyarmor"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 000": "pulselaser",
+				"WS 001": "pulselaser"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 002": "pilum"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 003": "ioncannon",
+				"WS 004": "ioncannon",
+				"WS 005": "ioncannon",
+				"WS 006": "ioncannon",
+				"WS 007": "ioncannon",
+				"WS 008": "ioncannon"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

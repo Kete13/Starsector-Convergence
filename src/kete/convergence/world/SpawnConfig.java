@@ -9,8 +9,11 @@ import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.EnumMap;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Random;
 
 /** Values from data/config/convergence/spawning.json, loaded once at application load. */
 public final class SpawnConfig {
@@ -39,6 +42,9 @@ public final class SpawnConfig {
     public static float impostorDetectChance = 0.15f;
     public static float impostorRevealRange = 450f;
     public static List<String> impostorNames = new ArrayList<>();
+    /** Faction id -> weight for what an impostor pretends to be. */
+    public static final Map<String, Float> disguiseFactions = new LinkedHashMap<>();
+    public static List<String> factionDisguiseNames = new ArrayList<>();
 
     public static final Map<FleetKind, Map<AssimilationStage, Float>> stageMix = new EnumMap<>(FleetKind.class);
 
@@ -86,6 +92,25 @@ public final class SpawnConfig {
                 }
             }
             if (impostorNames.isEmpty()) impostorNames.add("Independent Fleet");
+            disguiseFactions.clear();
+            factionDisguiseNames.clear();
+            if (im != null) {
+                JSONObject df = im.optJSONObject("disguiseFactions");
+                if (df != null) {
+                    Iterator<?> keys = df.keys();
+                    while (keys.hasNext()) {
+                        String f = (String) keys.next();
+                        float w = (float) df.optDouble(f, 0);
+                        if (w > 0f) disguiseFactions.put(f, w);
+                    }
+                }
+                JSONArray fn = im.optJSONArray("factionDisguiseNames");
+                if (fn != null) {
+                    for (int i = 0; i < fn.length(); i++) factionDisguiseNames.add(fn.getString(i));
+                }
+            }
+            if (disguiseFactions.isEmpty()) disguiseFactions.put("independent", 1f);
+            if (factionDisguiseNames.isEmpty()) factionDisguiseNames.add("Patrol");
 
             stageMix.clear();
             JSONObject mix = j.optJSONObject("stageMix");
@@ -109,6 +134,21 @@ public final class SpawnConfig {
         JSONArray a = o.optJSONArray(key);
         if (a == null || a.length() < 2) return def;
         return new float[]{(float) a.optDouble(0, def[0]), (float) a.optDouble(1, def[1])};
+    }
+
+    /** A disguise faction by weight; skips factions that don't exist in this game. */
+    public static String pickDisguiseFaction(Random rng) {
+        float total = 0f;
+        for (Map.Entry<String, Float> e : disguiseFactions.entrySet()) {
+            if (Global.getSector().getFaction(e.getKey()) != null) total += e.getValue();
+        }
+        float r = rng.nextFloat() * total;
+        for (Map.Entry<String, Float> e : disguiseFactions.entrySet()) {
+            if (Global.getSector().getFaction(e.getKey()) == null) continue;
+            r -= e.getValue();
+            if (r <= 0f) return e.getKey();
+        }
+        return "independent";
     }
 
     /** Chance with test mode applied. */

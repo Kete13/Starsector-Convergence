@@ -1,0 +1,14 @@
+{
+	"variantId": "conv_disguise_ox",
+	"hullId": "ox",
+	"displayName": "Unknown",
+	"fluxCapacitors": 0,
+	"fluxVents": 4,
+	"hullMods": [],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [],
+	"goalVariant": false,
+	"quality": 0
+}

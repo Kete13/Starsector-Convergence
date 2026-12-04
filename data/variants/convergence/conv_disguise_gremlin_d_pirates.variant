@@ -1,0 +1,33 @@
+{
+	"variantId": "conv_disguise_gremlin_d_pirates",
+	"hullId": "gremlin_d_pirates",
+	"displayName": "Unknown",
+	"fluxCapacitors": 0,
+	"fluxVents": 3,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 000": "railgun",
+				"WS 001": "railgun"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 002": "annihilator",
+				"WS 003": "annihilator"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

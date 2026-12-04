@@ -1,0 +1,31 @@
+{
+	"variantId": "conv_disguise_hound",
+	"hullId": "hound",
+	"displayName": "Unknown",
+	"fluxCapacitors": 0,
+	"fluxVents": 10,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "heavyac"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 002": "railgun"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

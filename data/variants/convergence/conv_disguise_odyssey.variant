@@ -1,0 +1,62 @@
+{
+	"variantId": "conv_disguise_odyssey",
+	"hullId": "odyssey",
+	"displayName": "Unknown",
+	"fluxCapacitors": 0,
+	"fluxVents": 14,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [
+		"talon_wing",
+		"talon_wing"
+	],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "tachyonlance",
+				"WS 002": "tachyonlance",
+				"WS 003": "tachyonlance"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 004": "gravitonbeam",
+				"WS 005": "gravitonbeam"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 006": "pilum"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 007": "amblaster",
+				"WS 008": "amblaster",
+				"WS 009": "amblaster",
+				"WS 010": "amblaster",
+				"WS 011": "amblaster",
+				"WS 012": "amblaster",
+				"WS 013": "amblaster",
+				"WS 014": "amblaster",
+				"WS 015": "amblaster",
+				"WS 016": "amblaster",
+				"WS 017": "amblaster",
+				"WS 018": "amblaster"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

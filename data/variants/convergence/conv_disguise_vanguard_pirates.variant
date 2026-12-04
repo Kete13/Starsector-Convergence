@@ -1,0 +1,28 @@
+{
+	"variantId": "conv_disguise_vanguard_pirates",
+	"hullId": "vanguard_pirates",
+	"displayName": "Unknown",
+	"fluxCapacitors": 0,
+	"fluxVents": 5,
+	"hullMods": [],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 000": "railgun",
+				"WS 001": "railgun",
+				"WS 002": "railgun",
+				"WS 003": "railgun",
+				"WS 004": "railgun",
+				"WS 005": "railgun",
+				"WS 006": "railgun"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

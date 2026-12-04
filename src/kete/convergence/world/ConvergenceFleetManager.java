@@ -200,7 +200,8 @@ public class ConvergenceFleetManager implements EveryFrameScript {
             if (t.fleet == target && t.disguised) {
                 reveal(t, Reveal.COMMS);
                 dialog.getTextPanel().addPara("The comm channel opens on silence. The bridge on the screen is lit "
-                        + "a dull red, and the figure in the captain's chair does not blink.", Misc.getNegativeHighlightColor());
+                        + "a dull red, and the figure in the captain's chair does not blink. On your sensor display the "
+                        + "other fleet's hull profiles shift and redraw themselves.", Misc.getNegativeHighlightColor());
                 return;
             }
         }
@@ -212,6 +213,7 @@ public class ConvergenceFleetManager implements EveryFrameScript {
         CampaignFleetAPI f = t.fleet;
         String oldName = f.getName();
         t.disguised = false;
+        FleetBuilder.unmask(f, t.swaps);
         f.setFaction(ConvIds.FACTION, true);
         f.setNoFactionInName(false);
         f.setName(FleetBuilder.revealedName(f.getFleetData().getMembersListCopy().size()));
@@ -243,7 +245,7 @@ public class ConvergenceFleetManager implements EveryFrameScript {
     // --------------------------------------------------------------- helpers
 
     private void track(FleetBuilder.Built b, FleetKind kind, boolean disguised) {
-        fleets.add(new TrackedFleet(b.fleet, kind, b.captain, b.identity.identityId, b.captainStage, disguised));
+        fleets.add(new TrackedFleet(b.fleet, kind, b.captain, b.identity.identityId, b.captainStage, disguised, b.swaps));
     }
 
     public List<TrackedFleet> fleets() {

@@ -1,0 +1,41 @@
+{
+	"variantId": "conv_disguise_manticore_luddic_path",
+	"hullId": "manticore_luddic_path",
+	"displayName": "Unknown",
+	"fluxCapacitors": 0,
+	"fluxVents": 4,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 000": "hurricane"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 004": "dualflak",
+				"WS 005": "dualflak"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "railgun",
+				"WS 002": "railgun",
+				"WS 003": "railgun"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

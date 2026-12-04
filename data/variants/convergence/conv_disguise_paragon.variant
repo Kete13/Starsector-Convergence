@@ -1,0 +1,71 @@
+{
+	"variantId": "conv_disguise_paragon",
+	"hullId": "paragon",
+	"displayName": "Unknown",
+	"fluxCapacitors": 0,
+	"fluxVents": 5,
+	"hullMods": [
+		"reinforcedhull",
+		"heavyarmor"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "plasma",
+				"WS 002": "plasma",
+				"WS 003": "plasma",
+				"WS 004": "plasma"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 005": "gravitonbeam",
+				"WS 006": "gravitonbeam",
+				"WS 009": "gravitonbeam",
+				"WS 010": "gravitonbeam"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 007": "heavymortar",
+				"WS 008": "heavymortar"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 011": "ioncannon",
+				"WS 013": "ioncannon",
+				"WS 015": "ioncannon",
+				"WS 016": "ioncannon",
+				"WS 017": "ioncannon",
+				"WS 019": "ioncannon",
+				"WS 021": "ioncannon",
+				"WS 022": "ioncannon",
+				"WS 023": "ioncannon"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 012": "annihilator",
+				"WS 014": "annihilator",
+				"WS 018": "annihilator",
+				"WS 020": "annihilator"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

@@ -1,0 +1,27 @@
+{
+	"variantId": "conv_disguise_starliner",
+	"hullId": "starliner",
+	"displayName": "Unknown",
+	"fluxCapacitors": 0,
+	"fluxVents": 12,
+	"hullMods": [],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "railgun",
+				"WS 002": "railgun",
+				"WS 003": "railgun",
+				"WS 004": "railgun",
+				"WS 005": "railgun",
+				"WS 006": "railgun"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

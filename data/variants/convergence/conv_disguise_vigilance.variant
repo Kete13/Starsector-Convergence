@@ -1,0 +1,31 @@
+{
+	"variantId": "conv_disguise_vigilance",
+	"hullId": "vigilance",
+	"displayName": "Unknown",
+	"fluxCapacitors": 0,
+	"fluxVents": 10,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "chaingun"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 002": "typhoon"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}
