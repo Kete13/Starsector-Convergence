@@ -6,6 +6,11 @@ import com.fs.starfarer.api.campaign.FactionAPI;
 import com.fs.starfarer.api.campaign.RepLevel;
 import com.fs.starfarer.api.campaign.SectorAPI;
 import kete.convergence.campaign.ConvergenceRegistry;
+import kete.convergence.world.CommsListener;
+import kete.convergence.world.ConvergenceFleetManager;
+import kete.convergence.world.SalvageListener;
+import kete.convergence.world.SettledSpace;
+import kete.convergence.world.SpawnConfig;
 import org.apache.log4j.Logger;
 
 public class ConvergenceModPlugin extends BaseModPlugin {
@@ -15,6 +20,7 @@ public class ConvergenceModPlugin extends BaseModPlugin {
     public void onApplicationLoad() throws Exception {
         StageHullTable.load();
         CaptainIdentityTable.load();
+        SpawnConfig.load();
     }
 
     @Override
@@ -32,6 +38,14 @@ public class ConvergenceModPlugin extends BaseModPlugin {
         ConvergenceRegistry.get();
         // Re-applied on every load so factions from mods added mid-save are covered.
         enforceHostility();
+
+        // Convergence fleets in the world: the manager is saved with the game,
+        // the listeners are transient and re-added on every load.
+        SettledSpace.invalidate();
+        ConvergenceFleetManager.get();
+        SectorAPI sector = Global.getSector();
+        sector.getListenerManager().addListener(new SalvageListener(), true);
+        sector.addTransientListener(new CommsListener());
     }
 
     /** The Convergence negotiates with no one. */

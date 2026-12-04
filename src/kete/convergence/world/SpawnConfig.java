@@ -1,0 +1,122 @@
+package kete.convergence.world;
+
+import com.fs.starfarer.api.Global;
+import kete.convergence.AssimilationStage;
+import kete.convergence.ConvIds;
+import org.apache.log4j.Logger;
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Map;
+
+/** Values from data/config/convergence/spawning.json, loaded once at application load. */
+public final class SpawnConfig {
+    private static final Logger log = Global.getLogger(SpawnConfig.class);
+    public static final String PATH = "data/config/convergence/spawning.json";
+
+    public static boolean testMode;
+    public static float minDistanceLY = 8f;
+    public static float fullDistanceLY = 20f;
+    public static int maxActiveFleets = 4;
+
+    public static float salvageChance = 0.08f;
+    public static float salvageCooldownDays = 30f;
+    public static float[] salvageFP = {25f, 80f};
+
+    public static float entryChance = 0.2f;
+    public static float entryCooldownDays = 20f;
+    public static float sleeperWeight = 1f;
+    public static float impostorWeight = 2f;
+
+    public static float[] sleeperFP = {40f, 120f};
+    public static float sleeperLifetimeDays = 120f;
+
+    public static float[] impostorFP = {25f, 70f};
+    public static float impostorLifetimeDays = 45f;
+    public static float impostorDetectChance = 0.15f;
+    public static float impostorRevealRange = 450f;
+    public static List<String> impostorNames = new ArrayList<>();
+
+    public static final Map<FleetKind, Map<AssimilationStage, Float>> stageMix = new EnumMap<>(FleetKind.class);
+
+    public static int maxShipsPerFleet = 10;
+    public static float civilianWeight = 0.35f;
+
+    private SpawnConfig() {}
+
+    public static void load() {
+        try {
+            JSONObject j = Global.getSettings().getMergedJSONForMod(PATH, ConvIds.MOD_ID);
+            testMode = j.optBoolean("testMode", false);
+            minDistanceLY = (float) j.optDouble("minDistanceLY", minDistanceLY);
+            fullDistanceLY = (float) j.optDouble("fullDistanceLY", fullDistanceLY);
+            maxActiveFleets = j.optInt("maxActiveFleets", maxActiveFleets);
+
+            JSONObject s = j.optJSONObject("salvage");
+            if (s != null) {
+                salvageChance = (float) s.optDouble("chance", salvageChance);
+                salvageCooldownDays = (float) s.optDouble("cooldownDays", salvageCooldownDays);
+                salvageFP = range(s, "fleetPoints", salvageFP);
+            }
+            JSONObject e = j.optJSONObject("systemEntry");
+            if (e != null) {
+                entryChance = (float) e.optDouble("chance", entryChance);
+                entryCooldownDays = (float) e.optDouble("cooldownDays", entryCooldownDays);
+                sleeperWeight = (float) e.optDouble("sleeperWeight", sleeperWeight);
+                impostorWeight = (float) e.optDouble("impostorWeight", impostorWeight);
+            }
+            JSONObject sl = j.optJSONObject("sleeper");
+            if (sl != null) {
+                sleeperFP = range(sl, "fleetPoints", sleeperFP);
+                sleeperLifetimeDays = (float) sl.optDouble("lifetimeDays", sleeperLifetimeDays);
+            }
+            JSONObject im = j.optJSONObject("impostor");
+            if (im != null) {
+                impostorFP = range(im, "fleetPoints", impostorFP);
+                impostorLifetimeDays = (float) im.optDouble("lifetimeDays", impostorLifetimeDays);
+                impostorDetectChance = (float) im.optDouble("detectChance", impostorDetectChance);
+                impostorRevealRange = (float) im.optDouble("revealRange", impostorRevealRange);
+                JSONArray names = im.optJSONArray("names");
+                impostorNames.clear();
+                if (names != null) {
+                    for (int i = 0; i < names.length(); i++) impostorNames.add(names.getString(i));
+                }
+            }
+            if (impostorNames.isEmpty()) impostorNames.add("Independent Fleet");
+
+            stageMix.clear();
+            JSONObject mix = j.optJSONObject("stageMix");
+            for (FleetKind kind : FleetKind.values()) {
+                Map<AssimilationStage, Float> m = new EnumMap<>(AssimilationStage.class);
+                JSONObject k = mix == null ? null : mix.optJSONObject(kind.key());
+                m.put(AssimilationStage.TAKEN, k == null ? 0.5f : (float) k.optDouble("taken", 0));
+                m.put(AssimilationStage.BOUND, k == null ? 0.4f : (float) k.optDouble("bound", 0));
+                m.put(AssimilationStage.CONVERGED, k == null ? 0.1f : (float) k.optDouble("converged", 0));
+                stageMix.put(kind, m);
+            }
+            maxShipsPerFleet = j.optInt("maxShipsPerFleet", maxShipsPerFleet);
+            civilianWeight = (float) j.optDouble("civilianWeight", civilianWeight);
+            log.info("Convergence: spawning config loaded" + (testMode ? " (TEST MODE)" : ""));
+        } catch (Exception ex) {
+            log.error("Convergence: could not load " + PATH + ", using defaults", ex);
+        }
+    }
+
+    private static float[] range(JSONObject o, String key, float[] def) {
+        JSONArray a = o.optJSONArray(key);
+        if (a == null || a.length() < 2) return def;
+        return new float[]{(float) a.optDouble(0, def[0]), (float) a.optDouble(1, def[1])};
+    }
+
+    /** Chance with test mode applied. */
+    public static float chance(float c) {
+        return testMode ? 1f : c;
+    }
+
+    public static float cooldown(float days) {
+        return testMode ? 0f : days;
+    }
+}

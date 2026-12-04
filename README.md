@@ -46,6 +46,7 @@ That needs a JDK (17 or newer) and the game's `starfarer.api.jar`, `json.jar` an
 - `data/variants/convergence/`: TEMPORARY test loadouts (`<stage hull>_test`, plus `conv_test_<hull>` for the test mission's player ships), rebuilt by `tools/generate_test_variants.py <vanilla data/hulls>`.
 - `data/missions/conv_test/`: "Convergence: Stage Test" mission. Fourteen vanilla ships face eighteen Convergence ships across all three stages, carrying all 23 Convergence weapons.
 - `tools/convert_sheets.py`: regenerates those sprites. `tools/sheet_sprites.csv` pairs each sheet with its vanilla sprite; `tools/convert_report.csv` records the fit quality.
+- `data/config/convergence/spawning.json`: Convergence fleets in the world (salvage ambushes, sleepers at derelicts, disguised impostors). Distances, chances, cooldowns, fleet sizes and stage mix are set here, and `"testMode": true` makes every spawn happen for playtesting. Code is in `src/kete/convergence/world/`.
 - `src/kete/convergence/`: mod plugin, stage tables, saved registry, ship/captain stage changes, hullmods, debug commands
 
 Concept art is reference material, **not** finished Starsector assets. No binary artwork has been committed yet.

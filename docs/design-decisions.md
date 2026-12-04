@@ -36,6 +36,16 @@ Decisions agreed on 26 November 2026. Earlier documents describe these areas as 
 - Weapon art: 15 approved sheets in `assets/concepts/approved-weapons/`. Ballistic weapons are silver with crimson nodes, energy weapons have red emissive chambers, and missiles are graphite with ivory payloads.
 - Sprites are fitted to each vanilla weapon's turret and hardpoint frames. Growth outside the vanilla outline is trimmed, so mounts and arcs are unchanged.
 
+## Convergence fleets in the world (first implementation)
+- Spawns happen only away from settled space: at least `minDistanceLY` from the nearest system with a non-hidden market of size 3+, with chance and fleet strength rising to full at `fullDistanceLY`. Values are in `data/config/convergence/spawning.json`.
+- **Salvage ambush:** a small chance, after a salvage operation (the loot screen), that a revealed, hostile Convergence fleet appears nearby and closes in.
+- **Remote systems:** a chance on entering a remote system of one of two kinds:
+  - **Sleeper:** a dormant fleet parked at a derelict or salvage site, guarding it.
+  - **Impostor:** a fleet that looks like an ordinary independent fleet (independent faction, a plausible name, an unchanged captain's face) and moves towards the player. When its ships first become visible there is a small chance (`detectChance`) that sensors see through it. Otherwise the disguise drops when it gets within `revealRange`, or as soon as the player opens comms with it. On reveal it becomes Convergence, turns hostile and attacks, and its captain's portrait changes to their assimilated stage.
+- Stage mix per fleet type: impostors are mostly Taken; ambushes and sleepers include Bound and a little Converged. Stage III remains rare away from bases.
+- Captains are modern victims: an ordinary independent person bound to a captain identity, so they can be tracked and later recovered.
+- `testMode` makes every chance 100%, removes cooldowns and the distance limit, for playtesting.
+
 ## Technical
 - Mod ID `convergence`; Java package `kete.convergence`; written in Java and compiled to `jars/convergence.jar`.
 - Vanilla only for now. Libraries are added only when a feature needs one.

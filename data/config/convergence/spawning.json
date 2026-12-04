@@ -1,0 +1,60 @@
+{
+	# Convergence fleets in the campaign. First implementation; all values are starting points to tune.
+
+	# Set true to test: every chance becomes 100%, cooldowns are skipped, and
+	# the distance limit drops to 0, so spawns happen anywhere outside markets' systems.
+	"testMode":false,
+
+	# How far from settled space (the nearest system with a non-hidden market of
+	# size 3 or more) a location must be, in light years. Chances and fleet
+	# strength rise from "minDistanceLY" up to full at "fullDistanceLY".
+	"minDistanceLY":8,
+	"fullDistanceLY":20,
+
+	# Never more than this many Convergence fleets in the world at once.
+	"maxActiveFleets":4,
+
+	# Ambush after a salvage operation (loot screen) on a derelict, debris field or wreck.
+	"salvage":{
+		"chance":0.08,
+		"cooldownDays":30,
+		"fleetPoints":[25, 80]
+	},
+
+	# When the player enters a remote star system.
+	"systemEntry":{
+		"chance":0.2,
+		"cooldownDays":20,
+		# which kind of fleet, by weight; sleepers need derelicts/salvage in the system
+		"sleeperWeight":1,
+		"impostorWeight":2
+	},
+
+	# Dormant fleets parked at a derelict or salvage site. Revealed and hostile; they guard the site.
+	"sleeper":{
+		"fleetPoints":[40, 120],
+		"lifetimeDays":120
+	},
+
+	# Fleets that look like ordinary independents and close on the player.
+	"impostor":{
+		"fleetPoints":[25, 70],
+		"lifetimeDays":45,
+		# chance that the player's sensors see through the disguise as soon as the fleet's composition is visible
+		"detectChance":0.15,
+		# the disguise drops when the fleet gets this close to the player (map units)
+		"revealRange":450,
+		"names":["Survey Expedition", "Salvage Fleet", "Independent Trader", "Prospector Convoy", "Mercenary Patrol", "Relief Convoy"]
+	},
+
+	# Share of each stage when filling a fleet. Stage III stays rare away from bases.
+	"stageMix":{
+		"ambush":   {"taken":0.45, "bound":0.45, "converged":0.10},
+		"sleeper":  {"taken":0.30, "bound":0.55, "converged":0.15},
+		"impostor": {"taken":0.80, "bound":0.20, "converged":0.0}
+	},
+
+	"maxShipsPerFleet":10,
+	# relative chance of picking a civilian hull (freighters, tankers...) instead of a warship
+	"civilianWeight":0.35
+}
