@@ -48,6 +48,18 @@ Decisions agreed on 26 November 2026. Earlier documents describe these areas as 
 - Captains are modern victims: an ordinary independent person bound to a captain identity, so they can be tracked and later recovered.
 - `testMode` makes every chance 100%, removes cooldowns and the distance limit, for playtesting.
 
+## Getting hold of Convergence ships: the Galatia Academy arc
+Values are in `data/config/convergence/research.json`.
+
+1. **Unrecoverable at first.** Convergence fleets carry `$noShipRecovery` and leave no derelicts after battle, so their ships can't be recovered or salvaged as hulls.
+2. **The catatonic captain.** After a battle the player wins against a Convergence fleet with at least one stage ship, there's a chance (`captainChance`, 35%) that the boarding crews find a captain wired into a bridge: alive, breathing, unresponsive. If the defeated fleet's commander is known, it's them. A dialog follows: the ship's medical staff can't explain it, and nobody in the fleet knows what to do with it. The obvious people to ask are the Galatia Academy. The player can bring the captain aboard or leave them. Leaving them means it can happen again after a later battle. This only happens until the first captain is found.
+3. **The hand-over.** At the Galatia Academy, a new option hands the captain to the Academy's researchers, who ask the player to come back in `researchDays` (30). An intel entry tracks the arc and points to the Academy.
+4. **The answer.** Coming back after that, the player learns the captain died, but not before the researchers mapped how the lattice holds its hosts. They can "calm" it: from now on, Convergence ships can be recovered after battle like any other, though they keep their stage hull and its drawbacks. Fleets already in the world become recoverable too.
+5. **Woven captains.** Every Convergence ship recovered from then on comes with the captain woven into it: catatonic, kept in the medical bay, and listed in the intel. They aren't officers yet.
+6. **Rehabilitation (repeatable).** The Academy takes woven captains for `rehabDays` (60) at `rehabCostPerCaptain` each. They come back as **freed captains**: officers with their original names, residual implants (their Stage I portrait where they have a portrait set), level `freedLevel` with `freedSkills`, and **Lattice Rapport**. Lattice Rapport means that on any Convergence or hybrid ship they cancel the stage hullmod's drawbacks, and on a hybrid they also strengthen its Symbiotic Lattice. This follows the earlier decision that rehabilitated captains can command infested ships.
+7. **Hybridisation (repeatable).** The Academy takes recovered Convergence ships for `hybridDays` (45) at `hybridCostPerFP` credits per fleet point. Each comes back as a **hybrid** of its hull (`conv_<hull>_hybrid`), keeping its weapons, name and D-mods. The stage hullmod is replaced by **Symbiotic Lattice**, which gives in-combat hull regeneration up to 60% and +25% peak performance time, with no drawbacks. Placeholder values.
+8. Finished work is collected at the Academy. Hybrid sprites use `graphics/ships/convergence/<sprite>/hybrid.png` where one exists, otherwise the Bound sprite as a placeholder.
+
 ## Technical
 - Mod ID `convergence`; Java package `kete.convergence`; written in Java and compiled to `jars/convergence.jar`.
 - Vanilla only for now. Libraries are added only when a feature needs one.

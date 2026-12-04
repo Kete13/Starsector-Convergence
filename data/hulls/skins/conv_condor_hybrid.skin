@@ -1,0 +1,17 @@
+{
+	"baseHullId": "condor",
+	"skinHullId": "conv_condor_hybrid",
+	"hullName": "Condor (Hybrid)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "condor",
+	"descriptionPrefix": "Rebuilt at the Galatia Academy around a calmed Convergence lattice. The lattice no longer spreads; it holds the ship together, repairs it, and answers to its crew.",
+	"tags": [
+		"conv_hybrid_hull"
+	],
+	"tech": "Convergence Hybrid",
+	"spriteName": "graphics/ships/convergence/condor_base/bound.png",
+	"restoreToBaseHull": false,
+	"builtInMods": [
+		"conv_symbiosis"
+	]
+}

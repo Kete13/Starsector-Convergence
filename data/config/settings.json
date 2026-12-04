@@ -14,5 +14,8 @@
 			"conv_captain_east_asian_man_bound": "graphics/portraits/convergence/complete/captain_east_asian_man/bound.png",
 			"conv_captain_east_asian_man_converged": "graphics/portraits/convergence/complete/captain_east_asian_man/converged.png"
 		}
-	}
+	},
+	"ruleCommandPackages": [
+		"kete.convergence.rulecmd"
+	]
 }

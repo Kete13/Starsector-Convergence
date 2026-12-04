@@ -1,0 +1,17 @@
+{
+	"baseHullId": "onslaught",
+	"skinHullId": "conv_onslaught_hybrid",
+	"hullName": "Onslaught (Hybrid)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "onslaught",
+	"descriptionPrefix": "Rebuilt at the Galatia Academy around a calmed Convergence lattice. The lattice no longer spreads; it holds the ship together, repairs it, and answers to its crew.",
+	"tags": [
+		"conv_hybrid_hull"
+	],
+	"tech": "Convergence Hybrid",
+	"spriteName": "graphics/ships/convergence/onslaught_base/bound.png",
+	"restoreToBaseHull": false,
+	"builtInMods": [
+		"conv_symbiosis"
+	]
+}

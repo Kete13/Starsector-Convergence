@@ -1,0 +1,190 @@
+package kete.convergence.research;
+
+import com.fs.starfarer.api.EveryFrameScript;
+import com.fs.starfarer.api.Global;
+import com.fs.starfarer.api.campaign.CampaignFleetAPI;
+import com.fs.starfarer.api.characters.PersonAPI;
+import com.fs.starfarer.api.fleet.FleetMemberAPI;
+import com.fs.starfarer.api.impl.campaign.ids.MemFlags;
+import kete.convergence.world.ConvergenceFleetManager;
+import kete.convergence.world.TrackedFleet;
+import org.apache.log4j.Logger;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+/**
+ * Where the player is in the Galatia Academy arc, plus everything the Academy is
+ * holding for them. Saved with the game; also an EveryFrameScript so it can open
+ * the captain-discovery dialog once the post-battle dialog has closed.
+ */
+public class ResearchState implements EveryFrameScript {
+    private static final Logger log = Global.getLogger(ResearchState.class);
+    private static final String KEY = "convergence_research";
+    /** Global memory flag the Academy's rules.csv option checks. */
+    public static final String MEM_ACTIVE = "$conv_research";
+
+    public enum Stage { NONE, CARRYING, AT_ACADEMY, UNLOCKED }
+
+    public Stage stage = Stage.NONE;
+
+    /** The first, catatonic captain. */
+    public PersonAPI subject;
+    public String subjectIdentityId;
+    public String subjectShip;
+    public long deliveredAt;
+
+    /** Woven captains recovered with Convergence ships, waiting in the medical bay. */
+    public final List<WovenCaptain> held = new ArrayList<>();
+    /** Captains in rehabilitation at the Academy. */
+    public final List<WovenCaptain> inRehab = new ArrayList<>();
+    public long rehabSince;
+    /** Ships being hybridised at the Academy. */
+    public final List<FleetMemberAPI> inHybrid = new ArrayList<>();
+    public long hybridSince;
+
+    /** Fleet member ids of every ship the Convergence has fielded; recovering one yields its woven captain. */
+    public final Set<String> convergenceMembers = new HashSet<>();
+
+    public ResearchIntel intel;
+
+    /** A captain found after a battle, waiting for the battle dialog to close. */
+    private transient PendingCaptain pending;
+
+    static final class PendingCaptain {
+        final PersonAPI person;
+        final String identityId;
+        final String ship;
+
+        PendingCaptain(PersonAPI person, String identityId, String ship) {
+            this.person = person;
+            this.identityId = identityId;
+            this.ship = ship;
+        }
+    }
+
+    public static ResearchState get() {
+        Map<String, Object> data = Global.getSector().getPersistentData();
+        Object o = data.get(KEY);
+        if (o instanceof ResearchState) return (ResearchState) o;
+        ResearchState s = new ResearchState();
+        data.put(KEY, s);
+        Global.getSector().addScript(s);
+        return s;
+    }
+
+    public boolean isUnlocked() {
+        return stage == Stage.UNLOCKED;
+    }
+
+    public static float daysSince(long t) {
+        return Global.getSector().getClock().getElapsedDaysSince(t);
+    }
+
+    /** Keeps the global flag that shows the Academy option in step with the stage. */
+    public void syncFlags() {
+        Global.getSector().getMemoryWithoutUpdate().set(MEM_ACTIVE, stage != Stage.NONE);
+    }
+
+    // ------------------------------------------------------------ battle
+
+    /** A battle the player won against a Convergence fleet; maybe the boarding crews find a captain. */
+    public void onConvergenceBattleWon(CampaignFleetAPI enemy) {
+        if (stage != Stage.NONE || pending != null) return;
+        if (Math.random() >= ResearchConfig.chance(ResearchConfig.captainChance)) return;
+        TrackedFleet t = null;
+        for (TrackedFleet f : ConvergenceFleetManager.get().fleets()) {
+            if (f.fleet == enemy) t = f;
+        }
+        PersonAPI person;
+        String identityId;
+        String ship = null;
+        if (t != null && t.captain != null) {
+            person = t.captain;
+            identityId = t.identityId;
+        } else {
+            person = Victims.create(kete.convergence.AssimilationStage.BOUND);
+            identityId = kete.convergence.campaign.CaptainAssimilation.identityOf(person).identityId;
+        }
+        if (enemy.getFlagship() != null) ship = enemy.getFlagship().getShipName();
+        pending = new PendingCaptain(person, identityId, ship);
+        log.info("Convergence: catatonic captain found after battle (" + person.getNameString() + ")");
+    }
+
+    @Override
+    public void advance(float amount) {
+        if (pending == null || Global.getSector().getCampaignUI().isShowingDialog()) return;
+        PendingCaptain p = pending;
+        pending = null;
+        CampaignFleetAPI pf = Global.getSector().getPlayerFleet();
+        if (pf != null) {
+            Global.getSector().getCampaignUI().showInteractionDialog(new CaptainFoundDialog(p.person, p.identityId, p.ship), pf);
+        }
+    }
+
+    @Override
+    public boolean isDone() {
+        return false;
+    }
+
+    @Override
+    public boolean runWhilePaused() {
+        return true;
+    }
+
+    // ------------------------------------------------------------ arc steps
+
+    public void takeAboard(PersonAPI person, String identityId, String ship) {
+        subject = person;
+        subjectIdentityId = identityId;
+        subjectShip = ship;
+        stage = Stage.CARRYING;
+        syncFlags();
+        intel = new ResearchIntel();
+        Global.getSector().getIntelManager().addIntel(intel);
+    }
+
+    public void handOver() {
+        stage = Stage.AT_ACADEMY;
+        deliveredAt = Global.getSector().getClock().getTimestamp();
+        syncFlags();
+    }
+
+    public boolean researchReady() {
+        return stage == Stage.AT_ACADEMY && daysSince(deliveredAt) >= ResearchConfig.days(ResearchConfig.researchDays);
+    }
+
+    /** The Academy's answer: Convergence ships become recoverable from now on, including fleets already out there. */
+    public void unlock() {
+        stage = Stage.UNLOCKED;
+        syncFlags();
+        for (TrackedFleet t : ConvergenceFleetManager.get().fleets()) {
+            t.fleet.getMemoryWithoutUpdate().unset(MemFlags.MEMORY_KEY_NO_SHIP_RECOVERY);
+            t.fleet.getMemoryWithoutUpdate().unset(MemFlags.MEMORY_KEY_NO_SHIP_DERELICTS_IN_POST_BATTLE_DEBRIS);
+        }
+        log.info("Convergence: Academy research complete; Convergence ships are now recoverable");
+    }
+
+    /** Applies the recovery lock to a new Convergence fleet while the research isn't done. */
+    public void applyRecoveryLock(CampaignFleetAPI fleet) {
+        for (FleetMemberAPI m : fleet.getFleetData().getMembersListCopy()) convergenceMembers.add(m.getId());
+        if (isUnlocked()) return;
+        fleet.getMemoryWithoutUpdate().set(MemFlags.MEMORY_KEY_NO_SHIP_RECOVERY, true);
+        fleet.getMemoryWithoutUpdate().set(MemFlags.MEMORY_KEY_NO_SHIP_DERELICTS_IN_POST_BATTLE_DEBRIS, true);
+    }
+
+    public boolean rehabReady() {
+        return !inRehab.isEmpty() && daysSince(rehabSince) >= ResearchConfig.days(ResearchConfig.rehabDays);
+    }
+
+    public boolean hybridReady() {
+        return !inHybrid.isEmpty() && daysSince(hybridSince) >= ResearchConfig.days(ResearchConfig.hybridDays);
+    }
+
+    public float daysLeft(long since, float total) {
+        return Math.max(0f, ResearchConfig.days(total) - daysSince(since));
+    }
+}

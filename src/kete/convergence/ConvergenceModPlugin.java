@@ -6,6 +6,10 @@ import com.fs.starfarer.api.campaign.FactionAPI;
 import com.fs.starfarer.api.campaign.RepLevel;
 import com.fs.starfarer.api.campaign.SectorAPI;
 import kete.convergence.campaign.ConvergenceRegistry;
+import kete.convergence.research.Academy;
+import kete.convergence.research.RecoveryListener;
+import kete.convergence.research.ResearchConfig;
+import kete.convergence.research.ResearchState;
 import kete.convergence.world.CommsListener;
 import kete.convergence.world.ConvergenceFleetManager;
 import kete.convergence.world.SettledSpace;
@@ -21,6 +25,7 @@ public class ConvergenceModPlugin extends BaseModPlugin {
         CaptainIdentityTable.load();
         ReskinTable.load();
         SpawnConfig.load();
+        ResearchConfig.load();
     }
 
     @Override
@@ -40,11 +45,16 @@ public class ConvergenceModPlugin extends BaseModPlugin {
         enforceHostility();
 
         // Convergence fleets in the world: the manager is saved with the game,
-        // the listener is transient and re-added on every load.
+        // the listeners are transient and re-added on every load.
         SettledSpace.invalidate();
         ConvergenceFleetManager.get();
         SectorAPI sector = Global.getSector();
         sector.addTransientListener(new CommsListener());
+
+        // the Galatia Academy arc
+        ResearchState.get().syncFlags();
+        Academy.mark();
+        sector.getListenerManager().addListener(new RecoveryListener(), true);
     }
 
     /** The Convergence negotiates with no one. */

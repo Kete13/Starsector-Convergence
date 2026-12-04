@@ -1,0 +1,38 @@
+{
+	"baseHullId": "mudskipper",
+	"skinHullId": "conv_mudskipper2_hybrid",
+	"hullName": "Mudskipper Mk.II (Hybrid)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "mudskipper",
+	"descriptionPrefix": "Rebuilt at the Galatia Academy around a calmed Convergence lattice. The lattice no longer spreads; it holds the ship together, repairs it, and answers to its crew.",
+	"tags": [
+		"conv_hybrid_hull"
+	],
+	"tech": "Convergence Hybrid",
+	"spriteName": "graphics/ships/convergence/mudskipper2/bound.png",
+	"restoreToBaseHull": false,
+	"ordnancePoints": 30,
+	"fleetPoints": 4,
+	"baseValueMult": 2,
+	"removeWeaponSlots": [
+		"WS 003"
+	],
+	"removeEngineSlots": [],
+	"removeBuiltInWeapons": [],
+	"builtInWeapons": {},
+	"weaponSlotChanges": {
+		"WS 002": {
+			"mount": "HARDPOINT",
+			"size": "LARGE",
+			"type": "BALLISTIC"
+		}
+	},
+	"removeHints": [
+		"CIVILIAN"
+	],
+	"builtInMods": [
+		"ill_advised",
+		"comp_storage",
+		"conv_symbiosis"
+	]
+}

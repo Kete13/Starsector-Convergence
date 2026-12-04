@@ -1,0 +1,59 @@
+package kete.convergence.research;
+
+import com.fs.starfarer.api.Global;
+import kete.convergence.ConvIds;
+import kete.convergence.world.SpawnConfig;
+import org.apache.log4j.Logger;
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+/** Values from data/config/convergence/research.json. */
+public final class ResearchConfig {
+    private static final Logger log = Global.getLogger(ResearchConfig.class);
+    public static final String PATH = "data/config/convergence/research.json";
+
+    public static float captainChance = 0.35f;
+    public static float researchDays = 30f;
+    public static float rehabDays = 60f;
+    public static int rehabCostPerCaptain = 20000;
+    public static int freedLevel = 5;
+    public static List<String> freedSkills = new ArrayList<>(Arrays.asList(
+            "helmsmanship", "target_analysis", "damage_control", "combat_endurance", "impact_mitigation"));
+    public static float hybridDays = 45f;
+    public static int hybridCostPerFP = 1500;
+
+    private ResearchConfig() {}
+
+    public static void load() {
+        try {
+            JSONObject j = Global.getSettings().getMergedJSONForMod(PATH, ConvIds.MOD_ID);
+            captainChance = (float) j.optDouble("captainChance", captainChance);
+            researchDays = (float) j.optDouble("researchDays", researchDays);
+            rehabDays = (float) j.optDouble("rehabDays", rehabDays);
+            rehabCostPerCaptain = j.optInt("rehabCostPerCaptain", rehabCostPerCaptain);
+            freedLevel = j.optInt("freedLevel", freedLevel);
+            JSONArray sk = j.optJSONArray("freedSkills");
+            if (sk != null) {
+                freedSkills.clear();
+                for (int i = 0; i < sk.length(); i++) freedSkills.add(sk.getString(i));
+            }
+            hybridDays = (float) j.optDouble("hybridDays", hybridDays);
+            hybridCostPerFP = j.optInt("hybridCostPerFP", hybridCostPerFP);
+        } catch (Exception ex) {
+            log.error("Convergence: could not load " + PATH + ", using defaults", ex);
+        }
+    }
+
+    /** Waits shrink to a day in test mode. */
+    public static float days(float d) {
+        return SpawnConfig.testMode ? 1f : d;
+    }
+
+    public static float chance(float c) {
+        return SpawnConfig.testMode ? 1f : c;
+    }
+}

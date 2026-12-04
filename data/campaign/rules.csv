@@ -1,0 +1,4 @@
+id,trigger,conditions,script,text,options,notes
+convAcademyOption,PopulateOptions,"$conv_academy
+$global.conv_research",,,"45:convAcademy:Discuss the Convergence research","Galatia Academy: shown once the player is carrying a catatonic Convergence captain (kete.convergence.research)"
+convAcademySelected,DialogOptionSelected,$option == convAcademy,ConvAcademy,,,"Opens kete.convergence.research.AcademyDialog; its Back option returns to the Academy's options"

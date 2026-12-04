@@ -28,8 +28,15 @@ public final class StageHullTable {
             hulls.put(AssimilationStage.ORIGINAL, baseHullId);
         }
 
+        private String hybrid;
+
         public String hullFor(AssimilationStage stage) {
             return hulls.get(stage);
+        }
+
+        /** The Academy's hybrid of this hull, or null if there isn't one. */
+        public String hybrid() {
+            return hybrid;
         }
     }
 
@@ -64,6 +71,11 @@ public final class StageHullTable {
                 }
                 e.hulls.put(st, id);
                 register(e, st, id);
+            }
+            String hybrid = row.optString("hybrid", "").trim();
+            if (!hybrid.isEmpty()) {
+                if (hullExists(hybrid)) e.hybrid = hybrid;
+                else log.warn("Convergence: hybrid hull '" + hybrid + "' for '" + base + "' does not exist; skipped");
             }
             byBase.put(base, e);
         }
