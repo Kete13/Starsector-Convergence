@@ -1,0 +1,22 @@
+[
+  {
+    "path": "assets/concepts/rehabilitated-ships/dominator-dark-steel-green-A.png",
+    "size": 2750871,
+    "dimensions": [
+      1387,
+      1134
+    ],
+    "sha256": "6c5f4d44c3677b914d130f95397514b7ff967ad0abdce0d88cca83a4ad5e21f8",
+    "sha": "a91fa87d85505347476528091bb3e52202c2cefa"
+  },
+  {
+    "path": "graphics/icons/convergence-mod-icon.png",
+    "size": 2131423,
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha256": "44a4becd0d306d6714b437c5763b5443f9cad4857fc7f6710e6e390e9a1f21e0",
+    "sha": "9ef58abc828d1ff81476dfb9b79a79c285418c3f"
+  }
+]
