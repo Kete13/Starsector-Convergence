@@ -21,3 +21,8 @@ Ship and captain stages are stored separately. A newly Taken captain may command
 
 ## Open design questions
 Restoration odds, rehabilitation duration, consent/agency, residual gameplay effects, memory loss, and links to the optional captain/personality mod.
+
+
+## Rehabilitated hull art
+
+The approved Dominator finish retains the alien lattice, replaces organic material with dark bare metal, and uses emerald light beneath the framework with sharp worn silver highlights. See [the reproducible art workflow](rehabilitated-hull-art-workflow.md) for source roles, exact prompts and review criteria.
