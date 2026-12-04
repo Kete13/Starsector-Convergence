@@ -1,0 +1,17 @@
+{
+	"baseHullId": "centurion",
+	"skinHullId": "conv_centurion_hybrid",
+	"hullName": "Centurion (Hybrid)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "centurion",
+	"descriptionPrefix": "Rebuilt at the Galatia Academy around a calmed Convergence lattice. The lattice no longer spreads; it holds the ship together, repairs it, and answers to its crew.",
+	"tags": [
+		"conv_hybrid_hull"
+	],
+	"tech": "Convergence Hybrid",
+	"spriteName": "graphics/ships/convergence/centurion/bound.png",
+	"restoreToBaseHull": false,
+	"builtInMods": [
+		"conv_symbiosis"
+	]
+}

@@ -1,0 +1,26 @@
+{
+	"baseHullId": "eradicator",
+	"skinHullId": "conv_eradicator_pirates_hybrid",
+	"hullName": "Eradicator (P, Hybrid)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "eradicator",
+	"descriptionPrefix": "Rebuilt at the Galatia Academy around a calmed Convergence lattice. The lattice no longer spreads; it holds the ship together, repairs it, and answers to its crew.",
+	"tags": [
+		"conv_hybrid_hull"
+	],
+	"tech": "Convergence Hybrid",
+	"spriteName": "graphics/ships/convergence/eradicator_pirate/bound.png",
+	"restoreToBaseHull": false,
+	"systemId": "burndrive",
+	"baseValueMult": 0.75,
+	"suppliesToRecover": 18,
+	"suppliesPerMonth": 18,
+	"removeWeaponSlots": [],
+	"removeEngineSlots": [],
+	"removeBuiltInMods": [],
+	"removeBuiltInWeapons": [],
+	"builtInWeapons": {},
+	"builtInMods": [
+		"conv_symbiosis"
+	]
+}

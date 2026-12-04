@@ -1,9 +1,20 @@
 package kete.convergence.world;
 
 import com.fs.starfarer.api.campaign.BaseCampaignEventListener;
+import com.fs.starfarer.api.campaign.BattleAPI;
+import com.fs.starfarer.api.campaign.CampaignFleetAPI;
 import com.fs.starfarer.api.campaign.InteractionDialogAPI;
+import kete.convergence.research.ResearchState;
 
-/** Opening comms with a disguised Convergence fleet gives it away. Registered as a transient listener. */
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+/**
+ * Campaign events the Convergence cares about: opening comms with a disguised
+ * fleet gives it away, and winning a battle against one may turn up a captain.
+ * Registered as a transient listener.
+ */
 public class CommsListener extends BaseCampaignEventListener {
     public CommsListener() {
         super(false);
@@ -12,5 +23,19 @@ public class CommsListener extends BaseCampaignEventListener {
     @Override
     public void reportShownInteractionDialog(InteractionDialogAPI dialog) {
         ConvergenceFleetManager.get().onInteraction(dialog);
+    }
+
+    @Override
+    public void reportBattleFinished(CampaignFleetAPI primaryWinner, BattleAPI battle) {
+        if (battle == null || primaryWinner == null || !battle.isPlayerInvolved()) return;
+        if (!battle.isPlayerSide(Collections.singletonList(primaryWinner))) return;
+        List<CampaignFleetAPI> enemies = new ArrayList<>(battle.getNonPlayerSideSnapshot());
+        enemies.addAll(battle.getNonPlayerSide());
+        for (CampaignFleetAPI f : enemies) {
+            if (f != null && f.getMemoryWithoutUpdate().getBoolean(FleetBuilder.MEM_CONVERGENCE)) {
+                ResearchState.get().onConvergenceBattleWon(f);
+                return;
+            }
+        }
     }
 }

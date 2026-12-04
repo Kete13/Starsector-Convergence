@@ -1,0 +1,25 @@
+{
+	"baseHullId": "hound",
+	"skinHullId": "conv_hound_luddic_path_hybrid",
+	"hullName": "Hound (LP, Hybrid)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "hound",
+	"descriptionPrefix": "Rebuilt at the Galatia Academy around a calmed Convergence lattice. The lattice no longer spreads; it holds the ship together, repairs it, and answers to its crew.",
+	"tags": [
+		"conv_hybrid_hull"
+	],
+	"tech": "Convergence Hybrid",
+	"spriteName": "graphics/ships/convergence/hound_luddic_path/bound.png",
+	"restoreToBaseHull": false,
+	"baseValueMult": 0.9,
+	"removeWeaponSlots": [],
+	"removeEngineSlots": [],
+	"removeBuiltInMods": [],
+	"removeBuiltInWeapons": [],
+	"builtInWeapons": {},
+	"builtInMods": [
+		"safetyoverrides",
+		"ill_advised",
+		"conv_symbiosis"
+	]
+}

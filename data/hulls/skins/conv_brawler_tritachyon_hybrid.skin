@@ -1,0 +1,66 @@
+{
+	"baseHullId": "brawler",
+	"skinHullId": "conv_brawler_tritachyon_hybrid",
+	"hullName": "Brawler (TT, Hybrid)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "brawler",
+	"descriptionPrefix": "Rebuilt at the Galatia Academy around a calmed Convergence lattice. The lattice no longer spreads; it holds the ship together, repairs it, and answers to its crew.",
+	"tags": [
+		"conv_hybrid_hull"
+	],
+	"tech": "Convergence Hybrid",
+	"spriteName": "graphics/ships/convergence/brawler_tritachyon/bound.png",
+	"restoreToBaseHull": false,
+	"systemId": "plasmajets",
+	"ordnancePoints": 60,
+	"baseValueMult": 1.5,
+	"removeWeaponSlots": [],
+	"removeEngineSlots": [],
+	"removeBuiltInMods": [],
+	"removeBuiltInWeapons": [],
+	"builtInWeapons": {},
+	"weaponSlotChanges": {
+		"WS 001": {
+			"type": "ENERGY"
+		},
+		"WS 002": {
+			"type": "ENERGY"
+		},
+		"WS 003": {
+			"type": "SYNERGY"
+		},
+		"WS 004": {
+			"type": "SYNERGY"
+		}
+	},
+	"engineSlotChanges": {
+		"0": {
+			"style": "HIGH_TECH"
+		},
+		"1": {
+			"style": "HIGH_TECH"
+		},
+		"2": {
+			"style": "HIGH_TECH"
+		},
+		"3": {
+			"style": "HIGH_TECH"
+		},
+		"4": {
+			"style": "HIGH_TECH"
+		},
+		"5": {
+			"style": "HIGH_TECH"
+		},
+		"6": {
+			"style": "HIGH_TECH"
+		},
+		"7": {
+			"style": "HIGH_TECH"
+		}
+	},
+	"builtInMods": [
+		"insulatedengine",
+		"conv_symbiosis"
+	]
+}

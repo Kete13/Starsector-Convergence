@@ -1,0 +1,17 @@
+{
+	"baseHullId": "gremlin",
+	"skinHullId": "conv_gremlin_hybrid",
+	"hullName": "Gremlin (Hybrid)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "gremlin",
+	"descriptionPrefix": "Rebuilt at the Galatia Academy around a calmed Convergence lattice. The lattice no longer spreads; it holds the ship together, repairs it, and answers to its crew.",
+	"tags": [
+		"conv_hybrid_hull"
+	],
+	"tech": "Convergence Hybrid",
+	"spriteName": "graphics/ships/convergence/gremlin/bound.png",
+	"restoreToBaseHull": false,
+	"builtInMods": [
+		"conv_symbiosis"
+	]
+}

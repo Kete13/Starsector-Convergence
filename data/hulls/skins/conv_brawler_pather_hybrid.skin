@@ -1,0 +1,28 @@
+{
+	"baseHullId": "brawler",
+	"skinHullId": "conv_brawler_pather_hybrid",
+	"hullName": "Brawler (LP, Hybrid)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "brawler",
+	"descriptionPrefix": "Rebuilt at the Galatia Academy around a calmed Convergence lattice. The lattice no longer spreads; it holds the ship together, repairs it, and answers to its crew.",
+	"tags": [
+		"conv_hybrid_hull"
+	],
+	"tech": "Convergence Hybrid",
+	"spriteName": "graphics/ships/convergence/brawler_pather/bound.png",
+	"restoreToBaseHull": false,
+	"systemId": "ammofeed",
+	"baseValueMult": 0.75,
+	"suppliesToRecover": 8,
+	"suppliesPerMonth": 8,
+	"removeWeaponSlots": [],
+	"removeEngineSlots": [],
+	"removeBuiltInMods": [],
+	"removeBuiltInWeapons": [],
+	"builtInWeapons": {},
+	"builtInMods": [
+		"ill_advised",
+		"safetyoverrides",
+		"conv_symbiosis"
+	]
+}

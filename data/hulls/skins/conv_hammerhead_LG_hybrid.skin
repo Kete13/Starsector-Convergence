@@ -1,0 +1,43 @@
+{
+	"baseHullId": "hammerhead",
+	"skinHullId": "conv_hammerhead_LG_hybrid",
+	"hullName": "Hammerhead (LG, Hybrid)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "hammerhead",
+	"descriptionPrefix": "Rebuilt at the Galatia Academy around a calmed Convergence lattice. The lattice no longer spreads; it holds the ship together, repairs it, and answers to its crew.",
+	"tags": [
+		"conv_hybrid_hull"
+	],
+	"tech": "Convergence Hybrid",
+	"spriteName": "graphics/ships/convergence/hammerhead_lg/bound.png",
+	"restoreToBaseHull": false,
+	"systemId": "highenergyfocus",
+	"baseValueMult": 1,
+	"suppliesToRecover": 9,
+	"suppliesPerMonth": 9,
+	"removeWeaponSlots": [],
+	"removeEngineSlots": [],
+	"removeBuiltInMods": [],
+	"removeBuiltInWeapons": [],
+	"builtInWeapons": {},
+	"weaponSlotChanges": {
+		"WS 001": {
+			"type": "ENERGY"
+		},
+		"WS 002": {
+			"type": "ENERGY"
+		},
+		"WS 003": {
+			"type": "SYNERGY"
+		},
+		"WS 004": {
+			"type": "SYNERGY"
+		}
+	},
+	"builtInMods": [
+		"andrada_mods",
+		"solar_shielding",
+		"coherer",
+		"conv_symbiosis"
+	]
+}

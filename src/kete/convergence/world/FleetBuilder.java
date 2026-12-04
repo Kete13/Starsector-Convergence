@@ -195,6 +195,8 @@ public final class FleetBuilder {
             // attacking what looks like a patrol must not cost the player standing with that faction
             fleet.getMemoryWithoutUpdate().set(MemFlags.MEMORY_KEY_NO_REP_IMPACT, true);
         }
+        // unrecoverable until the Galatia Academy has calmed the lattice
+        kete.convergence.research.ResearchState.get().applyRecoveryLock(fleet);
         fleet.getFleetData().syncIfNeeded();
         fleet.forceSync();
         log.info("Convergence: built " + kind.key() + (disguised ? " (disguised)" : "") + " fleet, "

@@ -48,6 +48,8 @@ That needs a JDK (17 or newer) and the game's `starfarer.api.jar`, `json.jar` an
 - `tools/convert_sheets.py`: regenerates those sprites. `tools/sheet_sprites.csv` pairs each sheet with its vanilla sprite; `tools/convert_report.csv` records the fit quality.
 - `data/config/convergence/spawning.json`: Convergence fleets in the world: Convergence systems matched to the Remnant, ambushes after salvaging derelicts, sleepers at derelicts and disguised impostors. Distances, chances, cooldowns, fleet sizes and stage mix are set here, and `"testMode": true` makes every spawn happen for playtesting. Code is in `src/kete/convergence/world/`.
 - `data/config/convergence/reskins.csv`: other mods' reskins (His Voice, Persean League Expansion) that count as their vanilla base hull, and the faction whose livery they carry. Rebuild it with `python3 tools/generate_reskins.py <mod folder> ...`. Rows for mods that aren't installed are ignored.
+- `data/config/convergence/research.json`: the Galatia Academy arc (catatonic captain, research, rehabilitation, hybridisation), with code in `src/kete/convergence/research/`. The Academy option comes from `data/campaign/rules.csv` and the `ConvAcademy` rule command.
+- Hybrid hulls `conv_<hull>_hybrid` (with the **Symbiotic Lattice** hullmod) use `graphics/ships/convergence/<sprite>/hybrid.png` if present, otherwise the Bound sprite. After adding hybrid art, re-run `tools/generate_stage_hulls.py`. A phase hull's hybrid also needs `hybrid_glow1.png` and `hybrid_glow2.png`.
 - `src/kete/convergence/`: mod plugin, stage tables, saved registry, ship/captain stage changes, hullmods, debug commands
 
 Concept art is reference material, **not** finished Starsector assets. No binary artwork has been committed yet.

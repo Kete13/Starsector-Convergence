@@ -1,0 +1,23 @@
+{
+	# The Galatia Academy arc: from unrecoverable Convergence ships to freed captains and hybrid hulls.
+	# testMode in spawning.json also makes the captain discovery certain and every wait 1 day.
+
+	# After a battle the player wins against a Convergence fleet (with at least one stage ship),
+	# chance that the boarding crews find a catatonic captain. Only until the first one is found.
+	"captainChance":0.35,
+
+	# Days the Academy needs with the first captain before it has an answer.
+	"researchDays":30,
+
+	# Rehabilitating woven captains recovered from Convergence ships.
+	"rehabDays":60,
+	"rehabCostPerCaptain":20000,
+	# the freed captain's officer level and skills (vanilla skill ids)
+	"freedLevel":5,
+	"freedSkills":["helmsmanship", "target_analysis", "damage_control", "combat_endurance", "impact_mitigation"],
+
+	# Hybridising recovered Convergence ships.
+	"hybridDays":45,
+	# credits per fleet point of the ship
+	"hybridCostPerFP":1500
+}

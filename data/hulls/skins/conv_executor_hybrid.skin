@@ -1,0 +1,66 @@
+{
+	"baseHullId": "pegasus",
+	"skinHullId": "conv_executor_hybrid",
+	"hullName": "Executor (Hybrid)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "executor",
+	"descriptionPrefix": "Rebuilt at the Galatia Academy around a calmed Convergence lattice. The lattice no longer spreads; it holds the ship together, repairs it, and answers to its crew.",
+	"tags": [
+		"conv_hybrid_hull"
+	],
+	"tech": "Convergence Hybrid",
+	"spriteName": "graphics/ships/convergence/executor/bound.png",
+	"restoreToBaseHull": false,
+	"systemId": "highenergyfocus",
+	"ordnancePoints": 350,
+	"baseValueMult": 1.25,
+	"removeWeaponSlots": [],
+	"removeEngineSlots": [],
+	"removeBuiltInMods": [],
+	"removeBuiltInWeapons": [],
+	"builtInWeapons": {},
+	"weaponSlotChanges": {
+		"WS 000": {
+			"type": "ENERGY",
+			"size": "LARGE"
+		},
+		"WS 001": {
+			"type": "ENERGY",
+			"size": "LARGE"
+		}
+	},
+	"engineSlotChanges": {
+		"3": {
+			"length": 64,
+			"width": 20
+		},
+		"4": {
+			"length": 64,
+			"width": 20
+		},
+		"5": {
+			"length": 64,
+			"width": 20
+		},
+		"6": {
+			"length": 64,
+			"width": 20
+		},
+		"7": {
+			"length": 64,
+			"width": 20
+		},
+		"8": {
+			"length": 64,
+			"width": 20
+		}
+	},
+	"builtInWings": [],
+	"fighterBays": 0,
+	"builtInMods": [
+		"solar_shielding",
+		"andrada_mods",
+		"coherer",
+		"conv_symbiosis"
+	]
+}

@@ -36,6 +36,8 @@ PREFIX = {
     3: "A dark carapace and a dense neural lattice have subsumed almost all of the original architecture. "
        "Only the ship's outline remembers what it was.",
 }
+HYBRID_PREFIX = ("Rebuilt at the Galatia Academy around a calmed Convergence lattice. The lattice no longer "
+                 "spreads; it holds the ship together, repairs it, and answers to its crew.")
 # keys from a vanilla skin that define its faction variant and should carry over
 CARRY = ["systemId", "ordnancePoints", "fleetPoints", "baseValueMult", "suppliesToRecover", "suppliesPerMonth",
          "removeWeaponSlots", "removeEngineSlots", "removeBuiltInMods", "removeBuiltInWeapons",
@@ -115,11 +117,34 @@ def main():
                     f.write("\n")
                 row[stage] = sid
                 known.append(sid)
+
+            # the Galatia Academy's hybrid of this hull (not fielded by the Convergence)
+            hid_hybrid = f"conv_{hid}_hybrid"
+            sprite_dir = os.path.join(ROOT, "graphics/ships/convergence", key)
+            sprite = "hybrid.png" if os.path.exists(os.path.join(sprite_dir, "hybrid.png")) else "bound.png"
+            skin = {
+                "baseHullId": base_id,
+                "skinHullId": hid_hybrid,
+                "hullName": stage_name(parent_name, "Hybrid"),
+                "incompatibleWithBaseHull": True,
+                "descriptionId": desc_id,
+                "descriptionPrefix": HYBRID_PREFIX,
+                "tags": ["conv_hybrid_hull"],
+                "tech": "Convergence Hybrid",
+                "spriteName": f"graphics/ships/convergence/{key}/{sprite}",
+                "restoreToBaseHull": False,
+            }
+            skin.update(extra)
+            skin["builtInMods"] = parent_mods + ["conv_symbiosis"]
+            with open(os.path.join(skins_dir, hid_hybrid + ".skin"), "w") as f:
+                json.dump(skin, f, indent="\t")
+                f.write("\n")
+            row["hybrid"] = hid_hybrid
             rows.append(row)
 
     rows.sort(key=lambda r: r["base_hull_id"])
     with open(os.path.join(ROOT, "data/config/convergence/stage_hulls.csv"), "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=["base_hull_id", "taken", "bound", "converged"])
+        w = csv.DictWriter(f, fieldnames=["base_hull_id", "taken", "bound", "converged", "hybrid"])
         w.writeheader()
         w.writerows(rows)
     with open(os.path.join(ROOT, "tools/stage_hulls_report.csv"), "w", newline="") as f:
@@ -135,7 +160,8 @@ def main():
                       lambda m: m.group(1) + "\n" + hull_list + "\n\t\t" + m.group(2), text)
     assert n == 1, "knownShips block not found"
     open(fpath, "w").write(text)
-    print(f"{len(rows)} hulls -> {len(known)} stage hulls; {len(report)} sprite(s) without a vanilla hull")
+    print(f"{len(rows)} hulls -> {len(known)} stage hulls and {len(rows)} hybrids; "
+          f"{len(report)} sprite(s) without a vanilla hull")
 
 
 if __name__ == "__main__":
