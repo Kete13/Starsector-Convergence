@@ -12,28 +12,54 @@
 	"fullDistanceLY":20,
 
 	# Never more than this many Convergence fleets in the world at once.
-	"maxActiveFleets":4,
+	"maxActiveFleets":12,
 
-	# Ambush after a salvage operation (loot screen) on a derelict, debris field or wreck.
-	"salvage":{
-		"chance":0.08,
-		"cooldownDays":30,
-		"fleetPoints":[25, 80]
+	# Convergence systems: like Remnant systems, each save has a set of remote systems where the
+	# Convergence is always present. Their number matches the save's active Remnant systems
+	# (theme_remnant, excluding ones generated without fleets or already destroyed).
+	"systems":{
+		"remnantMultiplier":1.0,
+		"minCount":2,
+		# chosen systems are at least this far apart, so they spread out like Remnant constellations
+		"minSpacingLY":4,
+		# systems with derelicts, ruins or salvage sites are preferred
+		"salvageSiteBonus":0.3,
+		"derelictThemeBonus":1.5
 	},
 
-	# When the player enters a remote star system.
+	# Entering a Convergence system: if no Convergence fleet is there, it is (re)populated.
+	"convergenceSystem":{
+		"sleepers":[1, 2],
+		# chance of an impostor as well, already in the system when you arrive
+		"impostorChance":0.35,
+		# a cleared system is repopulated on a visit at least this long after it was last seeded
+		"regrowDays":90
+	},
+
+	# Strays: rare encounters in other remote systems, away from the Convergence systems.
 	"systemEntry":{
-		"chance":0.2,
-		"cooldownDays":20,
+		"chance":0.03,
+		"cooldownDays":30,
 		# which kind of fleet, by weight; sleepers need derelicts/salvage in the system
 		"sleeperWeight":1,
 		"impostorWeight":2
 	},
 
+	# Ambush after a salvage operation (loot screen) on a derelict, debris field or wreck.
+	"salvage":{
+		# in a Convergence system
+		"convergenceSystemChance":0.25,
+		# anywhere else remote (scaled by remoteness)
+		"chance":0.02,
+		"cooldownDays":30,
+		"fleetPoints":[25, 80]
+	},
+
 	# Dormant fleets parked at a derelict or salvage site. Revealed and hostile; they guard the site.
 	"sleeper":{
 		"fleetPoints":[40, 120],
-		"lifetimeDays":120
+		# Convergence-system sleepers stay this long before drifting off (the system regrows later)
+		"lifetimeDays":365
 	},
 
 	# Fleets that look like ordinary fleets and close on the player. Until revealed they show

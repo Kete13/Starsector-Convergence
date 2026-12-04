@@ -18,6 +18,7 @@ import kete.convergence.campaign.ConvergenceRegistry;
 import org.apache.log4j.Logger;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
@@ -26,10 +27,13 @@ import java.util.Random;
 /**
  * Puts Convergence fleets into the world and runs their disguises.
  *
- * Spawns:
+ * Like the Remnant, the Convergence lives in a set of remote "Convergence
+ * systems", chosen once per save to match the number of active Remnant
+ * systems. Entering one populates it (sleepers at derelicts, sometimes an
+ * impostor) unless Convergence fleets are already there; a cleared system
+ * regrows after a while. Elsewhere encounters are rare strays:
  *  - after a salvage operation in remote space (ambush, revealed);
- *  - on entering a remote star system: a sleeper at a derelict/salvage site,
- *    or an impostor that looks like an independent fleet.
+ *  - on entering another remote system: a sleeper or an impostor.
  * Impostors close on the player and reveal themselves on a lucky sensor check,
  * at close range, or when the player opens comms with them.
  *
@@ -39,7 +43,14 @@ public class ConvergenceFleetManager implements EveryFrameScript {
     private static final Logger log = Global.getLogger(ConvergenceFleetManager.class);
     private static final String KEY = "convergence_fleet_manager";
 
+    public static final String SYSTEM_TAG = "conv_system";
+
     private final List<TrackedFleet> fleets = new ArrayList<>();
+    /** This save's Convergence systems; chosen on the first frame. */
+    private final List<StarSystemAPI> systems = new ArrayList<>();
+    private boolean systemsChosen;
+    /** When each Convergence system was last populated. */
+    private final Map<StarSystemAPI, Long> lastSeeded = new HashMap<>();
     private long lastSalvageSpawn = Long.MIN_VALUE;
     private long lastEntrySpawn = Long.MIN_VALUE;
     private LocationAPI lastLocation;
@@ -70,6 +81,10 @@ public class ConvergenceFleetManager implements EveryFrameScript {
         CampaignFleetAPI player = Global.getSector().getPlayerFleet();
         if (player == null) return;
 
+        if (!systemsChosen) {
+            systemsChosen = true;
+            chooseSystems();
+        }
         cleanup();
 
         LocationAPI loc = player.getContainingLocation();
@@ -102,7 +117,10 @@ public class ConvergenceFleetManager implements EveryFrameScript {
         float r = SettledSpace.remoteness(target);
         if (r <= 0f) return;
         Random rng = new Random();
-        if (rng.nextFloat() >= SpawnConfig.chance(SpawnConfig.salvageChance * r)) return;
+        boolean home = target.getContainingLocation() instanceof StarSystemAPI
+                && systems.contains((StarSystemAPI) target.getContainingLocation());
+        float chance = home ? SpawnConfig.salvageConvergenceSystemChance : SpawnConfig.salvageChance * r;
+        if (rng.nextFloat() >= SpawnConfig.chance(chance)) return;
 
         FleetBuilder.Built b = FleetBuilder.build(FleetKind.AMBUSH, r, false, rng);
         float angle = rng.nextFloat() * 360f;
@@ -121,6 +139,10 @@ public class ConvergenceFleetManager implements EveryFrameScript {
     }
 
     private void onEnterSystem(StarSystemAPI system, CampaignFleetAPI player) {
+        if (systems.contains(system)) {
+            populate(system);
+            return;
+        }
         if (fleets.size() >= SpawnConfig.maxActiveFleets) return;
         if (!cooledDown(lastEntrySpawn, SpawnConfig.entryCooldownDays)) return;
         if (system.hasTag(Tags.THEME_HIDDEN) || system.hasTag(Tags.SYSTEM_CUT_OFF_FROM_HYPER)) return;
@@ -143,6 +165,96 @@ public class ConvergenceFleetManager implements EveryFrameScript {
             spawnImpostor(system, r, rng);
         }
         lastEntrySpawn = now();
+    }
+
+    // ------------------------------------------------------ Convergence systems
+
+    /** Picks this save's Convergence systems: as many as active Remnant systems, remote, spread out. */
+    private void chooseSystems() {
+        int remnant = 0;
+        List<StarSystemAPI> pool = new ArrayList<>();
+        List<Float> weights = new ArrayList<>();
+        for (StarSystemAPI sys : Global.getSector().getStarSystems()) {
+            if (sys.hasTag(Tags.THEME_REMNANT)) {
+                if (!sys.hasTag(Tags.THEME_REMNANT_NO_FLEETS) && !sys.hasTag(Tags.THEME_REMNANT_DESTROYED)) remnant++;
+                continue;
+            }
+            if (sys.hasTag(SYSTEM_TAG)) {  // already chosen in this save (e.g. by an older version)
+                systems.add(sys);
+                continue;
+            }
+            if (sys.hasTag(Tags.THEME_HIDDEN) || sys.hasTag(Tags.SYSTEM_CUT_OFF_FROM_HYPER) || sys.hasTag(Tags.THEME_CORE)
+                    || sys.getHyperspaceAnchor() == null || SettledSpace.isSettled(sys)
+                    || !Global.getSector().getEconomy().getMarkets(sys).isEmpty()) continue;
+            float r = SpawnConfig.testMode ? 1f : SettledSpace.remoteness(sys.getCenter());
+            if (r <= 0f) continue;
+            int sites = 0;
+            for (SectorEntityToken e : sys.getEntitiesWithTag(Tags.SALVAGEABLE)) {
+                if (!(e instanceof CampaignFleetAPI)) sites++;
+            }
+            float w = r * (1f + SpawnConfig.systemsSalvageSiteBonus * Math.min(sites, 6));
+            if (sys.hasTag(Tags.THEME_DERELICT) || sys.hasTag(Tags.THEME_RUINS)) w *= SpawnConfig.systemsDerelictThemeBonus;
+            pool.add(sys);
+            weights.add(w);
+        }
+        int target = Math.max(SpawnConfig.systemsMinCount, Math.round(remnant * SpawnConfig.systemsRemnantMultiplier));
+        Random rng = new Random();
+        while (systems.size() < target && !pool.isEmpty()) {
+            float total = 0f;
+            for (float w : weights) total += w;
+            float roll = rng.nextFloat() * total;
+            int i = 0;
+            for (; i < pool.size() - 1; i++) {
+                roll -= weights.get(i);
+                if (roll <= 0f) break;
+            }
+            StarSystemAPI pick = pool.remove(i);
+            weights.remove(i);
+            if (tooClose(pick)) continue;
+            pick.addTag(SYSTEM_TAG);
+            systems.add(pick);
+        }
+        StringBuilder names = new StringBuilder();
+        for (StarSystemAPI sys : systems) names.append(names.length() > 0 ? ", " : "").append(sys.getName());
+        log.info("Convergence: " + systems.size() + " Convergence system(s) for " + remnant
+                + " active Remnant system(s): " + names);
+    }
+
+    private boolean tooClose(StarSystemAPI sys) {
+        for (StarSystemAPI other : systems) {
+            if (Misc.getDistanceLY(sys.getHyperspaceAnchor(), other.getHyperspaceAnchor()) < SpawnConfig.systemsMinSpacingLY) return true;
+        }
+        return false;
+    }
+
+    public List<StarSystemAPI> systems() {
+        return systems;
+    }
+
+    /** Fills a Convergence system with its residents if none are there and it has had time to regrow. */
+    private void populate(StarSystemAPI system) {
+        for (TrackedFleet t : fleets) {
+            if (t.fleet.getContainingLocation() == system) return;
+        }
+        Long last = lastSeeded.get(system);
+        if (last != null && !cooledDown(last, SpawnConfig.regrowDays)) return;
+        Random rng = new Random();
+        float r = Math.max(0.5f, SettledSpace.remoteness(system.getCenter()));
+        List<SectorEntityToken> sites = new ArrayList<>();
+        for (SectorEntityToken e : system.getEntitiesWithTag(Tags.SALVAGEABLE)) {
+            if (!(e instanceof CampaignFleetAPI)) sites.add(e);
+        }
+        if (sites.isEmpty()) sites.addAll(system.getPlanets());
+        if (sites.isEmpty()) sites.add(system.getCenter());
+        int lo = Math.round(SpawnConfig.residentSleepers[0]);
+        int hi = Math.round(SpawnConfig.residentSleepers[1]);
+        int n = lo + (hi > lo ? rng.nextInt(hi - lo + 1) : 0);
+        for (int i = 0; i < n; i++) {
+            spawnSleeper(system, sites.get(rng.nextInt(sites.size())), r, rng);
+        }
+        if (rng.nextFloat() < SpawnConfig.chance(SpawnConfig.residentImpostorChance)) spawnImpostor(system, r, rng);
+        lastSeeded.put(system, now());
+        log.info("Convergence: populated Convergence system " + system.getName() + " with " + n + " sleeper(s)");
     }
 
     private void spawnSleeper(StarSystemAPI system, SectorEntityToken site, float r, Random rng) {

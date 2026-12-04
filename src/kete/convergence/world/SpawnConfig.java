@@ -23,19 +23,30 @@ public final class SpawnConfig {
     public static boolean testMode;
     public static float minDistanceLY = 8f;
     public static float fullDistanceLY = 20f;
-    public static int maxActiveFleets = 4;
+    public static int maxActiveFleets = 12;
 
-    public static float salvageChance = 0.08f;
+    public static float systemsRemnantMultiplier = 1f;
+    public static int systemsMinCount = 2;
+    public static float systemsMinSpacingLY = 4f;
+    public static float systemsSalvageSiteBonus = 0.3f;
+    public static float systemsDerelictThemeBonus = 1.5f;
+
+    public static float[] residentSleepers = {1f, 2f};
+    public static float residentImpostorChance = 0.35f;
+    public static float regrowDays = 90f;
+
+    public static float salvageConvergenceSystemChance = 0.25f;
+    public static float salvageChance = 0.02f;
     public static float salvageCooldownDays = 30f;
     public static float[] salvageFP = {25f, 80f};
 
-    public static float entryChance = 0.2f;
-    public static float entryCooldownDays = 20f;
+    public static float entryChance = 0.03f;
+    public static float entryCooldownDays = 30f;
     public static float sleeperWeight = 1f;
     public static float impostorWeight = 2f;
 
     public static float[] sleeperFP = {40f, 120f};
-    public static float sleeperLifetimeDays = 120f;
+    public static float sleeperLifetimeDays = 365f;
 
     public static float[] impostorFP = {25f, 70f};
     public static float impostorLifetimeDays = 45f;
@@ -64,8 +75,23 @@ public final class SpawnConfig {
             fullDistanceLY = (float) j.optDouble("fullDistanceLY", fullDistanceLY);
             maxActiveFleets = j.optInt("maxActiveFleets", maxActiveFleets);
 
+            JSONObject sys = j.optJSONObject("systems");
+            if (sys != null) {
+                systemsRemnantMultiplier = (float) sys.optDouble("remnantMultiplier", systemsRemnantMultiplier);
+                systemsMinCount = sys.optInt("minCount", systemsMinCount);
+                systemsMinSpacingLY = (float) sys.optDouble("minSpacingLY", systemsMinSpacingLY);
+                systemsSalvageSiteBonus = (float) sys.optDouble("salvageSiteBonus", systemsSalvageSiteBonus);
+                systemsDerelictThemeBonus = (float) sys.optDouble("derelictThemeBonus", systemsDerelictThemeBonus);
+            }
+            JSONObject cs = j.optJSONObject("convergenceSystem");
+            if (cs != null) {
+                residentSleepers = range(cs, "sleepers", residentSleepers);
+                residentImpostorChance = (float) cs.optDouble("impostorChance", residentImpostorChance);
+                regrowDays = (float) cs.optDouble("regrowDays", regrowDays);
+            }
             JSONObject s = j.optJSONObject("salvage");
             if (s != null) {
+                salvageConvergenceSystemChance = (float) s.optDouble("convergenceSystemChance", salvageConvergenceSystemChance);
                 salvageChance = (float) s.optDouble("chance", salvageChance);
                 salvageCooldownDays = (float) s.optDouble("cooldownDays", salvageCooldownDays);
                 salvageFP = range(s, "fleetPoints", salvageFP);
