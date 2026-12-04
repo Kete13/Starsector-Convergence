@@ -1,0 +1,51 @@
+{
+	"variantId": "conv_disguise_falcon_xiv",
+	"hullId": "falcon_xiv",
+	"displayName": "Unknown",
+	"fluxCapacitors": 0,
+	"fluxVents": 15,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 005": "heavyblaster",
+				"WS 006": "heavyblaster"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 007": "arbalest",
+				"WS 008": "arbalest"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 001": "annihilator",
+				"WS 002": "annihilator"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 003": "amblaster",
+				"WS 004": "amblaster",
+				"WS 009": "amblaster",
+				"WS 010": "amblaster"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

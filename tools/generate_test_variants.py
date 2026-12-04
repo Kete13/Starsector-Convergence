@@ -7,6 +7,8 @@ TEMPORARY test loadouts.
 Writes data/variants/convergence/:
   <stage hull>_test.variant   for every stage hull in stage_hulls.csv
   conv_test_<hull>.variant    for each vanilla hull in PLAYER_HULLS (the test mission's player fleet)
+  conv_disguise_<hull>.variant the original vanilla hull, loaded like its Taken stage,
+                              that impostor fleets show until they are revealed
 
 Every weapon slot gets a weapon of the right type and size, carrier bays get
 Talons, and leftover ordnance goes into flux vents. Taken stage hulls and the
@@ -198,6 +200,9 @@ def main():
     jobs = [(r[st], r["base_hull_id"], f"{r[st]}_test", "Convergence Test", st != "taken")
             for r in rows for st in ("taken", "bound", "converged")]
     jobs += [(h, h, f"conv_test_{h}", "Test", False) for h in PLAYER_HULLS]
+    # disguises for impostor fleets: the original vanilla hull with the same
+    # (vanilla) loadout as its Taken stage, swapped for the stage hull on reveal
+    jobs += [(r["base_hull_id"], r["base_hull_id"], f"conv_disguise_{r['base_hull_id']}", "Unknown", False) for r in rows]
     for hull_id, vanilla_id, vid, display, convergence in jobs:
         spec = effective(vanilla_id, ships, skins, data)
         if spec["has_modules"]:

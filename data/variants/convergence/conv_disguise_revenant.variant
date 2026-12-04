@@ -1,0 +1,17 @@
+{
+	"variantId": "conv_disguise_revenant",
+	"hullId": "revenant",
+	"displayName": "Unknown",
+	"fluxCapacitors": 0,
+	"fluxVents": 2,
+	"hullMods": [
+		"reinforcedhull",
+		"heavyarmor"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [],
+	"goalVariant": false,
+	"quality": 0
+}

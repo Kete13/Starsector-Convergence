@@ -1,0 +1,46 @@
+{
+	"variantId": "conv_disguise_shrike_pirates",
+	"hullId": "shrike_pirates",
+	"displayName": "Unknown",
+	"fluxCapacitors": 0,
+	"fluxVents": 4,
+	"hullMods": [],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 003": "pulselaser"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 005": "typhoon"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 000": "amblaster",
+				"WS 002": "amblaster",
+				"WS 006": "amblaster",
+				"WS 007": "amblaster"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "railgun"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

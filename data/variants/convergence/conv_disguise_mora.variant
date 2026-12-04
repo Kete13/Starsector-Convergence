@@ -1,0 +1,44 @@
+{
+	"variantId": "conv_disguise_mora",
+	"hullId": "mora",
+	"displayName": "Unknown",
+	"fluxCapacitors": 0,
+	"fluxVents": 4,
+	"hullMods": [
+		"reinforcedhull",
+		"heavyarmor"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [
+		"talon_wing",
+		"talon_wing",
+		"talon_wing"
+	],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 003": "pilum",
+				"WS 004": "pilum"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 002": "railgun",
+				"WS 005": "railgun",
+				"WS 007": "railgun",
+				"WS 008": "railgun",
+				"WS 011": "railgun",
+				"WS 012": "railgun",
+				"WS 013": "railgun",
+				"WS 014": "railgun"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

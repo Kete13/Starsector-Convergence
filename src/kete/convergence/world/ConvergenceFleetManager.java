@@ -1,0 +1,420 @@
+package kete.convergence.world;
+
+import com.fs.starfarer.api.EveryFrameScript;
+import com.fs.starfarer.api.Global;
+import com.fs.starfarer.api.campaign.CampaignFleetAPI;
+import com.fs.starfarer.api.campaign.FleetAssignment;
+import com.fs.starfarer.api.campaign.InteractionDialogAPI;
+import com.fs.starfarer.api.campaign.LocationAPI;
+import com.fs.starfarer.api.campaign.SectorEntityToken;
+import com.fs.starfarer.api.campaign.SectorEntityToken.VisibilityLevel;
+import com.fs.starfarer.api.campaign.StarSystemAPI;
+import com.fs.starfarer.api.impl.campaign.ids.Tags;
+import com.fs.starfarer.api.util.Misc;
+import kete.convergence.ConvIds;
+import kete.convergence.campaign.CaptainAssimilation;
+import kete.convergence.campaign.CaptainIdentity;
+import kete.convergence.campaign.ConvergenceRegistry;
+import org.apache.log4j.Logger;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Random;
+
+/**
+ * Puts Convergence fleets into the world and runs their disguises.
+ *
+ * Like the Remnant, the Convergence lives in a set of remote "Convergence
+ * systems", chosen once per save to match the number of active Remnant
+ * systems. Entering one populates it (sleepers at derelicts, sometimes an
+ * impostor) unless Convergence fleets are already there; a cleared system
+ * regrows after a while. Elsewhere encounters are rare strays:
+ *  - after salvaging a derelict, station, probe etc. in any unclaimed,
+ *    non-Remnant system (ambush, revealed; likeliest in Convergence systems);
+ *  - on entering another remote system: a sleeper or an impostor.
+ * Impostors close on the player and reveal themselves on a lucky sensor check,
+ * at close range, or when the player opens comms with them.
+ *
+ * Saved with the game (registered once, kept in the sector's persistent data).
+ */
+public class ConvergenceFleetManager implements EveryFrameScript {
+    private static final Logger log = Global.getLogger(ConvergenceFleetManager.class);
+    private static final String KEY = "convergence_fleet_manager";
+
+    public static final String SYSTEM_TAG = "conv_system";
+
+    private final List<TrackedFleet> fleets = new ArrayList<>();
+    /** This save's Convergence systems; chosen on the first frame. */
+    private final List<StarSystemAPI> systems = new ArrayList<>();
+    private boolean systemsChosen;
+    /** When each Convergence system was last populated. */
+    private final Map<StarSystemAPI, Long> lastSeeded = new HashMap<>();
+    private long lastSalvageSpawn = Long.MIN_VALUE;
+    /** A salvage site the player opened a dialog with; checked once the dialog closes. */
+    private SectorEntityToken pendingSalvage;
+    /** Where that site was: a salvaged site is removed and no longer knows. */
+    private LocationAPI pendingSalvageLocation;
+    private long lastEntrySpawn = Long.MIN_VALUE;
+    private LocationAPI lastLocation;
+
+    /** The sector's manager, created and registered on first use. */
+    public static ConvergenceFleetManager get() {
+        Map<String, Object> data = Global.getSector().getPersistentData();
+        Object o = data.get(KEY);
+        if (o instanceof ConvergenceFleetManager) return (ConvergenceFleetManager) o;
+        ConvergenceFleetManager m = new ConvergenceFleetManager();
+        data.put(KEY, m);
+        Global.getSector().addScript(m);
+        return m;
+    }
+
+    @Override
+    public boolean isDone() {
+        return false;
+    }
+
+    @Override
+    public boolean runWhilePaused() {
+        return true;  // so a salvage ambush can follow the dialog at once; everything else waits for unpause
+    }
+
+    @Override
+    public void advance(float amount) {
+        CampaignFleetAPI player = Global.getSector().getPlayerFleet();
+        if (player == null) return;
+
+        if (pendingSalvage != null && !Global.getSector().getCampaignUI().isShowingDialog()) {
+            SectorEntityToken site = pendingSalvage;
+            LocationAPI where = pendingSalvageLocation;
+            pendingSalvage = null;
+            pendingSalvageLocation = null;
+            if (!site.isAlive() || site.isExpired() || site.hasTag(Tags.FADING_OUT_AND_EXPIRING)
+                    || site.getContainingLocation() == null) {
+                onSalvaged(where);
+            }
+        }
+        if (Global.getSector().isPaused()) return;
+
+        if (!systemsChosen) {
+            systemsChosen = true;
+            chooseSystems();
+        }
+        cleanup();
+
+        LocationAPI loc = player.getContainingLocation();
+        if (loc != lastLocation) {
+            lastLocation = loc;
+            if (loc instanceof StarSystemAPI) onEnterSystem((StarSystemAPI) loc, player);
+        }
+
+        for (TrackedFleet t : new ArrayList<>(fleets)) {
+            if (t.disguised && t.fleet.getContainingLocation() == loc) updateImpostor(t, player);
+        }
+    }
+
+    private void cleanup() {
+        Iterator<TrackedFleet> it = fleets.iterator();
+        while (it.hasNext()) {
+            TrackedFleet t = it.next();
+            if (!t.fleet.isAlive() || t.fleet.isEmpty()) it.remove();
+        }
+    }
+
+    // ------------------------------------------------------------------ triggers
+
+    /**
+     * After the player salvaged a site (derelict ship, station, probe...): the site
+     * was used up during the dialog. Ambushes happen only in unclaimed space:
+     * never in Remnant systems or systems with a market.
+     */
+    private void onSalvaged(LocationAPI loc) {
+        CampaignFleetAPI pf = Global.getSector().getPlayerFleet();
+        if (loc == null || pf.getContainingLocation() != loc) return;
+        boolean home = loc instanceof StarSystemAPI && systems.contains((StarSystemAPI) loc);
+        if (!home) {
+            if (fleets.size() >= SpawnConfig.maxActiveFleets) return;
+            if (!cooledDown(lastSalvageSpawn, SpawnConfig.salvageCooldownDays)) return;
+            if (loc instanceof StarSystemAPI) {
+                StarSystemAPI sys = (StarSystemAPI) loc;
+                if (sys.hasTag(Tags.THEME_REMNANT) || sys.hasTag(Tags.THEME_CORE)
+                        || !Global.getSector().getEconomy().getMarkets(sys).isEmpty()) return;
+            }
+        }
+        float r = SettledSpace.remoteness(pf);  // the player is right by the site
+        Random rng = new Random();
+        float chance = home ? SpawnConfig.salvageConvergenceSystemChance : SpawnConfig.salvageChance * (1f + r);
+        if (rng.nextFloat() >= SpawnConfig.chance(chance)) return;
+
+        FleetBuilder.Built b = FleetBuilder.build(FleetKind.AMBUSH, r, false, rng);
+        float angle = rng.nextFloat() * 360f;
+        float dist = 900f + rng.nextFloat() * 400f;
+        // the site is gone; spawn relative to the player, who is right next to where it was
+        loc.spawnFleet(pf, cos(angle) * dist, sin(angle) * dist, b.fleet);
+        b.fleet.addAssignment(FleetAssignment.INTERCEPT, pf, 20f, "converging");
+        b.fleet.addAssignment(FleetAssignment.GO_TO_LOCATION_AND_DESPAWN,
+                loc instanceof StarSystemAPI ? ((StarSystemAPI) loc).getCenter() : pf, 60f, "withdrawing");
+        track(b, FleetKind.AMBUSH, false);
+        lastSalvageSpawn = now();
+
+        message("As the salvage teams finish, drive signatures light one by one in the dark nearby. "
+                + "The transponders belong to ships reported missing. They are coming towards you.");
+    }
+
+    private void onEnterSystem(StarSystemAPI system, CampaignFleetAPI player) {
+        if (systems.contains(system)) {
+            populate(system);
+            return;
+        }
+        if (fleets.size() >= SpawnConfig.maxActiveFleets) return;
+        if (!cooledDown(lastEntrySpawn, SpawnConfig.entryCooldownDays)) return;
+        if (system.hasTag(Tags.THEME_HIDDEN) || system.hasTag(Tags.SYSTEM_CUT_OFF_FROM_HYPER)) return;
+        float r = SettledSpace.remoteness(player);
+        if (r <= 0f) return;
+        Random rng = new Random();
+        if (rng.nextFloat() >= SpawnConfig.chance(SpawnConfig.entryChance * r)) return;
+
+        List<SectorEntityToken> sites = new ArrayList<>();
+        for (SectorEntityToken e : system.getEntitiesWithTag(Tags.SALVAGEABLE)) {
+            if (!(e instanceof CampaignFleetAPI)) sites.add(e);
+        }
+        float sw = sites.isEmpty() ? 0f : SpawnConfig.sleeperWeight;
+        float iw = SpawnConfig.impostorWeight;
+        if (sw + iw <= 0f) return;
+        boolean sleeper = rng.nextFloat() * (sw + iw) < sw;
+        if (sleeper) {
+            spawnSleeper(system, sites.get(rng.nextInt(sites.size())), r, rng);
+        } else {
+            spawnImpostor(system, r, rng);
+        }
+        lastEntrySpawn = now();
+    }
+
+    // ------------------------------------------------------ Convergence systems
+
+    /** Picks this save's Convergence systems: as many as active Remnant systems, remote, spread out. */
+    private void chooseSystems() {
+        int remnant = 0;
+        List<StarSystemAPI> pool = new ArrayList<>();
+        List<Float> weights = new ArrayList<>();
+        for (StarSystemAPI sys : Global.getSector().getStarSystems()) {
+            if (sys.hasTag(Tags.THEME_REMNANT)) {
+                if (!sys.hasTag(Tags.THEME_REMNANT_NO_FLEETS) && !sys.hasTag(Tags.THEME_REMNANT_DESTROYED)) remnant++;
+                continue;
+            }
+            if (sys.hasTag(SYSTEM_TAG)) {  // already chosen in this save (e.g. by an older version)
+                systems.add(sys);
+                continue;
+            }
+            if (sys.hasTag(Tags.THEME_HIDDEN) || sys.hasTag(Tags.SYSTEM_CUT_OFF_FROM_HYPER) || sys.hasTag(Tags.THEME_CORE)
+                    || sys.getHyperspaceAnchor() == null || SettledSpace.isSettled(sys)
+                    || !Global.getSector().getEconomy().getMarkets(sys).isEmpty()) continue;
+            float r = SpawnConfig.testMode ? 1f : SettledSpace.remoteness(sys.getCenter());
+            if (r <= 0f) continue;
+            int sites = 0;
+            for (SectorEntityToken e : sys.getEntitiesWithTag(Tags.SALVAGEABLE)) {
+                if (!(e instanceof CampaignFleetAPI)) sites++;
+            }
+            float w = r * (1f + SpawnConfig.systemsSalvageSiteBonus * Math.min(sites, 6));
+            if (sys.hasTag(Tags.THEME_DERELICT) || sys.hasTag(Tags.THEME_RUINS)) w *= SpawnConfig.systemsDerelictThemeBonus;
+            pool.add(sys);
+            weights.add(w);
+        }
+        int target = Math.max(SpawnConfig.systemsMinCount, Math.round(remnant * SpawnConfig.systemsRemnantMultiplier));
+        Random rng = new Random();
+        while (systems.size() < target && !pool.isEmpty()) {
+            float total = 0f;
+            for (float w : weights) total += w;
+            float roll = rng.nextFloat() * total;
+            int i = 0;
+            for (; i < pool.size() - 1; i++) {
+                roll -= weights.get(i);
+                if (roll <= 0f) break;
+            }
+            StarSystemAPI pick = pool.remove(i);
+            weights.remove(i);
+            if (tooClose(pick)) continue;
+            pick.addTag(SYSTEM_TAG);
+            systems.add(pick);
+        }
+        StringBuilder names = new StringBuilder();
+        for (StarSystemAPI sys : systems) names.append(names.length() > 0 ? ", " : "").append(sys.getName());
+        log.info("Convergence: " + systems.size() + " Convergence system(s) for " + remnant
+                + " active Remnant system(s): " + names);
+    }
+
+    private boolean tooClose(StarSystemAPI sys) {
+        for (StarSystemAPI other : systems) {
+            if (Misc.getDistanceLY(sys.getHyperspaceAnchor(), other.getHyperspaceAnchor()) < SpawnConfig.systemsMinSpacingLY) return true;
+        }
+        return false;
+    }
+
+    public List<StarSystemAPI> systems() {
+        return systems;
+    }
+
+    /** Fills a Convergence system with its residents if none are there and it has had time to regrow. */
+    private void populate(StarSystemAPI system) {
+        for (TrackedFleet t : fleets) {
+            if (t.fleet.getContainingLocation() == system) return;
+        }
+        Long last = lastSeeded.get(system);
+        if (last != null && !cooledDown(last, SpawnConfig.regrowDays)) return;
+        Random rng = new Random();
+        float r = Math.max(0.5f, SettledSpace.remoteness(system.getCenter()));
+        List<SectorEntityToken> sites = new ArrayList<>();
+        for (SectorEntityToken e : system.getEntitiesWithTag(Tags.SALVAGEABLE)) {
+            if (!(e instanceof CampaignFleetAPI)) sites.add(e);
+        }
+        if (sites.isEmpty()) sites.addAll(system.getPlanets());
+        if (sites.isEmpty()) sites.add(system.getCenter());
+        int lo = Math.round(SpawnConfig.residentSleepers[0]);
+        int hi = Math.round(SpawnConfig.residentSleepers[1]);
+        int n = lo + (hi > lo ? rng.nextInt(hi - lo + 1) : 0);
+        for (int i = 0; i < n; i++) {
+            spawnSleeper(system, sites.get(rng.nextInt(sites.size())), r, rng);
+        }
+        if (rng.nextFloat() < SpawnConfig.chance(SpawnConfig.residentImpostorChance)) spawnImpostor(system, r, rng);
+        lastSeeded.put(system, now());
+        log.info("Convergence: populated Convergence system " + system.getName() + " with " + n + " sleeper(s)");
+    }
+
+    private void spawnSleeper(StarSystemAPI system, SectorEntityToken site, float r, Random rng) {
+        FleetBuilder.Built b = FleetBuilder.build(FleetKind.SLEEPER, r, false, rng);
+        float angle = rng.nextFloat() * 360f;
+        float dist = 150f + rng.nextFloat() * 150f;
+        system.spawnFleet(site, cos(angle) * dist, sin(angle) * dist, b.fleet);
+        b.fleet.setTransponderOn(false);
+        b.fleet.addAssignment(FleetAssignment.DEFEND_LOCATION, site, SpawnConfig.sleeperLifetimeDays, "lying dormant");
+        b.fleet.addAssignment(FleetAssignment.GO_TO_LOCATION_AND_DESPAWN, system.getCenter(), 60f, "drifting");
+        track(b, FleetKind.SLEEPER, false);
+        log.info("Convergence: sleeper fleet at " + site.getName() + " in " + system.getName());
+    }
+
+    private void spawnImpostor(StarSystemAPI system, float r, Random rng) {
+        FleetBuilder.Built b = FleetBuilder.build(FleetKind.IMPOSTOR, r, true, rng);
+        float angle = rng.nextFloat() * 360f;
+        float dist = 4000f + rng.nextFloat() * 3000f;
+        system.spawnFleet(system.getCenter(), cos(angle) * dist, sin(angle) * dist, b.fleet);
+        b.fleet.setTransponderOn(true);
+        b.fleet.addAssignment(FleetAssignment.PATROL_SYSTEM, system.getCenter(), SpawnConfig.impostorLifetimeDays, "travelling");
+        b.fleet.addAssignment(FleetAssignment.GO_TO_LOCATION_AND_DESPAWN, system.getCenter(), 60f, "travelling");
+        track(b, FleetKind.IMPOSTOR, true);
+        log.info("Convergence: impostor '" + b.fleet.getName() + "' in " + system.getName());
+    }
+
+    // ------------------------------------------------------------- impostors
+
+    private void updateImpostor(TrackedFleet t, CampaignFleetAPI player) {
+        CampaignFleetAPI f = t.fleet;
+        if (!t.closing) {
+            // move towards the player as an ordinary, friendly-looking fleet
+            f.clearAssignments();
+            f.addAssignment(FleetAssignment.INTERCEPT, player, SpawnConfig.impostorLifetimeDays, "approaching");
+            f.addAssignment(FleetAssignment.GO_TO_LOCATION_AND_DESPAWN, player.getContainingLocation() instanceof StarSystemAPI
+                    ? ((StarSystemAPI) player.getContainingLocation()).getCenter() : player, 60f, "travelling");
+            t.closing = true;
+        }
+        if (!t.detectionRolled && f.getVisibilityLevelToPlayerFleet().ordinal() >= VisibilityLevel.COMPOSITION_DETAILS.ordinal()) {
+            t.detectionRolled = true;
+            if (new Random().nextFloat() < SpawnConfig.impostorDetectChance) {
+                reveal(t, Reveal.SENSORS);
+                return;
+            }
+        }
+        float gap = Misc.getDistance(f, player) - f.getRadius() - player.getRadius();
+        if (gap < SpawnConfig.impostorRevealRange) reveal(t, Reveal.PROXIMITY);
+    }
+
+    /** Called when the player opens an interaction dialog with anything. */
+    public void onInteraction(InteractionDialogAPI dialog) {
+        SectorEntityToken target = dialog == null ? null : dialog.getInteractionTarget();
+        if (target == null) return;
+        if (!(target instanceof CampaignFleetAPI)) {
+            // a salvage site: remember it, and see after the dialog whether it was salvaged (used up)
+            if (target.hasTag(Tags.SALVAGEABLE) && !target.hasTag(Tags.DEBRIS_FIELD)) {
+                pendingSalvage = target;
+                pendingSalvageLocation = target.getContainingLocation();
+            }
+            return;
+        }
+        for (TrackedFleet t : fleets) {
+            if (t.fleet == target && t.disguised) {
+                reveal(t, Reveal.COMMS);
+                dialog.getTextPanel().addPara("The comm channel opens on silence. The bridge on the screen is lit "
+                        + "a dull red, and the figure in the captain's chair does not blink. On your sensor display the "
+                        + "other fleet's hull profiles shift and redraw themselves.", Misc.getNegativeHighlightColor());
+                return;
+            }
+        }
+    }
+
+    private enum Reveal { SENSORS, PROXIMITY, COMMS }
+
+    private void reveal(TrackedFleet t, Reveal how) {
+        CampaignFleetAPI f = t.fleet;
+        String oldName = f.getName();
+        t.disguised = false;
+        FleetBuilder.unmask(f, t.swaps);
+        f.setFaction(ConvIds.FACTION, true);
+        f.setNoFactionInName(false);
+        f.setName(FleetBuilder.revealedName(f.getFleetData().getMembersListCopy().size()));
+        FleetBuilder.applyRevealedFlags(f, t.kind);
+        f.clearAssignments();
+        CampaignFleetAPI player = Global.getSector().getPlayerFleet();
+        f.addAssignment(FleetAssignment.INTERCEPT, player, 20f, "converging");
+        f.addAssignment(FleetAssignment.GO_TO_LOCATION_AND_DESPAWN, player.getContainingLocation() instanceof StarSystemAPI
+                ? ((StarSystemAPI) player.getContainingLocation()).getCenter() : player, 60f, "withdrawing");
+
+        CaptainIdentity id = ConvergenceRegistry.get().getCaptain(t.identityId);
+        if (t.captain != null) t.captain.setFaction(ConvIds.FACTION);
+        if (id != null && t.captain != null) {
+            CaptainAssimilation.setStage(t.captain, id, t.captainStage, "revealed (" + how.name().toLowerCase() + ")");
+        }
+        switch (how) {
+            case SENSORS:
+                message("Sensor analysis: the " + oldName + "'s drive signatures don't match its transponder. It is a Convergence fleet.");
+                break;
+            case PROXIMITY:
+                message("The " + oldName + "'s transponder cuts out. Its ships are not what they claimed to be.");
+                break;
+            default:
+                message("The " + oldName + " is a Convergence fleet.");
+        }
+        log.info("Convergence: impostor '" + oldName + "' revealed by " + how);
+    }
+
+    // --------------------------------------------------------------- helpers
+
+    private void track(FleetBuilder.Built b, FleetKind kind, boolean disguised) {
+        fleets.add(new TrackedFleet(b.fleet, kind, b.captain, b.identity.identityId, b.captainStage, disguised, b.swaps));
+    }
+
+    public List<TrackedFleet> fleets() {
+        return fleets;
+    }
+
+    private static long now() {
+        return Global.getSector().getClock().getTimestamp();
+    }
+
+    private static boolean cooledDown(long since, float days) {
+        if (since == Long.MIN_VALUE) return true;
+        return Global.getSector().getClock().getElapsedDaysSince(since) >= SpawnConfig.cooldown(days);
+    }
+
+    private static void message(String text) {
+        Global.getSector().getCampaignUI().addMessage(text, Misc.getNegativeHighlightColor());
+    }
+
+    private static float cos(float deg) {
+        return (float) Math.cos(Math.toRadians(deg));
+    }
+
+    private static float sin(float deg) {
+        return (float) Math.sin(Math.toRadians(deg));
+    }
+}

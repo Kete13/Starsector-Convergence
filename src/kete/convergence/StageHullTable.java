@@ -79,6 +79,17 @@ public final class StageHullTable {
         }
     }
 
+    /**
+     * Treats another mod's reskin as its vanilla base hull: it assimilates into
+     * the base hull's stages and counts as an original (unassimilated) ship.
+     */
+    public static boolean registerAlias(String reskinHullId, String baseHullId) {
+        Entry e = byBase.get(baseHullId);
+        if (e == null || byAnyHull.containsKey(reskinHullId)) return false;
+        register(e, AssimilationStage.ORIGINAL, reskinHullId);
+        return true;
+    }
+
     private static void register(Entry e, AssimilationStage st, String hullId) {
         byAnyHull.put(hullId, e);
         stageOfHull.put(hullId, st);

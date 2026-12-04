@@ -1,0 +1,24 @@
+{
+	"variantId": "conv_disguise_mudskipper",
+	"hullId": "mudskipper",
+	"displayName": "Unknown",
+	"fluxCapacitors": 0,
+	"fluxVents": 3,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 003": "railgun"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

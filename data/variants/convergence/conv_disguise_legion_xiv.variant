@@ -1,0 +1,56 @@
+{
+	"variantId": "conv_disguise_legion_xiv",
+	"hullId": "legion_xiv",
+	"displayName": "Unknown",
+	"fluxCapacitors": 0,
+	"fluxVents": 50,
+	"hullMods": [
+		"reinforcedhull",
+		"heavyarmor"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [
+		"talon_wing",
+		"talon_wing",
+		"talon_wing",
+		"talon_wing"
+	],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 000": "cyclone",
+				"WS 001": "cyclone"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 002": "chaingun",
+				"WS 003": "chaingun",
+				"WS 004": "chaingun",
+				"WS 005": "chaingun",
+				"WS 007": "chaingun"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 008": "railgun",
+				"WS 009": "railgun",
+				"WS 014": "railgun",
+				"WS 015": "railgun",
+				"WS 018": "railgun",
+				"WS 019": "railgun",
+				"WS 020": "railgun",
+				"WS 021": "railgun"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

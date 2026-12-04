@@ -1,0 +1,217 @@
+package kete.convergence.world;
+
+import com.fs.starfarer.api.Global;
+import kete.convergence.AssimilationStage;
+import kete.convergence.ConvIds;
+import org.apache.log4j.Logger;
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Random;
+
+/** Values from data/config/convergence/spawning.json, loaded once at application load. */
+public final class SpawnConfig {
+    private static final Logger log = Global.getLogger(SpawnConfig.class);
+    public static final String PATH = "data/config/convergence/spawning.json";
+
+    public static boolean testMode;
+    public static float minDistanceLY = 8f;
+    public static float fullDistanceLY = 20f;
+    public static int maxActiveFleets = 12;
+
+    public static float systemsRemnantMultiplier = 1f;
+    public static int systemsMinCount = 2;
+    public static float systemsMinSpacingLY = 4f;
+    public static float systemsSalvageSiteBonus = 0.3f;
+    public static float systemsDerelictThemeBonus = 1.5f;
+
+    public static float[] residentSleepers = {1f, 2f};
+    public static float residentImpostorChance = 0.35f;
+    public static float regrowDays = 90f;
+
+    public static float salvageConvergenceSystemChance = 0.25f;
+    /** Unclaimed, non-Remnant, non-Convergence systems and hyperspace; x(1 + remoteness). */
+    public static float salvageChance = 0.03f;
+    public static float salvageCooldownDays = 30f;
+    public static float[] salvageFP = {25f, 80f};
+
+    public static float entryChance = 0.03f;
+    public static float entryCooldownDays = 30f;
+    public static float sleeperWeight = 1f;
+    public static float impostorWeight = 2f;
+
+    public static float[] sleeperFP = {40f, 120f};
+    public static float sleeperLifetimeDays = 365f;
+
+    public static float[] impostorFP = {25f, 70f};
+    public static float impostorLifetimeDays = 45f;
+    public static float impostorDetectChance = 0.15f;
+    public static float impostorRevealRange = 450f;
+    public static List<String> impostorNames = new ArrayList<>();
+    /** Faction id -> weight for what an impostor pretends to be. */
+    public static final Map<String, Float> disguiseFactions = new LinkedHashMap<>();
+    public static List<String> factionDisguiseNames = new ArrayList<>();
+    /** Faction id -> hull id suffixes that mark that faction's livery. */
+    public static final Map<String, List<String>> factionHullMarkers = new LinkedHashMap<>();
+    public static float liveryWeight = 3f;
+
+    public static final Map<FleetKind, Map<AssimilationStage, Float>> stageMix = new EnumMap<>(FleetKind.class);
+
+    public static int maxShipsPerFleet = 10;
+    public static float civilianWeight = 0.35f;
+
+    private SpawnConfig() {}
+
+    public static void load() {
+        try {
+            JSONObject j = Global.getSettings().getMergedJSONForMod(PATH, ConvIds.MOD_ID);
+            testMode = j.optBoolean("testMode", false);
+            minDistanceLY = (float) j.optDouble("minDistanceLY", minDistanceLY);
+            fullDistanceLY = (float) j.optDouble("fullDistanceLY", fullDistanceLY);
+            maxActiveFleets = j.optInt("maxActiveFleets", maxActiveFleets);
+
+            JSONObject sys = j.optJSONObject("systems");
+            if (sys != null) {
+                systemsRemnantMultiplier = (float) sys.optDouble("remnantMultiplier", systemsRemnantMultiplier);
+                systemsMinCount = sys.optInt("minCount", systemsMinCount);
+                systemsMinSpacingLY = (float) sys.optDouble("minSpacingLY", systemsMinSpacingLY);
+                systemsSalvageSiteBonus = (float) sys.optDouble("salvageSiteBonus", systemsSalvageSiteBonus);
+                systemsDerelictThemeBonus = (float) sys.optDouble("derelictThemeBonus", systemsDerelictThemeBonus);
+            }
+            JSONObject cs = j.optJSONObject("convergenceSystem");
+            if (cs != null) {
+                residentSleepers = range(cs, "sleepers", residentSleepers);
+                residentImpostorChance = (float) cs.optDouble("impostorChance", residentImpostorChance);
+                regrowDays = (float) cs.optDouble("regrowDays", regrowDays);
+            }
+            JSONObject s = j.optJSONObject("salvage");
+            if (s != null) {
+                salvageConvergenceSystemChance = (float) s.optDouble("convergenceSystemChance", salvageConvergenceSystemChance);
+                salvageChance = (float) s.optDouble("unclaimedChance", s.optDouble("chance", salvageChance));
+                salvageCooldownDays = (float) s.optDouble("cooldownDays", salvageCooldownDays);
+                salvageFP = range(s, "fleetPoints", salvageFP);
+            }
+            JSONObject e = j.optJSONObject("systemEntry");
+            if (e != null) {
+                entryChance = (float) e.optDouble("chance", entryChance);
+                entryCooldownDays = (float) e.optDouble("cooldownDays", entryCooldownDays);
+                sleeperWeight = (float) e.optDouble("sleeperWeight", sleeperWeight);
+                impostorWeight = (float) e.optDouble("impostorWeight", impostorWeight);
+            }
+            JSONObject sl = j.optJSONObject("sleeper");
+            if (sl != null) {
+                sleeperFP = range(sl, "fleetPoints", sleeperFP);
+                sleeperLifetimeDays = (float) sl.optDouble("lifetimeDays", sleeperLifetimeDays);
+            }
+            JSONObject im = j.optJSONObject("impostor");
+            if (im != null) {
+                impostorFP = range(im, "fleetPoints", impostorFP);
+                impostorLifetimeDays = (float) im.optDouble("lifetimeDays", impostorLifetimeDays);
+                impostorDetectChance = (float) im.optDouble("detectChance", impostorDetectChance);
+                impostorRevealRange = (float) im.optDouble("revealRange", impostorRevealRange);
+                JSONArray names = im.optJSONArray("names");
+                impostorNames.clear();
+                if (names != null) {
+                    for (int i = 0; i < names.length(); i++) impostorNames.add(names.getString(i));
+                }
+            }
+            if (impostorNames.isEmpty()) impostorNames.add("Independent Fleet");
+            disguiseFactions.clear();
+            factionDisguiseNames.clear();
+            if (im != null) {
+                JSONObject df = im.optJSONObject("disguiseFactions");
+                if (df != null) {
+                    Iterator<?> keys = df.keys();
+                    while (keys.hasNext()) {
+                        String f = (String) keys.next();
+                        float w = (float) df.optDouble(f, 0);
+                        if (w > 0f) disguiseFactions.put(f, w);
+                    }
+                }
+                factionHullMarkers.clear();
+                JSONObject mk = im.optJSONObject("factionHullMarkers");
+                if (mk != null) {
+                    Iterator<?> fk = mk.keys();
+                    while (fk.hasNext()) {
+                        String f = (String) fk.next();
+                        JSONArray arr = mk.optJSONArray(f);
+                        List<String> list = new ArrayList<>();
+                        if (arr != null) {
+                            for (int i = 0; i < arr.length(); i++) list.add(arr.getString(i));
+                        }
+                        factionHullMarkers.put(f, list);
+                    }
+                }
+                liveryWeight = (float) im.optDouble("liveryWeight", liveryWeight);
+                JSONArray fn = im.optJSONArray("factionDisguiseNames");
+                if (fn != null) {
+                    for (int i = 0; i < fn.length(); i++) factionDisguiseNames.add(fn.getString(i));
+                }
+            }
+            if (disguiseFactions.isEmpty()) disguiseFactions.put("independent", 1f);
+            if (factionDisguiseNames.isEmpty()) factionDisguiseNames.add("Patrol");
+
+            stageMix.clear();
+            JSONObject mix = j.optJSONObject("stageMix");
+            for (FleetKind kind : FleetKind.values()) {
+                Map<AssimilationStage, Float> m = new EnumMap<>(AssimilationStage.class);
+                JSONObject k = mix == null ? null : mix.optJSONObject(kind.key());
+                m.put(AssimilationStage.TAKEN, k == null ? 0.5f : (float) k.optDouble("taken", 0));
+                m.put(AssimilationStage.BOUND, k == null ? 0.4f : (float) k.optDouble("bound", 0));
+                m.put(AssimilationStage.CONVERGED, k == null ? 0.1f : (float) k.optDouble("converged", 0));
+                stageMix.put(kind, m);
+            }
+            maxShipsPerFleet = j.optInt("maxShipsPerFleet", maxShipsPerFleet);
+            civilianWeight = (float) j.optDouble("civilianWeight", civilianWeight);
+            log.info("Convergence: spawning config loaded" + (testMode ? " (TEST MODE)" : ""));
+        } catch (Exception ex) {
+            log.error("Convergence: could not load " + PATH + ", using defaults", ex);
+        }
+    }
+
+    private static float[] range(JSONObject o, String key, float[] def) {
+        JSONArray a = o.optJSONArray(key);
+        if (a == null || a.length() < 2) return def;
+        return new float[]{(float) a.optDouble(0, def[0]), (float) a.optDouble(1, def[1])};
+    }
+
+    /** A disguise faction by weight; skips factions that don't exist in this game. */
+    public static String pickDisguiseFaction(Random rng) {
+        float total = 0f;
+        for (Map.Entry<String, Float> e : disguiseFactions.entrySet()) {
+            if (Global.getSector().getFaction(e.getKey()) != null) total += e.getValue();
+        }
+        float r = rng.nextFloat() * total;
+        for (Map.Entry<String, Float> e : disguiseFactions.entrySet()) {
+            if (Global.getSector().getFaction(e.getKey()) == null) continue;
+            r -= e.getValue();
+            if (r <= 0f) return e.getKey();
+        }
+        return "independent";
+    }
+
+    /** The faction whose livery this hull id carries, or null for a plain hull. */
+    public static String liveryFaction(String hullId) {
+        for (Map.Entry<String, List<String>> e : factionHullMarkers.entrySet()) {
+            for (String suffix : e.getValue()) {
+                if (hullId.endsWith(suffix)) return e.getKey();
+            }
+        }
+        return null;
+    }
+
+    /** Chance with test mode applied. */
+    public static float chance(float c) {
+        return testMode ? 1f : c;
+    }
+
+    public static float cooldown(float days) {
+        return testMode ? 0f : days;
+    }
+}

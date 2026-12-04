@@ -1,0 +1,58 @@
+{
+	"variantId": "conv_disguise_onslaught_xiv",
+	"hullId": "onslaught_xiv",
+	"displayName": "Unknown",
+	"fluxCapacitors": 0,
+	"fluxVents": 50,
+	"hullMods": [
+		"reinforcedhull",
+		"heavyarmor"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 018": "hellbore",
+				"WS 019": "hellbore",
+				"WS 020": "hellbore"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "flak",
+				"WS 003": "flak",
+				"WS 007": "flak",
+				"WS 010": "flak",
+				"WS 011": "flak",
+				"WS 012": "flak",
+				"WS 013": "flak",
+				"WS 014": "flak",
+				"WS 015": "flak",
+				"WS 021": "flak",
+				"WS 022": "flak",
+				"WS 023": "flak",
+				"WS 024": "flak"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 002": "railgun",
+				"WS 004": "railgun",
+				"WS 005": "railgun",
+				"WS 006": "railgun",
+				"WS 008": "railgun",
+				"WS 009": "railgun"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

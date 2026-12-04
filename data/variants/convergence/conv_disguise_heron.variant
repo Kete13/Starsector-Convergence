@@ -1,0 +1,40 @@
+{
+	"variantId": "conv_disguise_heron",
+	"hullId": "heron",
+	"displayName": "Unknown",
+	"fluxCapacitors": 0,
+	"fluxVents": 10,
+	"hullMods": [
+		"reinforcedhull",
+		"heavyarmor"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [
+		"talon_wing",
+		"talon_wing",
+		"talon_wing"
+	],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 005": "dualflak"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "ioncannon",
+				"WS 002": "ioncannon",
+				"WS 003": "ioncannon",
+				"WS 004": "ioncannon",
+				"WS 009": "ioncannon"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

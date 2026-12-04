@@ -1,0 +1,110 @@
+{
+	# Convergence fleets in the campaign. First implementation; all values are starting points to tune.
+
+	# Set true to test: every chance becomes 100%, cooldowns are skipped, and
+	# the distance limit drops to 0, so spawns happen anywhere outside markets' systems.
+	"testMode":false,
+
+	# How far from settled space (the nearest system with a non-hidden market of
+	# size 3 or more) a location must be, in light years. Chances and fleet
+	# strength rise from "minDistanceLY" up to full at "fullDistanceLY".
+	"minDistanceLY":8,
+	"fullDistanceLY":20,
+
+	# Never more than this many Convergence fleets in the world at once.
+	"maxActiveFleets":12,
+
+	# Convergence systems: like Remnant systems, each save has a set of remote systems where the
+	# Convergence is always present. Their number matches the save's active Remnant systems
+	# (theme_remnant, excluding ones generated without fleets or already destroyed).
+	"systems":{
+		"remnantMultiplier":1.0,
+		"minCount":2,
+		# chosen systems are at least this far apart, so they spread out like Remnant constellations
+		"minSpacingLY":4,
+		# systems with derelicts, ruins or salvage sites are preferred
+		"salvageSiteBonus":0.3,
+		"derelictThemeBonus":1.5
+	},
+
+	# Entering a Convergence system: if no Convergence fleet is there, it is (re)populated.
+	"convergenceSystem":{
+		"sleepers":[1, 2],
+		# chance of an impostor as well, already in the system when you arrive
+		"impostorChance":0.35,
+		# a cleared system is repopulated on a visit at least this long after it was last seeded
+		"regrowDays":90
+	},
+
+	# Strays: rare encounters in other remote systems, away from the Convergence systems.
+	"systemEntry":{
+		"chance":0.03,
+		"cooldownDays":30,
+		# which kind of fleet, by weight; sleepers need derelicts/salvage in the system
+		"sleeperWeight":1,
+		"impostorWeight":2
+	},
+
+	# Ambush after the salvage action on a derelict ship, station, probe, survey ship or other
+	# salvage site (anything that is used up by salvaging; debris fields don't count).
+	# Never in Remnant systems or systems with a market (claimed space).
+	"salvage":{
+		# in a Convergence system
+		"convergenceSystemChance":0.25,
+		# in any other unclaimed system or in hyperspace; rises to double at full remoteness
+		"unclaimedChance":0.03,
+		"cooldownDays":30,
+		"fleetPoints":[25, 80]
+	},
+
+	# Dormant fleets parked at a derelict or salvage site. Revealed and hostile; they guard the site.
+	"sleeper":{
+		"fleetPoints":[40, 120],
+		# Convergence-system sleepers stay this long before drifting off (the system regrows later)
+		"lifetimeDays":365
+	},
+
+	# Fleets that look like ordinary fleets and close on the player. Until revealed they show
+	# the original vanilla ships (vanilla weapons too); on reveal every ship turns into its
+	# real stage, so any stage can hide in an impostor.
+	"impostor":{
+		"fleetPoints":[25, 70],
+		"lifetimeDays":45,
+		# chance that the player's sensors see through the disguise as soon as the fleet's composition is visible
+		"detectChance":0.15,
+		# the disguise drops when the fleet gets this close to the player (map units)
+		"revealRange":450,
+		# what impostors pretend to be, by weight (factions missing from the game are skipped)
+		"disguiseFactions":{"independent":4, "hegemony":1, "tritachyon":1, "luddic_church":1, "persean":1, "sindrian_diktat":1, "his_voice":1},
+		# fleet names when posing as independents
+		"names":["Survey Expedition", "Salvage Fleet", "Independent Trader", "Prospector Convoy", "Mercenary Patrol", "Relief Convoy"],
+		# fleet names when posing as a faction; shown after the faction name, e.g. "Hegemony Patrol"
+		"factionDisguiseNames":["Patrol", "Survey Fleet", "Picket", "Expedition"],
+		# Faction liveries: a hull id ending in one of these belongs to that faction only.
+		# A disguise uses its own faction's liveries (preferred) plus plain hulls that
+		# faction fields; other factions' liveries are never used.
+		"factionHullMarkers":{
+			"hegemony":["_hegemony", "_xiv"],
+			"tritachyon":["_tritachyon"],
+			"luddic_church":["_luddic_church"],
+			"luddic_path":["_luddic_path", "_pather"],
+			"pirates":["_pirates", "_d_pirates", "_p"],
+			"sindrian_diktat":["_LG"]
+		},
+		# Other mods' reskins (data/config/convergence/reskins.csv) carry the livery of the faction
+		# listed there, e.g. His Voice and Persean League Expansion hulls.
+		# how much more likely a faction's own livery is than a plain hull
+		"liveryWeight":3
+	},
+
+	# Share of each stage when filling a fleet. Stage III stays rare away from bases.
+	"stageMix":{
+		"ambush":   {"taken":0.45, "bound":0.45, "converged":0.10},
+		"sleeper":  {"taken":0.30, "bound":0.55, "converged":0.15},
+		"impostor": {"taken":0.50, "bound":0.35, "converged":0.15}
+	},
+
+	"maxShipsPerFleet":10,
+	# relative chance of picking a civilian hull (freighters, tankers...) instead of a warship
+	"civilianWeight":0.35
+}

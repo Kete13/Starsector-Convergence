@@ -1,0 +1,24 @@
+{
+	"variantId": "conv_disguise_mudskipper2",
+	"hullId": "mudskipper2",
+	"displayName": "Unknown",
+	"fluxCapacitors": 0,
+	"fluxVents": 5,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 002": "hellbore"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

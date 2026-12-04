@@ -1,0 +1,38 @@
+{
+	"variantId": "conv_disguise_drover",
+	"hullId": "drover",
+	"displayName": "Unknown",
+	"fluxCapacitors": 0,
+	"fluxVents": 20,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [
+		"talon_wing",
+		"talon_wing"
+	],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 000": "railgun",
+				"WS 001": "railgun"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 002": "annihilator",
+				"WS 003": "annihilator",
+				"WS 004": "annihilator",
+				"WS 005": "annihilator"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

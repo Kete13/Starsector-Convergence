@@ -1,0 +1,34 @@
+{
+	"variantId": "conv_disguise_afflictor",
+	"hullId": "afflictor",
+	"displayName": "Unknown",
+	"fluxCapacitors": 0,
+	"fluxVents": 10,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 001": "annihilator",
+				"WS 004": "annihilator"
+			}
+		},
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 002": "railgun",
+				"WS 003": "railgun",
+				"WS 006": "railgun"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

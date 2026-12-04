@@ -1,0 +1,28 @@
+{
+	"variantId": "conv_disguise_colossus2",
+	"hullId": "colossus2",
+	"displayName": "Unknown",
+	"fluxCapacitors": 0,
+	"fluxVents": 0,
+	"hullMods": [],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "railgun",
+				"WS 002": "railgun",
+				"WS 003": "railgun",
+				"WS 004": "railgun",
+				"WS 009": "railgun",
+				"WS 010": "railgun",
+				"WS 011": "railgun"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}
