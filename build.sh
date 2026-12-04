@@ -25,8 +25,23 @@ else
   echo "Console Commands not found: building without debug commands"
 fi
 
-rm -rf build && mkdir -p build/classes jars
+# LunaLib is optional at runtime. To compile, use its jar if found (LUNALIB_JAR, or
+# <install>/mods/LunaLib*/jars/LunaLib.jar), otherwise the compile-only stand-ins in
+# tools/compile-stubs. Either way the stand-ins never go into the jar.
+LUNALIB_JAR="${LUNALIB_JAR:-$( (ls "$STARSECTOR_CORE"/../mods/LunaLib*/jars/LunaLib.jar 2>/dev/null || true) | head -1)}"
+STUB_CP=""
+if [ -n "$LUNALIB_JAR" ] && [ -f "$LUNALIB_JAR" ]; then
+  CP="$CP:$LUNALIB_JAR"
+  echo "LunaLib found: compiling against $LUNALIB_JAR"
+else
+  rm -rf build/stubs && mkdir -p build/stubs
+  javac --release 8 -nowarn -d build/stubs $(find tools/compile-stubs -name '*.java')
+  STUB_CP=":build/stubs"
+  echo "LunaLib not found: compiling against stand-ins"
+fi
+
+rm -rf build/classes && mkdir -p build/classes jars
 # Starsector runs on Java 17; targeting 8 bytecode keeps the jar loadable on any supported runtime.
-javac --release 8 -nowarn -encoding UTF-8 -cp "$CP" -d build/classes $SOURCES
+javac --release 8 -nowarn -encoding UTF-8 -cp "$CP$STUB_CP" -d build/classes $SOURCES
 jar cf jars/convergence.jar -C build/classes .
 echo "Built jars/convergence.jar"

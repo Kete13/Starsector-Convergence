@@ -26,6 +26,7 @@ public class ConvergenceModPlugin extends BaseModPlugin {
         ReskinTable.load();
         SpawnConfig.load();
         ResearchConfig.load();
+        LunaBridge.apply();
     }
 
     @Override
@@ -46,6 +47,7 @@ public class ConvergenceModPlugin extends BaseModPlugin {
 
         // Convergence fleets in the world: the manager is saved with the game,
         // the listeners are transient and re-added on every load.
+        LunaBridge.apply();  // LunaLib may have loaded after us at startup; re-read its values
         SettledSpace.invalidate();
         ConvergenceFleetManager.get();
         SectorAPI sector = Global.getSector();
