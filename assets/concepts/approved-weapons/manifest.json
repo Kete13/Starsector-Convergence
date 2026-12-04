@@ -335,5 +335,49 @@
       "original",
       "converged"
     ]
+  },
+  {
+    "name": "hephaestus-assault-gun",
+    "path": "assets/concepts/approved-weapons/hephaestus-assault-gun.png",
+    "size": 2353608,
+    "sha256": "268580dacaa0b1a9495a2f5320dc07ebc9f5b0c5a8b85fbd2b5230d25336ea0d",
+    "sha": "96964edb6819ae41618b2ee2f0790b543eaa8b0f",
+    "stages": [
+      "original",
+      "converged"
+    ]
+  },
+  {
+    "name": "hypervelocity-driver",
+    "path": "assets/concepts/approved-weapons/hypervelocity-driver.png",
+    "size": 1583135,
+    "sha256": "76a059be5e7f06cf5031e48c85ca92c94205b5f123d49b1ba64026f0ba92e9ce",
+    "sha": "1a2ecf6932d7107fe3d6991fdfe6922516f14b81",
+    "stages": [
+      "original",
+      "converged"
+    ]
+  },
+  {
+    "name": "light-assault-gun",
+    "path": "assets/concepts/approved-weapons/light-assault-gun.png",
+    "size": 1771533,
+    "sha256": "87f740545c4fa9d23cf811f805a500e6714029650e6b553eff9f947db2d42e9c",
+    "sha": "acd6ef681c9c33c22bfef61ed7fa34ad2396fd49",
+    "stages": [
+      "original",
+      "converged"
+    ]
+  },
+  {
+    "name": "breach-srm-pod",
+    "path": "assets/concepts/approved-weapons/breach-srm-pod.png",
+    "size": 2010302,
+    "sha256": "eafe600d8f05ba8010d64987224e58cc5b9068550ed7059e7b9b919e7176a6f8",
+    "sha": "e6b9673c1f5795762933d28055ba94a20b2eb9eb",
+    "stages": [
+      "original",
+      "converged"
+    ]
   }
 ]

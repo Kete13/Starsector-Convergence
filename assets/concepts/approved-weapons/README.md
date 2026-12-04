@@ -1,6 +1,6 @@
 # Approved weapon art
 
-39 approved weapon sheets.
+43 approved weapon sheets.
 
 Earlier sheets use Original → Bound → Converged. Recent and future review sheets use only Original (clean) → Converged.
 
@@ -48,5 +48,9 @@ Earlier sheets use Original → Bound → Converged. Recent and future review sh
 - [dual-light-machine-gun](dual-light-machine-gun.png)
 - [burst-pd-laser](burst-pd-laser.png)
 - [mining-laser](mining-laser.png)
+- [hephaestus-assault-gun](hephaestus-assault-gun.png)
+- [hypervelocity-driver](hypervelocity-driver.png)
+- [light-assault-gun](light-assault-gun.png)
+- [breach-srm-pod](breach-srm-pod.png)
 
 Original PNGs preserved. Pulse Laser uses corrected framing. Concept sheets require game sprite exports and registration. Projectile concepts are outside this upload.
