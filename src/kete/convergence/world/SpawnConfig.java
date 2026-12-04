@@ -36,7 +36,8 @@ public final class SpawnConfig {
     public static float regrowDays = 90f;
 
     public static float salvageConvergenceSystemChance = 0.25f;
-    public static float salvageChance = 0.02f;
+    /** Unclaimed, non-Remnant, non-Convergence systems and hyperspace; x(1 + remoteness). */
+    public static float salvageChance = 0.03f;
     public static float salvageCooldownDays = 30f;
     public static float[] salvageFP = {25f, 80f};
 
@@ -92,7 +93,7 @@ public final class SpawnConfig {
             JSONObject s = j.optJSONObject("salvage");
             if (s != null) {
                 salvageConvergenceSystemChance = (float) s.optDouble("convergenceSystemChance", salvageConvergenceSystemChance);
-                salvageChance = (float) s.optDouble("chance", salvageChance);
+                salvageChance = (float) s.optDouble("unclaimedChance", s.optDouble("chance", salvageChance));
                 salvageCooldownDays = (float) s.optDouble("cooldownDays", salvageCooldownDays);
                 salvageFP = range(s, "fleetPoints", salvageFP);
             }

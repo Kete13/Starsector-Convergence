@@ -32,7 +32,8 @@ import java.util.Random;
  * systems. Entering one populates it (sleepers at derelicts, sometimes an
  * impostor) unless Convergence fleets are already there; a cleared system
  * regrows after a while. Elsewhere encounters are rare strays:
- *  - after a salvage operation in remote space (ambush, revealed);
+ *  - after salvaging a derelict, station, probe etc. in any unclaimed,
+ *    non-Remnant system (ambush, revealed; likeliest in Convergence systems);
  *  - on entering another remote system: a sleeper or an impostor.
  * Impostors close on the player and reveal themselves on a lucky sensor check,
  * at close range, or when the player opens comms with them.
@@ -52,6 +53,10 @@ public class ConvergenceFleetManager implements EveryFrameScript {
     /** When each Convergence system was last populated. */
     private final Map<StarSystemAPI, Long> lastSeeded = new HashMap<>();
     private long lastSalvageSpawn = Long.MIN_VALUE;
+    /** A salvage site the player opened a dialog with; checked once the dialog closes. */
+    private SectorEntityToken pendingSalvage;
+    /** Where that site was: a salvaged site is removed and no longer knows. */
+    private LocationAPI pendingSalvageLocation;
     private long lastEntrySpawn = Long.MIN_VALUE;
     private LocationAPI lastLocation;
 
@@ -73,13 +78,25 @@ public class ConvergenceFleetManager implements EveryFrameScript {
 
     @Override
     public boolean runWhilePaused() {
-        return false;
+        return true;  // so a salvage ambush can follow the dialog at once; everything else waits for unpause
     }
 
     @Override
     public void advance(float amount) {
         CampaignFleetAPI player = Global.getSector().getPlayerFleet();
         if (player == null) return;
+
+        if (pendingSalvage != null && !Global.getSector().getCampaignUI().isShowingDialog()) {
+            SectorEntityToken site = pendingSalvage;
+            LocationAPI where = pendingSalvageLocation;
+            pendingSalvage = null;
+            pendingSalvageLocation = null;
+            if (!site.isAlive() || site.isExpired() || site.hasTag(Tags.FADING_OUT_AND_EXPIRING)
+                    || site.getContainingLocation() == null) {
+                onSalvaged(where);
+            }
+        }
+        if (Global.getSector().isPaused()) return;
 
         if (!systemsChosen) {
             systemsChosen = true;
@@ -108,34 +125,42 @@ public class ConvergenceFleetManager implements EveryFrameScript {
 
     // ------------------------------------------------------------------ triggers
 
-    /** After a salvage operation's loot screen (not after battles). */
-    public void onSalvage(InteractionDialogAPI dialog) {
-        SectorEntityToken target = dialog == null ? null : dialog.getInteractionTarget();
-        if (target == null || target instanceof CampaignFleetAPI) return;
-        if (fleets.size() >= SpawnConfig.maxActiveFleets) return;
-        if (!cooledDown(lastSalvageSpawn, SpawnConfig.salvageCooldownDays)) return;
-        float r = SettledSpace.remoteness(target);
-        if (r <= 0f) return;
+    /**
+     * After the player salvaged a site (derelict ship, station, probe...): the site
+     * was used up during the dialog. Ambushes happen only in unclaimed space:
+     * never in Remnant systems or systems with a market.
+     */
+    private void onSalvaged(LocationAPI loc) {
+        CampaignFleetAPI pf = Global.getSector().getPlayerFleet();
+        if (loc == null || pf.getContainingLocation() != loc) return;
+        boolean home = loc instanceof StarSystemAPI && systems.contains((StarSystemAPI) loc);
+        if (!home) {
+            if (fleets.size() >= SpawnConfig.maxActiveFleets) return;
+            if (!cooledDown(lastSalvageSpawn, SpawnConfig.salvageCooldownDays)) return;
+            if (loc instanceof StarSystemAPI) {
+                StarSystemAPI sys = (StarSystemAPI) loc;
+                if (sys.hasTag(Tags.THEME_REMNANT) || sys.hasTag(Tags.THEME_CORE)
+                        || !Global.getSector().getEconomy().getMarkets(sys).isEmpty()) return;
+            }
+        }
+        float r = SettledSpace.remoteness(pf);  // the player is right by the site
         Random rng = new Random();
-        boolean home = target.getContainingLocation() instanceof StarSystemAPI
-                && systems.contains((StarSystemAPI) target.getContainingLocation());
-        float chance = home ? SpawnConfig.salvageConvergenceSystemChance : SpawnConfig.salvageChance * r;
+        float chance = home ? SpawnConfig.salvageConvergenceSystemChance : SpawnConfig.salvageChance * (1f + r);
         if (rng.nextFloat() >= SpawnConfig.chance(chance)) return;
 
         FleetBuilder.Built b = FleetBuilder.build(FleetKind.AMBUSH, r, false, rng);
         float angle = rng.nextFloat() * 360f;
         float dist = 900f + rng.nextFloat() * 400f;
-        target.getContainingLocation().spawnFleet(target, cos(angle) * dist, sin(angle) * dist, b.fleet);
-        CampaignFleetAPI player = Global.getSector().getPlayerFleet();
-        b.fleet.addAssignment(FleetAssignment.INTERCEPT, player, 20f, "converging");
-        b.fleet.addAssignment(FleetAssignment.GO_TO_LOCATION_AND_DESPAWN, target, 60f, "withdrawing");
+        // the site is gone; spawn relative to the player, who is right next to where it was
+        loc.spawnFleet(pf, cos(angle) * dist, sin(angle) * dist, b.fleet);
+        b.fleet.addAssignment(FleetAssignment.INTERCEPT, pf, 20f, "converging");
+        b.fleet.addAssignment(FleetAssignment.GO_TO_LOCATION_AND_DESPAWN,
+                loc instanceof StarSystemAPI ? ((StarSystemAPI) loc).getCenter() : pf, 60f, "withdrawing");
         track(b, FleetKind.AMBUSH, false);
         lastSalvageSpawn = now();
 
-        dialog.getTextPanel().addPara("As the salvage teams finish, your sensors pick up drive signatures "
-                + "lighting one by one in the dark nearby. The transponders belong to ships that were reported "
-                + "missing. They are coming towards you.", Misc.getNegativeHighlightColor());
-        message("Unknown fleet emerging near the salvage site: " + b.fleet.getName());
+        message("As the salvage teams finish, drive signatures light one by one in the dark nearby. "
+                + "The transponders belong to ships reported missing. They are coming towards you.");
     }
 
     private void onEnterSystem(StarSystemAPI system, CampaignFleetAPI player) {
@@ -307,7 +332,15 @@ public class ConvergenceFleetManager implements EveryFrameScript {
     /** Called when the player opens an interaction dialog with anything. */
     public void onInteraction(InteractionDialogAPI dialog) {
         SectorEntityToken target = dialog == null ? null : dialog.getInteractionTarget();
-        if (!(target instanceof CampaignFleetAPI)) return;
+        if (target == null) return;
+        if (!(target instanceof CampaignFleetAPI)) {
+            // a salvage site: remember it, and see after the dialog whether it was salvaged (used up)
+            if (target.hasTag(Tags.SALVAGEABLE) && !target.hasTag(Tags.DEBRIS_FIELD)) {
+                pendingSalvage = target;
+                pendingSalvageLocation = target.getContainingLocation();
+            }
+            return;
+        }
         for (TrackedFleet t : fleets) {
             if (t.fleet == target && t.disguised) {
                 reveal(t, Reveal.COMMS);

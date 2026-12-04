@@ -45,12 +45,14 @@
 		"impostorWeight":2
 	},
 
-	# Ambush after a salvage operation (loot screen) on a derelict, debris field or wreck.
+	# Ambush after the salvage action on a derelict ship, station, probe, survey ship or other
+	# salvage site (anything that is used up by salvaging; debris fields don't count).
+	# Never in Remnant systems or systems with a market (claimed space).
 	"salvage":{
 		# in a Convergence system
 		"convergenceSystemChance":0.25,
-		# anywhere else remote (scaled by remoteness)
-		"chance":0.02,
+		# in any other unclaimed system or in hyperspace; rises to double at full remoteness
+		"unclaimedChance":0.03,
 		"cooldownDays":30,
 		"fleetPoints":[25, 80]
 	},
