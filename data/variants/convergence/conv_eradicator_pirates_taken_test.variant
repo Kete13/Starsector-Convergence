@@ -3,7 +3,7 @@
 	"hullId": "conv_eradicator_pirates_taken",
 	"displayName": "Convergence Test",
 	"fluxCapacitors": 0,
-	"fluxVents": 8,
+	"fluxVents": 4,
 	"hullMods": [
 		"reinforcedhull",
 		"heavyarmor"
@@ -16,33 +16,33 @@
 			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 005": "heavymauler",
-				"WS 006": "heavymauler",
-				"WS 007": "heavymauler"
+				"WS 005": "arbalest",
+				"WS 006": "arbalest",
+				"WS 007": "arbalest"
 			}
 		},
 		{
 			"autofire": false,
 			"mode": "ALTERNATING",
 			"weapons": {
-				"WS 000": "harpoon",
-				"WS 001": "harpoon",
-				"WS 002": "harpoon",
-				"WS 003": "harpoon",
-				"WS 004": "harpoon"
+				"WS 000": "annihilator",
+				"WS 001": "annihilator",
+				"WS 002": "annihilator",
+				"WS 003": "annihilator",
+				"WS 004": "annihilator"
 			}
 		},
 		{
 			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 008": "lightac",
-				"WS 009": "lightac",
-				"WS 010": "lightac",
-				"WS 011": "lightac",
-				"WS 012": "lightac",
-				"WS 013": "lightac",
-				"WS 014": "lightac"
+				"WS 008": "railgun",
+				"WS 009": "railgun",
+				"WS 010": "railgun",
+				"WS 011": "railgun",
+				"WS 012": "railgun",
+				"WS 013": "railgun",
+				"WS 014": "railgun"
 			}
 		}
 	],

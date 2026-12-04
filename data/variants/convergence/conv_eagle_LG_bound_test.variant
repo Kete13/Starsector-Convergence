@@ -3,7 +3,7 @@
 	"hullId": "conv_eagle_LG_bound",
 	"displayName": "Convergence Test",
 	"fluxCapacitors": 0,
-	"fluxVents": 16,
+	"fluxVents": 5,
 	"hullMods": [
 		"reinforcedhull"
 	],
@@ -15,37 +15,37 @@
 			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 005": "pulselaser",
-				"WS 006": "pulselaser",
-				"WS 009": "pulselaser"
+				"WS 005": "conv_pulselaser",
+				"WS 006": "conv_pulselaser",
+				"WS 009": "conv_pulselaser"
 			}
 		},
 		{
 			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 007": "heavymauler",
-				"WS 008": "heavymauler",
-				"WS 013": "heavymauler"
+				"WS 007": "conv_flak",
+				"WS 008": "conv_flak",
+				"WS 013": "conv_flak"
 			}
 		},
 		{
 			"autofire": false,
 			"mode": "ALTERNATING",
 			"weapons": {
-				"WS 001": "harpoon",
-				"WS 002": "harpoon"
+				"WS 001": "conv_annihilator",
+				"WS 002": "conv_annihilator"
 			}
 		},
 		{
-			"autofire": true,
+			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 003": "pdlaser",
-				"WS 004": "pdlaser",
-				"WS 010": "pdlaser",
-				"WS 011": "pdlaser",
-				"WS 012": "pdlaser"
+				"WS 003": "conv_amblaster",
+				"WS 004": "conv_amblaster",
+				"WS 010": "conv_amblaster",
+				"WS 011": "conv_amblaster",
+				"WS 012": "conv_amblaster"
 			}
 		}
 	],

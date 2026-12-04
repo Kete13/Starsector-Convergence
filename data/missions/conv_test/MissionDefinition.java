@@ -16,7 +16,8 @@ public class MissionDefinition implements MissionDefinitionPlugin {
     private static final String[] PLAYER = {
         "conv_test_onslaught", "conv_test_eagle", "conv_test_aurora", "conv_test_falcon",
         "conv_test_enforcer", "conv_test_hammerhead", "conv_test_medusa", "conv_test_sunder",
-        "conv_test_wolf", "conv_test_lasher"
+        "conv_test_wolf", "conv_test_lasher",
+        "conv_test_conquest", "conv_test_dominator", "conv_test_apogee", "conv_test_champion"
     };
 
     // one or more of each stage, across sizes and faction variants
@@ -32,7 +33,14 @@ public class MissionDefinition implements MissionDefinitionPlugin {
         "conv_brawler_tritachyon_converged_test",
         "conv_wolf_hegemony_taken_test",
         "conv_lasher_pather_bound_test",
-        "conv_hound_d_pirates_converged_test"
+        "conv_hound_d_pirates_converged_test",
+        // added so every Convergence weapon appears in this mission
+        "conv_paragon_converged_test",
+        "conv_apogee_bound_test",
+        "conv_gryphon_bound_test",
+        "conv_sunder_LG_bound_test",
+        "conv_eagle_bound_test",
+        "conv_atlas2_bound_test"
     };
 
     public void defineMission(MissionDefinitionAPI api) {
@@ -44,6 +52,7 @@ public class MissionDefinition implements MissionDefinitionPlugin {
 
         api.addBriefingItem("TEST MISSION: every enemy ship is a Convergence stage hull (Taken, Bound or Converged)");
         api.addBriefingItem("Check sprites, outlines, weapon and engine positions, and the Neural Lattice hullmods");
+        api.addBriefingItem("Bound and Converged ships carry Convergence weapons (all 23 appear); Taken ships carry vanilla weapons");
         api.addBriefingItem("Loadouts are temporary placeholders");
 
         for (int i = 0; i < PLAYER.length; i++) {

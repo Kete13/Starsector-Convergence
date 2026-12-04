@@ -8,16 +8,19 @@ Writes data/variants/convergence/:
   <stage hull>_test.variant   for every stage hull in stage_hulls.csv
   conv_test_<hull>.variant    for each vanilla hull in PLAYER_HULLS (the test mission's player fleet)
 
-Every weapon slot gets a basic vanilla weapon of the right type and size, carrier
-bays get Talons, and leftover ordnance goes into flux vents. Weapon OP costs
-below are estimates (the weapon data isn't in the repo), and the fit leaves a
-margin so loadouts stay inside the budget. Replace with designed variants later.
+Every weapon slot gets a weapon of the right type and size, carrier bays get
+Talons, and leftover ordnance goes into flux vents. Taken stage hulls and the
+player's ships use vanilla weapons; Bound and Converged stage hulls use the
+Convergence version (conv_<id>) of the same weapon. Weapon OP costs come from
+data/weapons/weapon_data.csv (the same as vanilla). Hullmod costs are estimates,
+so the fit leaves a margin. Replace with designed variants later.
 """
 import csv
 import glob
 import json
 import os
 import sys
+import zlib
 
 sys.path.insert(0, os.path.dirname(__file__))
 import loosejson  # noqa: E402
@@ -25,12 +28,41 @@ import loosejson  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data/variants/convergence")
 
-# (slot type, size) -> (weapon id, estimated OP)
+# (slot type, size) -> vanilla weapon ids, each with a Convergence version conv_<id>.
+# Each hull picks one option per slot type and size (stable per hull), so every
+# Convergence weapon appears somewhere in the test fleets.
 WEAPONS = {
-    ("BALLISTIC", "SMALL"): ("lightac", 4), ("BALLISTIC", "MEDIUM"): ("heavymauler", 12), ("BALLISTIC", "LARGE"): ("hephag", 20),
-    ("ENERGY", "SMALL"): ("pdlaser", 4), ("ENERGY", "MEDIUM"): ("pulselaser", 10), ("ENERGY", "LARGE"): ("hil", 24),
-    ("MISSILE", "SMALL"): ("harpoon", 5), ("MISSILE", "MEDIUM"): ("pilum", 8), ("MISSILE", "LARGE"): ("hurricane", 22),
+    ("BALLISTIC", "SMALL"): ["railgun"],
+    ("BALLISTIC", "MEDIUM"): ["heavyac", "arbalest", "chaingun", "heavymortar", "flak", "dualflak"],
+    ("BALLISTIC", "LARGE"): ["hellbore", "gauss"],
+    ("ENERGY", "SMALL"): ["ioncannon", "amblaster"],
+    ("ENERGY", "MEDIUM"): ["pulselaser", "heavyblaster", "gravitonbeam"],
+    ("ENERGY", "LARGE"): ["autopulse", "plasma", "tachyonlance"],
+    ("MISSILE", "SMALL"): ["annihilator"],
+    ("MISSILE", "MEDIUM"): ["pilum", "typhoon"],
+    ("MISSILE", "LARGE"): ["hurricane", "squall", "cyclone"],
 }
+MISSILES = {"annihilator", "pilum", "typhoon", "hurricane", "squall", "cyclone"}
+
+
+# forced picks, so weapons the rotation misses still appear: (vanilla hull, family, size) -> weapon
+OVERRIDES = {("paragon", "ENERGY", "LARGE"): "plasma"}
+
+
+def pick(options, key):
+    hull, fam, size = key.split("/")
+    if (hull, fam, size) in OVERRIDES:
+        return OVERRIDES[(hull, fam, size)]
+    return options[zlib.crc32(key.encode()) % len(options)]
+
+
+def load_op():
+    """OP cost per vanilla weapon id, from the Convergence copies of the vanilla stats."""
+    with open(os.path.join(ROOT, "data/weapons/weapon_data.csv"), encoding="utf-8") as f:
+        return {r["id"][len("conv_"):]: int(float(r["OPs"])) for r in csv.DictReader(f) if r["id"].startswith("conv_")}
+
+
+OP = None
 # mixed slots take the first listed family
 MIXED = {"HYBRID": "BALLISTIC", "COMPOSITE": "BALLISTIC", "SYNERGY": "ENERGY", "UNIVERSAL": "BALLISTIC"}
 SKIP_TYPES = {"BUILT_IN", "DECORATIVE", "SYSTEM", "LAUNCH_BAY", "STATION_MODULE"}
@@ -43,7 +75,8 @@ HULLMODS = [
 ]
 OP_MARGIN = 0.9  # use at most 90% of the hull's OP on weapons + vents
 
-PLAYER_HULLS = ["onslaught", "eagle", "aurora", "falcon", "enforcer", "hammerhead", "medusa", "sunder", "wolf", "lasher"]
+PLAYER_HULLS = ["onslaught", "eagle", "aurora", "falcon", "enforcer", "hammerhead", "medusa", "sunder", "wolf", "lasher",
+                "conquest", "dominator", "apogee", "champion"]
 
 
 def load_vanilla(hulls_dir):
@@ -96,7 +129,7 @@ def effective(hull_id, ships, skins, data):
                 size=ship.get("hullSize", "FRIGATE"), has_modules=any(s.get("type") == "STATION_MODULE" for s in slots.values()))
 
 
-def build_variant(variant_id, hull_id, spec, display):
+def build_variant(variant_id, hull_id, spec, display, convergence, pick_key):
     budget = int(spec["op"] * OP_MARGIN)
     order = {"LARGE": 0, "MEDIUM": 1, "SMALL": 2}
     fits = {}
@@ -105,17 +138,22 @@ def build_variant(variant_id, hull_id, spec, display):
         if t in SKIP_TYPES or sid in spec["builtin"] or s.get("mount") == "HIDDEN":
             continue
         fam = MIXED.get(t, t)
-        choice = WEAPONS.get((fam, s.get("size")))
-        if not choice:
+        opts = WEAPONS.get((fam, s.get("size")))
+        if not opts:
+            continue
+        wid = pick(opts, f"{pick_key}/{fam}/{s.get('size')}")
+        if OP[wid] > budget:
+            wid = min(opts, key=lambda w: OP[w])
+        if not wid:
             continue
         # fall back to a cheaper weapon one size down if the big one doesn't fit
-        if choice[1] > budget and s.get("size") != "SMALL":
+        if OP[wid] > budget and s.get("size") != "SMALL":
             down = "MEDIUM" if s.get("size") == "LARGE" else "SMALL"
-            choice = WEAPONS[(fam, down)]
-        if choice[1] > budget:
+            wid = min(WEAPONS[(fam, down)], key=lambda w: OP[w])
+        if OP[wid] > budget:
             continue
-        fits[sid] = choice[0]
-        budget -= choice[1]
+        fits[sid] = ("conv_" + wid) if convergence else wid
+        budget -= OP[wid]
     mods = []
     for mod, costs in HULLMODS:
         c = costs.get(spec["size"])
@@ -126,7 +164,7 @@ def build_variant(variant_id, hull_id, spec, display):
     groups = {}
     for sid, w in fits.items():
         groups.setdefault(w, {})[sid] = w
-    weapon_groups = [{"autofire": w == "pdlaser", "mode": "ALTERNATING" if w in ("harpoon", "pilum", "hurricane") else "LINKED",
+    weapon_groups = [{"autofire": False, "mode": "ALTERNATING" if w.replace("conv_", "") in MISSILES else "LINKED",
                       "weapons": g} for w, g in groups.items()]
     free_bays = max(0, spec["bays"] - len(spec["wings_builtin"]))
     return {
@@ -155,14 +193,18 @@ def main():
     n, skipped = 0, []
     with open(os.path.join(ROOT, "data/config/convergence/stage_hulls.csv")) as f:
         rows = list(csv.DictReader(f))
-    jobs = [(r[st], r["base_hull_id"], f"{r[st]}_test", "Convergence Test") for r in rows for st in ("taken", "bound", "converged")]
-    jobs += [(h, h, f"conv_test_{h}", "Test") for h in PLAYER_HULLS]
-    for hull_id, vanilla_id, vid, display in jobs:
+    global OP
+    OP = load_op()
+    jobs = [(r[st], r["base_hull_id"], f"{r[st]}_test", "Convergence Test", st != "taken")
+            for r in rows for st in ("taken", "bound", "converged")]
+    jobs += [(h, h, f"conv_test_{h}", "Test", False) for h in PLAYER_HULLS]
+    for hull_id, vanilla_id, vid, display, convergence in jobs:
         spec = effective(vanilla_id, ships, skins, data)
         if spec["has_modules"]:
             skipped.append(hull_id)
             continue
-        v = build_variant(vid, hull_id, spec, display)
+        # same picks for all three stages of a hull, so Taken -> Bound swaps like for like
+        v = build_variant(vid, hull_id, spec, display, convergence, vanilla_id)
         with open(os.path.join(OUT, vid + ".variant"), "w") as f:
             json.dump(v, f, indent="\t")
             f.write("\n")

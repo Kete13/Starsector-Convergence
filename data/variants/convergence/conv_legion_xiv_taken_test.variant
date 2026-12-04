@@ -21,33 +21,33 @@
 			"autofire": false,
 			"mode": "ALTERNATING",
 			"weapons": {
-				"WS 000": "hurricane",
-				"WS 001": "hurricane"
+				"WS 000": "cyclone",
+				"WS 001": "cyclone"
 			}
 		},
 		{
 			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 002": "heavymauler",
-				"WS 003": "heavymauler",
-				"WS 004": "heavymauler",
-				"WS 005": "heavymauler",
-				"WS 007": "heavymauler"
+				"WS 002": "chaingun",
+				"WS 003": "chaingun",
+				"WS 004": "chaingun",
+				"WS 005": "chaingun",
+				"WS 007": "chaingun"
 			}
 		},
 		{
 			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 008": "lightac",
-				"WS 009": "lightac",
-				"WS 014": "lightac",
-				"WS 015": "lightac",
-				"WS 018": "lightac",
-				"WS 019": "lightac",
-				"WS 020": "lightac",
-				"WS 021": "lightac"
+				"WS 008": "railgun",
+				"WS 009": "railgun",
+				"WS 014": "railgun",
+				"WS 015": "railgun",
+				"WS 018": "railgun",
+				"WS 019": "railgun",
+				"WS 020": "railgun",
+				"WS 021": "railgun"
 			}
 		}
 	],

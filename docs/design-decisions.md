@@ -29,6 +29,13 @@ Decisions agreed on 26 November 2026. Earlier documents describe these areas as 
 - A captain the player has rehabilitated can command an assimilated ship.
 - To confirm: whether ordinary officers and the player can also command them (possibly with penalties), or only rehabilitated captains; and whether the captain's stage must be compatible with the ship's.
 
+## Weapons
+- Each weapon has one Convergence version, drawn from the **Converged** column of its approved sheet. The Bound column art is not used.
+- Taken ships carry **standard vanilla weapons**.
+- Bound and Converged ships carry **Convergence weapons**.
+- Weapon art: 15 approved sheets in `assets/concepts/approved-weapons/`. Ballistic weapons are silver with crimson nodes, energy weapons have red emissive chambers, and missiles are graphite with ivory payloads.
+- Sprites are fitted to each vanilla weapon's turret and hardpoint frames. Growth outside the vanilla outline is trimmed, so mounts and arcs are unchanged.
+
 ## Technical
 - Mod ID `convergence`; Java package `kete.convergence`; written in Java and compiled to `jars/convergence.jar`.
 - Vanilla only for now. Libraries are added only when a feature needs one.

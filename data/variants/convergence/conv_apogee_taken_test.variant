@@ -3,7 +3,7 @@
 	"hullId": "conv_apogee_taken",
 	"displayName": "Convergence Test",
 	"fluxCapacitors": 0,
-	"fluxVents": 15,
+	"fluxVents": 11,
 	"hullMods": [
 		"reinforcedhull"
 	],
@@ -15,7 +15,7 @@
 			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 008": "hil"
+				"WS 008": "tachyonlance"
 			}
 		},
 		{
@@ -35,19 +35,19 @@
 			}
 		},
 		{
-			"autofire": true,
+			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 003": "pdlaser",
-				"WS 004": "pdlaser",
-				"WS 007": "pdlaser"
+				"WS 003": "ioncannon",
+				"WS 004": "ioncannon",
+				"WS 007": "ioncannon"
 			}
 		},
 		{
 			"autofire": false,
 			"mode": "ALTERNATING",
 			"weapons": {
-				"WS 005": "harpoon"
+				"WS 005": "annihilator"
 			}
 		}
 	],

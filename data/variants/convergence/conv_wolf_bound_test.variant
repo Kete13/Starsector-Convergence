@@ -3,7 +3,7 @@
 	"hullId": "conv_wolf_bound",
 	"displayName": "Convergence Test",
 	"fluxCapacitors": 0,
-	"fluxVents": 10,
+	"fluxVents": 5,
 	"hullMods": [
 		"reinforcedhull"
 	],
@@ -15,24 +15,24 @@
 			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 004": "pulselaser"
+				"WS 004": "conv_heavyblaster"
 			}
 		},
 		{
-			"autofire": true,
+			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "pdlaser",
-				"WS 002": "pdlaser",
-				"WS 003": "pdlaser"
+				"WS 001": "conv_ioncannon",
+				"WS 002": "conv_ioncannon",
+				"WS 003": "conv_ioncannon"
 			}
 		},
 		{
 			"autofire": false,
 			"mode": "ALTERNATING",
 			"weapons": {
-				"WS 005": "harpoon",
-				"WS 006": "harpoon"
+				"WS 005": "conv_annihilator",
+				"WS 006": "conv_annihilator"
 			}
 		}
 	],

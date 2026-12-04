@@ -3,7 +3,7 @@
 	"hullId": "conv_brawler_LG_taken",
 	"displayName": "Convergence Test",
 	"fluxCapacitors": 0,
-	"fluxVents": 8,
+	"fluxVents": 2,
 	"hullMods": [
 		"reinforcedhull"
 	],
@@ -23,8 +23,8 @@
 			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 003": "lightac",
-				"WS 004": "lightac"
+				"WS 003": "railgun",
+				"WS 004": "railgun"
 			}
 		}
 	],

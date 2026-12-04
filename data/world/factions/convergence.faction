@@ -406,7 +406,7 @@
 		"fighters":[]
 	},
 	"knownWeapons":{
-		"tags":["base_bp","midline_bp","lowtech_bp","hightech_bp"],
+		"tags":["base_bp","midline_bp","lowtech_bp","hightech_bp","conv_weapon"],
 		"weapons":[]
 	},
 	"knownHullMods":{

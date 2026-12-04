@@ -15,14 +15,14 @@
 			"autofire": false,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "heavymauler"
+				"WS 001": "conv_chaingun"
 			}
 		},
 		{
 			"autofire": false,
 			"mode": "ALTERNATING",
 			"weapons": {
-				"WS 002": "pilum"
+				"WS 002": "conv_typhoon"
 			}
 		}
 	],
