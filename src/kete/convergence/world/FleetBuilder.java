@@ -41,14 +41,17 @@ public final class FleetBuilder {
 
     private static final class Candidate {
         final String variantId;
+        /** The vanilla hull (or vanilla skin) this stage hull was made from. */
+        final String baseHullId;
         /** The original hull's look-alike, or null if there is none. */
         final String disguiseVariantId;
         final AssimilationStage stage;
         final int fp;
         final boolean civilian;
 
-        Candidate(String variantId, String disguiseVariantId, AssimilationStage stage, int fp, boolean civilian) {
+        Candidate(String variantId, String baseHullId, String disguiseVariantId, AssimilationStage stage, int fp, boolean civilian) {
             this.variantId = variantId;
+            this.baseHullId = baseHullId;
             this.disguiseVariantId = disguiseVariantId;
             this.stage = stage;
             this.fp = fp;
@@ -74,7 +77,7 @@ public final class FleetBuilder {
                 if (spec.getFleetPoints() <= 0) continue;
                 String disguise = DISGUISE_PREFIX + e.baseHullId;
                 if (!Global.getSettings().doesVariantExist(disguise)) disguise = null;
-                p.add(new Candidate(variant, disguise, st, spec.getFleetPoints(), spec.isCivilianNonCarrier()));
+                p.add(new Candidate(variant, e.baseHullId, disguise, st, spec.getFleetPoints(), spec.isCivilianNonCarrier()));
             }
         }
         log.info("Convergence: fleet builder has " + p.size() + " stage-hull variants");
@@ -125,14 +128,14 @@ public final class FleetBuilder {
         int ships = 0;
         Map<String, String> swaps = new HashMap<>();
         while (ships < SpawnConfig.maxShipsPerFleet) {
-            Candidate c = pick(rng, mix, remaining, disguised);
+            Candidate c = pick(rng, mix, remaining, disguised ? factionId : null);
             if (c == null) break;
             addShip(fleet, c, disguised, swaps, rng);
             remaining -= c.fp;
             ships++;
         }
         if (ships == 0) {
-            addShip(fleet, cheapest(mix, disguised), disguised, swaps, rng);
+            addShip(fleet, cheapest(mix, disguised ? factionId : null), disguised, swaps, rng);
             ships = 1;
         }
         fleet.getFleetData().sort();
@@ -217,14 +220,14 @@ public final class FleetBuilder {
         m.getRepairTracker().setCR(m.getRepairTracker().getMaxCR());
     }
 
-    private static Candidate pick(Random rng, Map<AssimilationStage, Float> mix, float remaining, boolean disguised) {
+    private static Candidate pick(Random rng, Map<AssimilationStage, Float> mix, float remaining, String disguise) {
         AssimilationStage stage = pickStage(rng, mix);
-        Candidate c = pickOfStage(rng, stage, remaining, disguised);
+        Candidate c = pickOfStage(rng, stage, remaining, disguise);
         if (c != null) return c;
         // nothing of that stage fits: try the other stages that have weight
         for (AssimilationStage st : mix.keySet()) {
             if (st == stage || mix.get(st) <= 0f) continue;
-            c = pickOfStage(rng, st, remaining, disguised);
+            c = pickOfStage(rng, st, remaining, disguise);
             if (c != null) return c;
         }
         return null;
@@ -241,30 +244,50 @@ public final class FleetBuilder {
         return AssimilationStage.TAKEN;
     }
 
-    private static Candidate pickOfStage(Random rng, AssimilationStage stage, float remaining, boolean disguised) {
+    private static Candidate pickOfStage(Random rng, AssimilationStage stage, float remaining, String disguise) {
         List<Candidate> fits = new ArrayList<>();
+        List<Float> weights = new ArrayList<>();
         float total = 0f;
         for (Candidate c : pool()) {
             if (c.stage != stage || c.fp > remaining) continue;
-            if (disguised && c.disguiseVariantId == null) continue;
+            float w = c.civilian ? SpawnConfig.civilianWeight : 1f;
+            if (disguise != null) {
+                float fw = disguiseWeight(c, disguise);
+                if (fw <= 0f) continue;
+                w *= fw;
+            }
             fits.add(c);
-            total += c.civilian ? SpawnConfig.civilianWeight : 1f;
+            weights.add(w);
+            total += w;
         }
         if (fits.isEmpty()) return null;
         float r = rng.nextFloat() * total;
-        for (Candidate c : fits) {
-            r -= c.civilian ? SpawnConfig.civilianWeight : 1f;
-            if (r <= 0f) return c;
+        for (int i = 0; i < fits.size(); i++) {
+            r -= weights.get(i);
+            if (r <= 0f) return fits.get(i);
         }
         return fits.get(fits.size() - 1);
     }
 
-    private static Candidate cheapest(Map<AssimilationStage, Float> mix, boolean disguised) {
+    /**
+     * How well a ship suits a disguise as the given faction: 0 if it would give
+     * the disguise away (no look-alike, another faction's livery, or a hull the
+     * faction doesn't field), liveryWeight for the faction's own livery, else 1.
+     */
+    private static float disguiseWeight(Candidate c, String faction) {
+        if (c.disguiseVariantId == null) return 0f;
+        String livery = SpawnConfig.liveryFaction(c.baseHullId);
+        if (livery != null) return livery.equals(faction) ? SpawnConfig.liveryWeight : 0f;
+        FactionAPI f = Global.getSector().getFaction(faction);
+        return f != null && f.knowsShip(c.baseHullId) ? 1f : 0f;
+    }
+
+    private static Candidate cheapest(Map<AssimilationStage, Float> mix, String disguise) {
         Candidate best = null;
         for (Candidate c : pool()) {
             Float w = mix.get(c.stage);
             if (w == null || w <= 0f) continue;
-            if (disguised && c.disguiseVariantId == null) continue;
+            if (disguise != null && disguiseWeight(c, disguise) <= 0f) continue;
             if (best == null || c.fp < best.fp) best = c;
         }
         return best != null ? best : pool().get(0);

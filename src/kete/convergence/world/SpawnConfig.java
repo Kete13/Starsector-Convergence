@@ -45,6 +45,9 @@ public final class SpawnConfig {
     /** Faction id -> weight for what an impostor pretends to be. */
     public static final Map<String, Float> disguiseFactions = new LinkedHashMap<>();
     public static List<String> factionDisguiseNames = new ArrayList<>();
+    /** Faction id -> hull id suffixes that mark that faction's livery. */
+    public static final Map<String, List<String>> factionHullMarkers = new LinkedHashMap<>();
+    public static float liveryWeight = 3f;
 
     public static final Map<FleetKind, Map<AssimilationStage, Float>> stageMix = new EnumMap<>(FleetKind.class);
 
@@ -104,6 +107,21 @@ public final class SpawnConfig {
                         if (w > 0f) disguiseFactions.put(f, w);
                     }
                 }
+                factionHullMarkers.clear();
+                JSONObject mk = im.optJSONObject("factionHullMarkers");
+                if (mk != null) {
+                    Iterator<?> fk = mk.keys();
+                    while (fk.hasNext()) {
+                        String f = (String) fk.next();
+                        JSONArray arr = mk.optJSONArray(f);
+                        List<String> list = new ArrayList<>();
+                        if (arr != null) {
+                            for (int i = 0; i < arr.length(); i++) list.add(arr.getString(i));
+                        }
+                        factionHullMarkers.put(f, list);
+                    }
+                }
+                liveryWeight = (float) im.optDouble("liveryWeight", liveryWeight);
                 JSONArray fn = im.optJSONArray("factionDisguiseNames");
                 if (fn != null) {
                     for (int i = 0; i < fn.length(); i++) factionDisguiseNames.add(fn.getString(i));
@@ -149,6 +167,16 @@ public final class SpawnConfig {
             if (r <= 0f) return e.getKey();
         }
         return "independent";
+    }
+
+    /** The faction whose livery this hull id carries, or null for a plain hull. */
+    public static String liveryFaction(String hullId) {
+        for (Map.Entry<String, List<String>> e : factionHullMarkers.entrySet()) {
+            for (String suffix : e.getValue()) {
+                if (hullId.endsWith(suffix)) return e.getKey();
+            }
+        }
+        return null;
     }
 
     /** Chance with test mode applied. */

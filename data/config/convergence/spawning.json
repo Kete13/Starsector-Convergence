@@ -51,7 +51,20 @@
 		# fleet names when posing as independents
 		"names":["Survey Expedition", "Salvage Fleet", "Independent Trader", "Prospector Convoy", "Mercenary Patrol", "Relief Convoy"],
 		# fleet names when posing as a faction; shown after the faction name, e.g. "Hegemony Patrol"
-		"factionDisguiseNames":["Patrol", "Survey Fleet", "Picket", "Expedition"]
+		"factionDisguiseNames":["Patrol", "Survey Fleet", "Picket", "Expedition"],
+		# Faction liveries: a hull id ending in one of these belongs to that faction only.
+		# A disguise uses its own faction's liveries (preferred) plus plain hulls that
+		# faction fields; other factions' liveries are never used.
+		"factionHullMarkers":{
+			"hegemony":["_hegemony", "_xiv"],
+			"tritachyon":["_tritachyon"],
+			"luddic_church":["_luddic_church"],
+			"luddic_path":["_luddic_path", "_pather"],
+			"pirates":["_pirates", "_d_pirates", "_p"],
+			"sindrian_diktat":["_LG"]
+		},
+		# how much more likely a faction's own livery is than a plain hull
+		"liveryWeight":3
 	},
 
 	# Share of each stage when filling a fleet. Stage III stays rare away from bases.
