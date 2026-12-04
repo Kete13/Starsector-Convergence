@@ -6,6 +6,8 @@ import com.fs.starfarer.api.campaign.FactionAPI;
 import com.fs.starfarer.api.characters.PersonAPI;
 import com.fs.starfarer.api.combat.ShipHullSpecAPI;
 import com.fs.starfarer.api.combat.ShipVariantAPI;
+import com.fs.starfarer.api.fleet.FleetMemberType;
+import com.fs.starfarer.api.loading.WeaponSlotAPI;
 import com.fs.starfarer.api.loading.VariantSource;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.ids.Factions;
@@ -13,6 +15,7 @@ import com.fs.starfarer.api.impl.campaign.ids.MemFlags;
 import kete.convergence.AssimilationStage;
 import kete.convergence.CaptainIdentityTable;
 import kete.convergence.ConvIds;
+import kete.convergence.ReskinTable;
 import kete.convergence.StageHullTable;
 import kete.convergence.campaign.CaptainAssimilation;
 import kete.convergence.campaign.CaptainIdentity;
@@ -40,22 +43,30 @@ public final class FleetBuilder {
     public static final String MEM_KIND = "$conv_kind";
 
     private static final class Candidate {
+        /** The stage variant this ship really is. */
         final String variantId;
-        /** The vanilla hull (or vanilla skin) this stage hull was made from. */
-        final String baseHullId;
-        /** The original hull's look-alike, or null if there is none. */
-        final String disguiseVariantId;
+        /** The hull an impostor shows: a vanilla hull or skin, or another mod's reskin. */
+        final String disguiseHullId;
+        /** That hull with a vanilla loadout, or null if there is none. */
+        final ShipVariantAPI disguise;
+        /** The faction whose livery the disguise hull carries, or null for a plain hull. */
+        final String liveryFaction;
         final AssimilationStage stage;
         final int fp;
         final boolean civilian;
+        /** Another mod's reskin: only useful as a disguise (it reveals into the same stage hull as its base). */
+        final boolean reskin;
 
-        Candidate(String variantId, String baseHullId, String disguiseVariantId, AssimilationStage stage, int fp, boolean civilian) {
+        Candidate(String variantId, String disguiseHullId, ShipVariantAPI disguise, String liveryFaction,
+                  AssimilationStage stage, int fp, boolean civilian, boolean reskin) {
             this.variantId = variantId;
-            this.baseHullId = baseHullId;
-            this.disguiseVariantId = disguiseVariantId;
+            this.disguiseHullId = disguiseHullId;
+            this.disguise = disguise;
+            this.liveryFaction = liveryFaction;
             this.stage = stage;
             this.fp = fp;
             this.civilian = civilian;
+            this.reskin = reskin;
         }
     }
 
@@ -75,9 +86,24 @@ public final class FleetBuilder {
                 if (!Global.getSettings().doesVariantExist(variant)) continue;
                 ShipHullSpecAPI spec = Global.getSettings().getHullSpec(hull);
                 if (spec.getFleetPoints() <= 0) continue;
-                String disguise = DISGUISE_PREFIX + e.baseHullId;
-                if (!Global.getSettings().doesVariantExist(disguise)) disguise = null;
-                p.add(new Candidate(variant, e.baseHullId, disguise, st, spec.getFleetPoints(), spec.isCivilianNonCarrier()));
+                String disguiseId = DISGUISE_PREFIX + e.baseHullId;
+                ShipVariantAPI disguise = Global.getSettings().doesVariantExist(disguiseId)
+                        ? Global.getSettings().getVariant(disguiseId) : null;
+                p.add(new Candidate(variant, e.baseHullId, disguise, SpawnConfig.liveryFaction(e.baseHullId),
+                        st, spec.getFleetPoints(), spec.isCivilianNonCarrier(), false));
+            }
+        }
+        // other mods' reskins: same stages as their vanilla base, but the impostor shows the reskin
+        for (ReskinTable.Reskin r : ReskinTable.active()) {
+            StageHullTable.Entry e = StageHullTable.all().get(r.baseHullId);
+            ShipVariantAPI disguise = reskinDisguise(r);
+            if (e == null || disguise == null) continue;
+            for (AssimilationStage st : stages) {
+                String hull = e.hullFor(st);
+                if (hull == null || !Global.getSettings().doesVariantExist(hull + VARIANT_SUFFIX)) continue;
+                ShipHullSpecAPI spec = Global.getSettings().getHullSpec(hull);
+                p.add(new Candidate(hull + VARIANT_SUFFIX, r.hullId, disguise, r.factionId.isEmpty() ? null : r.factionId,
+                        st, spec.getFleetPoints(), spec.isCivilianNonCarrier(), true));
             }
         }
         log.info("Convergence: fleet builder has " + p.size() + " stage-hull variants");
@@ -213,8 +239,14 @@ public final class FleetBuilder {
     }
 
     private static void addShip(CampaignFleetAPI fleet, Candidate c, boolean disguised, Map<String, String> swaps, Random rng) {
-        FleetMemberAPI m = fleet.getFleetData().addFleetMember(disguised ? c.disguiseVariantId : c.variantId);
-        if (disguised) swaps.put(m.getId(), c.variantId);
+        FleetMemberAPI m;
+        if (disguised) {
+            m = Global.getFactory().createFleetMember(FleetMemberType.SHIP, c.disguise.clone());
+            fleet.getFleetData().addFleetMember(m);
+            swaps.put(m.getId(), c.variantId);
+        } else {
+            m = fleet.getFleetData().addFleetMember(c.variantId);
+        }
         String shipName = fleet.getFaction().pickRandomShipName(rng);
         if (shipName != null) m.setShipName(shipName);
         m.getRepairTracker().setCR(m.getRepairTracker().getMaxCR());
@@ -250,6 +282,7 @@ public final class FleetBuilder {
         float total = 0f;
         for (Candidate c : pool()) {
             if (c.stage != stage || c.fp > remaining) continue;
+            if (disguise == null && c.reskin) continue;
             float w = c.civilian ? SpawnConfig.civilianWeight : 1f;
             if (disguise != null) {
                 float fw = disguiseWeight(c, disguise);
@@ -275,11 +308,47 @@ public final class FleetBuilder {
      * faction doesn't field), liveryWeight for the faction's own livery, else 1.
      */
     private static float disguiseWeight(Candidate c, String faction) {
-        if (c.disguiseVariantId == null) return 0f;
-        String livery = SpawnConfig.liveryFaction(c.baseHullId);
-        if (livery != null) return livery.equals(faction) ? SpawnConfig.liveryWeight : 0f;
+        if (c.disguise == null) return 0f;
+        if (c.liveryFaction != null) return c.liveryFaction.equals(faction) ? SpawnConfig.liveryWeight : 0f;
         FactionAPI f = Global.getSector().getFaction(faction);
-        return f != null && f.knowsShip(c.baseHullId) ? 1f : 0f;
+        return f != null && f.knowsShip(c.disguiseHullId) ? 1f : 0f;
+    }
+
+    /**
+     * A reskin with the vanilla loadout of its base hull's disguise: each weapon
+     * goes in the same slot if the reskin still has that slot with the same type
+     * and size; hullmods, vents, capacitors and wings carry over.
+     */
+    private static ShipVariantAPI reskinDisguise(ReskinTable.Reskin r) {
+        String templateId = DISGUISE_PREFIX + r.baseHullId;
+        if (!Global.getSettings().doesVariantExist(templateId)) return null;
+        try {
+            ShipVariantAPI t = Global.getSettings().getVariant(templateId);
+            ShipHullSpecAPI spec = Global.getSettings().getHullSpec(r.hullId);
+            ShipVariantAPI v = Global.getSettings().createEmptyVariant(r.hullId + "_conv_disguise", spec);
+            for (String slotId : t.getFittedWeaponSlots()) {
+                WeaponSlotAPI ts = t.getHullSpec().getWeaponSlotAPI(slotId);
+                WeaponSlotAPI rs = spec.getWeaponSlotAPI(slotId);
+                if (ts == null || rs == null || !rs.isWeaponSlot() || rs.isBuiltIn() || rs.isDecorative()
+                        || rs.isSystemSlot() || rs.getWeaponType() != ts.getWeaponType() || rs.getSlotSize() != ts.getSlotSize()) {
+                    continue;
+                }
+                v.addWeapon(slotId, t.getWeaponId(slotId));
+            }
+            for (String mod : t.getNonBuiltInHullmods()) v.addMod(mod);
+            v.setNumFluxVents(t.getNumFluxVents());
+            v.setNumFluxCapacitors(t.getNumFluxCapacitors());
+            List<String> wings = t.getFittedWings();
+            for (int i = 0; i < spec.getFighterBays() && i < wings.size(); i++) {
+                if (wings.get(i) != null) v.setWingId(i, wings.get(i));
+            }
+            v.autoGenerateWeaponGroups();
+            v.setSource(VariantSource.REFIT);
+            return v;
+        } catch (RuntimeException ex) {
+            log.warn("Convergence: couldn't build a disguise for reskin " + r.hullId, ex);
+            return null;
+        }
     }
 
     private static Candidate cheapest(Map<AssimilationStage, Float> mix, String disguise) {
@@ -288,6 +357,7 @@ public final class FleetBuilder {
             Float w = mix.get(c.stage);
             if (w == null || w <= 0f) continue;
             if (disguise != null && disguiseWeight(c, disguise) <= 0f) continue;
+            if (disguise == null && c.reskin) continue;
             if (best == null || c.fp < best.fp) best = c;
         }
         return best != null ? best : pool().get(0);

@@ -47,7 +47,7 @@
 		# the disguise drops when the fleet gets this close to the player (map units)
 		"revealRange":450,
 		# what impostors pretend to be, by weight (factions missing from the game are skipped)
-		"disguiseFactions":{"independent":4, "hegemony":1, "tritachyon":1, "luddic_church":1, "persean":1, "sindrian_diktat":1},
+		"disguiseFactions":{"independent":4, "hegemony":1, "tritachyon":1, "luddic_church":1, "persean":1, "sindrian_diktat":1, "his_voice":1},
 		# fleet names when posing as independents
 		"names":["Survey Expedition", "Salvage Fleet", "Independent Trader", "Prospector Convoy", "Mercenary Patrol", "Relief Convoy"],
 		# fleet names when posing as a faction; shown after the faction name, e.g. "Hegemony Patrol"
@@ -63,6 +63,8 @@
 			"pirates":["_pirates", "_d_pirates", "_p"],
 			"sindrian_diktat":["_LG"]
 		},
+		# Other mods' reskins (data/config/convergence/reskins.csv) carry the livery of the faction
+		# listed there, e.g. His Voice and Persean League Expansion hulls.
 		# how much more likely a faction's own livery is than a plain hull
 		"liveryWeight":3
 	},

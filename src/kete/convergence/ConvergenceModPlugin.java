@@ -20,6 +20,7 @@ public class ConvergenceModPlugin extends BaseModPlugin {
     public void onApplicationLoad() throws Exception {
         StageHullTable.load();
         CaptainIdentityTable.load();
+        ReskinTable.load();
         SpawnConfig.load();
     }
 
