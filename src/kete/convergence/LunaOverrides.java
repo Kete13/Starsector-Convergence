@@ -1,0 +1,141 @@
+package kete.convergence;
+
+import com.fs.starfarer.api.Global;
+import kete.convergence.research.ResearchConfig;
+import kete.convergence.world.FleetBuilder;
+import kete.convergence.world.FleetKind;
+import kete.convergence.world.SettledSpace;
+import kete.convergence.world.SpawnConfig;
+import lunalib.lunaSettings.LunaSettings;
+import lunalib.lunaSettings.LunaSettingsListener;
+import org.apache.log4j.Logger;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Reads the LunaLib settings menu (data/config/LunaSettings.csv) into SpawnConfig
+ * and ResearchConfig. Only loaded when LunaLib is enabled (see LunaBridge).
+ * Field ids must match tools/generate_luna_settings.py.
+ */
+public final class LunaOverrides implements LunaSettingsListener {
+    private static final Logger log = Global.getLogger(LunaOverrides.class);
+    private static final String MOD = ConvIds.MOD_ID;
+
+    static void listen() {
+        if (!LunaSettings.hasSettingsListenerOfClass(LunaOverrides.class)) {
+            LunaSettings.addSettingsListener(new LunaOverrides());
+        }
+    }
+
+    @Override
+    public void settingsChanged(String modID) {
+        if (MOD.equals(modID)) apply();
+    }
+
+    private static float f(String id, float current) {
+        Double d = LunaSettings.getDouble(MOD, id);
+        return d == null ? current : d.floatValue();
+    }
+
+    private static int i(String id, int current) {
+        Integer v = LunaSettings.getInt(MOD, id);
+        return v == null ? current : v;
+    }
+
+    private static boolean b(String id, boolean current) {
+        Boolean v = LunaSettings.getBoolean(MOD, id);
+        return v == null ? current : v;
+    }
+
+    private static List<String> list(String id, List<String> current) {
+        String s = LunaSettings.getString(MOD, id);
+        if (s == null) return current;
+        List<String> out = new ArrayList<>();
+        for (String part : s.split(",")) {
+            if (!part.trim().isEmpty()) out.add(part.trim());
+        }
+        return out.isEmpty() ? current : out;
+    }
+
+    static void apply() {
+        // Encounters
+        SpawnConfig.testMode = b("conv_testMode", SpawnConfig.testMode);
+        SpawnConfig.minDistanceLY = f("conv_minDistanceLY", SpawnConfig.minDistanceLY);
+        SpawnConfig.fullDistanceLY = f("conv_fullDistanceLY", SpawnConfig.fullDistanceLY);
+        SpawnConfig.maxActiveFleets = i("conv_maxActiveFleets", SpawnConfig.maxActiveFleets);
+        SpawnConfig.systemsRemnantMultiplier = f("conv_systems_remnantMultiplier", SpawnConfig.systemsRemnantMultiplier);
+        SpawnConfig.systemsMinCount = i("conv_systems_minCount", SpawnConfig.systemsMinCount);
+        SpawnConfig.systemsMinSpacingLY = f("conv_systems_minSpacingLY", SpawnConfig.systemsMinSpacingLY);
+        SpawnConfig.systemsSalvageSiteBonus = f("conv_systems_salvageSiteBonus", SpawnConfig.systemsSalvageSiteBonus);
+        SpawnConfig.systemsDerelictThemeBonus = f("conv_systems_derelictThemeBonus", SpawnConfig.systemsDerelictThemeBonus);
+        SpawnConfig.residentSleepers = new float[]{
+                i("conv_cs_sleepersMin", Math.round(SpawnConfig.residentSleepers[0])),
+                i("conv_cs_sleepersMax", Math.round(SpawnConfig.residentSleepers[1]))};
+        SpawnConfig.residentImpostorChance = f("conv_cs_impostorChance", SpawnConfig.residentImpostorChance);
+        SpawnConfig.regrowDays = f("conv_cs_regrowDays", SpawnConfig.regrowDays);
+        SpawnConfig.entryChance = f("conv_entry_chance", SpawnConfig.entryChance);
+        SpawnConfig.entryCooldownDays = f("conv_entry_cooldownDays", SpawnConfig.entryCooldownDays);
+        SpawnConfig.sleeperWeight = f("conv_entry_sleeperWeight", SpawnConfig.sleeperWeight);
+        SpawnConfig.impostorWeight = f("conv_entry_impostorWeight", SpawnConfig.impostorWeight);
+        SpawnConfig.salvageConvergenceSystemChance = f("conv_salvage_convergenceSystemChance", SpawnConfig.salvageConvergenceSystemChance);
+        SpawnConfig.salvageChance = f("conv_salvage_unclaimedChance", SpawnConfig.salvageChance);
+        SpawnConfig.salvageCooldownDays = f("conv_salvage_cooldownDays", SpawnConfig.salvageCooldownDays);
+
+        // Fleets
+        SpawnConfig.salvageFP = new float[]{f("conv_salvage_fpMin", SpawnConfig.salvageFP[0]), f("conv_salvage_fpMax", SpawnConfig.salvageFP[1])};
+        SpawnConfig.sleeperFP = new float[]{f("conv_sleeper_fpMin", SpawnConfig.sleeperFP[0]), f("conv_sleeper_fpMax", SpawnConfig.sleeperFP[1])};
+        SpawnConfig.sleeperLifetimeDays = f("conv_sleeper_lifetimeDays", SpawnConfig.sleeperLifetimeDays);
+        SpawnConfig.impostorFP = new float[]{f("conv_impostor_fpMin", SpawnConfig.impostorFP[0]), f("conv_impostor_fpMax", SpawnConfig.impostorFP[1])};
+        SpawnConfig.maxShipsPerFleet = i("conv_maxShipsPerFleet", SpawnConfig.maxShipsPerFleet);
+        SpawnConfig.civilianWeight = f("conv_civilianWeight", SpawnConfig.civilianWeight);
+        for (FleetKind kind : FleetKind.values()) {
+            Map<AssimilationStage, Float> mix = SpawnConfig.stageMix.get(kind);
+            if (mix == null) continue;
+            for (AssimilationStage st : new AssimilationStage[]{AssimilationStage.TAKEN, AssimilationStage.BOUND, AssimilationStage.CONVERGED}) {
+                Float cur = mix.get(st);
+                mix.put(st, f("conv_mix_" + kind.key() + "_" + st.key(), cur == null ? 0f : cur));
+            }
+        }
+
+        // Impostors
+        SpawnConfig.impostorLifetimeDays = f("conv_impostor_lifetimeDays", SpawnConfig.impostorLifetimeDays);
+        SpawnConfig.impostorDetectChance = f("conv_impostor_detectChance", SpawnConfig.impostorDetectChance);
+        SpawnConfig.impostorRevealRange = f("conv_impostor_revealRange", SpawnConfig.impostorRevealRange);
+        for (Map.Entry<String, Float> e : SpawnConfig.disguiseFactions.entrySet()) {
+            e.setValue(f("conv_disguise_" + e.getKey(), e.getValue()));
+        }
+        SpawnConfig.impostorNames = list("conv_impostor_names", SpawnConfig.impostorNames);
+        SpawnConfig.factionDisguiseNames = list("conv_impostor_factionNames", SpawnConfig.factionDisguiseNames);
+        SpawnConfig.liveryWeight = f("conv_impostor_liveryWeight", SpawnConfig.liveryWeight);
+        String markers = LunaSettings.getString(MOD, "conv_impostor_hullMarkers");
+        if (markers != null && !markers.trim().isEmpty()) {
+            SpawnConfig.factionHullMarkers.clear();
+            for (String part : markers.split(";")) {
+                String[] kv = part.split(":", 2);
+                if (kv.length != 2 || kv[0].trim().isEmpty()) continue;
+                List<String> suffixes = new ArrayList<>();
+                for (String sfx : kv[1].trim().split("\\s+")) {
+                    if (!sfx.isEmpty()) suffixes.add(sfx);
+                }
+                SpawnConfig.factionHullMarkers.put(kv[0].trim(), suffixes);
+            }
+        }
+
+        // Academy
+        ResearchConfig.captainChance = f("conv_captainChance", ResearchConfig.captainChance);
+        ResearchConfig.researchDays = f("conv_researchDays", ResearchConfig.researchDays);
+        ResearchConfig.rehabDays = f("conv_rehabDays", ResearchConfig.rehabDays);
+        ResearchConfig.rehabCostPerCaptain = i("conv_rehabCostPerCaptain", ResearchConfig.rehabCostPerCaptain);
+        ResearchConfig.freedLevel = i("conv_freedLevel", ResearchConfig.freedLevel);
+        ResearchConfig.freedSkills = list("conv_freedSkills", ResearchConfig.freedSkills);
+        ResearchConfig.hybridDays = f("conv_hybridDays", ResearchConfig.hybridDays);
+        ResearchConfig.hybridCostPerFP = i("conv_hybridCostPerFP", ResearchConfig.hybridCostPerFP);
+
+        // cached values that depend on these
+        FleetBuilder.invalidate();
+        SettledSpace.invalidate();
+        log.info("Convergence: LunaLib settings applied" + (SpawnConfig.testMode ? " (TEST MODE)" : ""));
+    }
+}

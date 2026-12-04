@@ -1,0 +1,8 @@
+{
+	"convergence":{
+		# Icon for the LunaLib settings menu. TriOS uses it too (it falls back to this path when
+		# the mod folder has no icon.png). Square; 40x40 shows unscaled, larger is fine.
+		# 256x256 export of graphics/icons/convergence-mod-icon.png (the full-size master).
+		"iconPath":"graphics/icons/convergence_icon.png"
+	}
+}

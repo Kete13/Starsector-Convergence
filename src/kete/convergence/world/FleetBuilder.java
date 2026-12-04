@@ -74,6 +74,11 @@ public final class FleetBuilder {
 
     private FleetBuilder() {}
 
+    /** Rebuild the candidate pool next time (after settings change). */
+    public static void invalidate() {
+        pool = null;
+    }
+
     private static List<Candidate> pool() {
         if (pool != null) return pool;
         List<Candidate> p = new ArrayList<>();

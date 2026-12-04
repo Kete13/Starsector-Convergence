@@ -1,0 +1,71 @@
+fieldID,fieldName,fieldType,defaultValue,secondaryValue,fieldDescription,minValue,maxValue,tab
+conv_h_general,General,Header,General,,,,,Encounters
+conv_testMode,Test mode,Boolean,false,,"Every chance becomes 100%, cooldowns are skipped, any unsettled system counts as fully remote, the captain discovery is certain and every Academy wait is 1 day. For playtesting.",,,Encounters
+conv_minDistanceLY,Minimum distance from settled space (LY),Double,8.0,,No Convergence encounters closer than this to the nearest system with a market of size 3 or more.,0,50,Encounters
+conv_fullDistanceLY,Full-strength distance (LY),Double,20.0,,Chances and fleet strength rise from the minimum distance up to full at this distance.,1,80,Encounters
+conv_maxActiveFleets,Maximum Convergence fleets at once,Int,12,,Strays and ambushes stop spawning at this many. Convergence-system residents don't count against it.,1,50,Encounters
+conv_h_systems,Convergence systems,Header,Convergence systems,,,,,Encounters
+conv_systems_remnantMultiplier,Systems per active Remnant system,Double,1.0,,"Each save gets this many Convergence systems for every active Remnant system. Chosen once per save, on the first frame; changing it later doesn't re-choose.",0,5,Encounters
+conv_systems_minCount,Minimum number of Convergence systems,Int,2,,,0,20,Encounters
+conv_systems_minSpacingLY,Minimum spacing between them (LY),Double,4.0,,,0,20,Encounters
+conv_systems_salvageSiteBonus,Preference for salvage sites,Double,0.3,,Extra weight per derelict or salvage site in a candidate system (up to 6 sites).,0,2,Encounters
+conv_systems_derelictThemeBonus,Preference for derelict or ruins systems,Double,1.5,,Weight multiplier for systems generated with a derelict or ruins theme.,1,5,Encounters
+conv_cs_sleepersMin,Dormant fleets per system (min),Int,1,,,0,6,Encounters
+conv_cs_sleepersMax,Dormant fleets per system (max),Int,2,,,0,6,Encounters
+conv_cs_impostorChance,Chance of an impostor in the system,Double,0.35,,On entering a Convergence system that is being populated.,0,1,Encounters
+conv_cs_regrowDays,Days before a cleared system regrows,Double,90.0,,,0,720,Encounters
+conv_h_strays,Strays in other remote systems,Header,Strays in other remote systems,,,,,Encounters
+conv_entry_chance,Chance on entering a remote system,Double,0.03,,"Multiplied by remoteness (0.25 at the minimum distance, 1 at full distance).",0,1,Encounters
+conv_entry_cooldownDays,Cooldown (days),Double,30.0,,,0,365,Encounters
+conv_entry_sleeperWeight,Weight: dormant fleet at a derelict,Double,1.0,,,0,10,Encounters
+conv_entry_impostorWeight,Weight: impostor,Double,2.0,,,0,10,Encounters
+conv_h_salvage,Salvage ambushes,Header,Salvage ambushes,,,,,Encounters
+conv_salvage_convergenceSystemChance,Chance in a Convergence system,Double,0.25,,"After salvaging a derelict ship, station, probe or similar site.",0,1,Encounters
+conv_salvage_unclaimedChance,Chance in other unclaimed space,Double,0.03,,"Any system without a market, or hyperspace; doubled at full remoteness. Never in Remnant or core systems.",0,1,Encounters
+conv_salvage_cooldownDays,Cooldown outside Convergence systems (days),Double,30.0,,,0,365,Encounters
+conv_h_sizes,"Fleet sizes (fleet points, near to far)",Header,"Fleet sizes (fleet points, near to far)",,,,,Fleets
+conv_salvage_fpMin,Ambush: minimum FP,Double,25.0,,,1,500,Fleets
+conv_salvage_fpMax,Ambush: maximum FP,Double,80.0,,,1,500,Fleets
+conv_sleeper_fpMin,Dormant fleet: minimum FP,Double,40.0,,,1,500,Fleets
+conv_sleeper_fpMax,Dormant fleet: maximum FP,Double,120.0,,,1,500,Fleets
+conv_sleeper_lifetimeDays,Dormant fleet: lifetime (days),Double,365.0,,,1,3650,Fleets
+conv_impostor_fpMin,Impostor: minimum FP,Double,25.0,,,1,500,Fleets
+conv_impostor_fpMax,Impostor: maximum FP,Double,70.0,,,1,500,Fleets
+conv_maxShipsPerFleet,Maximum ships per fleet,Int,10,,,1,30,Fleets
+conv_civilianWeight,Weight of civilian hulls,Double,0.35,,"Relative chance of a freighter, tanker or other civilian hull instead of a warship.",0,2,Fleets
+conv_h_mix,Stage mix,Header,Stage mix,,,,,Fleets
+conv_t_mix,,Text,"Share of Taken, Bound and Converged ships when filling each kind of fleet.",,,,,Fleets
+conv_mix_ambush_taken,Ambush: Taken,Double,0.45,,,0,1,Fleets
+conv_mix_ambush_bound,Ambush: Bound,Double,0.45,,,0,1,Fleets
+conv_mix_ambush_converged,Ambush: Converged,Double,0.1,,,0,1,Fleets
+conv_mix_sleeper_taken,Dormant fleet: Taken,Double,0.3,,,0,1,Fleets
+conv_mix_sleeper_bound,Dormant fleet: Bound,Double,0.55,,,0,1,Fleets
+conv_mix_sleeper_converged,Dormant fleet: Converged,Double,0.15,,,0,1,Fleets
+conv_mix_impostor_taken,Impostor: Taken,Double,0.5,,,0,1,Fleets
+conv_mix_impostor_bound,Impostor: Bound,Double,0.35,,,0,1,Fleets
+conv_mix_impostor_converged,Impostor: Converged,Double,0.15,,,0,1,Fleets
+conv_h_impostor,Impostors,Header,Impostors,,,,,Impostors
+conv_impostor_lifetimeDays,Lifetime (days),Double,45.0,,,1,365,Impostors
+conv_impostor_detectChance,Chance sensors see through the disguise,Double,0.15,,"Rolled once, when the impostor's ships first become visible.",0,1,Impostors
+conv_impostor_revealRange,Reveal range (map units),Double,450.0,,The disguise drops when the impostor gets this close to your fleet.,0,3000,Impostors
+conv_h_disguise,Disguises,Header,Disguises,,,,,Impostors
+conv_disguise_independent,Weight: poses as independent,Double,4.0,,Skipped if the faction isn't in the game.,0,10,Impostors
+conv_disguise_hegemony,Weight: poses as hegemony,Double,1.0,,Skipped if the faction isn't in the game.,0,10,Impostors
+conv_disguise_tritachyon,Weight: poses as tritachyon,Double,1.0,,Skipped if the faction isn't in the game.,0,10,Impostors
+conv_disguise_luddic_church,Weight: poses as luddic_church,Double,1.0,,Skipped if the faction isn't in the game.,0,10,Impostors
+conv_disguise_persean,Weight: poses as persean,Double,1.0,,Skipped if the faction isn't in the game.,0,10,Impostors
+conv_disguise_sindrian_diktat,Weight: poses as sindrian_diktat,Double,1.0,,Skipped if the faction isn't in the game.,0,10,Impostors
+conv_disguise_his_voice,Weight: poses as his_voice,Double,1.0,,Skipped if the faction isn't in the game.,0,10,Impostors
+conv_impostor_names,Names when posing as independents,String,"Survey Expedition, Salvage Fleet, Independent Trader, Prospector Convoy, Mercenary Patrol, Relief Convoy",,Comma-separated.,,,Impostors
+conv_impostor_factionNames,Names when posing as a faction,String,"Patrol, Survey Fleet, Picket, Expedition",,Comma-separated; shown after the faction's name.,,,Impostors
+conv_impostor_liveryWeight,Preference for the faction's own liveries,Double,3.0,,,0,10,Impostors
+conv_impostor_hullMarkers,Faction livery markers,String,hegemony: _hegemony _xiv; tritachyon: _tritachyon; luddic_church: _luddic_church; luddic_path: _luddic_path _pather; pirates: _pirates _d_pirates _p; sindrian_diktat: _LG,,faction: suffix suffix; faction: suffix ... A hull id ending in a suffix carries that faction's livery.,,,Impostors
+conv_h_academy,Galatia Academy,Header,Galatia Academy,,,,,Academy
+conv_captainChance,Chance of finding the catatonic captain,Double,0.35,,"After each battle won against a Convergence fleet, until the first captain is found.",0,1,Academy
+conv_researchDays,Research time (days),Double,30.0,,,1,365,Academy
+conv_rehabDays,Rehabilitation time (days),Double,60.0,,,1,365,Academy
+conv_rehabCostPerCaptain,Rehabilitation cost per captain (credits),Int,20000,,,0,1000000,Academy
+conv_freedLevel,Freed captain level,Int,5,,,1,10,Academy
+conv_freedSkills,Freed captain skills,String,"helmsmanship, target_analysis, damage_control, combat_endurance, impact_mitigation",,Comma-separated vanilla skill ids. Unknown ids are skipped.,,,Academy
+conv_hybridDays,Hybridisation time (days),Double,45.0,,,1,365,Academy
+conv_hybridCostPerFP,Hybridisation cost per fleet point (credits),Int,1500,,,0,100000,Academy
