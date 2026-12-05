@@ -15,12 +15,12 @@
 			"explosionDamageMult":1.5,
 			"explosionRadiusMult":1.25,
 			# --- penalties (without a lattice-tending captain)
-			"maxCRPenalty":0.15,          # flat reduction of maximum combat readiness (0.15 = 15 points)
-			"suppliesPercent":50,         # monthly supply use increase
-			"peakTimePercent":-20,        # peak performance time change
-			"crDecayPercent":50,          # faster CR loss once peak time runs out
-			"crewLossPercent":25,         # more crew casualties
-			"weaponMalfunctionChance":0.01
+			"maxCRPenalty":0.225,          # flat reduction of maximum combat readiness (0.15 = 15 points)
+			"suppliesPercent":75,         # monthly supply use increase
+			"peakTimePercent":-30,        # peak performance time change
+			"crDecayPercent":75,          # faster CR loss once peak time runs out
+			"crewLossPercent":37.5,         # more crew casualties
+			"weaponMalfunctionChance":0.015
 		},
 		"bound":{
 			"hullRegenPerSecond":0.6,
@@ -29,12 +29,12 @@
 			"repairRatePercent":50,
 			"explosionDamageMult":2.5,
 			"explosionRadiusMult":1.5,
-			"maxCRPenalty":0.25,
-			"suppliesPercent":100,
-			"peakTimePercent":-35,
-			"crDecayPercent":100,
-			"crewLossPercent":50,
-			"weaponMalfunctionChance":0.03
+			"maxCRPenalty":0.375,
+			"suppliesPercent":150,
+			"peakTimePercent":-52.5,
+			"crDecayPercent":150,
+			"crewLossPercent":75,
+			"weaponMalfunctionChance":0.045
 		},
 		"converged":{
 			"hullRegenPerSecond":1.0,
@@ -43,12 +43,12 @@
 			"repairRatePercent":100,
 			"explosionDamageMult":4.0,
 			"explosionRadiusMult":2.0,
-			"maxCRPenalty":0.4,
-			"suppliesPercent":200,
-			"peakTimePercent":-50,
-			"crDecayPercent":200,
-			"crewLossPercent":100,
-			"weaponMalfunctionChance":0.05
+			"maxCRPenalty":0.6,
+			"suppliesPercent":300,
+			"peakTimePercent":-75,
+			"crDecayPercent":300,
+			"crewLossPercent":150,
+			"weaponMalfunctionChance":0.075
 		}
 	},
 
