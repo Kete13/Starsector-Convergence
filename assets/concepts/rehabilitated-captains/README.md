@@ -124,3 +124,20 @@ These images remain approved. User feedback: most read more like crew members th
 ### batch04-10
 
 ![batch04-10.png](batch04-10.png)
+
+
+## Approved command presence reference batch
+
+Approved 2026-12-05: all three command portraits below. These are the preferred captain direction for future batches: capable composed bearing, direct alert gaze and structured command clothing; retained pink tired eyes and dark shadows remain restrained rather than dominating expression. Substantial B/C-level gunmetal lattice and emerald recesses continue, with varied facial placement.
+
+### command-batch01-01
+
+![command-batch01-01.png](command-batch01-01.png)
+
+### command-batch01-02
+
+![command-batch01-02.png](command-batch01-02.png)
+
+### command-batch01-03
+
+![command-batch01-03.png](command-batch01-03.png)

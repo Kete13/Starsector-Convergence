@@ -228,5 +228,35 @@
     ],
     "sha256": "f22d29510952841077c8b98fa2f0dfd7f4e44063319501c85d69e6eee528fd61",
     "sha": "7cc37468c94f64b26c44dfe6a1d4b17f617622e1"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-captains/command-batch01-01.png",
+    "size": 1945163,
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha256": "933c14d2f43a973dae3e26d1994bb2352906ee5cc46e689f9af1629ae276ee3d",
+    "sha": "403bdf05b2052a647db6b6413cd5c82011a01506"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-captains/command-batch01-02.png",
+    "size": 1915051,
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha256": "7186103f978bffb27a339ded920aa4f143a604bc26da95bd41781bb2645a0bfb",
+    "sha": "6be3a8379e89bd206782d57d2000cc9b10868426"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-captains/command-batch01-03.png",
+    "size": 1894563,
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha256": "5936e22f81beaba8b292341044f0b8cc5484f965a481445a82964e0480b125f6",
+    "sha": "a9d44b84570c506a3a34ffa2769b5f6a75577393"
   }
 ]
