@@ -56,6 +56,11 @@ public class ConvergenceModPlugin extends BaseModPlugin {
         sector.addTransientListener(new CommsListener());
         sector.addTransientScript(new kete.convergence.campaign.WeaponLock());
         sector.addTransientListener(new kete.convergence.research.LatticeNodes.Loot());
+        // Severed crew (only with Captains, Crews & Consciousness)
+        if (kete.convergence.research.SeveredCrew.available()) {
+            kete.convergence.research.SeveredCrew.register();
+            sector.addTransientScript(new kete.convergence.research.SeveredCrew.Watcher());
+        }
 
         // the Galatia Academy arc
         ResearchState.get().syncFlags();

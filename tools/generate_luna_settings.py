@@ -155,6 +155,10 @@ field("conv_rehabFitChance", "Chance a captain comes back fit for duty", "Double
 field("conv_lossWeightDeath", "Lost captains: weight of death", "Double", RE["lossWeightDeath"], "", T, 0, 10)
 field("conv_lossWeightMadness", "Lost captains: weight of madness", "Double", RE["lossWeightMadness"], "", T, 0, 10)
 field("conv_lossWeightDespair", "Lost captains: weight of despair", "Double", RE["lossWeightDespair"], "", T, 0, 10)
+field("conv_crewChancePerCaptain", "Severed crew chance per captain (CCC)", "Double", RE["crewChancePerCaptain"],
+      "With Captains, Crews & Consciousness: chance per captain handed over of also recovering a Severed command crew member.", T, 0, 1)
+field("conv_crewChancePerSpareSlot", "Severed crew chance per spare node place (CCC)", "Double", RE["crewChancePerSpareSlot"],
+      "Chance per unused captain place in the Dormant Lattice Nodes used (4 captains in one 7-captain node: 3 places).", T, 0, 1)
 field("conv_captainsPerNode", "Captains per Dormant Lattice Node", "Int", RE["captainsPerNode"],
       "Rehabilitation uses one node for every this many captains, rounded up.", T, 1, 20)
 field("conv_hybridDays", "Severing time (days)", "Double", RE["hybridDays"], "", T, 1, 365)
@@ -197,6 +201,13 @@ field("conv_hyb_hullRegenCap", "Hull regeneration limit (fraction of max)", "Dou
 field("conv_hyb_armorRegenPerSecond", "Armour regeneration per second (percent of cell max)", "Double", hy["armorRegenPerSecond"], "", T, 0, 20)
 field("conv_hyb_armorPercent", "Armour rating bonus (percent)", "Double", hy["armorPercent"], "", T, 0, 100)
 field("conv_hyb_fluxDissipationPercent", "Flux dissipation bonus (percent)", "Double", hy["fluxDissipationPercent"], "", T, 0, 200)
+sc = LA["severedCrew"]
+header("conv_h_severed_crew", "Severed crew fleet benefits (needs Captains, Crews & Consciousness)", T)
+for dept, what in (("command", "weapon damage"), ("engineering", "hull and armour regeneration"),
+                   ("science", "untended penalty reduction"), ("navigation", "speed and manoeuvrability"),
+                   ("operations", "supply use reduction"), ("personnel", "crew casualty reduction")):
+    field(f"conv_sc_{dept}", f"{dept.capitalize()}: {what} (percent)", "Double", sc[dept],
+          "At base strength; scaled by the crew member's CCC fleet-benefit strength.", T, 0, 100)
 ca = LA["captains"]
 header("conv_h_captains", "Convergence captains", T)
 field("conv_cap_personality", "Personality", "String", ca["personality"],

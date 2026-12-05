@@ -61,6 +61,18 @@
 		"fluxDissipationPercent":25   # flux dissipation increase
 	},
 
+	# With Captains, Crews & Consciousness: the fleet benefit of Severed command crew. The strongest
+	# active Severed crew member in each CCC department gives Severed and Convergence ships in the
+	# player's fleet this percent, scaled by their CCC fleet-benefit strength (1 at base).
+	"severedCrew":{
+		"command":3,       # weapon damage
+		"engineering":10,  # hull and armour regeneration
+		"science":10,      # reduction of untended lattice penalties
+		"navigation":3,    # maximum speed and manoeuvrability
+		"operations":5,    # monthly supply use reduction
+		"personnel":10     # crew casualty reduction (and half this as CR recovery)
+	},
+
 	# Captains: every Convergence ship has one.
 	"captains":{
 		# vanilla personality id; "reckless" is what the game shows as Fearless on AI cores

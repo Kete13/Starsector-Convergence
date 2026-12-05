@@ -170,6 +170,7 @@ public class AcademyDialog implements InteractionDialogPlugin {
             Global.getSector().getPlayerFleet().getCargo().getCredits().subtract(cost);
             LatticeNodes.remove(need);
             List<WovenCaptain> left = s.startRehab(n);
+            if (!left.isEmpty()) left.get(0).crewOnCollect += SeveredCrew.roll(left.size(), need, new java.util.Random());
             Text.add(text(), "academy_rehab_left", "count", "" + left.size(), "s", Text.plural(left.size()),
                     "days", Text.days(ResearchConfig.days(ResearchConfig.rehabDays)), "cost", Misc.getDGSCredits(cost),
                     "nodes", "" + need);
@@ -205,6 +206,19 @@ public class AcademyDialog implements InteractionDialogPlugin {
                 }
             }
             Text.add(text(), freed > 0 ? "academy_freed" : "academy_freed_none");
+            int crew = 0;
+            for (WovenCaptain w : done) crew += w.crewOnCollect;
+            if (crew > 0 && SeveredCrew.available()) {
+                Text.add(text(), "academy_crew_intro", "count", "" + crew, "s", Text.plural(crew));
+                java.util.Random rng = new java.util.Random();
+                for (int i = 0; i < crew; i++) {
+                    String[] c = SeveredCrew.add(rng);
+                    if (c != null && c.length == 3) {
+                        Text.add(text(), "academy_crew_one", "name", c[0], "role", c[1],
+                                "department", c[2].charAt(0) + c[2].substring(1).toLowerCase(java.util.Locale.ROOT));
+                    }
+                }
+            }
             s.inRehab.removeAll(done);
         } else if (data == Opt.HYBRID) {
             pickShips();

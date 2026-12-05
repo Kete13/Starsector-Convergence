@@ -51,6 +51,12 @@ final class LatticeCombat {
         }
     }
 
+    /** Regeneration multiplier from Severed engineering crew (1 if none). */
+    static float crewRegen(ShipAPI ship) {
+        if (ship == null) return 1f;
+        return 1f + ship.getMutableStats().getDynamic().getStat(kete.convergence.research.SeveredCrew.REGEN_STAT).getPercentMod() / 100f;
+    }
+
     /**
      * The Convergence doesn't retreat: ships under a Convergence captain cancel
      * any retreat order, and their side can't be ordered into a full retreat.

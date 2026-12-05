@@ -19,12 +19,14 @@ public class SymbioticLattice extends BaseHullMod {
     public void applyEffectsBeforeShipCreation(HullSize hullSize, MutableShipStatsAPI stats, String id) {
         stats.getArmorBonus().modifyPercent(id, LatticeConfig.hybridArmorPercent);
         stats.getFluxDissipation().modifyPercent(id, LatticeConfig.hybridFluxDissipationPercent);
+        kete.convergence.research.SeveredCrew.apply(stats, id);
     }
 
     @Override
     public void advanceInCombat(ShipAPI ship, float amount) {
-        LatticeCombat.regenerate(ship, amount, LatticeConfig.hybridHullRegenPerSecond,
-                LatticeConfig.hybridHullRegenCap, LatticeConfig.hybridArmorRegenPerSecond);
+        float r = LatticeCombat.crewRegen(ship);
+        LatticeCombat.regenerate(ship, amount, LatticeConfig.hybridHullRegenPerSecond * r,
+                LatticeConfig.hybridHullRegenCap, LatticeConfig.hybridArmorRegenPerSecond * r);
     }
 
     @Override
