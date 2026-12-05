@@ -268,5 +268,55 @@
       1336
     ],
     "sha": "9b2428377347112995b2e6d756eb00e10a8939fc"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/hermes-dark-steel-green-A.png",
+    "size": 2208708,
+    "sha256": "b5a5da852fb1cfec343e1f831957bf64e97a7441640d648ad37ce8a0896b071d",
+    "dimensions": [
+      1037,
+      1517
+    ],
+    "sha": "1764dbb314004e50932ab7e771ee7c22dd1f0a3a"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/heron-dark-steel-green-A.png",
+    "size": 2382545,
+    "sha256": "5adfbacf488049e3734dee4bff58afb49bf2795f997e28381881e1b119295535",
+    "dimensions": [
+      938,
+      1676
+    ],
+    "sha": "b9f3981a09bc76a53b23b9e80be397bcb77c73cb"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/hound-dark-steel-green-A.png",
+    "size": 1727907,
+    "sha256": "3bb3c748720f8f7a57837b22d907bba4bae72b0ecf046779ac8e7f22d4c083ee",
+    "dimensions": [
+      1164,
+      1351
+    ],
+    "sha": "b1935522dedf1fb5b379c9e2a328a7d675a99659"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/hyperion-dark-steel-green-A.png",
+    "size": 1829847,
+    "sha256": "4aeb5707afc82b76e066228426c01010515f3876deed7bb5a8e447316d4a69db",
+    "dimensions": [
+      1341,
+      1173
+    ],
+    "sha": "85152fb914004dc92cc7b4424f801123ac63a983"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/invictus-dark-steel-green-A.png",
+    "size": 3249975,
+    "sha256": "f0269caf891013ed42e13136aabc1055ef6afde5950791fdbce6b6f3239072c8",
+    "dimensions": [
+      1167,
+      1347
+    ],
+    "sha": "715350132c51d6c505891f62200eb8cec9dac488"
   }
 ]
