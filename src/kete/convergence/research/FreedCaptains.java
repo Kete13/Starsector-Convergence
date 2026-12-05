@@ -36,7 +36,7 @@ public final class FreedCaptains {
             if (o.getPerson() != null) inUse.add(o.getPerson().getPortraitSprite());
         }
         java.util.List<String> fresh = new java.util.ArrayList<>(), any = new java.util.ArrayList<>();
-        for (CaptainIdentityTable.SeveredPortrait sp : CaptainIdentityTable.severedPool()) {
+        for (CaptainIdentityTable.SeveredPortrait sp : CaptainIdentityTable.severedPool(CaptainIdentityTable.SeveredPortrait.CAPTAIN)) {
             if (sp.gender != null && sp.gender != p.getGender()) continue;
             any.add(sp.path);
             if (!inUse.contains(sp.path)) fresh.add(sp.path);

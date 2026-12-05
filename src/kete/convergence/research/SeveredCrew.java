@@ -104,7 +104,7 @@ public final class SeveredCrew {
 
     private static String severedPortrait(FullName.Gender g, Random rng) {
         List<String> match = new ArrayList<>();
-        for (CaptainIdentityTable.SeveredPortrait p : CaptainIdentityTable.severedPool()) {
+        for (CaptainIdentityTable.SeveredPortrait p : CaptainIdentityTable.severedPool(CaptainIdentityTable.SeveredPortrait.CREW)) {
             if (p.gender == null || p.gender == g) match.add(p.path);
         }
         return match.isEmpty() ? null : match.get(rng.nextInt(match.size()));
