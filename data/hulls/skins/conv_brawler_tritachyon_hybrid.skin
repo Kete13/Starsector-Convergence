@@ -9,7 +9,7 @@
 		"conv_hybrid_hull"
 	],
 	"tech": "Severed Lattice",
-	"spriteName": "graphics/ships/convergence/brawler_tritachyon/bound.png",
+	"spriteName": "graphics/ships/convergence/brawler_tritachyon/hybrid.png",
 	"restoreToBaseHull": false,
 	"systemId": "plasmajets",
 	"ordnancePoints": 60,

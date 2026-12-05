@@ -9,7 +9,7 @@
 		"conv_hybrid_hull"
 	],
 	"tech": "Severed Lattice",
-	"spriteName": "graphics/ships/convergence/gremlin_pirates/bound.png",
+	"spriteName": "graphics/ships/convergence/gremlin_pirates/hybrid.png",
 	"restoreToBaseHull": false,
 	"removeWeaponSlots": [],
 	"removeEngineSlots": [],

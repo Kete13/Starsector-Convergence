@@ -9,7 +9,7 @@
 		"conv_hybrid_hull"
 	],
 	"tech": "Severed Lattice",
-	"spriteName": "graphics/ships/convergence/manticore_pather/bound.png",
+	"spriteName": "graphics/ships/convergence/manticore_pather/hybrid.png",
 	"restoreToBaseHull": false,
 	"suppliesToRecover": 14,
 	"suppliesPerMonth": 14,

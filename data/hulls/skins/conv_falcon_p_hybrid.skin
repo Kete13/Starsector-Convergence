@@ -9,7 +9,7 @@
 		"conv_hybrid_hull"
 	],
 	"tech": "Severed Lattice",
-	"spriteName": "graphics/ships/convergence/falcon_p/bound.png",
+	"spriteName": "graphics/ships/convergence/falcon_p/hybrid.png",
 	"restoreToBaseHull": false,
 	"baseValueMult": 1.25,
 	"suppliesToRecover": 20,

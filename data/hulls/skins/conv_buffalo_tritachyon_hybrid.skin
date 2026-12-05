@@ -9,7 +9,7 @@
 		"conv_hybrid_hull"
 	],
 	"tech": "Severed Lattice",
-	"spriteName": "graphics/ships/convergence/buffalo_tritachyon/bound.png",
+	"spriteName": "graphics/ships/convergence/buffalo_tritachyon/hybrid.png",
 	"restoreToBaseHull": false,
 	"fleetPoints": 5,
 	"removeWeaponSlots": [],

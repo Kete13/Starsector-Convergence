@@ -9,7 +9,7 @@
 		"conv_hybrid_hull"
 	],
 	"tech": "Severed Lattice",
-	"spriteName": "graphics/ships/convergence/cerberus_luddic_path/bound.png",
+	"spriteName": "graphics/ships/convergence/cerberus_luddic_path/hybrid.png",
 	"restoreToBaseHull": false,
 	"systemId": "ammofeed",
 	"baseValueMult": 0.8,

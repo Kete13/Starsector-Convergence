@@ -9,7 +9,7 @@
 		"conv_hybrid_hull"
 	],
 	"tech": "Severed Lattice",
-	"spriteName": "graphics/ships/convergence/eradicator_pirate/bound.png",
+	"spriteName": "graphics/ships/convergence/eradicator_pirate/hybrid.png",
 	"restoreToBaseHull": false,
 	"systemId": "burndrive",
 	"baseValueMult": 0.75,

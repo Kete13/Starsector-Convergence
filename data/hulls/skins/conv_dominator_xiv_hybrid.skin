@@ -9,7 +9,7 @@
 		"conv_hybrid_hull"
 	],
 	"tech": "Severed Lattice",
-	"spriteName": "graphics/ships/convergence/dominator_hegemony/bound.png",
+	"spriteName": "graphics/ships/convergence/dominator_hegemony/hybrid.png",
 	"restoreToBaseHull": false,
 	"ordnancePoints": 210,
 	"fleetPoints": 18,

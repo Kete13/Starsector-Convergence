@@ -9,7 +9,7 @@
 		"conv_hybrid_hull"
 	],
 	"tech": "Severed Lattice",
-	"spriteName": "graphics/ships/convergence/manticore_pirate/bound.png",
+	"spriteName": "graphics/ships/convergence/manticore_pirate/hybrid.png",
 	"restoreToBaseHull": false,
 	"removeWeaponSlots": [],
 	"removeEngineSlots": [],

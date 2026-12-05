@@ -9,7 +9,7 @@
 		"conv_hybrid_hull"
 	],
 	"tech": "Severed Lattice",
-	"spriteName": "graphics/ships/convergence/lasher_luddic/bound.png",
+	"spriteName": "graphics/ships/convergence/lasher_luddic/hybrid.png",
 	"restoreToBaseHull": false,
 	"baseValueMult": 1,
 	"removeWeaponSlots": [],

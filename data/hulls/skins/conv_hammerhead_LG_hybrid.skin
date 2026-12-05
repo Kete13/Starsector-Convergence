@@ -9,7 +9,7 @@
 		"conv_hybrid_hull"
 	],
 	"tech": "Severed Lattice",
-	"spriteName": "graphics/ships/convergence/hammerhead_lg/bound.png",
+	"spriteName": "graphics/ships/convergence/hammerhead_lg/hybrid.png",
 	"restoreToBaseHull": false,
 	"systemId": "highenergyfocus",
 	"baseValueMult": 1,

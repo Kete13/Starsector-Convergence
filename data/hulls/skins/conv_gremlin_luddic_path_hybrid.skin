@@ -9,7 +9,7 @@
 		"conv_hybrid_hull"
 	],
 	"tech": "Severed Lattice",
-	"spriteName": "graphics/ships/convergence/gremlin_pather/bound.png",
+	"spriteName": "graphics/ships/convergence/gremlin_pather/hybrid.png",
 	"restoreToBaseHull": false,
 	"baseValueMult": 0.8,
 	"suppliesToRecover": 6,

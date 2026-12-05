@@ -9,7 +9,7 @@
 		"conv_hybrid_hull"
 	],
 	"tech": "Severed Lattice",
-	"spriteName": "graphics/ships/convergence/brawler_pather/bound.png",
+	"spriteName": "graphics/ships/convergence/brawler_pather/hybrid.png",
 	"restoreToBaseHull": false,
 	"systemId": "ammofeed",
 	"baseValueMult": 0.75,
