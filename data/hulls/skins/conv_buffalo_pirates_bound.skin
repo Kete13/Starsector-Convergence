@@ -23,7 +23,7 @@
 	},
 	"weaponSlotChanges": {
 		"WS 001": {
-			"type": "BALLISTIC"
+			"type": "BUILT_IN"
 		}
 	},
 	"builtInMods": [

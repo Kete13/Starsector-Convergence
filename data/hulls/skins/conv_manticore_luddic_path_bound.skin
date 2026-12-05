@@ -22,13 +22,22 @@
 	"removeBuiltInWeapons": [],
 	"weaponSlotChanges": {
 		"WS 000": {
-			"type": "MISSILE"
+			"type": "BUILT_IN"
 		},
 		"WS 004": {
-			"type": "BALLISTIC"
+			"type": "BUILT_IN"
 		},
 		"WS 005": {
-			"type": "BALLISTIC"
+			"type": "BUILT_IN"
+		},
+		"WS 001": {
+			"type": "BUILT_IN"
+		},
+		"WS 002": {
+			"type": "BUILT_IN"
+		},
+		"WS 003": {
+			"type": "BUILT_IN"
 		}
 	},
 	"builtInMods": [

@@ -27,7 +27,7 @@
 		"WS 002": {
 			"mount": "HARDPOINT",
 			"size": "LARGE",
-			"type": "BALLISTIC"
+			"type": "BUILT_IN"
 		}
 	},
 	"removeHints": [

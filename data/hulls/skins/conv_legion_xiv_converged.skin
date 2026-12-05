@@ -38,25 +38,49 @@
 	},
 	"weaponSlotChanges": {
 		"WS 000": {
-			"type": "MISSILE"
+			"type": "BUILT_IN"
 		},
 		"WS 001": {
-			"type": "MISSILE"
+			"type": "BUILT_IN"
 		},
 		"WS 002": {
-			"type": "BALLISTIC"
+			"type": "BUILT_IN"
 		},
 		"WS 003": {
-			"type": "BALLISTIC"
+			"type": "BUILT_IN"
 		},
 		"WS 004": {
-			"type": "BALLISTIC"
+			"type": "BUILT_IN"
 		},
 		"WS 005": {
-			"type": "BALLISTIC"
+			"type": "BUILT_IN"
 		},
 		"WS 007": {
-			"type": "BALLISTIC"
+			"type": "BUILT_IN"
+		},
+		"WS 008": {
+			"type": "BUILT_IN"
+		},
+		"WS 009": {
+			"type": "BUILT_IN"
+		},
+		"WS 014": {
+			"type": "BUILT_IN"
+		},
+		"WS 015": {
+			"type": "BUILT_IN"
+		},
+		"WS 018": {
+			"type": "BUILT_IN"
+		},
+		"WS 019": {
+			"type": "BUILT_IN"
+		},
+		"WS 020": {
+			"type": "BUILT_IN"
+		},
+		"WS 021": {
+			"type": "BUILT_IN"
 		}
 	},
 	"coversColor": [

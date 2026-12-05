@@ -57,9 +57,9 @@ public final class LatticeConfig {
     public static final Map<AssimilationStage, Stage> stages = new EnumMap<>(AssimilationStage.class);
 
     static {
-        stages.put(AssimilationStage.TAKEN, new Stage(0.3f, 0.5f, 1f, 25f, 1.5f, 1.25f, 0.45f, 75f, -30f, 75f, 37.5f, 0.015f));
-        stages.put(AssimilationStage.BOUND, new Stage(0.6f, 0.7f, 2f, 50f, 2.5f, 1.5f, 0.55f, 150f, -52.5f, 150f, 75f, 0.045f));
-        stages.put(AssimilationStage.CONVERGED, new Stage(1f, 0.9f, 3f, 100f, 4f, 2f, 0.65f, 300f, -75f, 300f, 150f, 0.075f));
+        stages.put(AssimilationStage.TAKEN, new Stage(0.3f, 0.5f, 1f, 25f, 1.5f, 1.25f, 0.40f, 75f, -30f, 75f, 37.5f, 0.015f));
+        stages.put(AssimilationStage.BOUND, new Stage(0.6f, 0.7f, 2f, 50f, 2.5f, 1.5f, 0.50f, 150f, -52.5f, 150f, 75f, 0.045f));
+        stages.put(AssimilationStage.CONVERGED, new Stage(1f, 0.9f, 3f, 100f, 4f, 2f, 0.60f, 300f, -75f, 300f, 150f, 0.075f));
     }
 
     // hybrids (Symbiotic Lattice)
@@ -68,6 +68,18 @@ public final class LatticeConfig {
     public static float hybridArmorRegenPerSecond = 0.5f;
     public static float hybridArmorPercent = 5f;
     public static float hybridFluxDissipationPercent = 25f;
+
+    // Convergence weapons (built into Bound and Converged hulls): extra hull and armour damage, and a burn
+    /** Damage multiplier on hits that reach armour or hull (shield hits are unchanged). */
+    public static float weaponHullArmorMult = 1.25f;
+    /** Burn applied by each such hit: this fraction of the hit's damage again, spread over the duration. */
+    public static float weaponBurnFraction = 0.4f;
+    public static float weaponBurnSeconds = 5f;
+    /** Burns on one target are capped at this multiple of the largest single burn. */
+    public static float weaponBurnStackCap = 4f;
+
+    /** Peak performance time added to the first three stages, in seconds (applies whether or not the lattice is tended). */
+    public static float stagePeakTimeBonusSeconds = 300f;
 
     // captains
     public static String captainPersonality = "reckless";
@@ -106,6 +118,14 @@ public final class LatticeConfig {
                 hybridArmorPercent = (float) h.optDouble("armorPercent", hybridArmorPercent);
                 hybridFluxDissipationPercent = (float) h.optDouble("fluxDissipationPercent", hybridFluxDissipationPercent);
             }
+            JSONObject w = j.optJSONObject("weapons");
+            if (w != null) {
+                weaponHullArmorMult = (float) w.optDouble("hullArmorDamageMult", weaponHullArmorMult);
+                weaponBurnFraction = (float) w.optDouble("burnFraction", weaponBurnFraction);
+                weaponBurnSeconds = (float) w.optDouble("burnSeconds", weaponBurnSeconds);
+                weaponBurnStackCap = (float) w.optDouble("burnStackCap", weaponBurnStackCap);
+            }
+            stagePeakTimeBonusSeconds = (float) j.optDouble("stagePeakTimeBonusSeconds", stagePeakTimeBonusSeconds);
             JSONObject sc = j.optJSONObject("severedCrew");
             if (sc != null) {
                 for (kete.convergence.research.SeveredCrew.Dept d : kete.convergence.research.SeveredCrew.Dept.values()) {

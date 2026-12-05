@@ -30,5 +30,49 @@
 		"WS 011": "conv_railgun",
 		"WS 020": "conv_railgun",
 		"WS 021": "conv_railgun"
+	},
+	"weaponSlotChanges": {
+		"WS 008": {
+			"type": "BUILT_IN"
+		},
+		"WS 009": {
+			"type": "BUILT_IN"
+		},
+		"WS 012": {
+			"type": "BUILT_IN"
+		},
+		"WS 013": {
+			"type": "BUILT_IN"
+		},
+		"WS 014": {
+			"type": "BUILT_IN"
+		},
+		"WS 015": {
+			"type": "BUILT_IN"
+		},
+		"WS 017": {
+			"type": "BUILT_IN"
+		},
+		"WS 018": {
+			"type": "BUILT_IN"
+		},
+		"WS 001": {
+			"type": "BUILT_IN"
+		},
+		"WS 002": {
+			"type": "BUILT_IN"
+		},
+		"WS 010": {
+			"type": "BUILT_IN"
+		},
+		"WS 011": {
+			"type": "BUILT_IN"
+		},
+		"WS 020": {
+			"type": "BUILT_IN"
+		},
+		"WS 021": {
+			"type": "BUILT_IN"
+		}
 	}
 }

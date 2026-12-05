@@ -31,15 +31,30 @@
 	},
 	"weaponSlotChanges": {
 		"WS 005": {
-			"type": "BALLISTIC"
+			"type": "BUILT_IN"
 		},
 		"WS 006": {
-			"type": "BALLISTIC"
+			"type": "BUILT_IN"
 		},
 		"WS 009": {
 			"mount": "HARDPOINT",
 			"size": "LARGE",
-			"type": "MISSILE"
+			"type": "BUILT_IN"
+		},
+		"WS 001": {
+			"type": "BUILT_IN"
+		},
+		"WS 002": {
+			"type": "BUILT_IN"
+		},
+		"WS 003": {
+			"type": "BUILT_IN"
+		},
+		"WS 004": {
+			"type": "BUILT_IN"
+		},
+		"WS 007": {
+			"type": "BUILT_IN"
 		}
 	},
 	"builtInWings": [],

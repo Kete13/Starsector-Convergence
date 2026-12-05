@@ -19,5 +19,16 @@
 		"WS 003": "conv_pilum",
 		"WS 001": "conv_railgun",
 		"WS 002": "conv_railgun"
+	},
+	"weaponSlotChanges": {
+		"WS 003": {
+			"type": "BUILT_IN"
+		},
+		"WS 001": {
+			"type": "BUILT_IN"
+		},
+		"WS 002": {
+			"type": "BUILT_IN"
+		}
 	}
 }

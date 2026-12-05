@@ -22,5 +22,25 @@
 		"WS 004": "conv_railgun",
 		"WS 005": "conv_ioncannon",
 		"WS 006": "conv_ioncannon"
+	},
+	"weaponSlotChanges": {
+		"WS 001": {
+			"type": "BUILT_IN"
+		},
+		"WS 002": {
+			"type": "BUILT_IN"
+		},
+		"WS 003": {
+			"type": "BUILT_IN"
+		},
+		"WS 004": {
+			"type": "BUILT_IN"
+		},
+		"WS 005": {
+			"type": "BUILT_IN"
+		},
+		"WS 006": {
+			"type": "BUILT_IN"
+		}
 	}
 }

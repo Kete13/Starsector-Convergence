@@ -32,10 +32,34 @@
 	},
 	"weaponSlotChanges": {
 		"WS 007": {
-			"type": "HYBRID"
+			"type": "BUILT_IN"
 		},
 		"WS 008": {
-			"type": "HYBRID"
+			"type": "BUILT_IN"
+		},
+		"WS 005": {
+			"type": "BUILT_IN"
+		},
+		"WS 006": {
+			"type": "BUILT_IN"
+		},
+		"WS 001": {
+			"type": "BUILT_IN"
+		},
+		"WS 002": {
+			"type": "BUILT_IN"
+		},
+		"WS 003": {
+			"type": "BUILT_IN"
+		},
+		"WS 004": {
+			"type": "BUILT_IN"
+		},
+		"WS 009": {
+			"type": "BUILT_IN"
+		},
+		"WS 010": {
+			"type": "BUILT_IN"
 		}
 	},
 	"builtInMods": [

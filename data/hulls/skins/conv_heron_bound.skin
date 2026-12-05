@@ -22,5 +22,25 @@
 		"WS 003": "conv_ioncannon",
 		"WS 004": "conv_ioncannon",
 		"WS 009": "conv_ioncannon"
+	},
+	"weaponSlotChanges": {
+		"WS 005": {
+			"type": "BUILT_IN"
+		},
+		"WS 001": {
+			"type": "BUILT_IN"
+		},
+		"WS 002": {
+			"type": "BUILT_IN"
+		},
+		"WS 003": {
+			"type": "BUILT_IN"
+		},
+		"WS 004": {
+			"type": "BUILT_IN"
+		},
+		"WS 009": {
+			"type": "BUILT_IN"
+		}
 	}
 }

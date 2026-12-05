@@ -39,5 +39,76 @@
 		"WS 021": "conv_ioncannon",
 		"WS 022": "conv_ioncannon",
 		"WS 023": "conv_ioncannon"
+	},
+	"weaponSlotChanges": {
+		"WS 001": {
+			"type": "BUILT_IN"
+		},
+		"WS 002": {
+			"type": "BUILT_IN"
+		},
+		"WS 003": {
+			"type": "BUILT_IN"
+		},
+		"WS 004": {
+			"type": "BUILT_IN"
+		},
+		"WS 005": {
+			"type": "BUILT_IN"
+		},
+		"WS 006": {
+			"type": "BUILT_IN"
+		},
+		"WS 007": {
+			"type": "BUILT_IN"
+		},
+		"WS 008": {
+			"type": "BUILT_IN"
+		},
+		"WS 009": {
+			"type": "BUILT_IN"
+		},
+		"WS 010": {
+			"type": "BUILT_IN"
+		},
+		"WS 011": {
+			"type": "BUILT_IN"
+		},
+		"WS 012": {
+			"type": "BUILT_IN"
+		},
+		"WS 013": {
+			"type": "BUILT_IN"
+		},
+		"WS 014": {
+			"type": "BUILT_IN"
+		},
+		"WS 015": {
+			"type": "BUILT_IN"
+		},
+		"WS 016": {
+			"type": "BUILT_IN"
+		},
+		"WS 017": {
+			"type": "BUILT_IN"
+		},
+		"WS 018": {
+			"type": "BUILT_IN"
+		},
+		"WS 019": {
+			"type": "BUILT_IN"
+		},
+		"WS 020": {
+			"type": "BUILT_IN"
+		},
+		"WS 021": {
+			"type": "BUILT_IN"
+		},
+		"WS 022": {
+			"type": "BUILT_IN"
+		},
+		"WS 023": {
+			"type": "BUILT_IN"
+		}
 	}
 }

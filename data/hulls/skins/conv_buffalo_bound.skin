@@ -17,5 +17,10 @@
 	],
 	"builtInWeapons": {
 		"WS 001": "conv_amblaster"
+	},
+	"weaponSlotChanges": {
+		"WS 001": {
+			"type": "BUILT_IN"
+		}
 	}
 }

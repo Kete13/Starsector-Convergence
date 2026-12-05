@@ -18,5 +18,13 @@
 	"builtInWeapons": {
 		"WS 001": "conv_heavyac",
 		"WS 002": "conv_railgun"
+	},
+	"weaponSlotChanges": {
+		"WS 001": {
+			"type": "BUILT_IN"
+		},
+		"WS 002": {
+			"type": "BUILT_IN"
+		}
 	}
 }
