@@ -24,6 +24,7 @@ condor,condor_base,condor-dark-steel-green-A.png,True,0.9273,4.86,2.66,369
 conquest,conquest,conquest-dark-steel-green-A.png,True,0.9771,1.8,0.5,269
 dominator,dominator_base,dominator-dark-steel-green-A.png,True,0.9528,3.48,1.33,357
 dominator_xiv,dominator_hegemony,dominator-dark-steel-green-A.png,True,0.9534,3.24,1.51,406
+doom,phase_ca,doom-dark-steel-green-A.png,True,0.9619,1.86,2.03,594
 drover,drover,drover-dark-steel-green-A.png,True,0.9677,1.86,1.43,166
 eagle_LG,eagle_lg,eagle-dark-steel-green-A.png,True,0.9576,2.13,2.21,489
 eagle,eagle_base,eagle-dark-steel-green-A.png,True,0.9577,2.15,2.17,480
@@ -78,3 +79,7 @@ omen,omen,omen-dark-steel-green-A.png,True,0.8966,5.42,5.48,178
 onslaught,onslaught_base,onslaught-dark-steel-green-A.png,True,0.9808,1.42,0.52,338
 onslaught_xiv,onslaught_hegemony,onslaught-dark-steel-green-A.png,True,0.9808,1.42,0.52,338
 ox,ox2,ox-dark-steel-green-A.png,True,0.9425,3.33,2.59,101
+paragon,paragon,paragon-dark-steel-green-A.png,True,0.9778,0.63,1.61,1172
+pegasus,pegasus,pegasus-dark-steel-green-A.png,True,0.972,2.03,0.8,483
+phantom,phantom,phantom-dark-steel-green-A.png,True,0.9627,2.25,1.55,276
+shade,phase_assault_ff,shade-dark-steel-green-A.png,True,0.9572,2.02,2.35,112
