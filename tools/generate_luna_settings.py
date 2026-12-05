@@ -155,6 +155,8 @@ field("conv_rehabDeathChance", "Chance a captain dies in rehabilitation", "Doubl
 field("conv_hybridDays", "Severing time (days)", "Double", RE["hybridDays"], "", T, 1, 365)
 field("conv_hybridCostPerFP", "Severing cost per fleet point (credits)", "Int", RE["hybridCostPerFP"], "", T, 0, 100000)
 for size in ("Frigate", "Destroyer", "Cruiser", "Capital"):
+    field(f"conv_costMult{size}", f"Severing cost multiplier for a {size.lower()}", "Double", RE[f"costMult{size}"], "", T, 0, 100)
+for size in ("Frigate", "Destroyer", "Cruiser", "Capital"):
     field(f"conv_nodes{size}", f"Dormant Lattice Nodes needed per {size.lower()}", "Int", RE[f"nodes{size}"], "", T, 0, 20)
 for st in ("Converged", "Bound", "Taken"):
     field(f"conv_nodeDrop{st}", f"Node drop chance per {st} ship lost", "Double", RE[f"nodeDrop{st}"],

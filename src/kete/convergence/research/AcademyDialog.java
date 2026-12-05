@@ -199,10 +199,19 @@ public class AcademyDialog implements InteractionDialogPlugin {
 
     private void pickShips() {
         final List<FleetMemberAPI> pool = hybridCandidates();
-        Text.add(text(), "academy_hybrid_prices", "cost", Misc.getDGSCredits(ResearchConfig.hybridCostPerFP),
+        Text.add(text(), "academy_hybrid_prices",
                 "frigate", "" + ResearchConfig.nodesFrigate, "destroyer", "" + ResearchConfig.nodesDestroyer,
                 "cruiser", "" + ResearchConfig.nodesCruiser, "capital", "" + ResearchConfig.nodesCapital,
+                "costFrigate", Misc.getDGSCredits(ResearchConfig.hybridCostPerFP * ResearchConfig.costMultFrigate),
+                "costDestroyer", Misc.getDGSCredits(ResearchConfig.hybridCostPerFP * ResearchConfig.costMultDestroyer),
+                "costCruiser", Misc.getDGSCredits(ResearchConfig.hybridCostPerFP * ResearchConfig.costMultCruiser),
+                "costCapital", Misc.getDGSCredits(ResearchConfig.hybridCostPerFP * ResearchConfig.costMultCapital),
                 "have", "" + LatticeNodes.count());
+        // what each candidate would cost
+        for (FleetMemberAPI m : hybridCandidates()) {
+            Text.add(text(), "academy_hybrid_quote", "ship", m.getShipName(), "hull", m.getHullSpec().getHullName(),
+                    "cost", Misc.getDGSCredits(LatticeNodes.cost(m)), "nodes", "" + LatticeNodes.needed(m));
+        }
         dialog.showFleetMemberPickerDialog(Text.get("academy_pick_ships_title"), "Confirm", "Cancel",
                 3, 7, 58f, true, true, pool, new FleetMemberPickerListener() {
                     @Override
@@ -212,7 +221,7 @@ public class AcademyDialog implements InteractionDialogPlugin {
                             return;
                         }
                         int cost = 0;
-                        for (FleetMemberAPI m : members) cost += m.getFleetPointCost() * ResearchConfig.hybridCostPerFP;
+                        for (FleetMemberAPI m : members) cost += LatticeNodes.cost(m);
                         int need = LatticeNodes.needed(members), have = LatticeNodes.count();
                         if (have < need) {
                             Text.add(text(), "academy_hybrid_not_enough_nodes", "need", "" + need, "have", "" + have);

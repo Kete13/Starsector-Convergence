@@ -49,6 +49,18 @@ public final class LatticeNodes {
         }
     }
 
+    /** Credits the Academy charges to sever this ship: fleet points x rate x hull size multiplier. */
+    public static int cost(FleetMemberAPI m) {
+        float mult;
+        switch (m.getHullSpec().getHullSize()) {
+            case CAPITAL_SHIP: mult = ResearchConfig.costMultCapital; break;
+            case CRUISER: mult = ResearchConfig.costMultCruiser; break;
+            case DESTROYER: mult = ResearchConfig.costMultDestroyer; break;
+            default: mult = ResearchConfig.costMultFrigate;
+        }
+        return Math.round(m.getFleetPointCost() * ResearchConfig.hybridCostPerFP * mult);
+    }
+
     public static int needed(List<FleetMemberAPI> ms) {
         int n = 0;
         for (FleetMemberAPI m : ms) n += needed(m);

@@ -81,8 +81,15 @@
 	# {nodes}: Dormant Lattice Nodes in cargo
 	"academy_opt_hybrid":"Leave Convergence ships to be severed ({nodes} Dormant Lattice Nodes in cargo)",
 	"academy_hybrid_need_nodes":"Severing a ship needs Dormant Lattice Nodes, cut from destroyed Convergence ships. You have none.",
-	# {cost}: per fleet point; {frigate} {destroyer} {cruiser} {capital}: nodes per hull size; {have}
-	"academy_hybrid_prices":"The yard chief runs through it: {cost} per fleet point, and Dormant Lattice Nodes to seed each new lattice, {frigate} for a frigate, {destroyer} for a destroyer, {cruiser} for a cruiser and {capital} for a capital ship. You have {have}.",
+	# {frigate} {destroyer} {cruiser} {capital}: nodes per hull size;
+	# {costFrigate} {costDestroyer} {costCruiser} {costCapital}: credits per fleet point by hull size; {have}: nodes in cargo
+	"academy_hybrid_prices":[
+		"The yard chief runs through it. The bigger the ship, the more lattice it takes to seed, and the more can go wrong.",
+		"A frigate takes {frigate} Dormant Lattice Node and {costFrigate} per fleet point. A destroyer, {destroyer} nodes and {costDestroyer}. A cruiser, {cruiser} nodes and {costCruiser}. A capital ship, {capital} nodes and {costCapital} per fleet point.",
+		"You have {have} nodes."
+	],
+	# one line per ship that could be severed: {ship} {hull} {cost} {nodes}
+	"academy_hybrid_quote":"The {ship} ({hull}): {cost} and {nodes} nodes",
 	"academy_pick_ships_title":"Choose Convergence ships to sever",
 	# {need}, {have}
 	"academy_hybrid_not_enough_nodes":"!bad Those ships need {need} Dormant Lattice Nodes. You have {have}.",

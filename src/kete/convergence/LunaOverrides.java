@@ -133,6 +133,10 @@ public final class LunaOverrides implements LunaSettingsListener {
         ResearchConfig.hybridDays = f("conv_hybridDays", ResearchConfig.hybridDays);
         ResearchConfig.hybridCostPerFP = i("conv_hybridCostPerFP", ResearchConfig.hybridCostPerFP);
         ResearchConfig.rehabDeathChance = f("conv_rehabDeathChance", ResearchConfig.rehabDeathChance);
+        ResearchConfig.costMultFrigate = f("conv_costMultFrigate", ResearchConfig.costMultFrigate);
+        ResearchConfig.costMultDestroyer = f("conv_costMultDestroyer", ResearchConfig.costMultDestroyer);
+        ResearchConfig.costMultCruiser = f("conv_costMultCruiser", ResearchConfig.costMultCruiser);
+        ResearchConfig.costMultCapital = f("conv_costMultCapital", ResearchConfig.costMultCapital);
         ResearchConfig.nodesFrigate = i("conv_nodesFrigate", ResearchConfig.nodesFrigate);
         ResearchConfig.nodesDestroyer = i("conv_nodesDestroyer", ResearchConfig.nodesDestroyer);
         ResearchConfig.nodesCruiser = i("conv_nodesCruiser", ResearchConfig.nodesCruiser);

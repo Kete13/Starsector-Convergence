@@ -24,9 +24,10 @@ public final class ResearchConfig {
     public static List<String> freedSkills = new ArrayList<>(Arrays.asList(
             "helmsmanship", "target_analysis", "damage_control", "combat_endurance", "impact_mitigation"));
     public static float hybridDays = 45f;
-    public static int hybridCostPerFP = 4000;
+    public static int hybridCostPerFP = 2000;
+    public static float costMultFrigate = 1f, costMultDestroyer = 2f, costMultCruiser = 4f, costMultCapital = 8f;
     public static float rehabDeathChance = 0.6f;
-    public static int nodesFrigate = 1, nodesDestroyer = 1, nodesCruiser = 2, nodesCapital = 3;
+    public static int nodesFrigate = 1, nodesDestroyer = 2, nodesCruiser = 4, nodesCapital = 8;
     public static float nodeDropConverged = 0.1f, nodeDropBound = 0.03f, nodeDropTaken = 0f;
 
     private ResearchConfig() {}
@@ -47,6 +48,10 @@ public final class ResearchConfig {
             hybridDays = (float) j.optDouble("hybridDays", hybridDays);
             hybridCostPerFP = j.optInt("hybridCostPerFP", hybridCostPerFP);
             rehabDeathChance = (float) j.optDouble("rehabDeathChance", rehabDeathChance);
+            costMultFrigate = (float) j.optDouble("costMultFrigate", costMultFrigate);
+            costMultDestroyer = (float) j.optDouble("costMultDestroyer", costMultDestroyer);
+            costMultCruiser = (float) j.optDouble("costMultCruiser", costMultCruiser);
+            costMultCapital = (float) j.optDouble("costMultCapital", costMultCapital);
             nodesFrigate = j.optInt("nodesFrigate", nodesFrigate);
             nodesDestroyer = j.optInt("nodesDestroyer", nodesDestroyer);
             nodesCruiser = j.optInt("nodesCruiser", nodesCruiser);

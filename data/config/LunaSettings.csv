@@ -69,11 +69,15 @@ conv_freedLevel,Freed captain level,Int,5,,,1,10,Academy
 conv_freedSkills,Freed captain skills,String,"helmsmanship, target_analysis, damage_control, combat_endurance, impact_mitigation",,Comma-separated vanilla skill ids. Unknown ids are skipped.,,,Academy
 conv_rehabDeathChance,Chance a captain dies in rehabilitation,Double,0.6,,Decided for each captain when they're handed over.,0,1,Academy
 conv_hybridDays,Severing time (days),Double,45.0,,,1,365,Academy
-conv_hybridCostPerFP,Severing cost per fleet point (credits),Int,4000,,,0,100000,Academy
+conv_hybridCostPerFP,Severing cost per fleet point (credits),Int,2000,,,0,100000,Academy
+conv_costMultFrigate,Severing cost multiplier for a frigate,Double,1.0,,,0,100,Academy
+conv_costMultDestroyer,Severing cost multiplier for a destroyer,Double,2.0,,,0,100,Academy
+conv_costMultCruiser,Severing cost multiplier for a cruiser,Double,4.0,,,0,100,Academy
+conv_costMultCapital,Severing cost multiplier for a capital,Double,8.0,,,0,100,Academy
 conv_nodesFrigate,Dormant Lattice Nodes needed per frigate,Int,1,,,0,20,Academy
-conv_nodesDestroyer,Dormant Lattice Nodes needed per destroyer,Int,1,,,0,20,Academy
-conv_nodesCruiser,Dormant Lattice Nodes needed per cruiser,Int,2,,,0,20,Academy
-conv_nodesCapital,Dormant Lattice Nodes needed per capital,Int,3,,,0,20,Academy
+conv_nodesDestroyer,Dormant Lattice Nodes needed per destroyer,Int,2,,,0,20,Academy
+conv_nodesCruiser,Dormant Lattice Nodes needed per cruiser,Int,4,,,0,20,Academy
+conv_nodesCapital,Dormant Lattice Nodes needed per capital,Int,8,,,0,20,Academy
 conv_nodeDropConverged,Node drop chance per Converged ship lost,Double,0.1,,Chance of a Dormant Lattice Node in the loot for each Convergence ship of this stage destroyed or disabled.,0,1,Academy
 conv_nodeDropBound,Node drop chance per Bound ship lost,Double,0.03,,Chance of a Dormant Lattice Node in the loot for each Convergence ship of this stage destroyed or disabled.,0,1,Academy
 conv_nodeDropTaken,Node drop chance per Taken ship lost,Double,0.0,,Chance of a Dormant Lattice Node in the loot for each Convergence ship of this stage destroyed or disabled.,0,1,Academy
@@ -85,7 +89,7 @@ conv_lat_taken_armorRegenPerSecond,Armour regeneration per second (percent of ce
 conv_lat_taken_repairRatePercent,Campaign repair rate bonus (percent),Double,25.0,,,0,500,Lattice
 conv_lat_taken_explosionDamageMult,Death explosion damage multiplier,Double,1.5,,,1,20,Lattice
 conv_lat_taken_explosionRadiusMult,Death explosion radius multiplier,Double,1.25,,,1,5,Lattice
-conv_lat_taken_maxCRPenalty,Untended: maximum CR reduction (fraction),Double,0.225,,,0,1,Lattice
+conv_lat_taken_maxCRPenalty,Untended: maximum CR reduction (fraction),Double,0.45,,,0,1,Lattice
 conv_lat_taken_suppliesPercent,Untended: supply use increase (percent),Double,75.0,,,0,1000,Lattice
 conv_lat_taken_peakTimePercent,Untended: peak performance time change (percent),Double,-30.0,,,-100,100,Lattice
 conv_lat_taken_crDecayPercent,Untended: CR loss after peak increase (percent),Double,75.0,,,0,1000,Lattice
@@ -98,7 +102,7 @@ conv_lat_bound_armorRegenPerSecond,Armour regeneration per second (percent of ce
 conv_lat_bound_repairRatePercent,Campaign repair rate bonus (percent),Double,50.0,,,0,500,Lattice
 conv_lat_bound_explosionDamageMult,Death explosion damage multiplier,Double,2.5,,,1,20,Lattice
 conv_lat_bound_explosionRadiusMult,Death explosion radius multiplier,Double,1.5,,,1,5,Lattice
-conv_lat_bound_maxCRPenalty,Untended: maximum CR reduction (fraction),Double,0.375,,,0,1,Lattice
+conv_lat_bound_maxCRPenalty,Untended: maximum CR reduction (fraction),Double,0.55,,,0,1,Lattice
 conv_lat_bound_suppliesPercent,Untended: supply use increase (percent),Double,150.0,,,0,1000,Lattice
 conv_lat_bound_peakTimePercent,Untended: peak performance time change (percent),Double,-52.5,,,-100,100,Lattice
 conv_lat_bound_crDecayPercent,Untended: CR loss after peak increase (percent),Double,150.0,,,0,1000,Lattice
@@ -111,7 +115,7 @@ conv_lat_converged_armorRegenPerSecond,Armour regeneration per second (percent o
 conv_lat_converged_repairRatePercent,Campaign repair rate bonus (percent),Double,100.0,,,0,500,Lattice
 conv_lat_converged_explosionDamageMult,Death explosion damage multiplier,Double,4.0,,,1,20,Lattice
 conv_lat_converged_explosionRadiusMult,Death explosion radius multiplier,Double,2.0,,,1,5,Lattice
-conv_lat_converged_maxCRPenalty,Untended: maximum CR reduction (fraction),Double,0.6,,,0,1,Lattice
+conv_lat_converged_maxCRPenalty,Untended: maximum CR reduction (fraction),Double,0.65,,,0,1,Lattice
 conv_lat_converged_suppliesPercent,Untended: supply use increase (percent),Double,300.0,,,0,1000,Lattice
 conv_lat_converged_peakTimePercent,Untended: peak performance time change (percent),Double,-75.0,,,-100,100,Lattice
 conv_lat_converged_crDecayPercent,Untended: CR loss after peak increase (percent),Double,300.0,,,0,1000,Lattice
