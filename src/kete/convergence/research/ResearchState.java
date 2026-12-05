@@ -8,8 +8,11 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.ids.MemFlags;
 import com.fs.starfarer.api.impl.campaign.ids.Tags;
 import com.fs.starfarer.api.util.Misc;
+import kete.convergence.AssimilationStage;
 import kete.convergence.StageHullTable;
 import kete.convergence.Text;
+import kete.convergence.campaign.CaptainAssimilation;
+import kete.convergence.campaign.CaptainIdentity;
 import kete.convergence.world.ConvergenceFleetManager;
 import kete.convergence.world.TrackedFleet;
 import org.apache.log4j.Logger;
@@ -67,6 +70,10 @@ public class ResearchState implements EveryFrameScript {
     /** Onslaughts in Convergence fleets that have been made always-recoverable. Created on first use (older saves lack it). */
     private Set<String> onslaughtIds;
     private float onslaughtTimer;
+
+    /** Convergence ships the player defeated in the last battle, waiting for the salvage dialog to close (not saved). */
+    private transient List<FleetMemberAPI> defeated;
+    private transient float defeatedDelay;
 
     /** A captain found after a battle, waiting for the battle dialog to close. */
     private transient PendingCaptain pending;
@@ -138,6 +145,9 @@ public class ResearchState implements EveryFrameScript {
             onslaughtTimer = 0.5f;
             if (onslaughtArmed()) prepareAllOnslaughts();
         }
+        if (defeated != null && !Global.getSector().getCampaignUI().isShowingDialog() && (defeatedDelay -= amount) <= 0f) {
+            resolveDefeated();
+        }
         if (pending == null || Global.getSector().getCampaignUI().isShowingDialog()) return;
         PendingCaptain p = pending;
         pending = null;
@@ -145,6 +155,43 @@ public class ResearchState implements EveryFrameScript {
         if (pf != null) {
             Global.getSector().getCampaignUI().showInteractionDialog(new CaptainFoundDialog(p.person, p.identityId, p.ship), pf);
         }
+    }
+
+    /**
+     * Defeated Convergence ships nobody recovered (RecoveryListener takes recovered ships out of
+     * convergenceMembers): each may still give up its captain to the salvage crews.
+     */
+    private void resolveDefeated() {
+        List<FleetMemberAPI> list = defeated;
+        defeated = null;
+        int found = 0;
+        for (FleetMemberAPI m : list) {
+            if (!convergenceMembers.remove(m.getId())) continue; // recovered: it already has its woven captain
+            if (Math.random() >= ResearchConfig.chance(ResearchConfig.lostCaptainChance)) continue;
+            weaveFrom(m);
+            found++;
+        }
+        if (found > 0) {
+            Global.getSector().getCampaignUI().addMessage(
+                    Text.get("lost_captains", "count", "" + found, "s", Text.plural(found)), Misc.getHighlightColor());
+            log.info("Convergence: salvage crews pulled " + found + " catatonic captain(s) from unrecovered ships");
+        }
+    }
+
+    /** The ship's captain, woven into it, as a catatonic captain in the medical bay. */
+    public WovenCaptain weaveFrom(FleetMemberAPI m) {
+        AssimilationStage st = StageHullTable.stageOf(m.getHullSpec().getHullId());
+        if (st == AssimilationStage.ORIGINAL) st = AssimilationStage.TAKEN;
+        PersonAPI p = m.getCaptain();
+        CaptainIdentity id = p == null || p.isDefault() ? null : CaptainAssimilation.identityOf(p);
+        if (id == null) {
+            p = Victims.create(st);
+            id = CaptainAssimilation.identityOf(p);
+        }
+        m.setCaptain(null);
+        WovenCaptain w = new WovenCaptain(p, id.identityId, st, m.getShipName());
+        held.add(w);
+        return w;
     }
 
     @Override
@@ -242,10 +289,23 @@ public class ResearchState implements EveryFrameScript {
      * {@code before} are the enemy fleets as the battle began, {@code after} as it ended.
      */
     public void onEnemyFleetsAfterBattle(List<CampaignFleetAPI> before, List<CampaignFleetAPI> after) {
-        if (!onslaughtArmed() || onslaughtSignalled) return;
         Set<String> started = new HashSet<>(), remaining = new HashSet<>();
-        for (CampaignFleetAPI f : before) if (f != null) for (FleetMemberAPI m : f.getFleetData().getMembersListCopy()) started.add(m.getId());
+        List<FleetMemberAPI> gone = new ArrayList<>();
         for (CampaignFleetAPI f : after) if (f != null) for (FleetMemberAPI m : f.getFleetData().getMembersListCopy()) remaining.add(m.getId());
+        for (CampaignFleetAPI f : before) {
+            if (f == null) continue;
+            for (FleetMemberAPI m : f.getFleetData().getMembersListCopy()) {
+                started.add(m.getId());
+                if (!remaining.contains(m.getId()) && convergenceMembers.contains(m.getId())) gone.add(m);
+            }
+        }
+        // after the salvage dialog, the ones nobody recovered may still give up their captain
+        if (isUnlocked() && !gone.isEmpty()) {
+            if (defeated == null) defeated = new ArrayList<>();
+            defeated.addAll(gone);
+            defeatedDelay = 1f;
+        }
+        if (!onslaughtArmed() || onslaughtSignalled) return;
         boolean defeated = false;
         for (String id : onslaughtIds()) if (started.contains(id) && !remaining.contains(id)) defeated = true;
         if (!defeated) return;

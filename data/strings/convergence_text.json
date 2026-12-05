@@ -36,6 +36,9 @@
 	# {count}: number of captains; {s}: "s" when more than one; {was}: "was" or "were"
 	"recovered":"{count} woven captain{s} {was} cut free with the recovered Convergence ship{s}. Catatonic, and in your medical bay. The Galatia Academy can help.",
 
+	# {count}: number of captains; {s}: "s" when more than one
+	"lost_captains":"Before the wrecks broke up, your salvage crews pulled {count} catatonic captain{s} out of the lattice. They are in your medical bay.",
+
 	# ------------------------------------------------------------------ at the Galatia Academy
 	"academy_opt_hand_over":"Hand over the catatonic captain",
 	"academy_opt_ask":"Ask about the captain you left here",

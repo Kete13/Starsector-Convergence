@@ -125,6 +125,7 @@ public final class LunaOverrides implements LunaSettingsListener {
 
         // Academy
         ResearchConfig.captainChance = f("conv_captainChance", ResearchConfig.captainChance);
+        ResearchConfig.lostCaptainChance = f("conv_lostCaptainChance", ResearchConfig.lostCaptainChance);
         ResearchConfig.researchDays = f("conv_researchDays", ResearchConfig.researchDays);
         ResearchConfig.rehabDays = f("conv_rehabDays", ResearchConfig.rehabDays);
         ResearchConfig.rehabCostPerCaptain = i("conv_rehabCostPerCaptain", ResearchConfig.rehabCostPerCaptain);

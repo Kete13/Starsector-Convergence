@@ -27,16 +27,7 @@ public class RecoveryListener implements ShipRecoveryListener {
         int found = 0;
         for (FleetMemberAPI m : ships) {
             if (!s.convergenceMembers.remove(m.getId())) continue;  // only ships the Convergence fielded
-            AssimilationStage stage = StageHullTable.stageOf(m.getHullSpec().getHullId());
-            if (stage == AssimilationStage.ORIGINAL) stage = AssimilationStage.TAKEN;
-            PersonAPI p = m.getCaptain();
-            CaptainIdentity id = p == null || p.isDefault() ? null : CaptainAssimilation.identityOf(p);
-            if (id == null) {
-                p = Victims.create(stage);
-                id = CaptainAssimilation.identityOf(p);
-            }
-            m.setCaptain(null);
-            s.held.add(new WovenCaptain(p, id.identityId, stage, m.getShipName()));
+            s.weaveFrom(m);
             found++;
         }
         if (found > 0) {
