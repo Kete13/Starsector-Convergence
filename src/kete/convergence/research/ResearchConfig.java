@@ -37,6 +37,21 @@ public final class ResearchConfig {
 
     private ResearchConfig() {}
 
+    /** Credits per captain the Academy charges for rehabilitation; 1 in test mode. */
+    public static int rehabCost() {
+        return SpawnConfig.testMode ? 1 : rehabCostPerCaptain;
+    }
+
+    /** Credits per fleet point and size multiplier for severing a ship; 1 in test mode. */
+    public static float hybridCost(float sizeMult) {
+        return SpawnConfig.testMode ? 1f : hybridCostPerFP * sizeMult;
+    }
+
+    /** Lattice Nodes the Academy asks for severing a ship of a size; 1 in test mode. */
+    public static int nodesPerShip(int configured) {
+        return SpawnConfig.testMode ? 1 : configured;
+    }
+
     public static void load() {
         try {
             JSONObject j = Global.getSettings().getMergedJSONForMod(PATH, ConvIds.MOD_ID);

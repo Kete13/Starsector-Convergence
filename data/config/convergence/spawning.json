@@ -54,7 +54,12 @@
 		# in any other unclaimed system or in hyperspace; rises to double at full remoteness
 		"unclaimedChance":0.03,
 		"cooldownDays":30,
-		"fleetPoints":[25, 80]
+		"fleetPoints":[25, 80],
+		# an ambush is this many times the player's fleet rating: the fleet points of the player's warships.
+		# Its stage mix follows the challenge rating of the system, if it is a Convergence system.
+		"fleetRatingMult":1.1,
+		# an ambush may hold more ships than a resident fleet, so it can match a big player fleet
+		"maxShips":30
 	},
 
 	# Dormant fleets parked at a derelict or salvage site. Revealed and hostile; they guard the site.
@@ -105,6 +110,21 @@
 	},
 
 	"maxShipsPerFleet":10,
+
+	# Challenge ratings. When the Convergence systems are chosen each gets a rating from 1 to 3, spread as evenly
+	# as possible. The rating decides, for the fleets that live in that system (not strays or ambushes' size):
+	#  - how many sleeper fleets sit there ("sleepers": a range) and the chance of an impostor as well,
+	#  - how big each is ("sleeperFleetPoints", "impostorFleetPoints", rising with distance from settled space,
+	#    and "maxShips"),
+	#  - how far along the ships are ("stageMix": the share of Taken, Bound and Converged hulls).
+	"ratings":{
+		"1":{"sleepers":[1, 1], "sleeperFleetPoints":[40, 80],   "impostorFleetPoints":[25, 50],  "impostorChance":0.25, "maxShips":8,
+			"stageMix":{"taken":0.70, "bound":0.25, "converged":0.05}},
+		"2":{"sleepers":[1, 2], "sleeperFleetPoints":[80, 160],  "impostorFleetPoints":[50, 100], "impostorChance":0.40, "maxShips":12,
+			"stageMix":{"taken":0.40, "bound":0.40, "converged":0.20}},
+		"3":{"sleepers":[2, 3], "sleeperFleetPoints":[140, 260], "impostorFleetPoints":[90, 160], "impostorChance":0.60, "maxShips":16,
+			"stageMix":{"taken":0.15, "bound":0.40, "converged":0.45}}
+	},
 	# relative chance of picking a civilian hull (freighters, tankers...) instead of a warship
 	"civilianWeight":0.35
 }

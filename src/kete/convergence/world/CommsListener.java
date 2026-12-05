@@ -34,6 +34,9 @@ public class CommsListener extends BaseCampaignEventListener {
         ResearchState.get().onBattleWon();
         for (CampaignFleetAPI f : enemies) {
             if (f != null && f.getMemoryWithoutUpdate().getBoolean(FleetBuilder.MEM_CONVERGENCE)) {
+                if (com.fs.starfarer.api.Global.getSector().getPlayerFleet() != null) {
+                    WarningBeacons.ensure(com.fs.starfarer.api.Global.getSector().getPlayerFleet().getContainingLocation());
+                }
                 ResearchState.get().onConvergenceBattleWon(f);
                 return;
             }

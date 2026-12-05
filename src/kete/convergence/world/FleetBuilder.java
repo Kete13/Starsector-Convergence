@@ -142,9 +142,45 @@ public final class FleetBuilder {
      *                   captain shows their original face until revealed
      */
     public static Built build(FleetKind kind, float remoteness, boolean disguised, Random rng) {
-        float[] fpRange = kind == FleetKind.SLEEPER ? SpawnConfig.sleeperFP
-                : kind == FleetKind.IMPOSTOR ? SpawnConfig.impostorFP : SpawnConfig.salvageFP;
-        float budget = (fpRange[0] + (fpRange[1] - fpRange[0]) * remoteness) * (0.85f + 0.3f * rng.nextFloat());
+        return build(kind, remoteness, disguised, rng, null);
+    }
+
+    /** What a Convergence system's challenge rating, or an ambush, asks of a fleet. */
+    public static final class Spec {
+        /** Challenge rating 1..3 of the system the fleet belongs to; 0 for none. */
+        public int rating;
+        /** Fleet-point budget; 0 or less to use the kind's (or the rating's) range. */
+        public float budget;
+        /** Most ships; 0 or less to use the rating's (or the default) limit. */
+        public int maxShips;
+
+        public Spec(int rating, float budget, int maxShips) {
+            this.rating = rating;
+            this.budget = budget;
+            this.maxShips = maxShips;
+        }
+    }
+
+    /** The fleet-points of the warships in the player's fleet: what an ambush is sized against. */
+    public static float playerFleetRating() {
+        CampaignFleetAPI pf = Global.getSector().getPlayerFleet();
+        float fp = 0f;
+        if (pf != null) {
+            for (FleetMemberAPI m : pf.getFleetData().getMembersListCopy()) {
+                if (!m.isCivilian()) fp += m.getFleetPointCost();
+            }
+        }
+        return fp;
+    }
+
+    public static Built build(FleetKind kind, float remoteness, boolean disguised, Random rng, Spec spec) {
+        int rating = spec == null ? 0 : spec.rating;
+        SpawnConfig.Rating rt = rating > 0 ? SpawnConfig.rating(rating) : null;
+        float[] fpRange = kind == FleetKind.SLEEPER ? (rt != null ? rt.sleeperFP : SpawnConfig.sleeperFP)
+                : kind == FleetKind.IMPOSTOR ? (rt != null ? rt.impostorFP : SpawnConfig.impostorFP) : SpawnConfig.salvageFP;
+        float budget = spec != null && spec.budget > 0f ? spec.budget
+                : (fpRange[0] + (fpRange[1] - fpRange[0]) * remoteness) * (0.85f + 0.3f * rng.nextFloat());
+        int maxShips = spec != null && spec.maxShips > 0 ? spec.maxShips : rt != null ? rt.maxShips : SpawnConfig.maxShipsPerFleet;
 
         String factionId = disguised ? SpawnConfig.pickDisguiseFaction(rng) : ConvIds.FACTION;
         boolean asIndependent = Factions.INDEPENDENT.equals(factionId);
@@ -155,12 +191,12 @@ public final class FleetBuilder {
         // independents read "Survey Expedition"; faction disguises read e.g. "Hegemony Patrol"
         fleet.setNoFactionInName(!disguised || asIndependent);
 
-        Map<AssimilationStage, Float> mix = SpawnConfig.stageMix.get(kind);
+        Map<AssimilationStage, Float> mix = rt != null ? rt.mix : SpawnConfig.stageMix.get(kind);
         float remaining = budget;
         int ships = 0;
         boolean hasOnslaught = false;
         Map<String, String> swaps = new HashMap<>();
-        while (ships < SpawnConfig.maxShipsPerFleet) {
+        while (ships < maxShips) {
             Candidate c = pick(rng, mix, remaining, disguised ? factionId : null);
             if (c == null) break;
             addShip(fleet, c, disguised, swaps, rng);
