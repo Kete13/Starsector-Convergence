@@ -258,5 +258,105 @@
     ],
     "sha256": "5936e22f81beaba8b292341044f0b8cc5484f965a481445a82964e0480b125f6",
     "sha": "a9d44b84570c506a3a34ffa2769b5f6a75577393"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-captains/command-batch02-01.png",
+    "size": 2024621,
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha256": "8bd5368eaba51c957cd921c5f2c09b667192b8722888ce288ce6ea8cb18a9803",
+    "sha": "bb11c6984f9ecc6fe29aa49755023b3fa96b5829"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-captains/command-batch02-02.png",
+    "size": 2061105,
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha256": "592098db44fedc0d74eca2ec9de4b63f05abb2c4a063f33c8aba03eb969529b2",
+    "sha": "7b3e8933511b582dae96039c2715004ecfd44ff2"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-captains/command-batch02-03.png",
+    "size": 2036902,
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha256": "75455b19d77ff3f46e5b2312c0c45930521ca14d27a09f47312614941fc1743f",
+    "sha": "cc7ac639ec6fd20aa1065d9dcd5845438fe0e3e6"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-captains/command-batch02-04.png",
+    "size": 1929797,
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha256": "4f7ec4d24617a9f20790b488ae090f9c473ef00cfaaadd2132994c43233801e9",
+    "sha": "74da5fbd0d8912b73a7a8e1fa7ffacb01398791f"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-captains/command-batch02-05.png",
+    "size": 2283140,
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha256": "d77baa1a97e173e32615f635edeeae67cdb32ac129f5df629f580cda225c5b2a",
+    "sha": "73028fbfac5eaef5299239e65792be2b15c99745"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-captains/command-batch02-06.png",
+    "size": 1944128,
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha256": "7fbe44cabbb90e47198a9d89ad8b6e9c8c52b05b7f9db50e7c9ab4aa10b04c5b",
+    "sha": "5fcd9ccd66eddab5d63d4adeffa5a846a71a9ebc"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-captains/command-batch02-07.png",
+    "size": 2023337,
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha256": "dbea7d45a730fd9036d160ad5275f86441e7a2b2aeafb8b2bafe658727096317",
+    "sha": "0ba3824ba0644a927ee639fdcda047998eea4266"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-captains/command-batch02-08.png",
+    "size": 2055660,
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha256": "9f2b3a634239e58b1cf35d2437007211f87521d4e2da063f9bd6c017da05d8cb",
+    "sha": "4c98571432fca894a9fbf5a899a1fcce0e99c689"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-captains/command-batch02-09.png",
+    "size": 1921163,
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha256": "49066e08c76af9a1c9c1a6907c38cbe78ea6fa9002e3831d530c7e208b989320",
+    "sha": "c63ae3ea06c82cb25bc10b458f6100cfd8fc0d1b"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-captains/command-batch02-10.png",
+    "size": 2037948,
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha256": "e1f33ad552585154d067c5baa6a7d11579aebf00b1b8855f1459e6685e590929",
+    "sha": "6dbb44f6142a9e81fb4fe4847a9742a1659f659e"
   }
 ]
