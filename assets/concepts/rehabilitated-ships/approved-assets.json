@@ -618,5 +618,55 @@
       1751
     ],
     "sha": "cc266b0ddb861d35270a7c819ae5613b16e7fa12"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/dram-dark-steel-green-A.png",
+    "size": 1435075,
+    "dimensions": [
+      1387,
+      1134
+    ],
+    "sha256": "4e321a3c863311ff16633b9edd2303adeaa6a9175b3d9ed5994322f0d6a8afe1",
+    "sha": "5a8b9a13a736cfe4ec780b3ac4c90bb16f0f7619"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/tarsus-dark-steel-green-A.png",
+    "size": 2373591,
+    "dimensions": [
+      904,
+      1740
+    ],
+    "sha256": "f3ab921e301d082293d13cd01ca5f6127699b948cb11f320b420a6029b5b5bcb",
+    "sha": "0d378fd650a38b882592ee67a97819d79aa0ae14"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/tempest-dark-steel-green-A.png",
+    "size": 1846408,
+    "dimensions": [
+      1046,
+      1504
+    ],
+    "sha256": "0aea43e5c8d261f2119d8348d4fa342a1c484e0bbd42f2e0769db871a4f69fb7",
+    "sha": "32c9099afd8b0e3b1fe12c9ccd2f2bb050d136ee"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/valkyrie-dark-steel-green-A.png",
+    "size": 2896236,
+    "dimensions": [
+      724,
+      2172
+    ],
+    "sha256": "5c239c466a86573de22d63bb9ec26969a77d8ff4d6e42d4f351aacc69d63dfb7",
+    "sha": "1948966c6bd59e0a15c4ca08b53cc0ac988b1b10"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/vanguard-dark-steel-green-A.png",
+    "size": 2134563,
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha256": "8a3625ec86f10a0450aa161e3f5e6c089f6fa3801f94e5baa8bc5c2a3113e076",
+    "sha": "ae7d70cd68fc096bf0aae59195e949af247222d0"
   }
 ]
