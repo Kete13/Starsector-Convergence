@@ -1,7 +1,7 @@
 {
 	"variantId": "conv_atlas_converged_test",
 	"hullId": "conv_atlas_converged",
-	"displayName": "Convergence Test",
+	"displayName": "Lattice",
 	"fluxCapacitors": 0,
 	"fluxVents": 28,
 	"hullMods": [

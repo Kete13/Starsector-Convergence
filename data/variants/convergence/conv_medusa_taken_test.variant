@@ -1,7 +1,7 @@
 {
 	"variantId": "conv_medusa_taken_test",
 	"hullId": "conv_medusa_taken",
-	"displayName": "Convergence Test",
+	"displayName": "Lattice",
 	"fluxCapacitors": 0,
 	"fluxVents": 11,
 	"hullMods": [],

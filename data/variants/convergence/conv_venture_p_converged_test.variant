@@ -1,7 +1,7 @@
 {
 	"variantId": "conv_venture_p_converged_test",
 	"hullId": "conv_venture_p_converged",
-	"displayName": "Convergence Test",
+	"displayName": "Lattice",
 	"fluxCapacitors": 0,
 	"fluxVents": 30,
 	"hullMods": [

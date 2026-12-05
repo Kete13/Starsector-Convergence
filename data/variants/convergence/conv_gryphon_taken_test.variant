@@ -1,7 +1,7 @@
 {
 	"variantId": "conv_gryphon_taken_test",
 	"hullId": "conv_gryphon_taken",
-	"displayName": "Convergence Test",
+	"displayName": "Lattice",
 	"fluxCapacitors": 0,
 	"fluxVents": 3,
 	"hullMods": [

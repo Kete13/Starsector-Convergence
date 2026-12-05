@@ -1,7 +1,7 @@
 {
 	"variantId": "conv_pegasus_converged_test",
 	"hullId": "conv_pegasus_converged",
-	"displayName": "Convergence Test",
+	"displayName": "Lattice",
 	"fluxCapacitors": 0,
 	"fluxVents": 50,
 	"hullMods": [

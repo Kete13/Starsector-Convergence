@@ -1,7 +1,7 @@
 {
 	"variantId": "conv_hound_luddic_path_taken_test",
 	"hullId": "conv_hound_luddic_path_taken",
-	"displayName": "Convergence Test",
+	"displayName": "Lattice",
 	"fluxCapacitors": 0,
 	"fluxVents": 9,
 	"hullMods": [
