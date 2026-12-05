@@ -218,5 +218,55 @@
       1607
     ],
     "sha": "a348b6a08b2bd3e50c43225ebe935968e511155d"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/gemini-dark-steel-green-A.png",
+    "size": 2473286,
+    "sha256": "89d52275e62da763bb3e477eb30707e2919aa7c078f950aa1cc8cc15b7992975",
+    "dimensions": [
+      1173,
+      1341
+    ],
+    "sha": "be3f1bdf1396cebba150fbab9bfd307249a8c3e8"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/gremlin-dark-steel-green-A.png",
+    "size": 2101772,
+    "sha256": "ab7c78066a4aac0abb0ca12e41fc5515faa452e3ff777a633cf60190ef4e41d8",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha": "52226c652e1f45e9e10e82b195c2ba992faa6d54"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/gryphon-dark-steel-green-A.png",
+    "size": 2086749,
+    "sha256": "ad9d5fde2b47c15e87084518e8f4a0b355cbdcfb2be3ab95591ce1e0a7357488",
+    "dimensions": [
+      1013,
+      1552
+    ],
+    "sha": "34978f2b1ba5c176a28f42d5770a2342eeb26a65"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/hammerhead-dark-steel-green-A.png",
+    "size": 2602642,
+    "sha256": "5c5222d77a9f518d0d18608efcca597174e982a33f5718b604f498abb0bdd97a",
+    "dimensions": [
+      1018,
+      1545
+    ],
+    "sha": "549cdcc1bb3db7307598a9544fb8d8215816b6d2"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/harbinger-dark-steel-green-A.png",
+    "size": 2424402,
+    "sha256": "c38aab8cabeeb61c21b2c93cf09739d62f3e3c0fa6af00b9f20b7bb62eeacf68",
+    "dimensions": [
+      1177,
+      1336
+    ],
+    "sha": "9b2428377347112995b2e6d756eb00e10a8939fc"
   }
 ]
