@@ -38,6 +38,7 @@ public abstract class LatticeStageHullmod extends BaseHullMod {
         LatticeConfig.Stage c = cfg();
         stats.getRepairRatePercentPerDay().modifyPercent(id, c.repairRatePercent);
         stats.getPeakCRDuration().modifyFlat(id + "_bonus", LatticeConfig.stagePeakTimeBonusSeconds);
+        stats.getMinCrewMod().modifyMult(id, LatticeConfig.MIN_CREW_MULT);
         stats.getDynamic().getStat(Stats.EXPLOSION_DAMAGE_MULT).modifyMult(id, c.explosionDamageMult);
         stats.getDynamic().getStat(Stats.EXPLOSION_RADIUS_MULT).modifyMult(id, c.explosionRadiusMult);
 
@@ -100,6 +101,7 @@ public abstract class LatticeStageHullmod extends BaseHullMod {
                     "+" + Math.round((LatticeConfig.weaponHullArmorMult - 1f) * 100f) + "%",
                     Math.round(LatticeConfig.weaponBurnFraction * 100f) + "%", trim(LatticeConfig.weaponBurnSeconds));
         }
+        tooltip.addPara("Minimum crew requirement reduced by %s.", sub, good, Math.round((1f - LatticeConfig.MIN_CREW_MULT) * 100f) + "%");
 
         tooltip.addSectionHeading("Rupture", com.fs.starfarer.api.ui.Alignment.MID, pad);
         tooltip.addPara("When the ship is destroyed the lattice ruptures: explosion damage %s, radius %s.", pad, bad,

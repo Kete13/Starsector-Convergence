@@ -1,7 +1,7 @@
 {
 	"variantId": "conv_apogee_bound_test",
 	"hullId": "conv_apogee_bound",
-	"displayName": "Convergence Test",
+	"displayName": "Lattice",
 	"fluxCapacitors": 0,
 	"fluxVents": 30,
 	"hullMods": [

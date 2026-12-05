@@ -9,6 +9,9 @@ import java.util.Map;
 
 /** Values from data/config/convergence/lattice.json: stage hullmods, hybrids and Convergence captains. */
 public final class LatticeConfig {
+    /** Minimum crew required, as a multiple of the hull's own, for every lattice state (taken, bound, converged, hybrid). */
+    public static final float MIN_CREW_MULT = 0.5f;
+
     private static final Logger log = Global.getLogger(LatticeConfig.class);
     public static final String PATH = "data/config/convergence/lattice.json";
 

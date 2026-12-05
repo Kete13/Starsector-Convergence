@@ -1,7 +1,7 @@
 {
 	"variantId": "conv_test_lasher",
 	"hullId": "lasher",
-	"displayName": "Test",
+	"displayName": "Lattice",
 	"fluxCapacitors": 0,
 	"fluxVents": 0,
 	"hullMods": [

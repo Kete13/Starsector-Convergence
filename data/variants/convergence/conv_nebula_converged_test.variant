@@ -1,7 +1,7 @@
 {
 	"variantId": "conv_nebula_converged_test",
 	"hullId": "conv_nebula_converged",
-	"displayName": "Convergence Test",
+	"displayName": "Lattice",
 	"fluxCapacitors": 0,
 	"fluxVents": 20,
 	"hullMods": [

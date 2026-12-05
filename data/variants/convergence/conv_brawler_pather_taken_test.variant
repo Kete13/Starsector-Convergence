@@ -1,7 +1,7 @@
 {
 	"variantId": "conv_brawler_pather_taken_test",
 	"hullId": "conv_brawler_pather_taken",
-	"displayName": "Convergence Test",
+	"displayName": "Lattice",
 	"fluxCapacitors": 0,
 	"fluxVents": 1,
 	"hullMods": [

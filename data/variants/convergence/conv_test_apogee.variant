@@ -1,7 +1,7 @@
 {
 	"variantId": "conv_test_apogee",
 	"hullId": "apogee",
-	"displayName": "Test",
+	"displayName": "Lattice",
 	"fluxCapacitors": 0,
 	"fluxVents": 11,
 	"hullMods": [

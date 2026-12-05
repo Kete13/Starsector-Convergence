@@ -1,7 +1,7 @@
 {
 	"variantId": "conv_condor_converged_test",
 	"hullId": "conv_condor_converged",
-	"displayName": "Convergence Test",
+	"displayName": "Lattice",
 	"fluxCapacitors": 0,
 	"fluxVents": 20,
 	"hullMods": [

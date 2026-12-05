@@ -1,7 +1,7 @@
 {
 	"variantId": "conv_colossus3_converged_test",
 	"hullId": "conv_colossus3_converged",
-	"displayName": "Convergence Test",
+	"displayName": "Lattice",
 	"fluxCapacitors": 0,
 	"fluxVents": 11,
 	"hullMods": [

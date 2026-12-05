@@ -1,7 +1,7 @@
 {
 	"variantId": "conv_lasher_pather_taken_test",
 	"hullId": "conv_lasher_pather_taken",
-	"displayName": "Convergence Test",
+	"displayName": "Lattice",
 	"fluxCapacitors": 0,
 	"fluxVents": 0,
 	"hullMods": [

@@ -1,7 +1,7 @@
 {
 	"variantId": "conv_prometheus2_taken_test",
 	"hullId": "conv_prometheus2_taken",
-	"displayName": "Convergence Test",
+	"displayName": "Lattice",
 	"fluxCapacitors": 0,
 	"fluxVents": 13,
 	"hullMods": [

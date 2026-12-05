@@ -1,7 +1,7 @@
 {
 	"variantId": "conv_buffalo_pirates_taken_test",
 	"hullId": "conv_buffalo_pirates_taken",
-	"displayName": "Convergence Test",
+	"displayName": "Lattice",
 	"fluxCapacitors": 0,
 	"fluxVents": 6,
 	"hullMods": [

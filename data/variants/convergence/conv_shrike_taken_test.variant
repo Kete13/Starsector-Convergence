@@ -1,7 +1,7 @@
 {
 	"variantId": "conv_shrike_taken_test",
 	"hullId": "conv_shrike_taken",
-	"displayName": "Convergence Test",
+	"displayName": "Lattice",
 	"fluxCapacitors": 0,
 	"fluxVents": 15,
 	"hullMods": [
