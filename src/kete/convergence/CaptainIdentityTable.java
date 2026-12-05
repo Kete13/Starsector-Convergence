@@ -23,6 +23,8 @@ public final class CaptainIdentityTable {
         /** M or F from the csv's gender column, so the person's gender (and name) matches the face; null if unset. */
         public com.fs.starfarer.api.characters.FullName.Gender gender;
         private final Map<AssimilationStage, String> portraits = new EnumMap<>(AssimilationStage.class);
+        /** Their face after the Galatia Academy frees them (csv column "severed"), or null. */
+        public String severed;
 
         PortraitSet(String identityId) {
             this.identityId = identityId;
@@ -54,9 +56,48 @@ public final class CaptainIdentityTable {
                 String path = row.optString(st.key(), "").trim();
                 if (!path.isEmpty()) set.portraits.put(st, path);
             }
+            String sev = row.optString("severed", "").trim();
+            if (!sev.isEmpty()) set.severed = sev;
             sets.put(id, set);
         }
         log.info("Convergence: loaded " + sets.size() + " captain identity portrait set(s)");
+
+        severedPool.clear();
+        JSONArray pool = Global.getSettings().getMergedSpreadsheetDataForMod(
+                "portrait_id", SEVERED_CSV, ConvIds.MOD_ID);
+        for (int i = 0; i < pool.length(); i++) {
+            JSONObject row = pool.getJSONObject(i);
+            String path = row.optString("portrait", "").trim();
+            if (path.isEmpty()) continue;
+            SeveredPortrait sp = new SeveredPortrait(row.optString("portrait_id", "").trim(), path);
+            String g = row.optString("gender", "").trim().toUpperCase();
+            if (g.startsWith("M")) sp.gender = com.fs.starfarer.api.characters.FullName.Gender.MALE;
+            else if (g.startsWith("F")) sp.gender = com.fs.starfarer.api.characters.FullName.Gender.FEMALE;
+            severedPool.add(sp);
+        }
+        log.info("Convergence: loaded " + severedPool.size() + " severed captain portrait(s)");
+    }
+
+    /**
+     * Faces for freed captains whose identity has no severed portrait of its own
+     * (data/config/convergence/severed_portraits.csv).
+     */
+    public static final class SeveredPortrait {
+        public final String id;
+        public final String path;
+        public com.fs.starfarer.api.characters.FullName.Gender gender;
+
+        SeveredPortrait(String id, String path) {
+            this.id = id;
+            this.path = path;
+        }
+    }
+
+    public static final String SEVERED_CSV = "data/config/convergence/severed_portraits.csv";
+    private static final java.util.List<SeveredPortrait> severedPool = new java.util.ArrayList<>();
+
+    public static java.util.List<SeveredPortrait> severedPool() {
+        return Collections.unmodifiableList(severedPool);
     }
 
     public static PortraitSet get(String identityId) {
