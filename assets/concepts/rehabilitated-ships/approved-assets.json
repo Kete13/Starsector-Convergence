@@ -418,5 +418,55 @@
       1536
     ],
     "sha": "5e6ac3754a45c73dead274bcf4cf7a8df6d2d8c1"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/nebula-dark-steel-green-A.png",
+    "size": 2368246,
+    "sha256": "01a20aaa99cd0caa8e22e3acee132988115ce93063e4d613d8793f36c67ec1e4",
+    "dimensions": [
+      971,
+      1619
+    ],
+    "sha": "c8d598c7d8c330af720880db589c8d8065c67855"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/odyssey-dark-steel-green-A.png",
+    "size": 2449157,
+    "sha256": "aad30b2e36e7a87691cc73bae46cb437e2ed1fa19048c445cf568bff299bb298",
+    "dimensions": [
+      813,
+      1935
+    ],
+    "sha": "02c9294a8c271348b17be622c9f4768838815aa0"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/omen-dark-steel-green-A.png",
+    "size": 1434058,
+    "sha256": "fb19e63b97862c642cbcb6e973587628d206de16fcb24c4abd6a792759f994c9",
+    "dimensions": [
+      1112,
+      1415
+    ],
+    "sha": "790d6215a0bf126ce44633b48d65ea54449824e2"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/onslaught-dark-steel-green-A.png",
+    "size": 2586730,
+    "sha256": "01b25dd79fa890fad530d7a3ce7d66a2c97fe7f47af08a382ca1b809127f25a8",
+    "dimensions": [
+      1086,
+      1448
+    ],
+    "sha": "687bffb8dfd3e20e8411abcc59d6806faf57adef"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/ox-dark-steel-green-A.png",
+    "size": 2036864,
+    "sha256": "a041254bccdf369eb9d88695f7e4dfdf0d052318c0d13e9a6a0d151ee573a4b5",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha": "f7773407b305cc2bd8a9eeba59c9946802e0e9f1"
   }
 ]
