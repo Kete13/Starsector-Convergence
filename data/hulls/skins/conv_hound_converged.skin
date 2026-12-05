@@ -14,5 +14,9 @@
 	"restoreToBaseHull": false,
 	"builtInMods": [
 		"conv_lattice_3"
-	]
+	],
+	"builtInWeapons": {
+		"WS 001": "conv_heavyac",
+		"WS 002": "conv_railgun"
+	}
 }

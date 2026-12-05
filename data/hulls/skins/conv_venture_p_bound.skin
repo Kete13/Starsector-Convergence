@@ -19,7 +19,16 @@
 		"WS 008"
 	],
 	"removeEngineSlots": [],
-	"builtInWeapons": {},
+	"builtInWeapons": {
+		"WS 009": "conv_hurricane",
+		"WS 001": "conv_heavyac",
+		"WS 002": "conv_gravitonbeam",
+		"WS 003": "conv_heavyac",
+		"WS 005": "conv_heavyac",
+		"WS 006": "conv_heavyac",
+		"WS 004": "conv_annihilator",
+		"WS 007": "conv_annihilator"
+	},
 	"weaponSlotChanges": {
 		"WS 005": {
 			"type": "BALLISTIC"

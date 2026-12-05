@@ -14,5 +14,25 @@
 	"restoreToBaseHull": false,
 	"builtInMods": [
 		"conv_lattice_3"
-	]
+	],
+	"builtInWeapons": {
+		"WS 001": "conv_tachyonlance",
+		"WS 002": "conv_tachyonlance",
+		"WS 003": "conv_tachyonlance",
+		"WS 004": "conv_gravitonbeam",
+		"WS 005": "conv_gravitonbeam",
+		"WS 006": "conv_pilum",
+		"WS 007": "conv_amblaster",
+		"WS 008": "conv_amblaster",
+		"WS 009": "conv_amblaster",
+		"WS 010": "conv_amblaster",
+		"WS 011": "conv_amblaster",
+		"WS 012": "conv_amblaster",
+		"WS 013": "conv_amblaster",
+		"WS 014": "conv_amblaster",
+		"WS 015": "conv_amblaster",
+		"WS 016": "conv_amblaster",
+		"WS 017": "conv_amblaster",
+		"WS 018": "conv_amblaster"
+	}
 }

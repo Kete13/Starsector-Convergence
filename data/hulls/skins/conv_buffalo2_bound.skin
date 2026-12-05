@@ -14,5 +14,15 @@
 	"restoreToBaseHull": false,
 	"builtInMods": [
 		"conv_lattice_2"
-	]
+	],
+	"builtInWeapons": {
+		"WS 008": "conv_pilum",
+		"WS 001": "conv_amblaster",
+		"WS 002": "conv_railgun",
+		"WS 003": "conv_railgun",
+		"WS 004": "conv_annihilator",
+		"WS 005": "conv_annihilator",
+		"WS 006": "conv_annihilator",
+		"WS 007": "conv_amblaster"
+	}
 }

@@ -14,5 +14,21 @@
 	"restoreToBaseHull": false,
 	"builtInMods": [
 		"conv_lattice_2"
-	]
+	],
+	"builtInWeapons": {
+		"WS 008": "conv_hellbore",
+		"WS 009": "conv_hellbore",
+		"WS 012": "conv_squall",
+		"WS 013": "conv_squall",
+		"WS 014": "conv_heavyac",
+		"WS 015": "conv_heavyac",
+		"WS 017": "conv_heavyac",
+		"WS 018": "conv_heavyac",
+		"WS 001": "conv_railgun",
+		"WS 002": "conv_railgun",
+		"WS 010": "conv_railgun",
+		"WS 011": "conv_railgun",
+		"WS 020": "conv_railgun",
+		"WS 021": "conv_railgun"
+	}
 }

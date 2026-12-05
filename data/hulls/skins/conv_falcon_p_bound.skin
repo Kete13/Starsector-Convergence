@@ -22,7 +22,16 @@
 	"removeEngineSlots": [],
 	"removeBuiltInMods": [],
 	"removeBuiltInWeapons": [],
-	"builtInWeapons": {},
+	"builtInWeapons": {
+		"WS 005": "conv_flak",
+		"WS 006": "conv_flak",
+		"WS 007": "conv_typhoon",
+		"WS 008": "conv_typhoon",
+		"WS 001": "conv_annihilator",
+		"WS 002": "conv_annihilator",
+		"WS 009": "conv_amblaster",
+		"WS 010": "conv_amblaster"
+	},
 	"weaponSlotChanges": {
 		"WS 005": {
 			"type": "COMPOSITE"

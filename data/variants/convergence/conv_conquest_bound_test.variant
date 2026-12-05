@@ -3,8 +3,11 @@
 	"hullId": "conv_conquest_bound",
 	"displayName": "Convergence Test",
 	"fluxCapacitors": 0,
-	"fluxVents": 2,
-	"hullMods": [],
+	"fluxVents": 50,
+	"hullMods": [
+		"reinforcedhull",
+		"heavyarmor"
+	],
 	"permaMods": [],
 	"sMods": [],
 	"wings": [],
@@ -63,14 +66,8 @@
 				"WS 006": "conv_amblaster",
 				"WS 007": "conv_amblaster",
 				"WS 008": "conv_amblaster",
-				"WS 009": "conv_amblaster"
-			}
-		},
-		{
-			"autofire": true,
-			"mode": "LINKED",
-			"weapons": {
-				"WS 010": "conv_ioncannon"
+				"WS 009": "conv_amblaster",
+				"WS 010": "conv_amblaster"
 			}
 		}
 	],

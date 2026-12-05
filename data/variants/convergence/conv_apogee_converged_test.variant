@@ -3,9 +3,10 @@
 	"hullId": "conv_apogee_converged",
 	"displayName": "Convergence Test",
 	"fluxCapacitors": 0,
-	"fluxVents": 11,
+	"fluxVents": 30,
 	"hullMods": [
-		"reinforcedhull"
+		"reinforcedhull",
+		"heavyarmor"
 	],
 	"permaMods": [],
 	"sMods": [],

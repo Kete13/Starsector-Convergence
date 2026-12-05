@@ -19,7 +19,23 @@
 	"removeEngineSlots": [],
 	"removeBuiltInMods": [],
 	"removeBuiltInWeapons": [],
-	"builtInWeapons": {},
+	"builtInWeapons": {
+		"WS 000": "conv_cyclone",
+		"WS 001": "conv_cyclone",
+		"WS 002": "conv_chaingun",
+		"WS 003": "conv_chaingun",
+		"WS 004": "conv_chaingun",
+		"WS 005": "conv_chaingun",
+		"WS 007": "conv_chaingun",
+		"WS 008": "conv_railgun",
+		"WS 009": "conv_railgun",
+		"WS 014": "conv_railgun",
+		"WS 015": "conv_railgun",
+		"WS 018": "conv_railgun",
+		"WS 019": "conv_railgun",
+		"WS 020": "conv_railgun",
+		"WS 021": "conv_railgun"
+	},
 	"weaponSlotChanges": {
 		"WS 000": {
 			"type": "MISSILE"

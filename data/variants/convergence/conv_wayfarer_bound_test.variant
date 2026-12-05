@@ -3,7 +3,7 @@
 	"hullId": "conv_wayfarer_bound",
 	"displayName": "Convergence Test",
 	"fluxCapacitors": 0,
-	"fluxVents": 1,
+	"fluxVents": 10,
 	"hullMods": [
 		"reinforcedhull"
 	],

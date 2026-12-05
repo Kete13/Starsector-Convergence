@@ -3,7 +3,7 @@
 	"hullId": "conv_buffalo_tritachyon_converged",
 	"displayName": "Convergence Test",
 	"fluxCapacitors": 0,
-	"fluxVents": 7,
+	"fluxVents": 13,
 	"hullMods": [
 		"reinforcedhull"
 	],

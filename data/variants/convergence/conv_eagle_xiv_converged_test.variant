@@ -3,7 +3,7 @@
 	"hullId": "conv_eagle_xiv_converged",
 	"displayName": "Convergence Test",
 	"fluxCapacitors": 0,
-	"fluxVents": 17,
+	"fluxVents": 30,
 	"hullMods": [
 		"reinforcedhull",
 		"heavyarmor"

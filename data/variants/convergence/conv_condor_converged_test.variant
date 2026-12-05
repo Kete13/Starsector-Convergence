@@ -3,7 +3,7 @@
 	"hullId": "conv_condor_converged",
 	"displayName": "Convergence Test",
 	"fluxCapacitors": 0,
-	"fluxVents": 7,
+	"fluxVents": 20,
 	"hullMods": [
 		"reinforcedhull"
 	],

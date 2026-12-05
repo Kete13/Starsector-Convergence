@@ -3,8 +3,10 @@
 	"hullId": "conv_vanguard_pirates_converged",
 	"displayName": "Convergence Test",
 	"fluxCapacitors": 0,
-	"fluxVents": 5,
-	"hullMods": [],
+	"fluxVents": 10,
+	"hullMods": [
+		"reinforcedhull"
+	],
 	"permaMods": [],
 	"sMods": [],
 	"wings": [],
@@ -19,7 +21,8 @@
 				"WS 003": "conv_railgun",
 				"WS 004": "conv_railgun",
 				"WS 005": "conv_railgun",
-				"WS 006": "conv_railgun"
+				"WS 006": "conv_railgun",
+				"WS 007": "conv_railgun"
 			}
 		}
 	],

@@ -20,7 +20,16 @@
 	"removeEngineSlots": [],
 	"removeBuiltInMods": [],
 	"removeBuiltInWeapons": [],
-	"builtInWeapons": {},
+	"builtInWeapons": {
+		"WS 001": "conv_gravitonbeam",
+		"WS 002": "conv_gravitonbeam",
+		"WS 003": "conv_ioncannon",
+		"WS 004": "conv_ioncannon",
+		"WS 005": "conv_railgun",
+		"WS 006": "conv_railgun",
+		"WS 007": "conv_railgun",
+		"WS 008": "conv_railgun"
+	},
 	"weaponSlotChanges": {
 		"WS 001": {
 			"type": "ENERGY"

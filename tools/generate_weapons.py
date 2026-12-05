@@ -86,7 +86,7 @@ def main():
         row["name"] = f"{row['name']} (Convergence)"
         row["tech/manufacturer"] = "Convergence"
         tags = [t.strip() for t in row.get("tags", "").split(",") if t.strip()]
-        row["tags"] = ", ".join([t for t in tags if not DROP_TAG.search(t)] + ["conv_weapon", "no_sell", "no_dealer"])
+        row["tags"] = ", ".join([t for t in tags if not DROP_TAG.search(t)] + ["conv_weapon", "no_sell", "no_dealer", "no_drop", "no_drop_salvage"])
         out_rows.append(row)
         descs.append({"id": new_id(wid), "type": "WEAPON",
                       "text1": DESCRIPTION.format(name=vanilla[wid]["name"]).replace("A A", "An A", 1).replace("A I", "An I", 1),

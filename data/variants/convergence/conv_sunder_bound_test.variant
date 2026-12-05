@@ -3,7 +3,7 @@
 	"hullId": "conv_sunder_bound",
 	"displayName": "Convergence Test",
 	"fluxCapacitors": 0,
-	"fluxVents": 13,
+	"fluxVents": 20,
 	"hullMods": [
 		"reinforcedhull"
 	],

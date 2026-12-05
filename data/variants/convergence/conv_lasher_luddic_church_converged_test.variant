@@ -3,7 +3,7 @@
 	"hullId": "conv_lasher_luddic_church_converged",
 	"displayName": "Convergence Test",
 	"fluxCapacitors": 0,
-	"fluxVents": 0,
+	"fluxVents": 10,
 	"hullMods": [
 		"reinforcedhull"
 	],

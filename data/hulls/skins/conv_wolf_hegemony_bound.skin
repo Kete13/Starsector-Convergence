@@ -16,7 +16,14 @@
 	"removeEngineSlots": [],
 	"removeBuiltInMods": [],
 	"removeBuiltInWeapons": [],
-	"builtInWeapons": {},
+	"builtInWeapons": {
+		"WS 004": "conv_gravitonbeam",
+		"WS 001": "conv_amblaster",
+		"WS 002": "conv_amblaster",
+		"WS 003": "conv_amblaster",
+		"WS 005": "conv_annihilator",
+		"WS 006": "conv_annihilator"
+	},
 	"builtInMods": [
 		"conv_lattice_2"
 	]

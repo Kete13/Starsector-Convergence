@@ -14,5 +14,22 @@
 	"restoreToBaseHull": false,
 	"builtInMods": [
 		"conv_lattice_2"
-	]
+	],
+	"builtInWeapons": {
+		"WS 011": "conv_cyclone",
+		"WS 012": "conv_cyclone",
+		"WS 013": "conv_heavyblaster",
+		"WS 014": "conv_heavyblaster",
+		"WS 015": "conv_heavyblaster",
+		"WS 023": "conv_heavyblaster",
+		"WS 024": "conv_heavyblaster",
+		"WS 001": "conv_ioncannon",
+		"WS 002": "conv_ioncannon",
+		"WS 003": "conv_ioncannon",
+		"WS 004": "conv_ioncannon",
+		"WS 005": "conv_ioncannon",
+		"WS 006": "conv_ioncannon",
+		"WS 007": "conv_ioncannon",
+		"WS 008": "conv_ioncannon"
+	}
 }

@@ -14,5 +14,16 @@
 	"restoreToBaseHull": false,
 	"builtInMods": [
 		"conv_lattice_2"
-	]
+	],
+	"builtInWeapons": {
+		"WS 000": "conv_pulselaser",
+		"WS 001": "conv_pulselaser",
+		"WS 002": "conv_pilum",
+		"WS 003": "conv_ioncannon",
+		"WS 004": "conv_ioncannon",
+		"WS 005": "conv_ioncannon",
+		"WS 006": "conv_ioncannon",
+		"WS 007": "conv_ioncannon",
+		"WS 008": "conv_ioncannon"
+	}
 }

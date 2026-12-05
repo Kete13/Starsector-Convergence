@@ -3,7 +3,7 @@
 	"hullId": "conv_venture_pather_converged",
 	"displayName": "Convergence Test",
 	"fluxCapacitors": 0,
-	"fluxVents": 19,
+	"fluxVents": 30,
 	"hullMods": [
 		"reinforcedhull",
 		"heavyarmor"

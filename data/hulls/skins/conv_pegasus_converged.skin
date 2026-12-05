@@ -14,5 +14,25 @@
 	"restoreToBaseHull": false,
 	"builtInMods": [
 		"conv_lattice_3"
-	]
+	],
+	"builtInWeapons": {
+		"WS 000": "conv_hurricane",
+		"WS 001": "conv_hurricane",
+		"WS 012": "conv_hurricane",
+		"WS 013": "conv_hurricane",
+		"WS 002": "conv_heavyblaster",
+		"WS 003": "conv_heavyblaster",
+		"WS 004": "conv_flak",
+		"WS 005": "conv_flak",
+		"WS 006": "conv_heavyblaster",
+		"WS 007": "conv_heavyblaster",
+		"WS 008": "conv_flak",
+		"WS 009": "conv_flak",
+		"WS 010": "conv_flak",
+		"WS 011": "conv_flak",
+		"WS 014": "conv_ioncannon",
+		"WS 015": "conv_ioncannon",
+		"WS 016": "conv_ioncannon",
+		"WS 017": "conv_ioncannon"
+	}
 }

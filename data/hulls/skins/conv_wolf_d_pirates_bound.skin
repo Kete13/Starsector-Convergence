@@ -24,7 +24,12 @@
 	"removeEngineSlots": [],
 	"removeBuiltInMods": [],
 	"removeBuiltInWeapons": [],
-	"builtInWeapons": {},
+	"builtInWeapons": {
+		"WS 004": "conv_pulselaser",
+		"WS 001": "conv_amblaster",
+		"WS 005": "conv_annihilator",
+		"WS 006": "conv_annihilator"
+	},
 	"builtInMods": [
 		"conv_lattice_2"
 	]

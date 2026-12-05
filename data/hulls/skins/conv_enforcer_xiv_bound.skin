@@ -19,7 +19,17 @@
 	"removeEngineSlots": [],
 	"removeBuiltInMods": [],
 	"removeBuiltInWeapons": [],
-	"builtInWeapons": {},
+	"builtInWeapons": {
+		"WS 001": "conv_heavymortar",
+		"WS 002": "conv_heavymortar",
+		"WS 003": "conv_heavymortar",
+		"WS 004": "conv_heavymortar",
+		"WS 005": "conv_heavymortar",
+		"WS 006": "conv_annihilator",
+		"WS 007": "conv_annihilator",
+		"WS 008": "conv_annihilator",
+		"WS 009": "conv_annihilator"
+	},
 	"coversColor": [
 		255,
 		245,

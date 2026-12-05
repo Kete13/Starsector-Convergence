@@ -14,5 +14,16 @@
 	"restoreToBaseHull": false,
 	"builtInMods": [
 		"conv_lattice_3"
-	]
+	],
+	"builtInWeapons": {
+		"WS 008": "conv_tachyonlance",
+		"WS 009": "conv_hurricane",
+		"WS 001": "conv_pulselaser",
+		"WS 002": "conv_pulselaser",
+		"WS 006": "conv_pulselaser",
+		"WS 003": "conv_ioncannon",
+		"WS 004": "conv_ioncannon",
+		"WS 005": "conv_annihilator",
+		"WS 007": "conv_ioncannon"
+	}
 }

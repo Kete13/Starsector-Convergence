@@ -14,5 +14,29 @@
 	"restoreToBaseHull": false,
 	"builtInMods": [
 		"conv_lattice_3"
-	]
+	],
+	"builtInWeapons": {
+		"WS 018": "conv_hellbore",
+		"WS 019": "conv_hellbore",
+		"WS 020": "conv_hellbore",
+		"WS 001": "conv_chaingun",
+		"WS 003": "conv_chaingun",
+		"WS 007": "conv_chaingun",
+		"WS 010": "conv_chaingun",
+		"WS 011": "conv_chaingun",
+		"WS 012": "conv_chaingun",
+		"WS 013": "conv_chaingun",
+		"WS 014": "conv_chaingun",
+		"WS 015": "conv_chaingun",
+		"WS 021": "conv_pilum",
+		"WS 022": "conv_pilum",
+		"WS 023": "conv_pilum",
+		"WS 024": "conv_pilum",
+		"WS 002": "conv_railgun",
+		"WS 004": "conv_railgun",
+		"WS 005": "conv_railgun",
+		"WS 006": "conv_railgun",
+		"WS 008": "conv_railgun",
+		"WS 009": "conv_railgun"
+	}
 }

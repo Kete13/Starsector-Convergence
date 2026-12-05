@@ -21,7 +21,30 @@
 	"removeEngineSlots": [],
 	"removeBuiltInMods": [],
 	"removeBuiltInWeapons": [],
-	"builtInWeapons": {},
+	"builtInWeapons": {
+		"WS 018": "conv_hellbore",
+		"WS 019": "conv_hellbore",
+		"WS 020": "conv_hellbore",
+		"WS 001": "conv_flak",
+		"WS 003": "conv_flak",
+		"WS 007": "conv_flak",
+		"WS 010": "conv_flak",
+		"WS 011": "conv_flak",
+		"WS 012": "conv_flak",
+		"WS 013": "conv_flak",
+		"WS 014": "conv_flak",
+		"WS 015": "conv_flak",
+		"WS 021": "conv_flak",
+		"WS 022": "conv_flak",
+		"WS 023": "conv_flak",
+		"WS 024": "conv_flak",
+		"WS 002": "conv_railgun",
+		"WS 004": "conv_railgun",
+		"WS 005": "conv_railgun",
+		"WS 006": "conv_railgun",
+		"WS 008": "conv_railgun",
+		"WS 009": "conv_railgun"
+	},
 	"weaponSlotChanges": {
 		"WS 021": {
 			"type": "COMPOSITE"

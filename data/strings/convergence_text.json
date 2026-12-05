@@ -28,8 +28,8 @@
 	"found_leave":"The team seals the bridge behind them. Nobody talks about it afterwards.",
 	"opt_continue":"Continue",
 
-	# Convergence weapons only fit Convergence hulls. {count} {s}: weapons moved to cargo, {ships}: the ships
-	"weapon_lock":"{count} Convergence weapon{s} removed from the {ships} and returned to cargo: they only answer to a Convergence lattice.",
+	# Loose Convergence weapons (old saves: in cargo or in ordinary slots) are removed. {count} {s}
+	"weapon_lock":"{count} Convergence weapon{s} crumbled to dust: cut off from a lattice, they can't survive."
 
 	# {count}: number of captains; {s}: "s" when more than one; {was}: "was" or "were"
 	"recovered":"{count} woven captain{s} {was} cut free with the recovered Convergence ship{s}. Catatonic, and in your medical bay. The Galatia Academy can help.",
@@ -92,7 +92,7 @@
 	# {frigate} {destroyer} {cruiser} {capital}: nodes per hull size;
 	# {costFrigate} {costDestroyer} {costCruiser} {costCapital}: credits per fleet point by hull size; {have}: nodes in cargo
 	"academy_hybrid_prices":[
-		"The yard chief runs through it. The bigger the ship, the more lattice it takes to seed, and the more can go wrong.",
+		"The yard chief runs through it. The bigger the ship, the more lattice it takes to seed, and the more can go wrong. And whatever the ship is carrying now is lost: its weapons grew out of the lattice, and they come out with it. It leaves the dock with empty, ordinary mounts.",
 		"A frigate takes {frigate} Dormant Lattice Node and {costFrigate} per fleet point. A destroyer, {destroyer} nodes and {costDestroyer}. A cruiser, {cruiser} nodes and {costCruiser}. A capital ship, {capital} nodes and {costCapital} per fleet point.",
 		"You have {have} nodes."
 	],

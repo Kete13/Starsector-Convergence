@@ -18,7 +18,21 @@
 	"removeEngineSlots": [],
 	"removeBuiltInMods": [],
 	"removeBuiltInWeapons": [],
-	"builtInWeapons": {},
+	"builtInWeapons": {
+		"WS 005": "conv_pulselaser",
+		"WS 006": "conv_pulselaser",
+		"WS 007": "conv_flak",
+		"WS 008": "conv_flak",
+		"WS 009": "conv_pulselaser",
+		"WS 013": "conv_flak",
+		"WS 001": "conv_annihilator",
+		"WS 002": "conv_annihilator",
+		"WS 003": "conv_amblaster",
+		"WS 004": "conv_amblaster",
+		"WS 010": "conv_amblaster",
+		"WS 011": "conv_amblaster",
+		"WS 012": "conv_amblaster"
+	},
 	"weaponSlotChanges": {
 		"WS 007": {
 			"type": "HYBRID"

@@ -3,7 +3,7 @@
 	"hullId": "conv_gremlin_d_pirates_bound",
 	"displayName": "Convergence Test",
 	"fluxCapacitors": 0,
-	"fluxVents": 3,
+	"fluxVents": 10,
 	"hullMods": [
 		"reinforcedhull"
 	],

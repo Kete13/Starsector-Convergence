@@ -14,5 +14,30 @@
 	"restoreToBaseHull": false,
 	"builtInMods": [
 		"conv_lattice_3"
-	]
+	],
+	"builtInWeapons": {
+		"WS 001": "conv_plasma",
+		"WS 002": "conv_plasma",
+		"WS 003": "conv_plasma",
+		"WS 004": "conv_plasma",
+		"WS 005": "conv_gravitonbeam",
+		"WS 006": "conv_gravitonbeam",
+		"WS 007": "conv_heavymortar",
+		"WS 008": "conv_heavymortar",
+		"WS 009": "conv_gravitonbeam",
+		"WS 010": "conv_gravitonbeam",
+		"WS 011": "conv_ioncannon",
+		"WS 012": "conv_annihilator",
+		"WS 013": "conv_ioncannon",
+		"WS 014": "conv_annihilator",
+		"WS 015": "conv_ioncannon",
+		"WS 016": "conv_ioncannon",
+		"WS 017": "conv_ioncannon",
+		"WS 018": "conv_annihilator",
+		"WS 019": "conv_ioncannon",
+		"WS 020": "conv_annihilator",
+		"WS 021": "conv_ioncannon",
+		"WS 022": "conv_ioncannon",
+		"WS 023": "conv_ioncannon"
+	}
 }

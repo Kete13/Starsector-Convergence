@@ -3,7 +3,7 @@
 	"hullId": "conv_prometheus2_converged",
 	"displayName": "Convergence Test",
 	"fluxCapacitors": 0,
-	"fluxVents": 13,
+	"fluxVents": 50,
 	"hullMods": [
 		"reinforcedhull",
 		"heavyarmor"

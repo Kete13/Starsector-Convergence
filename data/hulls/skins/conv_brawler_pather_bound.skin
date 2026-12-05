@@ -20,7 +20,12 @@
 	"removeEngineSlots": [],
 	"removeBuiltInMods": [],
 	"removeBuiltInWeapons": [],
-	"builtInWeapons": {},
+	"builtInWeapons": {
+		"WS 001": "conv_dualflak",
+		"WS 002": "conv_dualflak",
+		"WS 003": "conv_railgun",
+		"WS 004": "conv_railgun"
+	},
 	"builtInMods": [
 		"ill_advised",
 		"safetyoverrides",

@@ -3,7 +3,7 @@
 	"hullId": "conv_paragon_bound",
 	"displayName": "Convergence Test",
 	"fluxCapacitors": 0,
-	"fluxVents": 5,
+	"fluxVents": 50,
 	"hullMods": [
 		"reinforcedhull",
 		"heavyarmor"
