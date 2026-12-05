@@ -1,14 +1,14 @@
 {
 	"baseHullId": "buffalo2",
 	"skinHullId": "conv_buffalo2_hybrid",
-	"hullName": "Buffalo Mk.II (Reclaimed)",
+	"hullName": "Buffalo Mk.II (Severed)",
 	"incompatibleWithBaseHull": true,
 	"descriptionId": "buffalo2",
 	"descriptionPrefix": "Rebuilt at the Galatia Academy around a calmed Convergence lattice. The lattice no longer spreads; it holds the ship together, repairs it, and answers to its crew.",
 	"tags": [
 		"conv_hybrid_hull"
 	],
-	"tech": "Reclaimed Lattice",
+	"tech": "Severed Lattice",
 	"spriteName": "graphics/ships/convergence/buffalo_dd/bound.png",
 	"restoreToBaseHull": false,
 	"builtInMods": [

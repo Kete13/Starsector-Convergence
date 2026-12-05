@@ -1,14 +1,14 @@
 {
 	"baseHullId": "drover",
 	"skinHullId": "conv_drover_hybrid",
-	"hullName": "Drover (Reclaimed)",
+	"hullName": "Drover (Severed)",
 	"incompatibleWithBaseHull": true,
 	"descriptionId": "drover",
 	"descriptionPrefix": "Rebuilt at the Galatia Academy around a calmed Convergence lattice. The lattice no longer spreads; it holds the ship together, repairs it, and answers to its crew.",
 	"tags": [
 		"conv_hybrid_hull"
 	],
-	"tech": "Reclaimed Lattice",
+	"tech": "Severed Lattice",
 	"spriteName": "graphics/ships/convergence/drover/bound.png",
 	"restoreToBaseHull": false,
 	"builtInMods": [

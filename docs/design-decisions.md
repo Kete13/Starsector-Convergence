@@ -88,6 +88,6 @@ Values are in `data/config/convergence/research.json`.
 - **Never retreat.** Ships under a Convergence captain cancel retreat orders and their side can't order a full retreat (`neverRetreat`).
 - **Lattice hullmods.** Bonuses are regeneration (hull and armour in combat, faster repairs between battles). Penalties are much harsher (max CR, supplies, peak time, CR decay, crew losses, weapon malfunctions) and apply only when the captain doesn't tend the lattice. Convergence captains and freed captains tend it, so NPC fleets never suffer them. Destroyed lattice ships explode harder and wider by stage. Values: `data/config/convergence/lattice.json` and the LunaLib Lattice tab.
 - **Academy-rebuilt ships** (Symbiotic Lattice): minor hull and armour regeneration, +5 armour percent, +25 flux dissipation percent.
-- **Naming.** Rebuilt ships are provisionally "Reclaimed" (`HYBRID_NAME` in `tools/generate_stage_hulls.py`). Code and file names still say hybrid.
+- **Naming.** Rebuilt ships are called "Severed" (`HYBRID_NAME` in `tools/generate_stage_hulls.py`). Code and file names still say hybrid.
 - **Academy text** lives in `data/strings/convergence_text.json`. Captains are always "they".
 - **Rehabilitation** takes any number of the captains aboard; each batch has its own timer. The intel entry always shows how many catatonic captains are aboard and lists them.

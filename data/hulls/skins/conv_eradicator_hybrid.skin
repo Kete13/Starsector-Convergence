@@ -1,14 +1,14 @@
 {
 	"baseHullId": "eradicator",
 	"skinHullId": "conv_eradicator_hybrid",
-	"hullName": "Eradicator (Reclaimed)",
+	"hullName": "Eradicator (Severed)",
 	"incompatibleWithBaseHull": true,
 	"descriptionId": "eradicator",
 	"descriptionPrefix": "Rebuilt at the Galatia Academy around a calmed Convergence lattice. The lattice no longer spreads; it holds the ship together, repairs it, and answers to its crew.",
 	"tags": [
 		"conv_hybrid_hull"
 	],
-	"tech": "Reclaimed Lattice",
+	"tech": "Severed Lattice",
 	"spriteName": "graphics/ships/convergence/eradicator_base/bound.png",
 	"restoreToBaseHull": false,
 	"builtInMods": [

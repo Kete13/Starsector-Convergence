@@ -1,14 +1,14 @@
 {
 	"baseHullId": "hammerhead",
 	"skinHullId": "conv_hammerhead_hybrid",
-	"hullName": "Hammerhead (Reclaimed)",
+	"hullName": "Hammerhead (Severed)",
 	"incompatibleWithBaseHull": true,
 	"descriptionId": "hammerhead",
 	"descriptionPrefix": "Rebuilt at the Galatia Academy around a calmed Convergence lattice. The lattice no longer spreads; it holds the ship together, repairs it, and answers to its crew.",
 	"tags": [
 		"conv_hybrid_hull"
 	],
-	"tech": "Reclaimed Lattice",
+	"tech": "Severed Lattice",
 	"spriteName": "graphics/ships/convergence/hammerhead_base/bound.png",
 	"restoreToBaseHull": false,
 	"builtInMods": [

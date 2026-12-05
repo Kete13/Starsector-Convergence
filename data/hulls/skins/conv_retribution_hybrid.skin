@@ -1,14 +1,14 @@
 {
 	"baseHullId": "retribution",
 	"skinHullId": "conv_retribution_hybrid",
-	"hullName": "Retribution (Reclaimed)",
+	"hullName": "Retribution (Severed)",
 	"incompatibleWithBaseHull": true,
 	"descriptionId": "retribution",
 	"descriptionPrefix": "Rebuilt at the Galatia Academy around a calmed Convergence lattice. The lattice no longer spreads; it holds the ship together, repairs it, and answers to its crew.",
 	"tags": [
 		"conv_hybrid_hull"
 	],
-	"tech": "Reclaimed Lattice",
+	"tech": "Severed Lattice",
 	"spriteName": "graphics/ships/convergence/retribution/bound.png",
 	"restoreToBaseHull": false,
 	"builtInMods": [
