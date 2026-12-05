@@ -33,8 +33,14 @@
 
 	"onslaught_signal":"Our readings on the Onslaught are going wild. The guys back at the Academy will want to have a look at this. Recover it.",
 
+	# the Onslaught was recovered before the signal could be given (or was already aboard)
+	"onslaught_signal_aboard":"Our readings on the Onslaught are going wild. The guys back at the Academy will want to have a look at this. Good thing it's aboard: take it to them.",
+
 	# {count}: number of captains; {s}: "s" when more than one; {was}: "was" or "were"
 	"recovered":"{count} woven captain{s} {was} cut free with the recovered Convergence ship{s}. Catatonic, and in your medical bay. The Galatia Academy can help.",
+
+	# {count}: number of captains; {s}: "s" when more than one
+	"lost_captains":"Before the wrecks broke up, your salvage crews pulled {count} catatonic captain{s} out of the lattice. They are in your medical bay.",
 
 	# ------------------------------------------------------------------ at the Galatia Academy
 	"academy_opt_hand_over":"Hand over the catatonic captain",

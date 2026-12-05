@@ -31,7 +31,7 @@ public class CommsListener extends BaseCampaignEventListener {
         if (!battle.isPlayerSide(Collections.singletonList(primaryWinner))) return;
         List<CampaignFleetAPI> enemies = new ArrayList<>(battle.getNonPlayerSideSnapshot());
         enemies.addAll(battle.getNonPlayerSide());
-        ResearchState.get().onEnemyFleetsAfterBattle(new ArrayList<>(battle.getNonPlayerSideSnapshot()), new ArrayList<>(battle.getNonPlayerSide()));
+        ResearchState.get().onBattleWon();
         for (CampaignFleetAPI f : enemies) {
             if (f != null && f.getMemoryWithoutUpdate().getBoolean(FleetBuilder.MEM_CONVERGENCE)) {
                 if (com.fs.starfarer.api.Global.getSector().getPlayerFleet() != null) {

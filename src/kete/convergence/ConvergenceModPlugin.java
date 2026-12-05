@@ -56,6 +56,7 @@ public class ConvergenceModPlugin extends BaseModPlugin {
         sector.addTransientListener(new CommsListener());
         sector.addTransientScript(new kete.convergence.campaign.WeaponLock());
         sector.addTransientListener(new kete.convergence.research.LatticeNodes.Loot());
+        sector.addTransientScript(new kete.convergence.research.CaptainCargo());
         // Severed crew (only with Captains, Crews & Consciousness)
         if (kete.convergence.research.SeveredCrew.available()) {
             kete.convergence.research.SeveredCrew.register();
@@ -66,6 +67,7 @@ public class ConvergenceModPlugin extends BaseModPlugin {
         ResearchState.get().syncFlags();
         Academy.mark();
         sector.getListenerManager().addListener(new RecoveryListener(), true);
+        sector.getListenerManager().addListener(new kete.convergence.campaign.NoSale(), true);
     }
 
     /** The Convergence negotiates with no one. */

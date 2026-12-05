@@ -17,6 +17,8 @@ public final class ResearchConfig {
     public static final String PATH = "data/config/convergence/research.json";
 
     public static float captainChance = 0.35f;
+    /** Chance that a Convergence ship the player destroys and doesn't recover still yields its captain, pulled out by the salvage crews. */
+    public static float lostCaptainChance = 0.6f;
     public static float researchDays = 30f;
     public static float rehabDays = 60f;
     public static int rehabCostPerCaptain = 20000;
@@ -54,6 +56,7 @@ public final class ResearchConfig {
         try {
             JSONObject j = Global.getSettings().getMergedJSONForMod(PATH, ConvIds.MOD_ID);
             captainChance = (float) j.optDouble("captainChance", captainChance);
+            lostCaptainChance = (float) j.optDouble("lostCaptainChance", lostCaptainChance);
             researchDays = (float) j.optDouble("researchDays", researchDays);
             rehabDays = (float) j.optDouble("rehabDays", rehabDays);
             rehabCostPerCaptain = j.optInt("rehabCostPerCaptain", rehabCostPerCaptain);

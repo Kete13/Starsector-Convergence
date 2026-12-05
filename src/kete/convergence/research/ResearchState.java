@@ -8,13 +8,17 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.ids.MemFlags;
 import com.fs.starfarer.api.impl.campaign.ids.Tags;
 import com.fs.starfarer.api.util.Misc;
+import kete.convergence.AssimilationStage;
 import kete.convergence.StageHullTable;
 import kete.convergence.Text;
+import kete.convergence.campaign.CaptainAssimilation;
+import kete.convergence.campaign.CaptainIdentity;
 import kete.convergence.world.ConvergenceFleetManager;
 import kete.convergence.world.TrackedFleet;
 import org.apache.log4j.Logger;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -67,6 +71,14 @@ public class ResearchState implements EveryFrameScript {
     /** Onslaughts in Convergence fleets that have been made always-recoverable. Created on first use (older saves lack it). */
     private Set<String> onslaughtIds;
     private float onslaughtTimer;
+
+    /** Convergence ships the player defeated in the last battle, waiting for the salvage dialog to close (not saved). */
+    private transient List<FleetMemberAPI> defeated;
+    private transient float defeatedDelay;
+    /** Convergence fleets' ships as last seen with no dialog open (not saved). */
+    private transient Map<CampaignFleetAPI, Map<String, FleetMemberAPI>> rosters;
+    private transient float rosterQuiet;
+    private static final float ROSTER_QUIET = 3f;
 
     /** A captain found after a battle, waiting for the battle dialog to close. */
     private transient PendingCaptain pending;
@@ -136,7 +148,14 @@ public class ResearchState implements EveryFrameScript {
         onslaughtTimer -= Global.getSector().getClock().convertToDays(amount);
         if (onslaughtTimer <= 0f) {
             onslaughtTimer = 0.5f;
-            if (onslaughtArmed()) prepareAllOnslaughts();
+            if (onslaughtArmed()) {
+                prepareAllOnslaughts();
+                catchUpOnslaught();
+            }
+        }
+        refreshRosters(amount);
+        if (defeated != null && !Global.getSector().getCampaignUI().isShowingDialog() && (defeatedDelay -= amount) <= 0f) {
+            resolveDefeated();
         }
         if (pending == null || Global.getSector().getCampaignUI().isShowingDialog()) return;
         PendingCaptain p = pending;
@@ -145,6 +164,43 @@ public class ResearchState implements EveryFrameScript {
         if (pf != null) {
             Global.getSector().getCampaignUI().showInteractionDialog(new CaptainFoundDialog(p.person, p.identityId, p.ship), pf);
         }
+    }
+
+    /**
+     * Defeated Convergence ships nobody recovered (RecoveryListener takes recovered ships out of
+     * convergenceMembers): each may still give up its captain to the salvage crews.
+     */
+    private void resolveDefeated() {
+        List<FleetMemberAPI> list = defeated;
+        defeated = null;
+        int found = 0;
+        for (FleetMemberAPI m : list) {
+            if (!convergenceMembers.remove(m.getId())) continue; // recovered: it already has its woven captain
+            if (Math.random() >= ResearchConfig.chance(ResearchConfig.lostCaptainChance)) continue;
+            weaveFrom(m);
+            found++;
+        }
+        if (found > 0) {
+            Global.getSector().getCampaignUI().addMessage(
+                    Text.get("lost_captains", "count", "" + found, "s", Text.plural(found)), Misc.getHighlightColor());
+            log.info("Convergence: salvage crews pulled " + found + " catatonic captain(s) from unrecovered ships");
+        }
+    }
+
+    /** The ship's captain, woven into it, as a catatonic captain in the medical bay. */
+    public WovenCaptain weaveFrom(FleetMemberAPI m) {
+        AssimilationStage st = StageHullTable.stageOf(m.getHullSpec().getHullId());
+        if (st == AssimilationStage.ORIGINAL) st = AssimilationStage.TAKEN;
+        PersonAPI p = m.getCaptain();
+        CaptainIdentity id = p == null || p.isDefault() ? null : CaptainAssimilation.identityOf(p);
+        if (id == null) {
+            p = Victims.create(st);
+            id = CaptainAssimilation.identityOf(p);
+        }
+        m.setCaptain(null);
+        WovenCaptain w = new WovenCaptain(p, id.identityId, st, m.getShipName());
+        held.add(w);
+        return w;
     }
 
     @Override
@@ -238,38 +294,100 @@ public class ResearchState implements EveryFrameScript {
     }
 
     /**
-     * After a battle the player won: if an Onslaught that was made recoverable is gone from the enemy side, tell the player once.
-     * {@code before} are the enemy fleets as the battle began, {@code after} as it ended.
+     * A battle the player won against a Convergence fleet (called when it finishes). Works out which Convergence
+     * ships were lost from the rosters seen before the battle: the battle's own fleet snapshots hold copies
+     * whose ids don't match the real ships, so they can't be compared. Then:
+     * the first Onslaught defeated after the research is complete signals the Academy lead, and (research done)
+     * the ships nobody recovers may give up their captains once the salvage dialog closes.
      */
-    public void onEnemyFleetsAfterBattle(List<CampaignFleetAPI> before, List<CampaignFleetAPI> after) {
+    public void onBattleWon() {
+        List<FleetMemberAPI> gone = lostSinceLastRoster();
+        if (gone.isEmpty()) return;
+        if (isUnlocked()) {
+            if (defeated == null) defeated = new ArrayList<>();
+            for (FleetMemberAPI m : gone) if (convergenceMembers.contains(m.getId())) defeated.add(m);
+            defeatedDelay = 1f;
+        }
         if (!onslaughtArmed() || onslaughtSignalled) return;
-        Set<String> started = new HashSet<>(), remaining = new HashSet<>();
-        for (CampaignFleetAPI f : before) if (f != null) for (FleetMemberAPI m : f.getFleetData().getMembersListCopy()) started.add(m.getId());
-        for (CampaignFleetAPI f : after) if (f != null) for (FleetMemberAPI m : f.getFleetData().getMembersListCopy()) remaining.add(m.getId());
-        boolean defeated = false;
-        for (String id : onslaughtIds()) if (started.contains(id) && !remaining.contains(id)) defeated = true;
-        if (!defeated) return;
-        onslaughtSignalled = true;
-        Global.getSector().getCampaignUI().addMessage(Text.get("onslaught_signal"), Misc.getHighlightColor());
-        log.info("Convergence: an Onslaught was defeated; the Academy lead is signalled");
-    }
-
-    /** Called with every recovery, before the research check: the first Onslaught recovered after the message completes the lead. */
-    public void onShipsRecovered(List<FleetMemberAPI> ships) {
-        if (!onslaughtSignalled || onslaughtRecovered || ships == null) return;
-        for (FleetMemberAPI m : ships) {
+        for (FleetMemberAPI m : gone) {
             if (!isOnslaught(m)) continue;
-            onslaughtRecovered = true;
-            onslaughtMemberId = m.getId();
-            for (TrackedFleet t : ConvergenceFleetManager.get().fleets()) {
-                for (FleetMemberAPI o : t.fleet.getFleetData().getMembersListCopy()) {
-                    if (o.getVariant() != null && onslaughtIds().contains(o.getId())) o.getVariant().removeTag(Tags.VARIANT_ALWAYS_RECOVERABLE);
-                }
-            }
-            onslaughtIds().clear();
-            log.info("Convergence: Onslaught recovered after the signal (" + m.getShipName() + ")");
+            onslaughtSignalled = true;
+            Global.getSector().getCampaignUI().addMessage(Text.get("onslaught_signal"), Misc.getHighlightColor());
+            log.info("Convergence: an Onslaught was defeated; the Academy lead is signalled");
             return;
         }
+    }
+
+    /** Members of Convergence fleets that were there at the last roster and aren't in their fleet now. */
+    private List<FleetMemberAPI> lostSinceLastRoster() {
+        List<FleetMemberAPI> gone = new ArrayList<>();
+        if (rosters == null) return gone;
+        for (Map.Entry<CampaignFleetAPI, Map<String, FleetMemberAPI>> e : rosters.entrySet()) {
+            Set<String> now = new HashSet<>();
+            for (FleetMemberAPI m : e.getKey().getFleetData().getMembersListCopy()) now.add(m.getId());
+            for (Map.Entry<String, FleetMemberAPI> r : e.getValue().entrySet()) if (!now.contains(r.getKey())) gone.add(r.getValue());
+        }
+        rosters.clear();
+        rosterQuiet = ROSTER_QUIET;
+        return gone;
+    }
+
+    /** Remembers each live Convergence fleet's ships while no dialog is open (so a battle's losses can be told afterwards). */
+    private void refreshRosters(float amount) {
+        if (Global.getSector().getCampaignUI().isShowingDialog()) {
+            rosterQuiet = ROSTER_QUIET; // a battle's own dialogs: keep the roster from before it
+            return;
+        }
+        if ((rosterQuiet -= amount) > 0f) return;
+        if (rosters == null) rosters = new java.util.IdentityHashMap<>();
+        rosters.clear();
+        for (TrackedFleet t : ConvergenceFleetManager.get().fleets()) {
+            if (t.fleet == null || !t.fleet.isAlive()) continue;
+            Map<String, FleetMemberAPI> r = new HashMap<>();
+            for (FleetMemberAPI m : t.fleet.getFleetData().getMembersListCopy()) r.put(m.getId(), m);
+            rosters.put(t.fleet, r);
+        }
+    }
+
+    /**
+     * Called with every recovery, before the research check. While the lead is armed, the first Convergence
+     * Onslaught recovered completes it. If the signal hasn't been given yet (the battle's losses weren't
+     * recognised), it is given now, so a recovered Onslaught can never be left without the Academy scene.
+     */
+    public void onShipsRecovered(List<FleetMemberAPI> ships) {
+        if (!onslaughtArmed() || ships == null) return;
+        for (FleetMemberAPI m : ships) {
+            if (!isOnslaught(m)) continue;
+            completeOnslaughtLead(m);
+            return;
+        }
+    }
+
+    /** An Onslaught already in the player's fleet while the lead was armed but not complete (older saves, or a missed signal). */
+    private void catchUpOnslaught() {
+        if (!onslaughtArmed() || Global.getSector().getPlayerFleet() == null) return;
+        for (FleetMemberAPI m : Global.getSector().getPlayerFleet().getFleetData().getMembersListCopy()) {
+            if (!isOnslaught(m)) continue;
+            completeOnslaughtLead(m);
+            return;
+        }
+    }
+
+    private void completeOnslaughtLead(FleetMemberAPI m) {
+        if (!onslaughtSignalled) {
+            onslaughtSignalled = true;
+            Global.getSector().getCampaignUI().addMessage(Text.get("onslaught_signal_aboard"), Misc.getHighlightColor());
+        }
+        onslaughtRecovered = true;
+        onslaughtMemberId = m.getId();
+        for (TrackedFleet t : ConvergenceFleetManager.get().fleets()) {
+            for (FleetMemberAPI o : t.fleet.getFleetData().getMembersListCopy()) {
+                if (o.getVariant() != null && onslaughtIds().contains(o.getId())) o.getVariant().removeTag(Tags.VARIANT_ALWAYS_RECOVERABLE);
+            }
+        }
+        if (m.getVariant() != null) m.getVariant().removeTag(Tags.VARIANT_ALWAYS_RECOVERABLE);
+        onslaughtIds().clear();
+        log.info("Convergence: Onslaught recovered; the Academy lead is complete (" + m.getShipName() + ")");
     }
 
     /** When a captain in rehabilitation started (older saves kept one time for the whole batch). */
