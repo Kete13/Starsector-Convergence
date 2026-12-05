@@ -26,7 +26,7 @@
 			"explosionDamageMult":1.5,
 			"explosionRadiusMult":1.25,
 			# --- penalties (without a lattice-tending captain)
-			"maxCRPenalty":0.45,          # flat reduction of maximum CR; base max CR is 0.7, so 0.45 leaves 25 percent
+			"maxCRPenalty":0.40,          # flat reduction of maximum CR; base max CR is 0.7, so 0.40 leaves 30 percent (bound 20, converged 10)
 			"suppliesPercent":75,         # monthly supply use increase
 			"peakTimePercent":-30,        # peak performance time change
 			"crDecayPercent":75,          # faster CR loss once peak time runs out
@@ -40,7 +40,7 @@
 			"repairRatePercent":50,
 			"explosionDamageMult":2.5,
 			"explosionRadiusMult":1.5,
-			"maxCRPenalty":0.55,
+			"maxCRPenalty":0.50,
 			"suppliesPercent":150,
 			"peakTimePercent":-52.5,
 			"crDecayPercent":150,
@@ -54,7 +54,7 @@
 			"repairRatePercent":100,
 			"explosionDamageMult":4.0,
 			"explosionRadiusMult":2.0,
-			"maxCRPenalty":0.65,
+			"maxCRPenalty":0.60,
 			"suppliesPercent":300,
 			"peakTimePercent":-75,
 			"crDecayPercent":300,

@@ -168,8 +168,8 @@ public final class FleetBuilder {
             remaining -= c.fp;
             ships++;
         }
-        // dev mode: every fleet carries at least one Onslaught, so the Academy lead can be tested at once
-        if (Global.getSettings().isDevMode() && !hasOnslaught) {
+        // test mode (mod settings): every fleet carries at least one Onslaught, so the Academy lead can be tested at once
+        if (SpawnConfig.testMode && !hasOnslaught) {
             Candidate o = onslaughtCandidate(rng, disguised ? factionId : null);
             if (o != null) {
                 addShip(fleet, o, disguised, swaps, rng);
