@@ -6,6 +6,10 @@
 	# chance that the boarding crews find a catatonic captain. Only until the first one is found.
 	"captainChance":0.35,
 
+	# Once the Academy has calmed the lattice: chance that a Convergence ship you destroy and don't recover
+	# still gives up its captain, pulled out of the wreck by the salvage crews (catatonic, as with recovered ships).
+	"lostCaptainChance":0.6,
+
 	# Days the Academy needs with the first captain before it has an answer.
 	"researchDays":30,
 

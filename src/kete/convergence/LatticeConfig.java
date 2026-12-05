@@ -87,6 +87,8 @@ public final class LatticeConfig {
     public static int levelBound = 3;
     public static int levelConverged = 5;
     public static boolean neverRetreat = true;
+    /** Share (0..1) of the lattice's other penalties a freed captain's Lattice Rapport removes; the CR penalty is removed outright. */
+    public static float freedMitigation = 0.4f;
 
     private LatticeConfig() {}
 
@@ -140,6 +142,7 @@ public final class LatticeConfig {
                 levelBound = c.optInt("levelBound", levelBound);
                 levelConverged = c.optInt("levelConverged", levelConverged);
                 neverRetreat = c.optBoolean("neverRetreat", neverRetreat);
+                freedMitigation = Math.max(0f, Math.min(1f, (float) c.optDouble("freedMitigation", freedMitigation)));
             }
         } catch (Exception ex) {
             log.error("Convergence: could not load " + PATH + ", using defaults", ex);

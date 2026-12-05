@@ -62,6 +62,7 @@ conv_impostor_liveryWeight,Preference for the faction's own liveries,Double,3.0,
 conv_impostor_hullMarkers,Faction livery markers,String,hegemony: _hegemony _xiv; tritachyon: _tritachyon; luddic_church: _luddic_church; luddic_path: _luddic_path _pather; pirates: _pirates _d_pirates _p; sindrian_diktat: _LG,,faction: suffix suffix; faction: suffix ... A hull id ending in a suffix carries that faction's livery.,,,Impostors
 conv_h_academy,Galatia Academy,Header,Galatia Academy,,,,,Academy
 conv_captainChance,Chance of finding the catatonic captain,Double,0.35,,"After each battle won against a Convergence fleet, until the first captain is found.",0,1,Academy
+conv_lostCaptainChance,Chance of a catatonic captain from a destroyed ship,Double,0.6,,"After the Academy research is complete: chance that a Convergence ship you destroy and do not recover still gives up its captain, pulled out by the salvage crews.",0,1,Academy
 conv_researchDays,Research time (days),Double,30.0,,,1,365,Academy
 conv_rehabDays,Rehabilitation time (days),Double,60.0,,,1,365,Academy
 conv_rehabCostPerCaptain,Rehabilitation cost per captain (credits),Int,20000,,,0,1000000,Academy
