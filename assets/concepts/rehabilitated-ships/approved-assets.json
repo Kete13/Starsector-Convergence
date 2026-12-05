@@ -68,5 +68,55 @@
       1855
     ],
     "sha": "9eaec68069e5689fe0fda63bdad921f019b4f095"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/brawler-dark-steel-green-A.png",
+    "size": 2509988,
+    "sha256": "c75e66e05b0f88887545851af40521d1e410fd23ccdf06e00d08d91039fca254",
+    "dimensions": [
+      1790,
+      879
+    ],
+    "sha": "450610eb9caf8f9fffed9cdefaf9fb7bf5481606"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/buffalo-dark-steel-green-A.png",
+    "size": 2980236,
+    "sha256": "21a091a65c428f33c02d2e2c9477c79d38d4060d4d5552250dcf0f58ff976889",
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "sha": "11562285426776aad9c0f15e3fb25ce86cec9595"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/centurion-dark-steel-green-A.png",
+    "size": 2358871,
+    "sha256": "bfeb0c57be3a8bb70a061ac41268037959a9d8a5b11ee0d7626b1b934fd32dcd",
+    "dimensions": [
+      1295,
+      1215
+    ],
+    "sha": "2f71b58cb50bca459cfa948cc4188bfe64a777e3"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/cerberus-dark-steel-green-A.png",
+    "size": 1956271,
+    "sha256": "ff6c41087a5cbbad438320c9aa95e725607b38e86bc01fde6d32318007ab8b66",
+    "dimensions": [
+      1122,
+      1402
+    ],
+    "sha": "73d4b26d45717bd09fdafe9f66b4eca80bcc6f4d"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/champion-dark-steel-green-A.png",
+    "size": 2677852,
+    "sha256": "a2722f888fa30a51942c93e5358a305238085dbfbf620cb7e3d6693b862af5f0",
+    "dimensions": [
+      1086,
+      1448
+    ],
+    "sha": "9488bf1233e33580294eaa679a16edcd47e42dbe"
   }
 ]
