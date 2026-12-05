@@ -19,5 +19,16 @@
 		"WS 001": "conv_heavyblaster",
 		"WS 002": "conv_heavyblaster",
 		"WS 003": "conv_annihilator"
+	},
+	"weaponSlotChanges": {
+		"WS 001": {
+			"type": "BUILT_IN"
+		},
+		"WS 002": {
+			"type": "BUILT_IN"
+		},
+		"WS 003": {
+			"type": "BUILT_IN"
+		}
 	}
 }

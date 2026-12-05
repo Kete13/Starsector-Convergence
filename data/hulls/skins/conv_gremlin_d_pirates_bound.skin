@@ -24,5 +24,19 @@
 	},
 	"builtInMods": [
 		"conv_lattice_2"
-	]
+	],
+	"weaponSlotChanges": {
+		"WS 000": {
+			"type": "BUILT_IN"
+		},
+		"WS 001": {
+			"type": "BUILT_IN"
+		},
+		"WS 002": {
+			"type": "BUILT_IN"
+		},
+		"WS 003": {
+			"type": "BUILT_IN"
+		}
+	}
 }

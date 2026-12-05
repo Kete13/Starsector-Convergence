@@ -27,16 +27,16 @@
 	},
 	"weaponSlotChanges": {
 		"WS 001": {
-			"type": "ENERGY"
+			"type": "BUILT_IN"
 		},
 		"WS 002": {
-			"type": "ENERGY"
+			"type": "BUILT_IN"
 		},
 		"WS 003": {
-			"type": "SYNERGY"
+			"type": "BUILT_IN"
 		},
 		"WS 004": {
-			"type": "SYNERGY"
+			"type": "BUILT_IN"
 		}
 	},
 	"engineSlotChanges": {

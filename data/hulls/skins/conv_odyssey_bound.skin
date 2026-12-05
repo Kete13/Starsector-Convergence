@@ -34,5 +34,61 @@
 		"WS 016": "conv_amblaster",
 		"WS 017": "conv_amblaster",
 		"WS 018": "conv_amblaster"
+	},
+	"weaponSlotChanges": {
+		"WS 001": {
+			"type": "BUILT_IN"
+		},
+		"WS 002": {
+			"type": "BUILT_IN"
+		},
+		"WS 003": {
+			"type": "BUILT_IN"
+		},
+		"WS 004": {
+			"type": "BUILT_IN"
+		},
+		"WS 005": {
+			"type": "BUILT_IN"
+		},
+		"WS 006": {
+			"type": "BUILT_IN"
+		},
+		"WS 007": {
+			"type": "BUILT_IN"
+		},
+		"WS 008": {
+			"type": "BUILT_IN"
+		},
+		"WS 009": {
+			"type": "BUILT_IN"
+		},
+		"WS 010": {
+			"type": "BUILT_IN"
+		},
+		"WS 011": {
+			"type": "BUILT_IN"
+		},
+		"WS 012": {
+			"type": "BUILT_IN"
+		},
+		"WS 013": {
+			"type": "BUILT_IN"
+		},
+		"WS 014": {
+			"type": "BUILT_IN"
+		},
+		"WS 015": {
+			"type": "BUILT_IN"
+		},
+		"WS 016": {
+			"type": "BUILT_IN"
+		},
+		"WS 017": {
+			"type": "BUILT_IN"
+		},
+		"WS 018": {
+			"type": "BUILT_IN"
+		}
 	}
 }

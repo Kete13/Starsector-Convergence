@@ -30,5 +30,28 @@
 		"safetyoverrides",
 		"ill_advised",
 		"conv_lattice_3"
-	]
+	],
+	"weaponSlotChanges": {
+		"WS 001": {
+			"type": "BUILT_IN"
+		},
+		"WS 002": {
+			"type": "BUILT_IN"
+		},
+		"WS 003": {
+			"type": "BUILT_IN"
+		},
+		"WS 004": {
+			"type": "BUILT_IN"
+		},
+		"WS 005": {
+			"type": "BUILT_IN"
+		},
+		"WS 006": {
+			"type": "BUILT_IN"
+		},
+		"WS 007": {
+			"type": "BUILT_IN"
+		}
+	}
 }

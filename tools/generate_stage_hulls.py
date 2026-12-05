@@ -122,6 +122,12 @@ def main():
                 skin["builtInMods"] = parent_mods + [f"conv_lattice_{level}"]
                 if level >= 2:
                     skin["builtInWeapons"] = dict(extra.get("builtInWeapons", {}), **conv_builtins)
+                    # a slot only counts as built in (locked, never stripped by WeaponLock) if its type is BUILT_IN
+                    changes = {k: dict(v) for k, v in extra.get("weaponSlotChanges", {}).items()}
+                    for slot in conv_builtins:
+                        changes.setdefault(slot, {})["type"] = "BUILT_IN"
+                    if changes:
+                        skin["weaponSlotChanges"] = changes
                 with open(os.path.join(skins_dir, sid + ".skin"), "w") as f:
                     json.dump(skin, f, indent="\t")
                     f.write("\n")

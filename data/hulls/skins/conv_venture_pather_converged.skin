@@ -32,10 +32,28 @@
 	},
 	"weaponSlotChanges": {
 		"WS 005": {
-			"type": "COMPOSITE"
+			"type": "BUILT_IN"
 		},
 		"WS 006": {
-			"type": "COMPOSITE"
+			"type": "BUILT_IN"
+		},
+		"WS 011": {
+			"type": "BUILT_IN"
+		},
+		"WS 001": {
+			"type": "BUILT_IN"
+		},
+		"WS 002": {
+			"type": "BUILT_IN"
+		},
+		"WS 003": {
+			"type": "BUILT_IN"
+		},
+		"WS 004": {
+			"type": "BUILT_IN"
+		},
+		"WS 007": {
+			"type": "BUILT_IN"
 		}
 	},
 	"builtInWings": [],

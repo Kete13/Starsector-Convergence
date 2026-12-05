@@ -4,6 +4,17 @@
 
 	# Per stage. Bonuses always apply. Penalties apply unless the ship's captain tends the lattice:
 	# every Convergence captain does, and so does a captain freed at the Galatia Academy.
+	# Seconds of extra peak performance time for Taken, Bound and Converged ships. Applies even when the lattice is tended.
+	"stagePeakTimeBonusSeconds":300,
+
+	# Convergence weapons (built into Bound and Converged hulls).
+	"weapons":{
+		"hullArmorDamageMult":1.25,   # damage multiplier on hits that reach armour or hull; shield hits are unchanged
+		"burnFraction":0.4,           # each such hit also burns for this fraction of its damage...
+		"burnSeconds":5,              # ...spread over this many seconds (ignores shields, armour still absorbs)
+		"burnStackCap":4              # a target's total burn is capped at this many times the biggest single burn
+	},
+
 	"stages":{
 		"taken":{
 			# --- bonuses: regeneration

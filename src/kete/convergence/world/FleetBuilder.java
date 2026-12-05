@@ -158,13 +158,23 @@ public final class FleetBuilder {
         Map<AssimilationStage, Float> mix = SpawnConfig.stageMix.get(kind);
         float remaining = budget;
         int ships = 0;
+        boolean hasOnslaught = false;
         Map<String, String> swaps = new HashMap<>();
         while (ships < SpawnConfig.maxShipsPerFleet) {
             Candidate c = pick(rng, mix, remaining, disguised ? factionId : null);
             if (c == null) break;
             addShip(fleet, c, disguised, swaps, rng);
+            hasOnslaught |= isOnslaught(c);
             remaining -= c.fp;
             ships++;
+        }
+        // dev mode: every fleet carries at least one Onslaught, so the Academy lead can be tested at once
+        if (Global.getSettings().isDevMode() && !hasOnslaught) {
+            Candidate o = onslaughtCandidate(rng, disguised ? factionId : null);
+            if (o != null) {
+                addShip(fleet, o, disguised, swaps, rng);
+                ships++;
+            }
         }
         if (ships == 0) {
             addShip(fleet, cheapest(mix, disguised ? factionId : null), disguised, swaps, rng);
@@ -252,6 +262,22 @@ public final class FleetBuilder {
         String shipName = fleet.getFaction().pickRandomShipName(rng);
         if (shipName != null) m.setShipName(shipName);
         m.getRepairTracker().setCR(m.getRepairTracker().getMaxCR());
+    }
+
+    /** A plain Convergence Onslaught (not the XIV or another mod's reskin) of any stage. */
+    private static boolean isOnslaught(Candidate c) {
+        return !c.reskin && "onslaught".equals(c.disguiseHullId);
+    }
+
+    /** A random Onslaught candidate that suits the disguise (or any, for a revealed fleet); null if none. */
+    private static Candidate onslaughtCandidate(Random rng, String disguise) {
+        List<Candidate> fits = new ArrayList<>();
+        for (Candidate c : pool()) {
+            if (!isOnslaught(c)) continue;
+            if (disguise != null && disguiseWeight(c, disguise) <= 0f) continue;
+            fits.add(c);
+        }
+        return fits.isEmpty() ? null : fits.get(rng.nextInt(fits.size()));
     }
 
     private static Candidate pick(Random rng, Map<AssimilationStage, Float> mix, float remaining, String disguise) {

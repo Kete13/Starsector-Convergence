@@ -37,6 +37,7 @@ public abstract class LatticeStageHullmod extends BaseHullMod {
     public void applyEffectsBeforeShipCreation(HullSize hullSize, MutableShipStatsAPI stats, String id) {
         LatticeConfig.Stage c = cfg();
         stats.getRepairRatePercentPerDay().modifyPercent(id, c.repairRatePercent);
+        stats.getPeakCRDuration().modifyFlat(id + "_bonus", LatticeConfig.stagePeakTimeBonusSeconds);
         stats.getDynamic().getStat(Stats.EXPLOSION_DAMAGE_MULT).modifyMult(id, c.explosionDamageMult);
         stats.getDynamic().getStat(Stats.EXPLOSION_RADIUS_MULT).modifyMult(id, c.explosionRadiusMult);
 
@@ -55,6 +56,7 @@ public abstract class LatticeStageHullmod extends BaseHullMod {
     @Override
     public void applyEffectsAfterShipCreation(ShipAPI ship, String id) {
         ship.setExplosionScale(ship.getExplosionScale() * cfg().explosionRadiusMult);
+        if (stage != AssimilationStage.TAKEN) ConvergenceWeapons.attach(ship); // Taken ships carry vanilla weapons
         // In combat the captain is on the ship itself; if the fleet member couldn't tell us
         // earlier, lift the penalties now rather than leave a tended ship penalised.
         if (LatticeCaptains.tends(ship.getCaptain())) {
@@ -91,6 +93,13 @@ public abstract class LatticeStageHullmod extends BaseHullMod {
                 pct(c.hullRegenPerSecond), Math.round(c.hullRegenCap * 100f) + "%");
         tooltip.addPara("Restores %s of each armour cell's maximum per second in combat.", sub, good, pct(c.armorRegenPerSecond));
         tooltip.addPara("Repairs %s faster between battles.", sub, good, Math.round(c.repairRatePercent) + "%");
+        tooltip.addPara("Peak performance time extended by %s.", sub, good, trim(LatticeConfig.stagePeakTimeBonusSeconds / 60f) + " minutes");
+        if (stage != AssimilationStage.TAKEN) {
+            tooltip.addPara("Convergence weapons deal %s damage to armour and hull (shields are unaffected) and burn their target "
+                    + "for a further %s of that damage over %s seconds.", sub, good,
+                    "+" + Math.round((LatticeConfig.weaponHullArmorMult - 1f) * 100f) + "%",
+                    Math.round(LatticeConfig.weaponBurnFraction * 100f) + "%", trim(LatticeConfig.weaponBurnSeconds));
+        }
 
         tooltip.addSectionHeading("Rupture", com.fs.starfarer.api.ui.Alignment.MID, pad);
         tooltip.addPara("When the ship is destroyed the lattice ruptures: explosion damage %s, radius %s.", pad, bad,

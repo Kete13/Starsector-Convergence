@@ -19,5 +19,16 @@
 		"WS 001": "conv_pulselaser",
 		"WS 002": "conv_pulselaser",
 		"WS 003": "conv_heavyac"
+	},
+	"weaponSlotChanges": {
+		"WS 001": {
+			"type": "BUILT_IN"
+		},
+		"WS 002": {
+			"type": "BUILT_IN"
+		},
+		"WS 003": {
+			"type": "BUILT_IN"
+		}
 	}
 }
