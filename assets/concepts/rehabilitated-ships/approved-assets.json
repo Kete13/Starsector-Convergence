@@ -368,5 +368,55 @@
       1426
     ],
     "sha": "8dfcae722b1344ca0ece09dd8fb3071e61065c1a"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/monitor-dark-steel-green-A.png",
+    "size": 2094317,
+    "sha256": "fb4ef5674524d678213547abd8a10a58a021079dc84bc3d871d903a217ff0f52",
+    "dimensions": [
+      1572,
+      1001
+    ],
+    "sha": "294d695a8f338bb0a6e869b86eabc889b6e90728"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/mora-dark-steel-green-A.png",
+    "size": 2302407,
+    "sha256": "77179c14d8c82e2539b0a9afc88c46d2f32baf30ed504837ee8a96ee146048bf",
+    "dimensions": [
+      1350,
+      1165
+    ],
+    "sha": "e224d6efa6a496decfe90c0662d9497301fbbf61"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/mudskipper-dark-steel-green-A.png",
+    "size": 2142190,
+    "sha256": "7207410988fcba3fa933d4234acef19d6a62cbfb0cee07e6848496a628acf2ce",
+    "dimensions": [
+      1095,
+      1437
+    ],
+    "sha": "9843b56120dd75216091f063b6a7dc3db4a37143"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/mudskipper-mk2-dark-steel-green-A.png",
+    "size": 1959058,
+    "sha256": "7678d7bb41850185fa8c7ec50d5b41968411666bc6ba04ad93f7eb10c1f0c265",
+    "dimensions": [
+      1095,
+      1437
+    ],
+    "sha": "36ac0f7e7f08b7dd2d840f1a0cb682111dcd2148"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/mule-dark-steel-green-A.png",
+    "size": 2543812,
+    "sha256": "bf15779427e0b4ca38b1991a54ab2bac7ab7c731f38aa4502074bbcd307e133a",
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "sha": "5e6ac3754a45c73dead274bcf4cf7a8df6d2d8c1"
   }
 ]
