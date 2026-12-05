@@ -88,5 +88,45 @@
     ],
     "sha256": "fae1ebb316de29ccdfbeeac850f3e9455005a718fa049d82ee598fdacaa8da25",
     "sha": "ce959989056e17398fa3e8a5e596b4ee8e9fe52f"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-captains/galatia-chin-lip.png",
+    "size": 1913501,
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha256": "029d40b887b59becc2f3aeab28e7909be6f183686c6a2bc84bd2001594e0b77b",
+    "sha": "79f7836210f6f68fba569a0d7bf78a08a98266de"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-captains/hegemony-stressed-veteran.png",
+    "size": 2005275,
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha256": "ad3be686a928b4d6b3167e84dd5ace46ea021ffbfd4ef7bd9417c284ccc699f6",
+    "sha": "2e2b3c078b636fdea298143bea24251a07c75ed4"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-captains/tri-tachyon-chin-lip.png",
+    "size": 2068340,
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha256": "bf0f3d167d4f7d30357fd8d70d696972476f7aa3906cc3ba727aa7f65468c5b2",
+    "sha": "300453402863632e4a385cf45b279472b4cb34d3"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-captains/independent-stressed-merchant.png",
+    "size": 2007701,
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha256": "5a3a8153c5da8b27727c06480abbff48eee084e19942f8bd2363dbcd9c9c5813",
+    "sha": "39dbda44f5cd9c7443f16716facb9f552965ef68"
   }
 ]

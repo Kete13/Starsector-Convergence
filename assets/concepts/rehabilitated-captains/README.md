@@ -54,3 +54,24 @@ Future portraits should show pink, puffy eyelids and darker under-eye areas refl
 ### galatia-central-facial-lattice
 
 ![galatia-central-facial-lattice.png](galatia-central-facial-lattice.png)
+
+
+## Third approved batch
+
+Approved 2026-12-05: four concepts with pink puffy eyelids, dark under-eye areas and varied facial lattice, including chin-to-bottom-lip growth.
+
+### galatia-chin-lip
+
+![galatia-chin-lip.png](galatia-chin-lip.png)
+
+### hegemony-stressed-veteran
+
+![hegemony-stressed-veteran.png](hegemony-stressed-veteran.png)
+
+### tri-tachyon-chin-lip
+
+![tri-tachyon-chin-lip.png](tri-tachyon-chin-lip.png)
+
+### independent-stressed-merchant
+
+![independent-stressed-merchant.png](independent-stressed-merchant.png)
