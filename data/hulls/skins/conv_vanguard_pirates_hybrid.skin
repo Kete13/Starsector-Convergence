@@ -9,7 +9,7 @@
 		"conv_hybrid_hull"
 	],
 	"tech": "Severed Lattice",
-	"spriteName": "graphics/ships/convergence/vanguard_pirate/bound.png",
+	"spriteName": "graphics/ships/convergence/vanguard_pirate/hybrid.png",
 	"restoreToBaseHull": false,
 	"removeWeaponSlots": [],
 	"removeEngineSlots": [],

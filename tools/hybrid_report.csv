@@ -26,6 +26,7 @@ conquest,conquest,conquest-dark-steel-green-A.png,True,0.9771,1.8,0.5,269
 dominator,dominator_base,dominator-dark-steel-green-A.png,True,0.9528,3.48,1.33,357
 dominator_xiv,dominator_hegemony,dominator-dark-steel-green-A.png,True,0.9534,3.24,1.51,406
 doom,phase_ca,doom-dark-steel-green-A.png,True,0.9619,1.86,2.03,594
+dram,tanker_small,dram-dark-steel-green-A.png,True,0.901,7.86,2.4,186
 drover,drover,drover-dark-steel-green-A.png,True,0.9677,1.86,1.43,166
 eagle_LG,eagle_lg,eagle-dark-steel-green-A.png,True,0.9576,2.13,2.21,489
 eagle,eagle_base,eagle-dark-steel-green-A.png,True,0.9577,2.15,2.17,480
@@ -95,3 +96,8 @@ shrike_pirates,shrike_p,shrike-dark-steel-green-A.png,True,0.9605,2.09,1.94,220
 starliner,starliner,starliner-dark-steel-green-A.png,True,0.9746,1.62,0.95,236
 sunder_LG,sunder_lg,sunder-dark-steel-green-A.png,True,0.9343,3.66,3.13,328
 sunder,sunder,sunder-dark-steel-green-A.png,True,0.933,3.8,3.13,328
+tarsus,tarsus_base,tarsus-dark-steel-green-A.png,True,0.948,2.19,3.14,451
+tempest,tempest,tempest-dark-steel-green-A.png,True,0.9236,4.55,3.38,114
+valkyrie,valkyrie_ap,valkyrie-dark-steel-green-A.png,True,0.9458,2.95,2.62,437
+vanguard,vanguard_base,vanguard-dark-steel-green-A.png,True,0.959,1.9,2.28,173
+vanguard_pirates,vanguard_pirate,vanguard-dark-steel-green-A.png,True,0.959,1.9,2.28,173
