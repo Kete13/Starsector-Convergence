@@ -1,5 +1,6 @@
 package kete.convergence.hullmods;
 
+import com.fs.starfarer.api.characters.PersonAPI;
 import com.fs.starfarer.api.combat.BaseHullMod;
 import com.fs.starfarer.api.combat.MutableShipStatsAPI;
 import com.fs.starfarer.api.combat.ShipAPI;
@@ -45,14 +46,21 @@ public abstract class LatticeStageHullmod extends BaseHullMod {
         // Severed crew (Captains, Crews & Consciousness): department benefits; science softens the penalties
         float k = kete.convergence.research.SeveredCrew.apply(stats, id);
 
-        if (LatticeCaptains.tends(stats)) return;
+        // A Convergence captain tends the lattice: no penalties. A freed captain (Lattice Rapport) removes the CR
+        // penalty and only part of the others.
+        PersonAPI captain = LatticeCaptains.captainOf(stats);
+        if (LatticeCaptains.tends(captain)) return;
+        boolean rapport = LatticeCaptains.rapport(captain);
+        if (rapport) k *= 1f - LatticeConfig.freedMitigation;
         // Untended, maximum CR is capped at (0.7 - maxCRPenalty): 30, 20 or 10 percent. A cap, not a deduction,
         // so CR bonuses from skills and hullmods can't lift the ship above it. Severed Science crew (k < 1) lets
         // part of the excess back through. Applied as a multiplier, which the stat applies after all flat bonuses.
-        float cur = stats.getMaxCombatReadiness().getModifiedValue();
-        float cap = Math.max(0f, 0.7f - c.maxCRPenalty);
-        float target = cap + (1f - k) * Math.max(0f, cur - cap);
-        if (cur > target && cur > 0f) stats.getMaxCombatReadiness().modifyMult(id, target / cur, "Neural lattice");
+        if (!rapport) {
+            float cur = stats.getMaxCombatReadiness().getModifiedValue();
+            float cap = Math.max(0f, 0.7f - c.maxCRPenalty);
+            float target = cap + (1f - k) * Math.max(0f, cur - cap);
+            if (cur > target && cur > 0f) stats.getMaxCombatReadiness().modifyMult(id, target / cur, "Neural lattice");
+        }
         stats.getSuppliesPerMonth().modifyPercent(id, c.suppliesPercent * k);
         stats.getPeakCRDuration().modifyPercent(id, c.peakTimePercent * k);
         stats.getCRLossPerSecondPercent().modifyPercent(id, c.crDecayPercent * k);
@@ -66,14 +74,25 @@ public abstract class LatticeStageHullmod extends BaseHullMod {
         if (stage != AssimilationStage.TAKEN) ConvergenceWeapons.attach(ship); // Taken ships carry vanilla weapons
         // In combat the captain is on the ship itself; if the fleet member couldn't tell us
         // earlier, lift the penalties now rather than leave a tended ship penalised.
-        if (LatticeCaptains.tends(ship.getCaptain())) {
-            MutableShipStatsAPI stats = ship.getMutableStats();
+        PersonAPI captain = ship.getCaptain();
+        MutableShipStatsAPI stats = ship.getMutableStats();
+        if (LatticeCaptains.tends(captain)) {
             stats.getMaxCombatReadiness().unmodify(id);
             stats.getSuppliesPerMonth().unmodify(id);
-            stats.getPeakCRDuration().unmodify(id);
+            stats.getPeakCRDuration().unmodifyPercent(id);
             stats.getCRLossPerSecondPercent().unmodify(id);
             stats.getCrewLossMult().unmodify(id);
             stats.getWeaponMalfunctionChance().unmodify(id);
+        } else if (LatticeCaptains.rapport(captain)) {
+            // freed captain: no CR penalty, the rest softened (same values the fleet member path gives)
+            LatticeConfig.Stage c = cfg();
+            float k = kete.convergence.research.SeveredCrew.apply(stats, id) * (1f - LatticeConfig.freedMitigation);
+            stats.getMaxCombatReadiness().unmodify(id);
+            stats.getSuppliesPerMonth().modifyPercent(id, c.suppliesPercent * k);
+            stats.getPeakCRDuration().modifyPercent(id, c.peakTimePercent * k);
+            stats.getCRLossPerSecondPercent().modifyPercent(id, c.crDecayPercent * k);
+            stats.getCrewLossMult().modifyPercent(id, c.crewLossPercent * k);
+            stats.getWeaponMalfunctionChance().modifyFlat(id, c.weaponMalfunctionChance * k);
         }
     }
 
@@ -114,8 +133,9 @@ public abstract class LatticeStageHullmod extends BaseHullMod {
                 "x" + trim(c.explosionDamageMult), "x" + trim(c.explosionRadiusMult));
 
         tooltip.addSectionHeading("Untended lattice", com.fs.starfarer.api.ui.Alignment.MID, pad);
-        boolean tended = ship != null && LatticeCaptains.tends(ship.getMutableStats());
-        tooltip.addPara("Unless the captain tends the lattice (a Convergence captain, or one freed at the Galatia Academy):",
+        PersonAPI captain = ship == null ? null : ship.getCaptain();
+        boolean tended = LatticeCaptains.tends(captain), rapport = LatticeCaptains.rapport(captain);
+        tooltip.addPara("Unless the captain is a Convergence captain, who tends the lattice:",
                 pad, tended ? Misc.getGrayColor() : Misc.getTextColor(), h);
         tooltip.addPara("Maximum combat readiness %s, supply use %s, peak performance time %s, CR loss after peak %s, "
                         + "crew casualties %s, weapon malfunction chance %s.", sub, bad,
@@ -123,6 +143,10 @@ public abstract class LatticeStageHullmod extends BaseHullMod {
                 Math.round(c.peakTimePercent) + "%", "+" + Math.round(c.crDecayPercent) + "%",
                 "+" + Math.round(c.crewLossPercent) + "%", "+" + pct(c.weaponMalfunctionChance * 100f));
         if (tended) tooltip.addPara("This ship's captain tends the lattice: no penalties.", sub, good);
+        else if (rapport) tooltip.addPara("This ship's captain was freed at the Galatia Academy: Lattice Rapport removes the combat "
+                + "readiness penalty and reduces the others by %s.", sub, good, Math.round(LatticeConfig.freedMitigation * 100f) + "%");
+        else tooltip.addPara("A captain freed at the Galatia Academy removes the combat readiness penalty and reduces the others by %s.",
+                sub, Misc.getGrayColor(), h, Math.round(LatticeConfig.freedMitigation * 100f) + "%");
     }
 
     static String pct(float percent) {

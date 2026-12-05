@@ -66,6 +66,7 @@ public class ConvergenceModPlugin extends BaseModPlugin {
         ResearchState.get().syncFlags();
         Academy.mark();
         sector.getListenerManager().addListener(new RecoveryListener(), true);
+        sector.getListenerManager().addListener(new kete.convergence.campaign.NoSale(), true);
     }
 
     /** The Convergence negotiates with no one. */

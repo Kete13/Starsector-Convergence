@@ -37,14 +37,23 @@ public final class LatticeCaptains {
         return p != null && !p.isDefault() && p.hasTag(TAG);
     }
 
-    /** True if this person keeps a lattice calm: a Convergence captain, or one freed at the Academy. */
+    /** True if this person keeps a lattice fully calm: a Convergence captain (no penalties at all). */
     public static boolean tends(PersonAPI p) {
-        return isConvergence(p) || FreedCaptains.isFreed(p);
+        return isConvergence(p);
     }
 
     public static boolean tends(MutableShipStatsAPI stats) {
+        return tends(captainOf(stats));
+    }
+
+    /** True for a captain freed at the Galatia Academy: Lattice Rapport removes the CR penalty and softens the rest. */
+    public static boolean rapport(PersonAPI p) {
+        return !isConvergence(p) && FreedCaptains.isFreed(p);
+    }
+
+    public static PersonAPI captainOf(MutableShipStatsAPI stats) {
         FleetMemberAPI m = stats == null ? null : stats.getFleetMember();
-        return m != null && tends(m.getCaptain());
+        return m == null ? null : m.getCaptain();
     }
 
     /**

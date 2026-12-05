@@ -93,6 +93,8 @@
 		"levelBound":3,
 		"levelConverged":5,
 		# Convergence ships never retreat, individually or as a fleet
-		"neverRetreat":true
+		"neverRetreat":true,
+		# a freed captain (Lattice Rapport) removes the CR penalty outright and this share of every other penalty
+		"freedMitigation":0.4
 	}
 }
