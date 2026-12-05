@@ -62,6 +62,8 @@ public class ResearchState implements EveryFrameScript {
     public boolean onslaughtRecovered;
     /** Fleet member id of that recovered Onslaught. */
     public String onslaughtMemberId;
+    /** The Academy has told the player what it found in that Onslaught, and she has joined. */
+    public boolean vigilSceneDone;
     /** Onslaughts in Convergence fleets that have been made always-recoverable. Created on first use (older saves lack it). */
     private Set<String> onslaughtIds;
     private float onslaughtTimer;
