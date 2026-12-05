@@ -71,15 +71,15 @@ conv_rehabDeathChance,Chance a captain dies in rehabilitation,Double,0.6,,Decide
 conv_hybridDays,Severing time (days),Double,45.0,,,1,365,Academy
 conv_hybridCostPerFP,Severing cost per fleet point (credits),Int,2000,,,0,100000,Academy
 conv_costMultFrigate,Severing cost multiplier for a frigate,Double,1.0,,,0,100,Academy
-conv_costMultDestroyer,Severing cost multiplier for a destroyer,Double,3.0,,,0,100,Academy
-conv_costMultCruiser,Severing cost multiplier for a cruiser,Double,9.0,,,0,100,Academy
-conv_costMultCapital,Severing cost multiplier for a capital,Double,27.0,,,0,100,Academy
+conv_costMultDestroyer,Severing cost multiplier for a destroyer,Double,2.0,,,0,100,Academy
+conv_costMultCruiser,Severing cost multiplier for a cruiser,Double,4.0,,,0,100,Academy
+conv_costMultCapital,Severing cost multiplier for a capital,Double,8.0,,,0,100,Academy
 conv_nodesFrigate,Dormant Lattice Nodes needed per frigate,Int,1,,,0,20,Academy
-conv_nodesDestroyer,Dormant Lattice Nodes needed per destroyer,Int,3,,,0,20,Academy
-conv_nodesCruiser,Dormant Lattice Nodes needed per cruiser,Int,9,,,0,20,Academy
-conv_nodesCapital,Dormant Lattice Nodes needed per capital,Int,27,,,0,20,Academy
-conv_nodeDropConverged,Node drop chance per Converged ship lost,Double,0.1,,Chance of a Dormant Lattice Node in the loot for each Convergence ship of this stage destroyed or disabled.,0,1,Academy
-conv_nodeDropBound,Node drop chance per Bound ship lost,Double,0.03,,Chance of a Dormant Lattice Node in the loot for each Convergence ship of this stage destroyed or disabled.,0,1,Academy
+conv_nodesDestroyer,Dormant Lattice Nodes needed per destroyer,Int,2,,,0,20,Academy
+conv_nodesCruiser,Dormant Lattice Nodes needed per cruiser,Int,4,,,0,20,Academy
+conv_nodesCapital,Dormant Lattice Nodes needed per capital,Int,8,,,0,20,Academy
+conv_nodeDropConverged,Node drop chance per Converged ship lost,Double,0.45,,Chance of a Dormant Lattice Node in the loot for each Convergence ship of this stage destroyed or disabled.,0,1,Academy
+conv_nodeDropBound,Node drop chance per Bound ship lost,Double,0.14,,Chance of a Dormant Lattice Node in the loot for each Convergence ship of this stage destroyed or disabled.,0,1,Academy
 conv_nodeDropTaken,Node drop chance per Taken ship lost,Double,0.0,,Chance of a Dormant Lattice Node in the loot for each Convergence ship of this stage destroyed or disabled.,0,1,Academy
 conv_t_lattice,,Text,"Bonuses always apply. Untended penalties apply unless the captain tends the lattice: every Convergence captain does, and so does a captain freed at the Galatia Academy. Changes apply to ships the next time their stats are recalculated.",,,,,Lattice
 conv_h_lattice_taken,Taken (Lattice I),Header,Taken (Lattice I),,,,,Lattice

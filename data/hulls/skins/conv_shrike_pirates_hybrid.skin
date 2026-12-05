@@ -9,7 +9,7 @@
 		"conv_hybrid_hull"
 	],
 	"tech": "Severed Lattice",
-	"spriteName": "graphics/ships/convergence/shrike_p/bound.png",
+	"spriteName": "graphics/ships/convergence/shrike_p/hybrid.png",
 	"restoreToBaseHull": false,
 	"ordnancePoints": 75,
 	"baseValueMult": 1,

@@ -25,10 +25,10 @@ public final class ResearchConfig {
             "helmsmanship", "target_analysis", "damage_control", "combat_endurance", "impact_mitigation"));
     public static float hybridDays = 45f;
     public static int hybridCostPerFP = 2000;
-    public static float costMultFrigate = 1f, costMultDestroyer = 3f, costMultCruiser = 9f, costMultCapital = 27f;
+    public static float costMultFrigate = 1f, costMultDestroyer = 2f, costMultCruiser = 4f, costMultCapital = 8f;
     public static float rehabDeathChance = 0.6f;
-    public static int nodesFrigate = 1, nodesDestroyer = 3, nodesCruiser = 9, nodesCapital = 27;
-    public static float nodeDropConverged = 0.1f, nodeDropBound = 0.03f, nodeDropTaken = 0f;
+    public static int nodesFrigate = 1, nodesDestroyer = 2, nodesCruiser = 4, nodesCapital = 8;
+    public static float nodeDropConverged = 0.45f, nodeDropBound = 0.14f, nodeDropTaken = 0f;
 
     private ResearchConfig() {}
 

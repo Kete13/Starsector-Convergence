@@ -1,4 +1,5 @@
 hull,sprite,concept,used,iou,clipped_pct,fill_pct,fill_px
+afflictor,phase_strike_ff,afflictor-dark-steel-green-A.png,True,0.9689,1.46,1.69,95
 apogee,apogee,apogee-dark-steel-green-A.png,True,0.9275,3.34,4.18,1037
 astral,astral,astral-dark-steel-green-A.png,True,0.9568,2.38,2.04,1500
 atlas2,atlas_mk2_base,atlas-mk2-dark-steel-green-A.png,True,0.9605,2.63,1.39,708
@@ -81,5 +82,16 @@ onslaught_xiv,onslaught_hegemony,onslaught-dark-steel-green-A.png,True,0.9808,1.
 ox,ox2,ox-dark-steel-green-A.png,True,0.9425,3.33,2.59,101
 paragon,paragon,paragon-dark-steel-green-A.png,True,0.9778,0.63,1.61,1172
 pegasus,pegasus,pegasus-dark-steel-green-A.png,True,0.972,2.03,0.8,483
+phaeton,tanker_medium,phaeton-dark-steel-green-A.png,True,0.967,2.25,1.11,209
 phantom,phantom,phantom-dark-steel-green-A.png,True,0.9627,2.25,1.55,276
+prometheus2,prometheus2_base,prometheus-mk2-dark-steel-green-A.png,True,0.967,1.98,1.38,760
+prometheus,tanker_large,prometheus-dark-steel-green-A.png,True,0.9673,1.38,1.94,1103
+retribution,retribution,retribution-dark-steel-green-A.png,True,0.9717,1.7,1.16,553
+revenant,revenant,revenant-dark-steel-green-A.png,True,0.971,1.39,1.55,495
+scarab,scarab,scarab-dark-steel-green-A.png,True,0.9637,1.72,1.97,126
 shade,phase_assault_ff,shade-dark-steel-green-A.png,True,0.9572,2.02,2.35,112
+shrike,shrike_base,shrike-dark-steel-green-A.png,True,0.9606,2.08,1.94,220
+shrike_pirates,shrike_p,shrike-dark-steel-green-A.png,True,0.9605,2.09,1.94,220
+starliner,starliner,starliner-dark-steel-green-A.png,True,0.9746,1.62,0.95,236
+sunder_LG,sunder_lg,sunder-dark-steel-green-A.png,True,0.9343,3.66,3.13,328
+sunder,sunder,sunder-dark-steel-green-A.png,True,0.933,3.8,3.13,328
