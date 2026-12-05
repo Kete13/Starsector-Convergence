@@ -75,3 +75,52 @@ Approved 2026-12-05: four concepts with pink puffy eyelids, dark under-eye areas
 ### independent-stressed-merchant
 
 ![independent-stressed-merchant.png](independent-stressed-merchant.png)
+
+
+## Fourth approved batch
+
+Approved 2026-12-05: all ten portraits below, numbered in generation order.
+
+### Updated command presence direction
+
+These images remain approved. User feedback: most read more like crew members than captains. Future captain concepts should return to the initial portrait's capable command presence: focused decisive gaze, upright bearing, composed expression, recognisable officer clothing. Preserve substantial B/C alien lattice and evidence of suffering around eyes, without making exhaustion dominate their personality.
+
+### batch04-01
+
+![batch04-01.png](batch04-01.png)
+
+### batch04-02
+
+![batch04-02.png](batch04-02.png)
+
+### batch04-03
+
+![batch04-03.png](batch04-03.png)
+
+### batch04-04
+
+![batch04-04.png](batch04-04.png)
+
+### batch04-05
+
+![batch04-05.png](batch04-05.png)
+
+### batch04-06
+
+![batch04-06.png](batch04-06.png)
+
+### batch04-07
+
+![batch04-07.png](batch04-07.png)
+
+### batch04-08
+
+![batch04-08.png](batch04-08.png)
+
+### batch04-09
+
+![batch04-09.png](batch04-09.png)
+
+### batch04-10
+
+![batch04-10.png](batch04-10.png)
