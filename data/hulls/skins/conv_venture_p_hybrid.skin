@@ -1,14 +1,14 @@
 {
 	"baseHullId": "venture",
 	"skinHullId": "conv_venture_p_hybrid",
-	"hullName": "Venture Mk.II (Hybrid)",
+	"hullName": "Venture Mk.II (Severed)",
 	"incompatibleWithBaseHull": true,
 	"descriptionId": "venture",
 	"descriptionPrefix": "Rebuilt at the Galatia Academy around a calmed Convergence lattice. The lattice no longer spreads; it holds the ship together, repairs it, and answers to its crew.",
 	"tags": [
 		"conv_hybrid_hull"
 	],
-	"tech": "Convergence Hybrid",
+	"tech": "Severed Lattice",
 	"spriteName": "graphics/ships/convergence/venture_p/bound.png",
 	"restoreToBaseHull": false,
 	"ordnancePoints": 115,

@@ -13,7 +13,7 @@
 	"wings": [],
 	"weaponGroups": [
 		{
-			"autofire": false,
+			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
 				"WS 000": "tachyonlance",
@@ -21,7 +21,7 @@
 			}
 		},
 		{
-			"autofire": false,
+			"autofire": true,
 			"mode": "ALTERNATING",
 			"weapons": {
 				"WS 012": "squall",
@@ -29,7 +29,7 @@
 			}
 		},
 		{
-			"autofire": false,
+			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
 				"WS 002": "gravitonbeam",
@@ -39,7 +39,7 @@
 			}
 		},
 		{
-			"autofire": false,
+			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
 				"WS 004": "chaingun",
@@ -51,7 +51,7 @@
 			}
 		},
 		{
-			"autofire": false,
+			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
 				"WS 014": "ioncannon",

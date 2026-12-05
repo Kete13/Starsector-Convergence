@@ -1,0 +1,115 @@
+{
+	# Text for the Galatia Academy arc. Edit freely; the game reads this file at startup.
+	#
+	# - A value is one paragraph, or a list of paragraphs.
+	# - {name} style placeholders are filled in by the game; the filled-in value is highlighted.
+	#   Each entry lists the placeholders it gets. Leave out any you don't want.
+	# - Start a paragraph with "!h " to highlight all of it, "!good " for green, "!bad " for red.
+	# - Captains are always "they".
+	# - Don't use the percent sign: the game's text panels treat it as a formatting code.
+
+	# ------------------------------------------------------------------ after a battle
+	# {ship}: " of the <ship name>", or empty if unknown
+	"found_intro":[
+		"Among the wreckage{ship}, a boarding team cuts its way onto a bridge that has grown shut around its command chair.",
+		"The captain is still in it. They are alive, breathing slowly, eyes open. Dark fibres run from the chair and the bulkheads into their arms and neck and under the skin. When the team cuts them free, the fibres go slack, and the captain doesn't react to light, voices or pain.",
+		"Your chief medical officer has nothing to offer beyond \"stable\". Nobody in the fleet has seen anything like it, and nobody knows what has been done to this person, or whether it can be undone.",
+		"!h If anyone in the Sector would know what to make of this, it is the Galatia Academy."
+	],
+	"found_opt_take":"Bring the captain aboard and set course for the Galatia Academy",
+	"found_opt_leave":"Leave them with the wreck",
+	"found_take":[
+		"The captain is carried to your medical bay and strapped down, more from caution than need. They don't move.",
+		"!h Added intel: The Convergence: Academy Research"
+	],
+	"found_leave_ask":"Leave a living person in a dead ship?",
+	"found_opt_leave_confirm":"Yes. Seal the bridge and leave",
+	"found_opt_reconsider":"Reconsider",
+	"found_leave":"The team seals the bridge behind them. Nobody talks about it afterwards.",
+	"opt_continue":"Continue",
+
+	# {count}: number of captains; {s}: "s" when more than one; {was}: "was" or "were"
+	"recovered":"{count} woven captain{s} {was} cut free with the recovered Convergence ship{s}. Catatonic, and in your medical bay. The Galatia Academy can help.",
+
+	# ------------------------------------------------------------------ at the Galatia Academy
+	"academy_opt_hand_over":"Hand over the catatonic captain",
+	"academy_opt_ask":"Ask about the captain you left here",
+	"academy_opt_back":"Back",
+
+	# {days}
+	"academy_hand_over":[
+		"The Academy's people don't need much explaining. A team arrives with a sealed stretcher and more questions than you can answer: where the ship was found, how long it had been missing, whether anyone in your crew has touched the fibres with bare skin.",
+		"Then the captain is gone, behind doors you aren't invited through. The researcher who stays behind is polite and distracted. Come back in {days}, they say. They'll know more then, or they'll know they can't."
+	],
+	# {days}
+	"academy_not_yet":"The researcher looks up from a slate covered in lattice diagrams. \"Not yet. Give us another {days}.\"",
+	"academy_answer":[
+		"The researcher meets you in person this time, which tells you most of it before they speak.",
+		"The captain died partway through. Nothing they did caused it, they think, and nothing they did could have stopped it: the lattice had been holding the body together for a long time, and it let go.",
+		"But they had time enough. They mapped how the lattice binds to its host and to the ship, and they found that it can be quietened. Not killed, but calmed, for long enough to cut a ship and its crew free.",
+		"!good Convergence ships can now be recovered after battle, and the captains woven into them come with them. The Academy will take both: captains for rehabilitation, ships to be made into something a human crew can live with."
+	],
+
+	# --- rehabilitation
+	# {count}
+	"academy_opt_rehab":"Leave woven captains for rehabilitation ({count} aboard)",
+	# {count}, {cost}: per captain
+	"academy_rehab_pick":"You have {count} catatonic captain{s} in your medical bay. The Academy charges {cost} for each one it takes into rehabilitation. How many will you leave?",
+	# {count}, {cost}: total
+	"academy_opt_rehab_count":"Leave {count} ({cost})",
+	"academy_opt_rehab_all":"Leave all {count} ({cost})",
+	"academy_opt_rehab_cancel":"Not now",
+	"academy_not_enough_credits":"You don't have enough credits.",
+	# {count}, {days}, {cost}
+	"academy_rehab_left":[
+		"The woven captains are taken in, one stretcher at a time. Come back in {days}.",
+		"!bad Lost {cost}"
+	],
+	"academy_opt_collect_rehab":"Collect the freed captains",
+	# {name}
+	"academy_freed_one":"!good {name} walks out under their own power.",
+	"academy_freed":"They're quiet, and the implants the Academy couldn't safely remove are still there. But they know their own names again, and every one of them can feel a Convergence lattice the way the rest of us feel the weather. Each has joined your fleet as an officer with Lattice Rapport.",
+
+	# --- rebuilt ships
+	"academy_opt_hybrid":"Leave Convergence ships to be rebuilt",
+	"academy_pick_ships_title":"Choose Convergence ships to leave with the Academy",
+	# {cost}
+	"academy_hybrid_too_expensive":"!bad That would cost {cost}, more than you have.",
+	# {count}, {s}, {days}, {cost}
+	"academy_hybrid_left":[
+		"The Academy's yard crews take {count} ship{s} into the long dock. Come back in {days}.",
+		"!bad Lost {cost}"
+	],
+	"academy_opt_collect_hybrid":"Collect the rebuilt ships",
+	# {ship}, {hull}
+	"academy_hybrid_back":"!h The {ship} rejoins your fleet as a {hull}.",
+
+	# ------------------------------------------------------------------ intel
+	"intel_title":"The Convergence: Academy Research",
+	"intel_summary_carrying":"Take the catatonic captain to the Galatia Academy",
+	"intel_summary_studying":"The Academy is studying the captain",
+	"intel_summary_ready":"The Academy has an answer",
+	"intel_summary_unlocked":"Convergence ships can be recovered",
+	# {count}
+	"intel_summary_aboard":"Catatonic captains aboard: {count}",
+	# {ship}: ", the <ship name>", or empty
+	"intel_carrying":[
+		"Your boarding crews recovered a captain from a Convergence ship{ship}: alive, breathing and completely unresponsive. Nobody in your fleet knows what has been done to them.",
+		"The Galatia Academy is the most likely place in the Sector to find someone who might."
+	],
+	"intel_at_academy":"You left the catatonic captain with the Galatia Academy's researchers.",
+	# {days}
+	"intel_come_back":"They asked you to come back in {days}.",
+	"intel_answer_waiting":"Enough time has passed. The Academy should have something to tell you.",
+	"intel_unlocked":"The Academy's researchers found a way to calm the Convergence's lattice. Convergence ships can now be recovered after battle, and the captains woven into them come with them.",
+	# {count}
+	"intel_aboard":"Catatonic captains in your medical bay: {count}",
+	# {name}, {stage}, {ship}
+	"intel_aboard_one":"{name}, {stage}, from the {ship}",
+	# {count}, {when}
+	"intel_in_rehab":"Captains in rehabilitation at the Academy: {count}, {when}",
+	"intel_in_hybrid":"Ships being rebuilt at the Academy: {count}, {when}",
+	# {days}
+	"intel_ready_in":"ready in {days}",
+	"intel_ready":"ready to collect"
+}

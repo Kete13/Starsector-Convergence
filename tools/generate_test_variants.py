@@ -166,7 +166,7 @@ def build_variant(variant_id, hull_id, spec, display, convergence, pick_key):
     groups = {}
     for sid, w in fits.items():
         groups.setdefault(w, {})[sid] = w
-    weapon_groups = [{"autofire": False, "mode": "ALTERNATING" if w.replace("conv_", "") in MISSILES else "LINKED",
+    weapon_groups = [{"autofire": True, "mode": "ALTERNATING" if w.replace("conv_", "") in MISSILES else "LINKED",
                       "weapons": g} for w, g in groups.items()]
     free_bays = max(0, spec["bays"] - len(spec["wings_builtin"]))
     return {

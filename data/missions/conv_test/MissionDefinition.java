@@ -1,10 +1,14 @@
 package data.missions.conv_test;
 
 import com.fs.starfarer.api.fleet.FleetGoal;
+import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.fleet.FleetMemberType;
 import com.fs.starfarer.api.mission.FleetSide;
 import com.fs.starfarer.api.mission.MissionDefinitionAPI;
 import com.fs.starfarer.api.mission.MissionDefinitionPlugin;
+import kete.convergence.campaign.LatticeCaptains;
+
+import java.util.Random;
 
 /**
  * TEMPORARY test mission: a mixed vanilla fleet against Convergence ships at
@@ -53,13 +57,16 @@ public class MissionDefinition implements MissionDefinitionPlugin {
         api.addBriefingItem("TEST MISSION: every enemy ship is a Convergence stage hull (Taken, Bound or Converged)");
         api.addBriefingItem("Check sprites, outlines, weapon and engine positions, and the Neural Lattice hullmods");
         api.addBriefingItem("Bound and Converged ships carry Convergence weapons (all 23 appear); Taken ships carry vanilla weapons");
-        api.addBriefingItem("Loadouts are temporary placeholders");
+        api.addBriefingItem("Every Convergence ship has a fearless captain; none of them retreat");
 
         for (int i = 0; i < PLAYER.length; i++) {
             api.addToFleet(FleetSide.PLAYER, PLAYER[i], FleetMemberType.SHIP, i == 0);
         }
+        Random rng = new Random();
         for (int i = 0; i < ENEMY.length; i++) {
-            api.addToFleet(FleetSide.ENEMY, ENEMY[i], FleetMemberType.SHIP, i == 0);
+            FleetMemberAPI m = api.addToFleet(FleetSide.ENEMY, ENEMY[i], FleetMemberType.SHIP, i == 0);
+            // like in the campaign: a fearless Convergence captain with the face of the ship's stage
+            LatticeCaptains.forMission(m, rng);
         }
 
         float width = 18000f;

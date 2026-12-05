@@ -17,7 +17,7 @@
 	],
 	"weaponGroups": [
 		{
-			"autofire": false,
+			"autofire": true,
 			"mode": "ALTERNATING",
 			"weapons": {
 				"WS 003": "conv_pilum",
@@ -25,7 +25,7 @@
 			}
 		},
 		{
-			"autofire": false,
+			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
 				"WS 002": "conv_railgun",

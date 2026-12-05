@@ -19,6 +19,7 @@ import kete.convergence.ReskinTable;
 import kete.convergence.StageHullTable;
 import kete.convergence.campaign.CaptainAssimilation;
 import kete.convergence.campaign.CaptainIdentity;
+import kete.convergence.campaign.LatticeCaptains;
 import org.apache.log4j.Logger;
 
 import java.util.ArrayList;
@@ -173,23 +174,17 @@ public final class FleetBuilder {
         FleetMemberAPI flagship = fleet.getFleetData().getMembersListCopy().get(0);
         fleet.getFleetData().setFlagship(flagship);
 
-        // the captain: an ordinary person of the Sector (of the disguise's faction), taken
-        FactionAPI origin = Global.getSector().getFaction(disguised ? factionId : Factions.INDEPENDENT);
-        PersonAPI captain = origin.createRandomPerson(rng);
-        // a disguised captain still answers as an independent; revealed captains belong to the Convergence
-        captain.setFaction(disguised ? factionId : ConvIds.FACTION);
-        String portraitSet = randomPortraitSet(rng);
-        CaptainIdentity identity = CaptainAssimilation.bind(captain, portraitSet);
+        // every ship has a captain: an ordinary person of the Sector, taken. A disguised
+        // fleet's captains still answer as their faction and show their own faces.
+        String origin = disguised ? factionId : null;
+        Map<String, String> real = disguised ? swaps : null;
+        PersonAPI captain = LatticeCaptains.create(LatticeCaptains.stageOf(flagship, real), origin, disguised, rng);
+        LatticeCaptains.assign(flagship, captain);
+        LatticeCaptains.crew(fleet.getFleetData().getMembersListCopy(), origin, disguised, real, rng);
+        CaptainIdentity identity = CaptainAssimilation.identityOf(captain);
         identity.origin = disguised ? "Commanding the " + name : null;
-        AssimilationStage captainStage = disguised
-                ? StageHullTable.stageOf(Global.getSettings().getVariant(swaps.get(flagship.getId())).getHullSpec().getHullId())
-                : StageOf.member(flagship);
-        if (captainStage == AssimilationStage.ORIGINAL) captainStage = AssimilationStage.TAKEN;
-        if (!disguised) {
-            CaptainAssimilation.setStage(captain, identity, captainStage, "spawned as " + kind.key());
-        }
+        AssimilationStage captainStage = LatticeCaptains.stageOf(flagship, real);
         fleet.setCommander(captain);
-        flagship.setCaptain(captain);
 
         fleet.getMemoryWithoutUpdate().set(MEM_CONVERGENCE, true);
         fleet.getMemoryWithoutUpdate().set(MEM_KIND, kind.key());
@@ -368,17 +363,5 @@ public final class FleetBuilder {
             if (best == null || c.fp < best.fp) best = c;
         }
         return best != null ? best : pool().get(0);
-    }
-
-    private static String randomPortraitSet(Random rng) {
-        List<String> ids = new ArrayList<>(CaptainIdentityTable.all().keySet());
-        return ids.isEmpty() ? null : ids.get(rng.nextInt(ids.size()));
-    }
-
-    /** Small helper so this class doesn't depend on ShipAssimilation's details. */
-    private static final class StageOf {
-        static AssimilationStage member(FleetMemberAPI m) {
-            return StageHullTable.stageOf(m.getHullSpec().getHullId());
-        }
     }
 }

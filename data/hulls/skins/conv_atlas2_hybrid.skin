@@ -1,15 +1,15 @@
 {
 	"baseHullId": "atlas2",
 	"skinHullId": "conv_atlas2_hybrid",
-	"hullName": "Atlas Mk.II (Hybrid)",
+	"hullName": "Atlas Mk.II (Severed)",
 	"incompatibleWithBaseHull": true,
 	"descriptionId": "atlas2",
 	"descriptionPrefix": "Rebuilt at the Galatia Academy around a calmed Convergence lattice. The lattice no longer spreads; it holds the ship together, repairs it, and answers to its crew.",
 	"tags": [
 		"conv_hybrid_hull"
 	],
-	"tech": "Convergence Hybrid",
-	"spriteName": "graphics/ships/convergence/atlas_mk2_base/bound.png",
+	"tech": "Severed Lattice",
+	"spriteName": "graphics/ships/convergence/atlas_mk2_base/hybrid.png",
 	"restoreToBaseHull": false,
 	"builtInMods": [
 		"conv_symbiosis"

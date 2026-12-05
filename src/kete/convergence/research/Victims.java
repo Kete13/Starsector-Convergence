@@ -21,8 +21,7 @@ public final class Victims {
         Random rng = new Random();
         PersonAPI p = Global.getSector().getFaction(Factions.INDEPENDENT).createRandomPerson(rng);
         p.setFaction(ConvIds.FACTION);
-        List<String> sets = new ArrayList<>(CaptainIdentityTable.all().keySet());
-        String set = sets.isEmpty() ? null : sets.get(rng.nextInt(sets.size()));
+        String set = kete.convergence.campaign.LatticeCaptains.portraitSetFor(p.getGender(), rng);
         CaptainIdentity id = CaptainAssimilation.bind(p, set);
         if (stage != AssimilationStage.ORIGINAL) CaptainAssimilation.setStage(p, id, stage, "woven into a Convergence ship");
         return p;

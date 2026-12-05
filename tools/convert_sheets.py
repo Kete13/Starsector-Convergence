@@ -26,7 +26,7 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(__file__))
-from sheetlib import cell_mask, find_cells, fit, load_rgb, load_sprite, render  # noqa: E402
+from sheetlib import redden, cell_mask, find_cells, fit, load_rgb, load_sprite, render  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHEETS = os.path.join(ROOT, "assets/concepts/approved-ships")
@@ -56,6 +56,8 @@ def convert(row):
         params = fit(fg, va)
         out, stats = render(crop, fg, sprite, params)
         assert np.array_equal(out[..., 3], sprite[..., 3])
+        if stage == "converged":
+            out = redden(out)  # reads orange at game scale otherwise
         path = os.path.join(OUT, key, f"{stage}.png")
         Image.fromarray(out, "RGBA").save(path, optimize=True)
         results.append(dict(sheet=sheet, source_sprite=rel, stage=stage,

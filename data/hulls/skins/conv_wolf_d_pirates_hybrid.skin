@@ -1,14 +1,14 @@
 {
 	"baseHullId": "wolf",
 	"skinHullId": "conv_wolf_d_pirates_hybrid",
-	"hullName": "Wolf (P, Hybrid)",
+	"hullName": "Wolf (P, Severed)",
 	"incompatibleWithBaseHull": true,
 	"descriptionId": "wolf",
 	"descriptionPrefix": "Rebuilt at the Galatia Academy around a calmed Convergence lattice. The lattice no longer spreads; it holds the ship together, repairs it, and answers to its crew.",
 	"tags": [
 		"conv_hybrid_hull"
 	],
-	"tech": "Convergence Hybrid",
+	"tech": "Severed Lattice",
 	"spriteName": "graphics/ships/convergence/wolf_pirates/bound.png",
 	"restoreToBaseHull": false,
 	"systemId": "displacer_degraded",

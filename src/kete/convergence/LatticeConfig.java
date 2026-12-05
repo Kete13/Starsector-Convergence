@@ -1,0 +1,118 @@
+package kete.convergence;
+
+import com.fs.starfarer.api.Global;
+import org.apache.log4j.Logger;
+import org.json.JSONObject;
+
+import java.util.EnumMap;
+import java.util.Map;
+
+/** Values from data/config/convergence/lattice.json: stage hullmods, hybrids and Convergence captains. */
+public final class LatticeConfig {
+    private static final Logger log = Global.getLogger(LatticeConfig.class);
+    public static final String PATH = "data/config/convergence/lattice.json";
+
+    /** One stage's lattice. Percent values are percent; fractions are 0..1. */
+    public static final class Stage {
+        public float hullRegenPerSecond, hullRegenCap, armorRegenPerSecond, repairRatePercent;
+        public float explosionDamageMult, explosionRadiusMult;
+        public float maxCRPenalty, suppliesPercent, peakTimePercent, crDecayPercent, crewLossPercent, weaponMalfunctionChance;
+
+        Stage(float hullRegen, float hullCap, float armorRegen, float repair, float explDmg, float explRad,
+              float maxCR, float supplies, float peak, float crDecay, float crew, float malfunction) {
+            hullRegenPerSecond = hullRegen;
+            hullRegenCap = hullCap;
+            armorRegenPerSecond = armorRegen;
+            repairRatePercent = repair;
+            explosionDamageMult = explDmg;
+            explosionRadiusMult = explRad;
+            maxCRPenalty = maxCR;
+            suppliesPercent = supplies;
+            peakTimePercent = peak;
+            crDecayPercent = crDecay;
+            crewLossPercent = crew;
+            weaponMalfunctionChance = malfunction;
+        }
+
+        void read(JSONObject j) {
+            if (j == null) return;
+            hullRegenPerSecond = (float) j.optDouble("hullRegenPerSecond", hullRegenPerSecond);
+            hullRegenCap = (float) j.optDouble("hullRegenCap", hullRegenCap);
+            armorRegenPerSecond = (float) j.optDouble("armorRegenPerSecond", armorRegenPerSecond);
+            repairRatePercent = (float) j.optDouble("repairRatePercent", repairRatePercent);
+            explosionDamageMult = (float) j.optDouble("explosionDamageMult", explosionDamageMult);
+            explosionRadiusMult = (float) j.optDouble("explosionRadiusMult", explosionRadiusMult);
+            maxCRPenalty = (float) j.optDouble("maxCRPenalty", maxCRPenalty);
+            suppliesPercent = (float) j.optDouble("suppliesPercent", suppliesPercent);
+            peakTimePercent = (float) j.optDouble("peakTimePercent", peakTimePercent);
+            crDecayPercent = (float) j.optDouble("crDecayPercent", crDecayPercent);
+            crewLossPercent = (float) j.optDouble("crewLossPercent", crewLossPercent);
+            weaponMalfunctionChance = (float) j.optDouble("weaponMalfunctionChance", weaponMalfunctionChance);
+        }
+    }
+
+    public static final Map<AssimilationStage, Stage> stages = new EnumMap<>(AssimilationStage.class);
+
+    static {
+        stages.put(AssimilationStage.TAKEN, new Stage(0.3f, 0.5f, 1f, 25f, 1.5f, 1.25f, 0.225f, 75f, -30f, 75f, 37.5f, 0.015f));
+        stages.put(AssimilationStage.BOUND, new Stage(0.6f, 0.7f, 2f, 50f, 2.5f, 1.5f, 0.375f, 150f, -52.5f, 150f, 75f, 0.045f));
+        stages.put(AssimilationStage.CONVERGED, new Stage(1f, 0.9f, 3f, 100f, 4f, 2f, 0.6f, 300f, -75f, 300f, 150f, 0.075f));
+    }
+
+    // hybrids (Symbiotic Lattice)
+    public static float hybridHullRegenPerSecond = 0.2f;
+    public static float hybridHullRegenCap = 0.4f;
+    public static float hybridArmorRegenPerSecond = 0.5f;
+    public static float hybridArmorPercent = 5f;
+    public static float hybridFluxDissipationPercent = 25f;
+
+    // captains
+    public static String captainPersonality = "reckless";
+    public static int levelTaken = 1;
+    public static int levelBound = 3;
+    public static int levelConverged = 5;
+    public static boolean neverRetreat = true;
+
+    private LatticeConfig() {}
+
+    public static Stage stage(AssimilationStage st) {
+        Stage s = stages.get(st);
+        return s != null ? s : stages.get(AssimilationStage.TAKEN);
+    }
+
+    public static int captainLevel(AssimilationStage st) {
+        switch (st) {
+            case CONVERGED: return levelConverged;
+            case BOUND: return levelBound;
+            default: return levelTaken;
+        }
+    }
+
+    public static void load() {
+        try {
+            JSONObject j = Global.getSettings().getMergedJSONForMod(PATH, ConvIds.MOD_ID);
+            JSONObject st = j.optJSONObject("stages");
+            if (st != null) {
+                for (Map.Entry<AssimilationStage, Stage> e : stages.entrySet()) e.getValue().read(st.optJSONObject(e.getKey().key()));
+            }
+            JSONObject h = j.optJSONObject("hybrid");
+            if (h != null) {
+                hybridHullRegenPerSecond = (float) h.optDouble("hullRegenPerSecond", hybridHullRegenPerSecond);
+                hybridHullRegenCap = (float) h.optDouble("hullRegenCap", hybridHullRegenCap);
+                hybridArmorRegenPerSecond = (float) h.optDouble("armorRegenPerSecond", hybridArmorRegenPerSecond);
+                hybridArmorPercent = (float) h.optDouble("armorPercent", hybridArmorPercent);
+                hybridFluxDissipationPercent = (float) h.optDouble("fluxDissipationPercent", hybridFluxDissipationPercent);
+            }
+            JSONObject c = j.optJSONObject("captains");
+            if (c != null) {
+                captainPersonality = c.optString("personality", captainPersonality);
+                levelTaken = c.optInt("levelTaken", levelTaken);
+                levelBound = c.optInt("levelBound", levelBound);
+                levelConverged = c.optInt("levelConverged", levelConverged);
+                neverRetreat = c.optBoolean("neverRetreat", neverRetreat);
+            }
+        } catch (Exception ex) {
+            log.error("Convergence: could not load " + PATH + ", using defaults", ex);
+        }
+    }
+}

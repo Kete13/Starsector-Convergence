@@ -176,3 +176,41 @@ def render(crop, fg, sprite, params):
                  clipped_pct=round(100.0 * (cov & ~va).sum() / max(1, cov.sum()), 2),
                  fill_pct=round(100.0 * (gap & va).sum() / max(1, va.sum()), 2))
     return out, stats
+
+
+# ---------------------------------------------------------------- stage grading
+# Converged sprites read orange at game scale; pull their warm hues towards red.
+# Hues from REDDEN_FROM..REDDEN_TO degrees are compressed towards REDDEN_TARGET,
+# full strength at the bottom of the range and fading out at the top, and their
+# saturation is lifted slightly. Alpha is untouched.
+REDDEN_TARGET = 356.0
+REDDEN_FROM, REDDEN_TO = -15.0, 48.0
+REDDEN_STRENGTH = 0.95
+REDDEN_SAT = 1.35
+REDDEN_DARKEN = 0.92  # value multiplier for the pixels the grade moves
+
+
+def redden(rgba):
+    """Return a copy of an RGBA uint8 image with orange tones shifted to red."""
+    import cv2
+    out = rgba.copy()
+    rgb = rgba[..., :3]
+    hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV_FULL).astype(np.float32)  # h 0..255
+    h = hsv[..., 0] * 360.0 / 256.0
+    hs = np.where(h > 180.0, h - 360.0, h)          # signed degrees around red
+    target = REDDEN_TARGET - 360.0                  # -4
+    span = REDDEN_TO - REDDEN_FROM
+    t = np.clip((hs - REDDEN_FROM) / span, 0.0, 1.0)
+    w = REDDEN_STRENGTH * (1.0 - t) ** 0.5          # strong near red/orange, none by yellow
+    inside = (hs >= REDDEN_FROM) & (hs <= REDDEN_TO)
+    w = np.where(inside & (hs > target), w, 0.0)
+    w = np.where(hs > 30.0, w * np.clip((REDDEN_TO - hs) / (REDDEN_TO - 30.0), 0, 1), w)
+    new = hs + (target - hs) * w
+    sat = hsv[..., 1] * (1.0 + (REDDEN_SAT - 1.0) * (w / REDDEN_STRENGTH))
+    hsv[..., 0] = (np.mod(new, 360.0) * 256.0 / 360.0) % 256.0
+    hsv[..., 1] = np.clip(sat, 0, 255)
+    graded = cv2.cvtColor(hsv.astype(np.uint8), cv2.COLOR_HSV2RGB_FULL).astype(np.float32)
+    moved = np.clip(np.abs(graded - rgb.astype(np.float32)).sum(-1, keepdims=True) / 30.0, 0.0, 1.0)
+    graded *= 1.0 - moved * (1.0 - REDDEN_DARKEN)
+    out[..., :3] = np.clip(graded, 0, 255).astype(np.uint8)
+    return out

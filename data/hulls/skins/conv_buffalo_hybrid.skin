@@ -1,15 +1,15 @@
 {
 	"baseHullId": "buffalo",
 	"skinHullId": "conv_buffalo_hybrid",
-	"hullName": "Buffalo (Hybrid)",
+	"hullName": "Buffalo (Severed)",
 	"incompatibleWithBaseHull": true,
 	"descriptionId": "buffalo",
 	"descriptionPrefix": "Rebuilt at the Galatia Academy around a calmed Convergence lattice. The lattice no longer spreads; it holds the ship together, repairs it, and answers to its crew.",
 	"tags": [
 		"conv_hybrid_hull"
 	],
-	"tech": "Convergence Hybrid",
-	"spriteName": "graphics/ships/convergence/buffalo_base/bound.png",
+	"tech": "Severed Lattice",
+	"spriteName": "graphics/ships/convergence/buffalo_base/hybrid.png",
 	"restoreToBaseHull": false,
 	"builtInMods": [
 		"conv_symbiosis"

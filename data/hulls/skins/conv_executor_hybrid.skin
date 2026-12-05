@@ -1,15 +1,15 @@
 {
 	"baseHullId": "pegasus",
 	"skinHullId": "conv_executor_hybrid",
-	"hullName": "Executor (Hybrid)",
+	"hullName": "Executor (Severed)",
 	"incompatibleWithBaseHull": true,
 	"descriptionId": "executor",
 	"descriptionPrefix": "Rebuilt at the Galatia Academy around a calmed Convergence lattice. The lattice no longer spreads; it holds the ship together, repairs it, and answers to its crew.",
 	"tags": [
 		"conv_hybrid_hull"
 	],
-	"tech": "Convergence Hybrid",
-	"spriteName": "graphics/ships/convergence/executor/bound.png",
+	"tech": "Severed Lattice",
+	"spriteName": "graphics/ships/convergence/executor/hybrid.png",
 	"restoreToBaseHull": false,
 	"systemId": "highenergyfocus",
 	"ordnancePoints": 350,

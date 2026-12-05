@@ -8,6 +8,7 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.util.Misc;
 import kete.convergence.AssimilationStage;
 import kete.convergence.StageHullTable;
+import kete.convergence.Text;
 import kete.convergence.campaign.CaptainAssimilation;
 import kete.convergence.campaign.CaptainIdentity;
 
@@ -38,8 +39,7 @@ public class RecoveryListener implements ShipRecoveryListener {
             found++;
         }
         if (found > 0) {
-            String msg = found + " woven captain" + (found == 1 ? " was" : "s were") + " cut free with the recovered "
-                    + "Convergence ship" + (found == 1 ? "" : "s") + ". Catatonic; in the medical bay. The Galatia Academy can help.";
+            String msg = Text.get("recovered", "count", "" + found, "s", Text.plural(found), "was", found == 1 ? "was" : "were");
             if (dialog != null) dialog.getTextPanel().addPara(msg, Misc.getHighlightColor());
             else Global.getSector().getCampaignUI().addMessage(msg, Misc.getHighlightColor());
         }

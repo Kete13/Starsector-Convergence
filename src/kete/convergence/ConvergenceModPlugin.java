@@ -26,6 +26,8 @@ public class ConvergenceModPlugin extends BaseModPlugin {
         ReskinTable.load();
         SpawnConfig.load();
         ResearchConfig.load();
+        LatticeConfig.load();
+        Text.load();
         LunaBridge.apply();
     }
 
@@ -49,7 +51,7 @@ public class ConvergenceModPlugin extends BaseModPlugin {
         // the listeners are transient and re-added on every load.
         LunaBridge.apply();  // LunaLib may have loaded after us at startup; re-read its values
         SettledSpace.invalidate();
-        ConvergenceFleetManager.get();
+        ConvergenceFleetManager.get().crewFleets();
         SectorAPI sector = Global.getSector();
         sector.addTransientListener(new CommsListener());
 

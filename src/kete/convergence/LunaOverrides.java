@@ -133,6 +133,37 @@ public final class LunaOverrides implements LunaSettingsListener {
         ResearchConfig.hybridDays = f("conv_hybridDays", ResearchConfig.hybridDays);
         ResearchConfig.hybridCostPerFP = i("conv_hybridCostPerFP", ResearchConfig.hybridCostPerFP);
 
+        // Lattice
+        String[] stageKeys = {"taken", "bound", "converged"};
+        AssimilationStage[] stages = {AssimilationStage.TAKEN, AssimilationStage.BOUND, AssimilationStage.CONVERGED};
+        for (int k = 0; k < stages.length; k++) {
+            LatticeConfig.Stage c = LatticeConfig.stage(stages[k]);
+            String p = "conv_lat_" + stageKeys[k] + "_";
+            c.hullRegenPerSecond = f(p + "hullRegenPerSecond", c.hullRegenPerSecond);
+            c.hullRegenCap = f(p + "hullRegenCap", c.hullRegenCap);
+            c.armorRegenPerSecond = f(p + "armorRegenPerSecond", c.armorRegenPerSecond);
+            c.repairRatePercent = f(p + "repairRatePercent", c.repairRatePercent);
+            c.explosionDamageMult = f(p + "explosionDamageMult", c.explosionDamageMult);
+            c.explosionRadiusMult = f(p + "explosionRadiusMult", c.explosionRadiusMult);
+            c.maxCRPenalty = f(p + "maxCRPenalty", c.maxCRPenalty);
+            c.suppliesPercent = f(p + "suppliesPercent", c.suppliesPercent);
+            c.peakTimePercent = f(p + "peakTimePercent", c.peakTimePercent);
+            c.crDecayPercent = f(p + "crDecayPercent", c.crDecayPercent);
+            c.crewLossPercent = f(p + "crewLossPercent", c.crewLossPercent);
+            c.weaponMalfunctionChance = f(p + "weaponMalfunctionChance", c.weaponMalfunctionChance);
+        }
+        LatticeConfig.hybridHullRegenPerSecond = f("conv_hyb_hullRegenPerSecond", LatticeConfig.hybridHullRegenPerSecond);
+        LatticeConfig.hybridHullRegenCap = f("conv_hyb_hullRegenCap", LatticeConfig.hybridHullRegenCap);
+        LatticeConfig.hybridArmorRegenPerSecond = f("conv_hyb_armorRegenPerSecond", LatticeConfig.hybridArmorRegenPerSecond);
+        LatticeConfig.hybridArmorPercent = f("conv_hyb_armorPercent", LatticeConfig.hybridArmorPercent);
+        LatticeConfig.hybridFluxDissipationPercent = f("conv_hyb_fluxDissipationPercent", LatticeConfig.hybridFluxDissipationPercent);
+        String pers = LunaSettings.getString(MOD, "conv_cap_personality");
+        if (pers != null && !pers.trim().isEmpty()) LatticeConfig.captainPersonality = pers.trim().toLowerCase();
+        LatticeConfig.levelTaken = i("conv_cap_levelTaken", LatticeConfig.levelTaken);
+        LatticeConfig.levelBound = i("conv_cap_levelBound", LatticeConfig.levelBound);
+        LatticeConfig.levelConverged = i("conv_cap_levelConverged", LatticeConfig.levelConverged);
+        LatticeConfig.neverRetreat = b("conv_cap_neverRetreat", LatticeConfig.neverRetreat);
+
         // cached values that depend on these
         FleetBuilder.invalidate();
         SettledSpace.invalidate();

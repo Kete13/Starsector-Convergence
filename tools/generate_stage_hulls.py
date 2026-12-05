@@ -27,6 +27,9 @@ sys.path.insert(0, os.path.dirname(__file__))
 import loosejson  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# What the Galatia Academy's rebuilt ships are called in game: "Dominator (Severed)".
+# Provisional; change it here and re-run to rename them everywhere.
+HYBRID_NAME = "Severed"
 STAGES = [("taken", "Taken", 1), ("bound", "Bound", 2), ("converged", "Converged", 3)]
 PREFIX = {
     1: "Cables, implants and red neural conduits have been threaded through this ship's systems. "
@@ -125,12 +128,12 @@ def main():
             skin = {
                 "baseHullId": base_id,
                 "skinHullId": hid_hybrid,
-                "hullName": stage_name(parent_name, "Hybrid"),
+                "hullName": stage_name(parent_name, HYBRID_NAME),
                 "incompatibleWithBaseHull": True,
                 "descriptionId": desc_id,
                 "descriptionPrefix": HYBRID_PREFIX,
                 "tags": ["conv_hybrid_hull"],
-                "tech": "Convergence Hybrid",
+                "tech": f"{HYBRID_NAME} Lattice",
                 "spriteName": f"graphics/ships/convergence/{key}/{sprite}",
                 "restoreToBaseHull": False,
             }

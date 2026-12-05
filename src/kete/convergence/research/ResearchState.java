@@ -176,8 +176,50 @@ public class ResearchState implements EveryFrameScript {
         fleet.getMemoryWithoutUpdate().set(MemFlags.MEMORY_KEY_NO_SHIP_DERELICTS_IN_POST_BATTLE_DEBRIS, true);
     }
 
+    /** When a captain in rehabilitation started (older saves kept one time for the whole batch). */
+    public long rehabStart(WovenCaptain w) {
+        return w.rehabSince != 0 ? w.rehabSince : rehabSince;
+    }
+
+    public boolean rehabReady(WovenCaptain w) {
+        return daysSince(rehabStart(w)) >= ResearchConfig.days(ResearchConfig.rehabDays);
+    }
+
+    /** Captains whose rehabilitation is finished. */
+    public List<WovenCaptain> rehabDone() {
+        List<WovenCaptain> out = new ArrayList<>();
+        for (WovenCaptain w : inRehab) if (rehabReady(w)) out.add(w);
+        return out;
+    }
+
     public boolean rehabReady() {
-        return !inRehab.isEmpty() && daysSince(rehabSince) >= ResearchConfig.days(ResearchConfig.rehabDays);
+        return !rehabDone().isEmpty();
+    }
+
+    /** Days until the next captain in rehabilitation is ready (0 if one already is). */
+    public float rehabDaysLeft() {
+        float best = Float.MAX_VALUE;
+        for (WovenCaptain w : inRehab) best = Math.min(best, daysLeft(rehabStart(w), ResearchConfig.rehabDays));
+        return best == Float.MAX_VALUE ? 0f : best;
+    }
+
+    /** Sends the first {@code count} catatonic captains aboard into rehabilitation. */
+    public List<WovenCaptain> startRehab(int count) {
+        List<WovenCaptain> out = new ArrayList<>();
+        long now = Global.getSector().getClock().getTimestamp();
+        while (out.size() < count && !held.isEmpty()) {
+            WovenCaptain w = held.remove(0);
+            w.rehabSince = now;
+            inRehab.add(w);
+            out.add(w);
+        }
+        rehabSince = now;
+        return out;
+    }
+
+    /** Catatonic captains in the player's fleet: the first subject while carried, plus every woven captain held. */
+    public int aboard() {
+        return held.size() + (stage == Stage.CARRYING ? 1 : 0);
     }
 
     public boolean hybridReady() {

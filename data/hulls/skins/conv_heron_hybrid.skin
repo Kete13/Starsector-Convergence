@@ -1,15 +1,15 @@
 {
 	"baseHullId": "heron",
 	"skinHullId": "conv_heron_hybrid",
-	"hullName": "Heron (Hybrid)",
+	"hullName": "Heron (Severed)",
 	"incompatibleWithBaseHull": true,
 	"descriptionId": "heron",
 	"descriptionPrefix": "Rebuilt at the Galatia Academy around a calmed Convergence lattice. The lattice no longer spreads; it holds the ship together, repairs it, and answers to its crew.",
 	"tags": [
 		"conv_hybrid_hull"
 	],
-	"tech": "Convergence Hybrid",
-	"spriteName": "graphics/ships/convergence/heron/bound.png",
+	"tech": "Severed Lattice",
+	"spriteName": "graphics/ships/convergence/heron/hybrid.png",
 	"restoreToBaseHull": false,
 	"builtInMods": [
 		"conv_symbiosis"

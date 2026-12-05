@@ -1,15 +1,15 @@
 {
 	"baseHullId": "conquest",
 	"skinHullId": "conv_conquest_hybrid",
-	"hullName": "Conquest (Hybrid)",
+	"hullName": "Conquest (Severed)",
 	"incompatibleWithBaseHull": true,
 	"descriptionId": "conquest",
 	"descriptionPrefix": "Rebuilt at the Galatia Academy around a calmed Convergence lattice. The lattice no longer spreads; it holds the ship together, repairs it, and answers to its crew.",
 	"tags": [
 		"conv_hybrid_hull"
 	],
-	"tech": "Convergence Hybrid",
-	"spriteName": "graphics/ships/convergence/conquest/bound.png",
+	"tech": "Severed Lattice",
+	"spriteName": "graphics/ships/convergence/conquest/hybrid.png",
 	"restoreToBaseHull": false,
 	"builtInMods": [
 		"conv_symbiosis"

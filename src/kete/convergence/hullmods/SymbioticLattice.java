@@ -2,43 +2,42 @@ package kete.convergence.hullmods;
 
 import com.fs.starfarer.api.combat.BaseHullMod;
 import com.fs.starfarer.api.combat.MutableShipStatsAPI;
+import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.combat.ShipAPI.HullSize;
+import com.fs.starfarer.api.ui.TooltipMakerAPI;
+import com.fs.starfarer.api.util.Misc;
+import kete.convergence.LatticeConfig;
 
 /**
- * Built into hybrid hulls made at the Galatia Academy: the calmed lattice now
- * works for the crew. In-combat hull regeneration and longer peak performance,
- * no drawbacks. With a freed captain (Lattice Rapport) the regeneration is
- * stronger. PLACEHOLDER VALUES.
+ * Built into the ships the Galatia Academy rebuilds around a calmed lattice.
+ * Minor hull and armour regeneration, a little more armour, and much better
+ * flux dissipation. No drawbacks. Values in lattice.json ("hybrid").
  */
 public class SymbioticLattice extends BaseHullMod {
-    /** % of max hull repaired per second in combat. */
-    public static final float REPAIR_RATE = 0.5f;
-    public static final float REPAIR_CAP = 0.6f;
-    public static final float RAPPORT_REPAIR_RATE = 1.0f;
-    public static final float RAPPORT_REPAIR_CAP = 0.8f;
-    public static final float PEAK_CR_PERCENT = 25f;
 
     @Override
     public void applyEffectsBeforeShipCreation(HullSize hullSize, MutableShipStatsAPI stats, String id) {
-        boolean rapport = LatticeStageHullmod.hasRapport(stats);
-        stats.getHullCombatRepairRatePercentPerSecond().modifyFlat(id, rapport ? RAPPORT_REPAIR_RATE : REPAIR_RATE);
-        stats.getMaxCombatHullRepairFraction().modifyFlat(id, rapport ? RAPPORT_REPAIR_CAP : REPAIR_CAP);
-        stats.getPeakCRDuration().modifyPercent(id, PEAK_CR_PERCENT);
+        stats.getArmorBonus().modifyPercent(id, LatticeConfig.hybridArmorPercent);
+        stats.getFluxDissipation().modifyPercent(id, LatticeConfig.hybridFluxDissipationPercent);
     }
 
     @Override
-    public String getDescriptionParam(int index, HullSize hullSize) {
-        switch (index) {
-            case 0: return trim(REPAIR_RATE) + "%";
-            case 1: return Math.round(REPAIR_CAP * 100f) + "%";
-            case 2: return Math.round(PEAK_CR_PERCENT) + "%";
-            case 3: return trim(RAPPORT_REPAIR_RATE) + "%";
-            case 4: return Math.round(RAPPORT_REPAIR_CAP * 100f) + "%";
-            default: return null;
-        }
+    public void advanceInCombat(ShipAPI ship, float amount) {
+        LatticeCombat.regenerate(ship, amount, LatticeConfig.hybridHullRegenPerSecond,
+                LatticeConfig.hybridHullRegenCap, LatticeConfig.hybridArmorRegenPerSecond);
     }
 
-    private static String trim(float f) {
-        return f == Math.round(f) ? String.valueOf(Math.round(f)) : String.valueOf(f);
+    @Override
+    public void addPostDescriptionSection(TooltipMakerAPI tooltip, HullSize hullSize, ShipAPI ship, float width, boolean isForModSpec) {
+        float pad = 10f, sub = 3f;
+        tooltip.addPara("Flux dissipation increased by %s.", pad, Misc.getHighlightColor(),
+                Math.round(LatticeConfig.hybridFluxDissipationPercent) + "%");
+        tooltip.addPara("Armour rating increased by %s.", sub, Misc.getHighlightColor(),
+                Math.round(LatticeConfig.hybridArmorPercent) + "%");
+        tooltip.addPara("Repairs %s of maximum hull per second in combat, up to %s, and restores %s of each armour "
+                        + "cell's maximum per second.", sub, Misc.getHighlightColor(),
+                LatticeStageHullmod.pct(LatticeConfig.hybridHullRegenPerSecond),
+                Math.round(LatticeConfig.hybridHullRegenCap * 100f) + "%",
+                LatticeStageHullmod.pct(LatticeConfig.hybridArmorRegenPerSecond));
     }
 }

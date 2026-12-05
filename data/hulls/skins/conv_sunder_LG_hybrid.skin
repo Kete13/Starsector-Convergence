@@ -1,14 +1,14 @@
 {
 	"baseHullId": "sunder",
 	"skinHullId": "conv_sunder_LG_hybrid",
-	"hullName": "Sunder (LG, Hybrid)",
+	"hullName": "Sunder (LG, Severed)",
 	"incompatibleWithBaseHull": true,
 	"descriptionId": "sunder",
 	"descriptionPrefix": "Rebuilt at the Galatia Academy around a calmed Convergence lattice. The lattice no longer spreads; it holds the ship together, repairs it, and answers to its crew.",
 	"tags": [
 		"conv_hybrid_hull"
 	],
-	"tech": "Convergence Hybrid",
+	"tech": "Severed Lattice",
 	"spriteName": "graphics/ships/convergence/sunder_lg/bound.png",
 	"restoreToBaseHull": false,
 	"ordnancePoints": 90,
