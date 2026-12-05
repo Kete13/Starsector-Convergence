@@ -95,7 +95,7 @@ Values are in `data/config/convergence/research.json`.
 ## Rehabilitation deaths and severing costs (December 2026)
 
 - **Rehabilitation rarely works.** Only 15 percent of captains (`rehabFitChance`) come back fit for duty. The rest are lost to death, madness or despair (weights 0.4/0.3/0.3); the mad and the broken stay with the Academy. Rolled when they're handed over, so reloading at collection doesn't change it. The Academy explains the odds up front.
-- **Rehabilitation uses nodes.** One Dormant Lattice Node per 3 captains handed over, rounded up (`captainsPerNode`).
+- **Rehabilitation uses nodes.** One Dormant Lattice Node per 7 captains handed over, rounded up (`captainsPerNode`): with 1 in 7 fit for duty, about one freed captain per node.
 - **Severing is expensive, and doubles with each hull size.** Credits: fleet points x 2,000 x 1/2/4/8 (frigate/destroyer/cruiser/capital). Dormant Lattice Nodes: 1/2/4/8. Tuned so about 100 Convergence kills (average stage mix) yield about 12 nodes: one capital and one cruiser. Severing a capital is meant to be a serious decision.
 - **Untended ships are nearly unusable.** Max CR penalty 45/55/65 points (Taken/Bound/Converged), leaving about 25/15/5 percent: a recovered Convergence ship needs a freed captain or severing to be worth flying.
 - **Dormant Lattice Node** (`conv_lattice_node`, special item, not in markets or random salvage): rolled into battle loot for every Convergence ship the enemy loses, 45 percent per Converged, 14 percent per Bound, 0 per Taken. Test mode makes every roll succeed. The intel entry shows how many you carry.

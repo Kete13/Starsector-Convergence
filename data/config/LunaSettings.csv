@@ -71,7 +71,7 @@ conv_rehabFitChance,Chance a captain comes back fit for duty,Double,0.15,,"The r
 conv_lossWeightDeath,Lost captains: weight of death,Double,0.4,,,0,10,Academy
 conv_lossWeightMadness,Lost captains: weight of madness,Double,0.3,,,0,10,Academy
 conv_lossWeightDespair,Lost captains: weight of despair,Double,0.3,,,0,10,Academy
-conv_captainsPerNode,Captains per Dormant Lattice Node,Int,3,,"Rehabilitation uses one node for every this many captains, rounded up.",1,20,Academy
+conv_captainsPerNode,Captains per Dormant Lattice Node,Int,7,,"Rehabilitation uses one node for every this many captains, rounded up.",1,20,Academy
 conv_hybridDays,Severing time (days),Double,45.0,,,1,365,Academy
 conv_hybridCostPerFP,Severing cost per fleet point (credits),Int,2000,,,0,100000,Academy
 conv_costMultFrigate,Severing cost multiplier for a frigate,Double,1.0,,,0,100,Academy

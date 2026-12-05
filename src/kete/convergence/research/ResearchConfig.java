@@ -28,7 +28,7 @@ public final class ResearchConfig {
     public static float costMultFrigate = 1f, costMultDestroyer = 2f, costMultCruiser = 4f, costMultCapital = 8f;
     public static float rehabFitChance = 0.15f;
     public static float lossWeightDeath = 0.4f, lossWeightMadness = 0.3f, lossWeightDespair = 0.3f;
-    public static int captainsPerNode = 3;
+    public static int captainsPerNode = 7;
     public static int nodesFrigate = 1, nodesDestroyer = 2, nodesCruiser = 4, nodesCapital = 8;
     public static float nodeDropConverged = 0.45f, nodeDropBound = 0.14f, nodeDropTaken = 0f;
 

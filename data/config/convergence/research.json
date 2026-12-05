@@ -19,7 +19,7 @@
 	"lossWeightMadness":0.3,
 	"lossWeightDespair":0.3,
 	# Dormant Lattice Nodes consumed: one for every this many captains handed over, rounded up
-	"captainsPerNode":3,
+	"captainsPerNode":7,
 	# the freed captain's officer level and skills (vanilla skill ids)
 	"freedLevel":5,
 	"freedSkills":["helmsmanship", "target_analysis", "damage_control", "combat_endurance", "impact_mitigation"],
