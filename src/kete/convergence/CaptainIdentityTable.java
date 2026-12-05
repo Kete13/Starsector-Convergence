@@ -70,6 +70,8 @@ public final class CaptainIdentityTable {
             String path = row.optString("portrait", "").trim();
             if (path.isEmpty()) continue;
             SeveredPortrait sp = new SeveredPortrait(row.optString("portrait_id", "").trim(), path);
+            String use = row.optString("use", "").trim().toLowerCase(java.util.Locale.ROOT);
+            sp.use = use.isEmpty() ? SeveredPortrait.CAPTAIN : use;
             String g = row.optString("gender", "").trim().toUpperCase();
             if (g.startsWith("M")) sp.gender = com.fs.starfarer.api.characters.FullName.Gender.MALE;
             else if (g.startsWith("F")) sp.gender = com.fs.starfarer.api.characters.FullName.Gender.FEMALE;
@@ -86,6 +88,9 @@ public final class CaptainIdentityTable {
         public final String id;
         public final String path;
         public com.fs.starfarer.api.characters.FullName.Gender gender;
+        /** "captain" (freed captains) or "crew" (Severed command crew). */
+        public String use = CAPTAIN;
+        public static final String CAPTAIN = "captain", CREW = "crew";
 
         SeveredPortrait(String id, String path) {
             this.id = id;
@@ -98,6 +103,13 @@ public final class CaptainIdentityTable {
 
     public static java.util.List<SeveredPortrait> severedPool() {
         return Collections.unmodifiableList(severedPool);
+    }
+
+    /** Pool portraits for one use: SeveredPortrait.CAPTAIN or SeveredPortrait.CREW. */
+    public static java.util.List<SeveredPortrait> severedPool(String use) {
+        java.util.List<SeveredPortrait> out = new java.util.ArrayList<>();
+        for (SeveredPortrait p : severedPool) if (use.equals(p.use)) out.add(p);
+        return out;
     }
 
     public static PortraitSet get(String identityId) {
