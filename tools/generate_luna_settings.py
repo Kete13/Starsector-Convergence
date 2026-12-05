@@ -53,7 +53,7 @@ def markers(d):
 T = "Encounters"
 header("conv_h_general", "General", T)
 field("conv_testMode", "Test mode", "Boolean", SP["testMode"],
-      "Every chance becomes 100%, cooldowns are skipped, any unsettled system counts as fully remote, "
+      "Every chance becomes certain, cooldowns are skipped, any unsettled system counts as fully remote, "
       "the captain discovery is certain and every Academy wait is 1 day. For playtesting.", T)
 field("conv_minDistanceLY", "Minimum distance from settled space (LY)", "Double", SP["minDistanceLY"],
       "No Convergence encounters closer than this to the nearest system with a market of size 3 or more.", T, 0, 50)
@@ -151,6 +151,13 @@ field("conv_freedSkills", "Freed captain skills", "String", csv_list(RE["freedSk
       "Comma-separated vanilla skill ids. Unknown ids are skipped.", T)
 field("conv_hybridDays", "Hybridisation time (days)", "Double", RE["hybridDays"], "", T, 1, 365)
 field("conv_hybridCostPerFP", "Hybridisation cost per fleet point (credits)", "Int", RE["hybridCostPerFP"], "", T, 0, 100000)
+
+# LunaLib passes names and descriptions through String.format, so a bare percent
+# sign crashes its settings panel. Keep them out entirely.
+for r in rows:
+    for k in ("fieldName", "fieldDescription", "defaultValue", "secondaryValue"):
+        if "%" in str(r.get(k, "")):
+            raise SystemExit(f"{r.get('fieldID')}: '%' in {k} crashes LunaLib; reword it")
 
 with open(os.path.join(ROOT, "data/config/LunaSettings.csv"), "w", newline="", encoding="utf-8") as f:
     w = csv.DictWriter(f, fieldnames=FIELDS)
