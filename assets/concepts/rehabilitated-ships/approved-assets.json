@@ -668,5 +668,45 @@
     ],
     "sha256": "8a3625ec86f10a0450aa161e3f5e6c089f6fa3801f94e5baa8bc5c2a3113e076",
     "sha": "ae7d70cd68fc096bf0aae59195e949af247222d0"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/venture-dark-steel-green-A.png",
+    "size": 2537138,
+    "dimensions": [
+      1268,
+      1241
+    ],
+    "sha256": "0d2685f71860fa366702c028111a77c7f9cfad32c97746ebe08ba6593b8a5772",
+    "sha": "9a3fd6ec34eb98e45f2439fc34bae3f3067b9e89"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/vigilance-dark-steel-green-A.png",
+    "size": 1852291,
+    "dimensions": [
+      993,
+      1583
+    ],
+    "sha256": "b2cecb1f71df96161540e8ce687023e3c8531ba414b49985e2250b45537b75ef",
+    "sha": "4c09941ef7aa6404c1e5a39a748e9f29453ff81f"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/wayfarer-dark-steel-green-A.png",
+    "size": 2795830,
+    "dimensions": [
+      1119,
+      1405
+    ],
+    "sha256": "eab82317e991d6b8f2c803c62b8ef447399626493ff77c2b13c69e66f6bff74d",
+    "sha": "75cb10265b5a9c633110a6d808cc95e00d292390"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/wolf-dark-steel-green-A.png",
+    "size": 1941769,
+    "dimensions": [
+      923,
+      1704
+    ],
+    "sha256": "24bd2ee32c3fc1d9c63365d015bf060a938201fe8705c5da02c1d0c7bd878c07",
+    "sha": "7d25c480044082458b79bcbd76e304d6a6bcbcbf"
   }
 ]
