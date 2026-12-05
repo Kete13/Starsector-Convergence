@@ -28,6 +28,9 @@
 	"found_leave":"The team seals the bridge behind them. Nobody talks about it afterwards.",
 	"opt_continue":"Continue",
 
+	# Convergence weapons only fit Convergence hulls. {count} {s}: weapons moved to cargo, {ships}: the ships
+	"weapon_lock":"{count} Convergence weapon{s} removed from the {ships} and returned to cargo: they only answer to a Convergence lattice.",
+
 	# {count}: number of captains; {s}: "s" when more than one; {was}: "was" or "were"
 	"recovered":"{count} woven captain{s} {was} cut free with the recovered Convergence ship{s}. Catatonic, and in your medical bay. The Galatia Academy can help.",
 
