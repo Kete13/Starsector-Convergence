@@ -30,7 +30,25 @@
 			"conv_severed_batch04_10": "graphics/portraits/convergence/severed/batch04_10.png",
 			"conv_severed_command01_01": "graphics/portraits/convergence/severed/command01_01.png",
 			"conv_severed_command01_02": "graphics/portraits/convergence/severed/command01_02.png",
-			"conv_severed_command01_03": "graphics/portraits/convergence/severed/command01_03.png"
+			"conv_severed_command01_03": "graphics/portraits/convergence/severed/command01_03.png",
+			"conv_severed_galatia_nasal_lattice": "graphics/portraits/convergence/severed/galatia_nasal_lattice.png",
+			"conv_severed_spacer_lip_jaw": "graphics/portraits/convergence/severed/spacer_lip_jaw.png",
+			"conv_severed_league_nostril_upper_lip": "graphics/portraits/convergence/severed/league_nostril_upper_lip.png",
+			"conv_severed_galatia_central_facial_lattice": "graphics/portraits/convergence/severed/galatia_central_facial_lattice.png",
+			"conv_severed_galatia_chin_lip": "graphics/portraits/convergence/severed/galatia_chin_lip.png",
+			"conv_severed_hegemony_stressed_veteran": "graphics/portraits/convergence/severed/hegemony_stressed_veteran.png",
+			"conv_severed_tri_tachyon_chin_lip": "graphics/portraits/convergence/severed/tri_tachyon_chin_lip.png",
+			"conv_severed_independent_stressed_merchant": "graphics/portraits/convergence/severed/independent_stressed_merchant.png",
+			"conv_severed_command02_01": "graphics/portraits/convergence/severed/command02_01.png",
+			"conv_severed_command02_02": "graphics/portraits/convergence/severed/command02_02.png",
+			"conv_severed_command02_03": "graphics/portraits/convergence/severed/command02_03.png",
+			"conv_severed_command02_04": "graphics/portraits/convergence/severed/command02_04.png",
+			"conv_severed_command02_05": "graphics/portraits/convergence/severed/command02_05.png",
+			"conv_severed_command02_06": "graphics/portraits/convergence/severed/command02_06.png",
+			"conv_severed_command02_07": "graphics/portraits/convergence/severed/command02_07.png",
+			"conv_severed_command02_08": "graphics/portraits/convergence/severed/command02_08.png",
+			"conv_severed_command02_09": "graphics/portraits/convergence/severed/command02_09.png",
+			"conv_severed_command02_10": "graphics/portraits/convergence/severed/command02_10.png"
 		}
 	},
 	"ruleCommandPackages": [
