@@ -64,6 +64,44 @@ public final class SpawnConfig {
     public static final Map<FleetKind, Map<AssimilationStage, Float>> stageMix = new EnumMap<>(FleetKind.class);
 
     public static int maxShipsPerFleet = 10;
+
+    /**
+     * A Convergence system's challenge rating (1 to 3) decides how many fleets live there, how big they are
+     * and how far along their ships are. Index 0 is rating 1.
+     */
+    public static final class Rating {
+        public float[] sleeperFP, impostorFP, sleepers;
+        public float impostorChance;
+        public int maxShips;
+        public final Map<AssimilationStage, Float> mix = new EnumMap<>(AssimilationStage.class);
+
+        Rating(float[] sleeperFP, float[] impostorFP, float[] sleepers, float impostorChance, int maxShips,
+               float taken, float bound, float converged) {
+            this.sleeperFP = sleeperFP;
+            this.impostorFP = impostorFP;
+            this.sleepers = sleepers;
+            this.impostorChance = impostorChance;
+            this.maxShips = maxShips;
+            mix.put(AssimilationStage.TAKEN, taken);
+            mix.put(AssimilationStage.BOUND, bound);
+            mix.put(AssimilationStage.CONVERGED, converged);
+        }
+    }
+
+    public static final int MAX_RATING = 3;
+    public static final Rating[] ratings = {
+            new Rating(new float[]{40f, 80f}, new float[]{25f, 50f}, new float[]{1f, 1f}, 0.25f, 8, 0.70f, 0.25f, 0.05f),
+            new Rating(new float[]{80f, 160f}, new float[]{50f, 100f}, new float[]{1f, 2f}, 0.40f, 12, 0.40f, 0.40f, 0.20f),
+            new Rating(new float[]{140f, 260f}, new float[]{90f, 160f}, new float[]{2f, 3f}, 0.60f, 16, 0.15f, 0.40f, 0.45f)};
+
+    /** A salvage ambush is this many times the player's fleet rating (fleet points of the warships). */
+    public static float ambushRatingMult = 1.1f;
+    public static int ambushMaxShips = 30;
+
+    /** Rating 1..3 (0 or less counts as 1, more than 3 as 3). */
+    public static Rating rating(int r) {
+        return ratings[Math.max(1, Math.min(MAX_RATING, r)) - 1];
+    }
     public static float civilianWeight = 0.35f;
 
     private SpawnConfig() {}
@@ -96,6 +134,8 @@ public final class SpawnConfig {
                 salvageChance = (float) s.optDouble("unclaimedChance", s.optDouble("chance", salvageChance));
                 salvageCooldownDays = (float) s.optDouble("cooldownDays", salvageCooldownDays);
                 salvageFP = range(s, "fleetPoints", salvageFP);
+                ambushRatingMult = (float) s.optDouble("fleetRatingMult", ambushRatingMult);
+                ambushMaxShips = s.optInt("maxShips", ambushMaxShips);
             }
             JSONObject e = j.optJSONObject("systemEntry");
             if (e != null) {
@@ -168,6 +208,25 @@ public final class SpawnConfig {
                 stageMix.put(kind, m);
             }
             maxShipsPerFleet = j.optInt("maxShipsPerFleet", maxShipsPerFleet);
+            JSONObject rs = j.optJSONObject("ratings");
+            if (rs != null) {
+                for (int i = 1; i <= MAX_RATING; i++) {
+                    JSONObject o = rs.optJSONObject("" + i);
+                    if (o == null) continue;
+                    Rating r = ratings[i - 1];
+                    r.sleeperFP = range(o, "sleeperFleetPoints", r.sleeperFP);
+                    r.impostorFP = range(o, "impostorFleetPoints", r.impostorFP);
+                    r.sleepers = range(o, "sleepers", r.sleepers);
+                    r.impostorChance = (float) o.optDouble("impostorChance", r.impostorChance);
+                    r.maxShips = o.optInt("maxShips", r.maxShips);
+                    JSONObject m = o.optJSONObject("stageMix");
+                    if (m != null) {
+                        r.mix.put(AssimilationStage.TAKEN, (float) m.optDouble("taken", r.mix.get(AssimilationStage.TAKEN)));
+                        r.mix.put(AssimilationStage.BOUND, (float) m.optDouble("bound", r.mix.get(AssimilationStage.BOUND)));
+                        r.mix.put(AssimilationStage.CONVERGED, (float) m.optDouble("converged", r.mix.get(AssimilationStage.CONVERGED)));
+                    }
+                }
+            }
             civilianWeight = (float) j.optDouble("civilianWeight", civilianWeight);
             log.info("Convergence: spawning config loaded" + (testMode ? " (TEST MODE)" : ""));
         } catch (Exception ex) {

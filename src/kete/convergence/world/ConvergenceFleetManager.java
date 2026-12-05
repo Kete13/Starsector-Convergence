@@ -101,6 +101,7 @@ public class ConvergenceFleetManager implements EveryFrameScript {
         if (!systemsChosen) {
             systemsChosen = true;
             chooseSystems();
+            assignRatings();
         }
         cleanup();
 
@@ -148,7 +149,12 @@ public class ConvergenceFleetManager implements EveryFrameScript {
         float chance = home ? SpawnConfig.salvageConvergenceSystemChance : SpawnConfig.salvageChance * (1f + r);
         if (rng.nextFloat() >= SpawnConfig.chance(chance)) return;
 
-        FleetBuilder.Built b = FleetBuilder.build(FleetKind.AMBUSH, r, false, rng);
+        // an ambush is sized against the player: 1.1 times the fleet points of their warships (never below the
+        // usual minimum), with the stage mix of the system's challenge rating if it is a Convergence system
+        float budget = Math.max(SpawnConfig.salvageFP[0], SpawnConfig.ambushRatingMult * FleetBuilder.playerFleetRating());
+        int rating = loc instanceof StarSystemAPI ? ratingOf((StarSystemAPI) loc) : 0;
+        FleetBuilder.Built b = FleetBuilder.build(FleetKind.AMBUSH, r, false, rng,
+                new FleetBuilder.Spec(rating, budget, SpawnConfig.ambushMaxShips));
         float angle = rng.nextFloat() * 360f;
         float dist = 900f + rng.nextFloat() * 400f;
         // the site is gone; spawn relative to the player, who is right next to where it was
@@ -185,9 +191,9 @@ public class ConvergenceFleetManager implements EveryFrameScript {
         if (sw + iw <= 0f) return;
         boolean sleeper = rng.nextFloat() * (sw + iw) < sw;
         if (sleeper) {
-            spawnSleeper(system, sites.get(rng.nextInt(sites.size())), r, rng);
+            spawnSleeper(system, sites.get(rng.nextInt(sites.size())), r, rng, 0);
         } else {
-            spawnImpostor(system, r, rng);
+            spawnImpostor(system, r, rng, 0);
         }
         lastEntrySpawn = now();
     }
@@ -256,6 +262,48 @@ public class ConvergenceFleetManager implements EveryFrameScript {
         return systems;
     }
 
+    // ------------------------------------------------------------ challenge ratings
+
+    private static final String MEM_RATING = "$conv_rating";
+
+    /** A Convergence system's challenge rating, 1 to 3; 0 for any other system. Kept in the system's own memory. */
+    public static int ratingOf(StarSystemAPI sys) {
+        if (sys == null || !sys.hasTag(SYSTEM_TAG)) return 0;
+        return sys.getMemoryWithoutUpdate().getInt(MEM_RATING);
+    }
+
+    /**
+     * Gives every Convergence system without one a rating of 1 to 3, spread as evenly as possible:
+     * each new system takes whichever rating is least used so far (ties at random). Older saves are
+     * covered too: their systems get theirs the first time this runs.
+     */
+    private void assignRatings() {
+        int[] used = new int[SpawnConfig.MAX_RATING + 1];
+        List<StarSystemAPI> unrated = new ArrayList<>();
+        for (StarSystemAPI sys : systems) {
+            int r = ratingOf(sys);
+            if (r >= 1 && r <= SpawnConfig.MAX_RATING) used[r]++;
+            else unrated.add(sys);
+        }
+        Random rng = new Random();
+        java.util.Collections.shuffle(unrated, rng);
+        for (StarSystemAPI sys : unrated) {
+            int best = 1;
+            int ties = 1;
+            for (int r = 2; r <= SpawnConfig.MAX_RATING; r++) {
+                if (used[r] < used[best]) {
+                    best = r;
+                    ties = 1;
+                } else if (used[r] == used[best] && rng.nextInt(++ties) == 0) {
+                    best = r;
+                }
+            }
+            sys.getMemoryWithoutUpdate().set(MEM_RATING, best);
+            used[best]++;
+            log.info("Convergence: " + sys.getName() + " has challenge rating " + best);
+        }
+    }
+
     /** Fills a Convergence system with its residents if none are there and it has had time to regrow. */
     private void populate(StarSystemAPI system) {
         for (TrackedFleet t : fleets) {
@@ -271,19 +319,23 @@ public class ConvergenceFleetManager implements EveryFrameScript {
         }
         if (sites.isEmpty()) sites.addAll(system.getPlanets());
         if (sites.isEmpty()) sites.add(system.getCenter());
-        int lo = Math.round(SpawnConfig.residentSleepers[0]);
-        int hi = Math.round(SpawnConfig.residentSleepers[1]);
+        // the system's challenge rating decides how many, how big and how far along
+        int rating = ratingOf(system);
+        float[] sleepers = rating > 0 ? SpawnConfig.rating(rating).sleepers : SpawnConfig.residentSleepers;
+        float impostorChance = rating > 0 ? SpawnConfig.rating(rating).impostorChance : SpawnConfig.residentImpostorChance;
+        int lo = Math.round(sleepers[0]);
+        int hi = Math.round(sleepers[1]);
         int n = lo + (hi > lo ? rng.nextInt(hi - lo + 1) : 0);
         for (int i = 0; i < n; i++) {
-            spawnSleeper(system, sites.get(rng.nextInt(sites.size())), r, rng);
+            spawnSleeper(system, sites.get(rng.nextInt(sites.size())), r, rng, rating);
         }
-        if (rng.nextFloat() < SpawnConfig.chance(SpawnConfig.residentImpostorChance)) spawnImpostor(system, r, rng);
+        if (rng.nextFloat() < SpawnConfig.chance(impostorChance)) spawnImpostor(system, r, rng, rating);
         lastSeeded.put(system, now());
-        log.info("Convergence: populated Convergence system " + system.getName() + " with " + n + " sleeper(s)");
+        log.info("Convergence: populated Convergence system " + system.getName() + " (rating " + rating + ") with " + n + " sleeper(s)");
     }
 
-    private void spawnSleeper(StarSystemAPI system, SectorEntityToken site, float r, Random rng) {
-        FleetBuilder.Built b = FleetBuilder.build(FleetKind.SLEEPER, r, false, rng);
+    private void spawnSleeper(StarSystemAPI system, SectorEntityToken site, float r, Random rng, int rating) {
+        FleetBuilder.Built b = FleetBuilder.build(FleetKind.SLEEPER, r, false, rng, rating > 0 ? new FleetBuilder.Spec(rating, 0f, 0) : null);
         float angle = rng.nextFloat() * 360f;
         float dist = 150f + rng.nextFloat() * 150f;
         system.spawnFleet(site, cos(angle) * dist, sin(angle) * dist, b.fleet);
@@ -294,8 +346,8 @@ public class ConvergenceFleetManager implements EveryFrameScript {
         log.info("Convergence: sleeper fleet at " + site.getName() + " in " + system.getName());
     }
 
-    private void spawnImpostor(StarSystemAPI system, float r, Random rng) {
-        FleetBuilder.Built b = FleetBuilder.build(FleetKind.IMPOSTOR, r, true, rng);
+    private void spawnImpostor(StarSystemAPI system, float r, Random rng, int rating) {
+        FleetBuilder.Built b = FleetBuilder.build(FleetKind.IMPOSTOR, r, true, rng, rating > 0 ? new FleetBuilder.Spec(rating, 0f, 0) : null);
         float angle = rng.nextFloat() * 360f;
         float dist = 4000f + rng.nextFloat() * 3000f;
         system.spawnFleet(system.getCenter(), cos(angle) * dist, sin(angle) * dist, b.fleet);
@@ -342,6 +394,7 @@ public class ConvergenceFleetManager implements EveryFrameScript {
             return;
         }
         for (TrackedFleet t : fleets) {
+            if (t.fleet == target) WarningBeacons.ensure(Global.getSector().getPlayerFleet().getContainingLocation());
             if (t.fleet == target && t.disguised) {
                 reveal(t, Reveal.COMMS);
                 dialog.getTextPanel().addPara("The comm channel opens on silence. The bridge on the screen is lit "
@@ -383,6 +436,7 @@ public class ConvergenceFleetManager implements EveryFrameScript {
                 message("The " + oldName + " is a Convergence fleet.");
         }
         log.info("Convergence: impostor '" + oldName + "' revealed by " + how);
+        WarningBeacons.ensure(player.getContainingLocation());
     }
 
     // --------------------------------------------------------------- helpers

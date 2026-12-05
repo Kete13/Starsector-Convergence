@@ -327,6 +327,7 @@ public class ResearchState implements EveryFrameScript {
 
     /** Dormant Lattice Nodes needed to put this many captains into rehabilitation. */
     public static int nodesForCaptains(int n) {
+        if (kete.convergence.world.SpawnConfig.testMode) return n > 0 ? 1 : 0;
         int per = Math.max(1, ResearchConfig.captainsPerNode);
         return (n + per - 1) / per;
     }

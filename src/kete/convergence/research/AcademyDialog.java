@@ -121,12 +121,12 @@ public class AcademyDialog implements InteractionDialogPlugin {
         int held = s.held.size();
         int nodes = LatticeNodes.count();
         Text.add(text(), "academy_rehab_pick", "count", "" + held, "s", Text.plural(held),
-                "cost", Misc.getDGSCredits(ResearchConfig.rehabCostPerCaptain),
+                "cost", Misc.getDGSCredits(ResearchConfig.rehabCost()),
                 "odds", odds(ResearchConfig.rehabFitChance),
                 "per", "" + Math.max(1, ResearchConfig.captainsPerNode), "have", "" + nodes);
         opts().clearOptions();
         for (int n : rehabCounts(held)) {
-            int cost = n * ResearchConfig.rehabCostPerCaptain;
+            int cost = n * ResearchConfig.rehabCost();
             int need = ResearchState.nodesForCaptains(n);
             String label = n == held && held > 1
                     ? Text.get("academy_opt_rehab_all", "count", "" + n, "cost", Misc.getDGSCredits(cost), "nodes", "" + need)
@@ -165,7 +165,7 @@ public class AcademyDialog implements InteractionDialogPlugin {
         }
         if (data instanceof RehabCount) {
             int n = ((RehabCount) data).count;
-            int cost = n * ResearchConfig.rehabCostPerCaptain;
+            int cost = n * ResearchConfig.rehabCost();
             int need = ResearchState.nodesForCaptains(n);
             Global.getSector().getPlayerFleet().getCargo().getCredits().subtract(cost);
             LatticeNodes.remove(need);
@@ -246,12 +246,12 @@ public class AcademyDialog implements InteractionDialogPlugin {
     private void pickShips() {
         final List<FleetMemberAPI> pool = hybridCandidates();
         Text.add(text(), "academy_hybrid_prices",
-                "frigate", "" + ResearchConfig.nodesFrigate, "destroyer", "" + ResearchConfig.nodesDestroyer,
-                "cruiser", "" + ResearchConfig.nodesCruiser, "capital", "" + ResearchConfig.nodesCapital,
-                "costFrigate", Misc.getDGSCredits(ResearchConfig.hybridCostPerFP * ResearchConfig.costMultFrigate),
-                "costDestroyer", Misc.getDGSCredits(ResearchConfig.hybridCostPerFP * ResearchConfig.costMultDestroyer),
-                "costCruiser", Misc.getDGSCredits(ResearchConfig.hybridCostPerFP * ResearchConfig.costMultCruiser),
-                "costCapital", Misc.getDGSCredits(ResearchConfig.hybridCostPerFP * ResearchConfig.costMultCapital),
+                "frigate", "" + ResearchConfig.nodesPerShip(ResearchConfig.nodesFrigate), "destroyer", "" + ResearchConfig.nodesPerShip(ResearchConfig.nodesDestroyer),
+                "cruiser", "" + ResearchConfig.nodesPerShip(ResearchConfig.nodesCruiser), "capital", "" + ResearchConfig.nodesPerShip(ResearchConfig.nodesCapital),
+                "costFrigate", Misc.getDGSCredits(ResearchConfig.hybridCost(ResearchConfig.costMultFrigate)),
+                "costDestroyer", Misc.getDGSCredits(ResearchConfig.hybridCost(ResearchConfig.costMultDestroyer)),
+                "costCruiser", Misc.getDGSCredits(ResearchConfig.hybridCost(ResearchConfig.costMultCruiser)),
+                "costCapital", Misc.getDGSCredits(ResearchConfig.hybridCost(ResearchConfig.costMultCapital)),
                 "have", "" + LatticeNodes.count());
         // what each candidate would cost
         for (FleetMemberAPI m : hybridCandidates()) {

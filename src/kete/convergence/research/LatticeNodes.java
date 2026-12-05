@@ -42,10 +42,10 @@ public final class LatticeNodes {
     /** Nodes the Academy needs to sever this ship. */
     public static int needed(FleetMemberAPI m) {
         switch (m.getHullSpec().getHullSize()) {
-            case CAPITAL_SHIP: return ResearchConfig.nodesCapital;
-            case CRUISER: return ResearchConfig.nodesCruiser;
-            case DESTROYER: return ResearchConfig.nodesDestroyer;
-            default: return ResearchConfig.nodesFrigate;
+            case CAPITAL_SHIP: return ResearchConfig.nodesPerShip(ResearchConfig.nodesCapital);
+            case CRUISER: return ResearchConfig.nodesPerShip(ResearchConfig.nodesCruiser);
+            case DESTROYER: return ResearchConfig.nodesPerShip(ResearchConfig.nodesDestroyer);
+            default: return ResearchConfig.nodesPerShip(ResearchConfig.nodesFrigate);
         }
     }
 
@@ -58,7 +58,7 @@ public final class LatticeNodes {
             case DESTROYER: mult = ResearchConfig.costMultDestroyer; break;
             default: mult = ResearchConfig.costMultFrigate;
         }
-        return Math.round(m.getFleetPointCost() * ResearchConfig.hybridCostPerFP * mult);
+        return kete.convergence.world.SpawnConfig.testMode ? 1 : Math.round(m.getFleetPointCost() * ResearchConfig.hybridCostPerFP * mult);
     }
 
     public static int needed(List<FleetMemberAPI> ms) {
