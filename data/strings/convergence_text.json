@@ -29,7 +29,7 @@
 	"opt_continue":"Continue",
 
 	# Loose Convergence weapons (old saves: in cargo or in ordinary slots) are removed. {count} {s}
-	"weapon_lock":"{count} Convergence weapon{s} crumbled to dust: cut off from a lattice, they can't survive."
+	"weapon_lock":"{count} Convergence weapon{s} crumbled to dust: cut off from a lattice, they can't survive.",
 
 	# {count}: number of captains; {s}: "s" when more than one; {was}: "was" or "were"
 	"recovered":"{count} woven captain{s} {was} cut free with the recovered Convergence ship{s}. Catatonic, and in your medical bay. The Galatia Academy can help.",
