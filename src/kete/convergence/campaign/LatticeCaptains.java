@@ -80,10 +80,25 @@ public final class LatticeCaptains {
         for (FleetMemberAPI m : members) {
             if (m.getCaptain() != null && !m.getCaptain().isDefault()) continue;
             PersonAPI p = create(stageOf(m, swaps), originFaction, disguised, rng);
-            m.setCaptain(p);
+            assign(m, p);
             out.add(p);
         }
         return out;
+    }
+
+    /**
+     * Puts a captain in command and refills CR. The ship's CR must be set after
+     * the captain: until then the untended lattice penalty lowers its maximum CR.
+     */
+    public static void assign(FleetMemberAPI m, PersonAPI p) {
+        m.setCaptain(p);
+        topUp(m);
+    }
+
+    /** Recalculates stats (captain-dependent) and fills CR to the maximum. */
+    public static void topUp(FleetMemberAPI m) {
+        m.updateStats();
+        m.getRepairTracker().setCR(m.getRepairTracker().getMaxCR());
     }
 
     /** Revealed impostor: every captain shows the face of the stage of the ship they now command. */
@@ -136,7 +151,7 @@ public final class LatticeCaptains {
             String path = set.portraitFor(stageOf(m, null));
             if (path != null) p.setPortraitSprite(path);
         }
-        m.setCaptain(p);
+        assign(m, p);
         return p;
     }
 }

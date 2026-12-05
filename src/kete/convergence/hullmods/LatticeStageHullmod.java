@@ -52,6 +52,17 @@ public abstract class LatticeStageHullmod extends BaseHullMod {
     @Override
     public void applyEffectsAfterShipCreation(ShipAPI ship, String id) {
         ship.setExplosionScale(ship.getExplosionScale() * cfg().explosionRadiusMult);
+        // In combat the captain is on the ship itself; if the fleet member couldn't tell us
+        // earlier, lift the penalties now rather than leave a tended ship penalised.
+        if (LatticeCaptains.tends(ship.getCaptain())) {
+            MutableShipStatsAPI stats = ship.getMutableStats();
+            stats.getMaxCombatReadiness().unmodify(id);
+            stats.getSuppliesPerMonth().unmodify(id);
+            stats.getPeakCRDuration().unmodify(id);
+            stats.getCRLossPerSecondPercent().unmodify(id);
+            stats.getCrewLossMult().unmodify(id);
+            stats.getWeaponMalfunctionChance().unmodify(id);
+        }
     }
 
     @Override

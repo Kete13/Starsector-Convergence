@@ -179,7 +179,7 @@ public final class FleetBuilder {
         String origin = disguised ? factionId : null;
         Map<String, String> real = disguised ? swaps : null;
         PersonAPI captain = LatticeCaptains.create(LatticeCaptains.stageOf(flagship, real), origin, disguised, rng);
-        flagship.setCaptain(captain);
+        LatticeCaptains.assign(flagship, captain);
         LatticeCaptains.crew(fleet.getFleetData().getMembersListCopy(), origin, disguised, real, rng);
         CaptainIdentity identity = CaptainAssimilation.identityOf(captain);
         identity.origin = disguised ? "Commanding the " + name : null;

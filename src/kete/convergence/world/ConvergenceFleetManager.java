@@ -403,6 +403,10 @@ public class ConvergenceFleetManager implements EveryFrameScript {
             String origin = t.disguised ? t.fleet.getFaction().getId() : null;
             n += kete.convergence.campaign.LatticeCaptains.crew(t.fleet.getFleetData().getMembersListCopy(),
                     origin, t.disguised, t.disguised ? t.swaps : null, rng).size();
+            // fleets built before the captain-first fix spawned with the untended (penalised) CR
+            for (com.fs.starfarer.api.fleet.FleetMemberAPI m : t.fleet.getFleetData().getMembersListCopy()) {
+                kete.convergence.campaign.LatticeCaptains.topUp(m);
+            }
         }
         if (n > 0) log.info("Convergence: gave " + n + " captain(s) to existing Convergence ships");
     }
