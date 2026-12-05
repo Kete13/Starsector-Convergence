@@ -22,6 +22,7 @@ public class RecoveryListener implements ShipRecoveryListener {
     @Override
     public void reportShipsRecovered(List<FleetMemberAPI> ships, InteractionDialogAPI dialog) {
         ResearchState s = ResearchState.get();
+        s.onShipsRecovered(ships);
         if (!s.isUnlocked() || ships == null) return;
         int found = 0;
         for (FleetMemberAPI m : ships) {
