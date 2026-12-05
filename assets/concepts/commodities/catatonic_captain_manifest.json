@@ -1,0 +1,22 @@
+[
+  {
+    "path": "assets/concepts/commodities/catatonic_captain_source.png",
+    "size": 2883225,
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha256": "33e6a10d0d2bb27bf8b87751fdd1576faa12ecb2f8a784987a4b4aedaa171538",
+    "sha": "1d416ae0a703f100a95d9c6c3cbc5a0ec5490665"
+  },
+  {
+    "path": "graphics/commodities/catatonic_captain.png",
+    "size": 10644,
+    "dimensions": [
+      64,
+      64
+    ],
+    "sha256": "b4bbe0472e415810dc4f969416fe7f6857b913f8a5da9053257dfc2dab5022f7",
+    "sha": "1bdb7f409745845c8c6128ce3588f9069291a9d9"
+  }
+]
