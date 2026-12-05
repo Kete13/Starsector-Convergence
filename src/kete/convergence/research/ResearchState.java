@@ -171,7 +171,6 @@ public class ResearchState implements EveryFrameScript {
         stage = Stage.AT_ACADEMY;
         deliveredAt = Global.getSector().getClock().getTimestamp();
         syncFlags();
-        prepareAllOnslaughts();
     }
 
     public boolean researchReady() {
@@ -186,6 +185,7 @@ public class ResearchState implements EveryFrameScript {
             t.fleet.getMemoryWithoutUpdate().unset(MemFlags.MEMORY_KEY_NO_SHIP_RECOVERY);
             t.fleet.getMemoryWithoutUpdate().unset(MemFlags.MEMORY_KEY_NO_SHIP_DERELICTS_IN_POST_BATTLE_DEBRIS);
         }
+        prepareAllOnslaughts();
         log.info("Convergence: Academy research complete; Convergence ships are now recoverable");
     }
 
@@ -201,9 +201,9 @@ public class ResearchState implements EveryFrameScript {
 
     // ------------------------------------------------------------ the Onslaught lead
 
-    /** Once the first captain is at the Academy, until an Onslaught has been recovered. */
+    /** Once the Academy's research is done (Convergence ships are recoverable), until an Onslaught has been recovered. */
     public boolean onslaughtArmed() {
-        return (stage == Stage.AT_ACADEMY || stage == Stage.UNLOCKED) && !onslaughtRecovered;
+        return stage == Stage.UNLOCKED && !onslaughtRecovered;
     }
 
     private Set<String> onslaughtIds() {
@@ -219,21 +219,14 @@ public class ResearchState implements EveryFrameScript {
     }
 
     /**
-     * While the lead is armed, every Onslaught in a Convergence fleet is always recoverable when it is defeated, even before the
-     * Academy's research is done: its fleet is exempt from the recovery lock. (The fleet's other ships can then be recovered too.)
+     * While the lead is armed (research done), every Onslaught in a Convergence fleet is always recoverable when it is defeated.
      */
     public void prepareOnslaughts(CampaignFleetAPI fleet) {
         if (fleet == null || !onslaughtArmed()) return;
-        boolean any = false;
         for (FleetMemberAPI m : fleet.getFleetData().getMembersListCopy()) {
             if (!isOnslaught(m) || m.getVariant() == null) continue;
             m.getVariant().addTag(Tags.VARIANT_ALWAYS_RECOVERABLE);
             onslaughtIds().add(m.getId());
-            any = true;
-        }
-        if (any) {
-            fleet.getMemoryWithoutUpdate().unset(MemFlags.MEMORY_KEY_NO_SHIP_RECOVERY);
-            fleet.getMemoryWithoutUpdate().unset(MemFlags.MEMORY_KEY_NO_SHIP_DERELICTS_IN_POST_BATTLE_DEBRIS);
         }
     }
 

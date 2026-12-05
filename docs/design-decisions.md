@@ -113,8 +113,8 @@ Values are in `data/config/convergence/research.json`.
 
 Design record in the Captains, Crews & Consciousness repo (`documentation/Ilyra_Sable_Unbroken_Vigil_Design.md`). This is the first step only: the clue and the guaranteed recovery. The severing scene and the captain herself are not built yet.
 
-- **Armed** once the first captain is at the Academy (stage AT_ACADEMY or UNLOCKED) and until an Onslaught has been recovered after the signal (`onslaughtArmed`).
-- **Guaranteed recovery.** While armed, every Onslaught of any stage (not the XIV or other variants) in a Convergence fleet gets `always_recoverable` on its variant. Its fleet is also exempt from the recovery lock, even before the Academy's research is done. Side effect: that fleet's other ships can be recovered too. Fleets are checked at spawn, at hand-over, and every half day (covers older saves).
+- **Armed** once the Academy's research is done (stage UNLOCKED, when Convergence ships become recoverable) and until an Onslaught has been recovered after the signal (`onslaughtArmed`). Not at hand-over: before the research the recovery lock stays untouched.
+- **Guaranteed recovery.** While armed, every Onslaught of any stage (not the XIV or other variants) in a Convergence fleet gets `always_recoverable` on its variant. Fleets are tagged at spawn, when the research unlocks, and every half day (covers older saves). The recovery lock is not touched.
 - **The signal.** After a battle the player wins, if one of those Onslaughts was in the enemy fleets at the start and is gone at the end, a message is shown once ("Our readings on the Onslaught are going wild..."). Text key `onslaught_signal`.
 - **Done** when the first Onslaught is recovered after the signal (`onslaughtRecovered`, `onslaughtMemberId`); the tags are removed. Fields are plain booleans and a string, so older saves load with the lead unfinished.
 - Not yet: converting that ship (severing) releasing the captain, the intel entry, a setting to turn it off.
