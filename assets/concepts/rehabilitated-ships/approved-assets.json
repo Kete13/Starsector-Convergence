@@ -168,5 +168,55 @@
       1429
     ],
     "sha": "daa5f8fc1dd5aa0e00854de1c3fb6cbbdeaa4a2b"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/enforcer-dark-steel-green-A.png",
+    "size": 1992204,
+    "sha256": "2a66a19646347bc3ac312643da4f319a22e35b146258d39a9dd2de9a9b5f94dd",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha": "b6f4b34e49f56a678703da63b56b527fbd37147d"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/eradicator-dark-steel-green-A.png",
+    "size": 2338761,
+    "sha256": "c50de00b05757bba1c9a3579abdef0b941cc709bced724025e3eb17bff42bf16",
+    "dimensions": [
+      1070,
+      1470
+    ],
+    "sha": "4769b3f0301356dd39bedb1f850084be299f874d"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/executor-dark-steel-green-A.png",
+    "size": 2407042,
+    "sha256": "10e89b2e772043718dc0c9247cad1aa57e9f7b6d623922d6e99360385fc733ba",
+    "dimensions": [
+      1109,
+      1418
+    ],
+    "sha": "2af64ba0ee43d723f6e204d8413e70aac803b5c5"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/falcon-dark-steel-green-A.png",
+    "size": 2043236,
+    "sha256": "6ba7da85466d78c5d807f7c8dd3201f5422fb2f78965f1d4636ce7c0ceab0c5f",
+    "dimensions": [
+      1071,
+      1468
+    ],
+    "sha": "3df185fbcc9fc42b0b0829d7c30d2444f6b0145b"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/fury-dark-steel-green-A.png",
+    "size": 2307312,
+    "sha256": "7925df749c8b5cbe777a1a5348ed5f1d3360db5ed4337931e4544e36870e4f2f",
+    "dimensions": [
+      979,
+      1607
+    ],
+    "sha": "a348b6a08b2bd3e50c43225ebe935968e511155d"
   }
 ]
