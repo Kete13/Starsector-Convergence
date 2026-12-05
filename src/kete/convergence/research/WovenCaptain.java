@@ -17,6 +17,8 @@ public class WovenCaptain {
      * when they go in, so reloading at collection doesn't change it.
      */
     public String rehabOutcome;
+    /** Severed crew (CCC) to recover when this captain's batch is collected; rolled at hand-over. */
+    public int crewOnCollect;
 
     public static final String FIT = "fit", DEAD = "dead", MAD = "mad", BROKEN = "broken";
 

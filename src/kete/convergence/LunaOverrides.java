@@ -137,6 +137,8 @@ public final class LunaOverrides implements LunaSettingsListener {
         ResearchConfig.lossWeightMadness = f("conv_lossWeightMadness", ResearchConfig.lossWeightMadness);
         ResearchConfig.lossWeightDespair = f("conv_lossWeightDespair", ResearchConfig.lossWeightDespair);
         ResearchConfig.captainsPerNode = Math.max(1, i("conv_captainsPerNode", ResearchConfig.captainsPerNode));
+        ResearchConfig.crewChancePerCaptain = f("conv_crewChancePerCaptain", ResearchConfig.crewChancePerCaptain);
+        ResearchConfig.crewChancePerSpareSlot = f("conv_crewChancePerSpareSlot", ResearchConfig.crewChancePerSpareSlot);
         ResearchConfig.costMultFrigate = f("conv_costMultFrigate", ResearchConfig.costMultFrigate);
         ResearchConfig.costMultDestroyer = f("conv_costMultDestroyer", ResearchConfig.costMultDestroyer);
         ResearchConfig.costMultCruiser = f("conv_costMultCruiser", ResearchConfig.costMultCruiser);
@@ -179,6 +181,13 @@ public final class LunaOverrides implements LunaSettingsListener {
         LatticeConfig.levelBound = i("conv_cap_levelBound", LatticeConfig.levelBound);
         LatticeConfig.levelConverged = i("conv_cap_levelConverged", LatticeConfig.levelConverged);
         LatticeConfig.neverRetreat = b("conv_cap_neverRetreat", LatticeConfig.neverRetreat);
+
+        for (kete.convergence.research.SeveredCrew.Dept d : kete.convergence.research.SeveredCrew.Dept.values()) {
+            String key = "conv_sc_" + d.name().toLowerCase(java.util.Locale.ROOT);
+            Float cur = kete.convergence.research.SeveredCrew.DEPT_VALUES.get(d);
+            kete.convergence.research.SeveredCrew.DEPT_VALUES.put(d, f(key, cur == null ? 0f : cur));
+        }
+        kete.convergence.research.SeveredCrew.register();
 
         // cached values that depend on these
         FleetBuilder.invalidate();

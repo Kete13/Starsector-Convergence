@@ -82,6 +82,11 @@
 	"academy_died_one":"!bad {name} died during the procedure.",
 	"academy_mad_one":"!bad {name} lived, but their mind didn't come back with them. The Academy will keep them.",
 	"academy_broken_one":"!bad {name} is lucid and physically well, and has no interest in ever leaving their room again.",
+	# With Captains, Crews & Consciousness: Severed command crew recovered with the captains.
+	# {count} {s}
+	"academy_crew_intro":"The researcher has one more thing for you. The lattice didn't only take captains: it wove whole bridge crews into their ships, and some of them came out with the captains, broken free by the same procedure. {count} of them can still serve, and want to.",
+	# {name} {role} {department}
+	"academy_crew_one":"!good {name} joins your command crew as a Severed {role} ({department}).",
 	"academy_freed_none":"The researcher who tells you has done this before, and it shows. None of them are fit for duty. The Academy will look after the ones who lived, and keep the names of the ones who didn't.",
 	"academy_freed":"The ones fit for duty are quiet, and the implants the Academy couldn't safely remove are still there. But they know their own names again, and every one of them can feel a Convergence lattice the way the rest of us feel the weather. Each has joined your fleet as an officer with Lattice Rapport.",
 

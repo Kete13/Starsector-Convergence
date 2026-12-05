@@ -20,6 +20,11 @@
 	"lossWeightDespair":0.3,
 	# Dormant Lattice Nodes consumed: one for every this many captains handed over, rounded up
 	"captainsPerNode":7,
+	# With Captains, Crews & Consciousness installed: Severed command crew recovered alongside
+	# the captains. Chance per captain handed over, and per unused captain place in the nodes
+	# used (e.g. 4 captains in one 7-captain node leaves 3 places). Rolled at hand-over.
+	"crewChancePerCaptain":0.1,
+	"crewChancePerSpareSlot":0.6,
 	# the freed captain's officer level and skills (vanilla skill ids)
 	"freedLevel":5,
 	"freedSkills":["helmsmanship", "target_analysis", "damage_control", "combat_endurance", "impact_mitigation"],

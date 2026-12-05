@@ -29,6 +29,7 @@ public final class ResearchConfig {
     public static float rehabFitChance = 0.15f;
     public static float lossWeightDeath = 0.4f, lossWeightMadness = 0.3f, lossWeightDespair = 0.3f;
     public static int captainsPerNode = 7;
+    public static float crewChancePerCaptain = 0.1f, crewChancePerSpareSlot = 0.6f;
     public static int nodesFrigate = 1, nodesDestroyer = 2, nodesCruiser = 4, nodesCapital = 8;
     public static float nodeDropConverged = 0.45f, nodeDropBound = 0.14f, nodeDropTaken = 0f;
 
@@ -54,6 +55,8 @@ public final class ResearchConfig {
             lossWeightMadness = (float) j.optDouble("lossWeightMadness", lossWeightMadness);
             lossWeightDespair = (float) j.optDouble("lossWeightDespair", lossWeightDespair);
             captainsPerNode = Math.max(1, j.optInt("captainsPerNode", captainsPerNode));
+            crewChancePerCaptain = (float) j.optDouble("crewChancePerCaptain", crewChancePerCaptain);
+            crewChancePerSpareSlot = (float) j.optDouble("crewChancePerSpareSlot", crewChancePerSpareSlot);
             costMultFrigate = (float) j.optDouble("costMultFrigate", costMultFrigate);
             costMultDestroyer = (float) j.optDouble("costMultDestroyer", costMultDestroyer);
             costMultCruiser = (float) j.optDouble("costMultCruiser", costMultCruiser);

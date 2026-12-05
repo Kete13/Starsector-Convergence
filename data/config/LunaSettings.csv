@@ -71,6 +71,8 @@ conv_rehabFitChance,Chance a captain comes back fit for duty,Double,0.15,,"The r
 conv_lossWeightDeath,Lost captains: weight of death,Double,0.4,,,0,10,Academy
 conv_lossWeightMadness,Lost captains: weight of madness,Double,0.3,,,0,10,Academy
 conv_lossWeightDespair,Lost captains: weight of despair,Double,0.3,,,0,10,Academy
+conv_crewChancePerCaptain,Severed crew chance per captain (CCC),Double,0.1,,"With Captains, Crews & Consciousness: chance per captain handed over of also recovering a Severed command crew member.",0,1,Academy
+conv_crewChancePerSpareSlot,Severed crew chance per spare node place (CCC),Double,0.6,,Chance per unused captain place in the Dormant Lattice Nodes used (4 captains in one 7-captain node: 3 places).,0,1,Academy
 conv_captainsPerNode,Captains per Dormant Lattice Node,Int,7,,"Rehabilitation uses one node for every this many captains, rounded up.",1,20,Academy
 conv_hybridDays,Severing time (days),Double,45.0,,,1,365,Academy
 conv_hybridCostPerFP,Severing cost per fleet point (credits),Int,2000,,,0,100000,Academy
@@ -131,6 +133,13 @@ conv_hyb_hullRegenCap,Hull regeneration limit (fraction of max),Double,0.4,,,0,1
 conv_hyb_armorRegenPerSecond,Armour regeneration per second (percent of cell max),Double,0.5,,,0,20,Lattice
 conv_hyb_armorPercent,Armour rating bonus (percent),Double,5.0,,,0,100,Lattice
 conv_hyb_fluxDissipationPercent,Flux dissipation bonus (percent),Double,25.0,,,0,200,Lattice
+conv_h_severed_crew,"Severed crew fleet benefits (needs Captains, Crews & Consciousness)",Header,"Severed crew fleet benefits (needs Captains, Crews & Consciousness)",,,,,Lattice
+conv_sc_command,Command: weapon damage (percent),Double,3.0,,At base strength; scaled by the crew member's CCC fleet-benefit strength.,0,100,Lattice
+conv_sc_engineering,Engineering: hull and armour regeneration (percent),Double,10.0,,At base strength; scaled by the crew member's CCC fleet-benefit strength.,0,100,Lattice
+conv_sc_science,Science: untended penalty reduction (percent),Double,10.0,,At base strength; scaled by the crew member's CCC fleet-benefit strength.,0,100,Lattice
+conv_sc_navigation,Navigation: speed and manoeuvrability (percent),Double,3.0,,At base strength; scaled by the crew member's CCC fleet-benefit strength.,0,100,Lattice
+conv_sc_operations,Operations: supply use reduction (percent),Double,5.0,,At base strength; scaled by the crew member's CCC fleet-benefit strength.,0,100,Lattice
+conv_sc_personnel,Personnel: crew casualty reduction (percent),Double,10.0,,At base strength; scaled by the crew member's CCC fleet-benefit strength.,0,100,Lattice
 conv_h_captains,Convergence captains,Header,Convergence captains,,,,,Lattice
 conv_cap_personality,Personality,String,reckless,,"Vanilla personality id: timid, cautious, steady, aggressive or reckless (shown as Fearless on AI cores).",,,Lattice
 conv_cap_levelTaken,Officer level on Taken ships,Int,1,,,1,10,Lattice

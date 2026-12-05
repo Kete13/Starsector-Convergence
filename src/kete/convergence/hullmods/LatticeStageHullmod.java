@@ -40,13 +40,16 @@ public abstract class LatticeStageHullmod extends BaseHullMod {
         stats.getDynamic().getStat(Stats.EXPLOSION_DAMAGE_MULT).modifyMult(id, c.explosionDamageMult);
         stats.getDynamic().getStat(Stats.EXPLOSION_RADIUS_MULT).modifyMult(id, c.explosionRadiusMult);
 
+        // Severed crew (Captains, Crews & Consciousness): department benefits; science softens the penalties
+        float k = kete.convergence.research.SeveredCrew.apply(stats, id);
+
         if (LatticeCaptains.tends(stats)) return;
-        stats.getMaxCombatReadiness().modifyFlat(id, -c.maxCRPenalty, "Neural lattice");
-        stats.getSuppliesPerMonth().modifyPercent(id, c.suppliesPercent);
-        stats.getPeakCRDuration().modifyPercent(id, c.peakTimePercent);
-        stats.getCRLossPerSecondPercent().modifyPercent(id, c.crDecayPercent);
-        stats.getCrewLossMult().modifyPercent(id, c.crewLossPercent);
-        stats.getWeaponMalfunctionChance().modifyFlat(id, c.weaponMalfunctionChance);
+        stats.getMaxCombatReadiness().modifyFlat(id, -c.maxCRPenalty * k, "Neural lattice");
+        stats.getSuppliesPerMonth().modifyPercent(id, c.suppliesPercent * k);
+        stats.getPeakCRDuration().modifyPercent(id, c.peakTimePercent * k);
+        stats.getCRLossPerSecondPercent().modifyPercent(id, c.crDecayPercent * k);
+        stats.getCrewLossMult().modifyPercent(id, c.crewLossPercent * k);
+        stats.getWeaponMalfunctionChance().modifyFlat(id, c.weaponMalfunctionChance * k);
     }
 
     @Override
@@ -68,7 +71,8 @@ public abstract class LatticeStageHullmod extends BaseHullMod {
     @Override
     public void advanceInCombat(ShipAPI ship, float amount) {
         LatticeConfig.Stage c = cfg();
-        LatticeCombat.regenerate(ship, amount, c.hullRegenPerSecond, c.hullRegenCap, c.armorRegenPerSecond);
+        float r = LatticeCombat.crewRegen(ship);
+        LatticeCombat.regenerate(ship, amount, c.hullRegenPerSecond * r, c.hullRegenCap, c.armorRegenPerSecond * r);
         LatticeCombat.holdTheLine(ship);
     }
 

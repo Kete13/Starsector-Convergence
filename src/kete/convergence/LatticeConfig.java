@@ -103,6 +103,13 @@ public final class LatticeConfig {
                 hybridArmorPercent = (float) h.optDouble("armorPercent", hybridArmorPercent);
                 hybridFluxDissipationPercent = (float) h.optDouble("fluxDissipationPercent", hybridFluxDissipationPercent);
             }
+            JSONObject sc = j.optJSONObject("severedCrew");
+            if (sc != null) {
+                for (kete.convergence.research.SeveredCrew.Dept d : kete.convergence.research.SeveredCrew.Dept.values()) {
+                    String k = d.name().toLowerCase(java.util.Locale.ROOT);
+                    if (sc.has(k)) kete.convergence.research.SeveredCrew.DEPT_VALUES.put(d, (float) sc.optDouble(k));
+                }
+            }
             JSONObject c = j.optJSONObject("captains");
             if (c != null) {
                 captainPersonality = c.optString("personality", captainPersonality);
