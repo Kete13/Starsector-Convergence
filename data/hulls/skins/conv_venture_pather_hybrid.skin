@@ -9,7 +9,7 @@
 		"conv_hybrid_hull"
 	],
 	"tech": "Severed Lattice",
-	"spriteName": "graphics/ships/convergence/venture_lp/bound.png",
+	"spriteName": "graphics/ships/convergence/venture_lp/hybrid.png",
 	"restoreToBaseHull": false,
 	"systemId": "orion_device",
 	"fleetPoints": 12,

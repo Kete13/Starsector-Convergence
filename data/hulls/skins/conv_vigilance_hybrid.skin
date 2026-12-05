@@ -9,7 +9,7 @@
 		"conv_hybrid_hull"
 	],
 	"tech": "Severed Lattice",
-	"spriteName": "graphics/ships/convergence/vigilance/bound.png",
+	"spriteName": "graphics/ships/convergence/vigilance/hybrid.png",
 	"restoreToBaseHull": false,
 	"builtInMods": [
 		"conv_symbiosis"

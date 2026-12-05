@@ -9,7 +9,7 @@
 		"conv_hybrid_hull"
 	],
 	"tech": "Severed Lattice",
-	"spriteName": "graphics/ships/convergence/wolf_hegemony/bound.png",
+	"spriteName": "graphics/ships/convergence/wolf_hegemony/hybrid.png",
 	"restoreToBaseHull": false,
 	"removeWeaponSlots": [],
 	"removeEngineSlots": [],
