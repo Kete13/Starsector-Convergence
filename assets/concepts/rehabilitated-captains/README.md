@@ -141,3 +141,48 @@ Approved 2026-12-05: all three command portraits below. These are the preferred 
 ### command-batch01-03
 
 ![command-batch01-03.png](command-batch01-03.png)
+
+
+## Second approved command batch
+
+Approved 2026-12-05: all ten captain portraits below, numbered in generation order. Capable command presence, structured uniforms, substantial facial lattice, restrained stressed eyes.
+
+### command-batch02-01
+
+![command-batch02-01.png](command-batch02-01.png)
+
+### command-batch02-02
+
+![command-batch02-02.png](command-batch02-02.png)
+
+### command-batch02-03
+
+![command-batch02-03.png](command-batch02-03.png)
+
+### command-batch02-04
+
+![command-batch02-04.png](command-batch02-04.png)
+
+### command-batch02-05
+
+![command-batch02-05.png](command-batch02-05.png)
+
+### command-batch02-06
+
+![command-batch02-06.png](command-batch02-06.png)
+
+### command-batch02-07
+
+![command-batch02-07.png](command-batch02-07.png)
+
+### command-batch02-08
+
+![command-batch02-08.png](command-batch02-08.png)
+
+### command-batch02-09
+
+![command-batch02-09.png](command-batch02-09.png)
+
+### command-batch02-10
+
+![command-batch02-10.png](command-batch02-10.png)
