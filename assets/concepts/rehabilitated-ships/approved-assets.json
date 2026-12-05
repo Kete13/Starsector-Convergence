@@ -518,5 +518,105 @@
       1368
     ],
     "sha": "c514972813d88d8301ce70890eb88e88dfa1c341"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/afflictor-dark-steel-green-A.png",
+    "size": 2181351,
+    "sha256": "9d867cde7cfc75ba01c217fb50993e8365c8533f7e560b7f0d12300dab2df3b3",
+    "dimensions": [
+      971,
+      1619
+    ],
+    "sha": "341ddb5430f4df7b0dac4d9cd683c1faf1860819"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/prometheus-mk2-dark-steel-green-A.png",
+    "size": 2649807,
+    "sha256": "38697d6b5f149e69d5214a8c15b235590a80226874cb5826158716ae2f4336a9",
+    "dimensions": [
+      1015,
+      1549
+    ],
+    "sha": "0337cfdb77d5b3ae85ab20eae3b643bf2b9d938f"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/retribution-dark-steel-green-A.png",
+    "size": 2777820,
+    "sha256": "2c9d080825102c0890146c76382e8f05f7c2498f89b09ab0d79b356a9ceae703",
+    "dimensions": [
+      989,
+      1590
+    ],
+    "sha": "fe1a6452ee6f8b04958ac1938557e542c3ddcf05"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/revenant-dark-steel-green-A.png",
+    "size": 2481946,
+    "sha256": "c0399ff29911afc3b697ba3f449f2a85bdcb4faf5ad63a7b3962de8821536d49",
+    "dimensions": [
+      1193,
+      1318
+    ],
+    "sha": "aa0f1461c73cf8e1738e29f4ecf42b71b7828eb3"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/scarab-dark-steel-green-A.png",
+    "size": 2184799,
+    "sha256": "2420c8f4c784fc9209a78aa1010bdd93379eed4d0eca5dab72d46e8594cceeb0",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha": "a1f42c548cedf98d996f7d4f7d9acf504527f72d"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/shrike-dark-steel-green-A.png",
+    "size": 2343011,
+    "sha256": "0f627e3f7a0d7decf3ebf3b2f1507d852362aff87dc424f7dfd488b065af8c48",
+    "dimensions": [
+      1009,
+      1559
+    ],
+    "sha": "e1f76d5c4c0ed0d4071b097d5c17556994075594"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/starliner-dark-steel-green-A.png",
+    "size": 2771522,
+    "sha256": "e181878301deaf585a645d36e8e052f93abd8524de9e9b5385515704ce6ddb9f",
+    "dimensions": [
+      835,
+      1883
+    ],
+    "sha": "be1f767480ad30a669c50a8ce85299df2c29a2a0"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/sunder-dark-steel-green-A.png",
+    "size": 1926817,
+    "sha256": "a63310ee4b41fc437d204e2d1247398de144b03c17882ddc57c7d096df7b2172",
+    "dimensions": [
+      958,
+      1642
+    ],
+    "sha": "0c66b7cf2592c13f227277ad36773614e6623780"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/prometheus-dark-steel-green-A.png",
+    "size": 2616790,
+    "sha256": "387c9800752f9b07dd02fda0fcc0c069bce51560b2916326e8101f6b5db48672",
+    "dimensions": [
+      1041,
+      1511
+    ],
+    "sha": "2d944c350ca586bf8d70a9cc4eaa7c5f8372db51"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/phaeton-dark-steel-green-A.png",
+    "size": 2333164,
+    "sha256": "901e94234e5caa5d9a780fe14884d256f9f06deeb0ec8fdcfc14b13e23afb67b",
+    "dimensions": [
+      898,
+      1751
+    ],
+    "sha": "cc266b0ddb861d35270a7c819ae5613b16e7fa12"
   }
 ]
