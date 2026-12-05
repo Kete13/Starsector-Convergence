@@ -6,6 +6,10 @@ import com.fs.starfarer.api.campaign.CampaignFleetAPI;
 import com.fs.starfarer.api.characters.PersonAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.ids.MemFlags;
+import com.fs.starfarer.api.impl.campaign.ids.Tags;
+import com.fs.starfarer.api.util.Misc;
+import kete.convergence.StageHullTable;
+import kete.convergence.Text;
 import kete.convergence.world.ConvergenceFleetManager;
 import kete.convergence.world.TrackedFleet;
 import org.apache.log4j.Logger;
@@ -50,6 +54,17 @@ public class ResearchState implements EveryFrameScript {
     public final Set<String> convergenceMembers = new HashSet<>();
 
     public ResearchIntel intel;
+
+    // ---- the Onslaught lead (Captain Ilyra Sable)
+    /** The "readings going wild" message has been shown. */
+    public boolean onslaughtSignalled;
+    /** An Onslaught was recovered after the message; the lead is complete. */
+    public boolean onslaughtRecovered;
+    /** Fleet member id of that recovered Onslaught. */
+    public String onslaughtMemberId;
+    /** Onslaughts in Convergence fleets that have been made always-recoverable. Created on first use (older saves lack it). */
+    private Set<String> onslaughtIds;
+    private float onslaughtTimer;
 
     /** A captain found after a battle, waiting for the battle dialog to close. */
     private transient PendingCaptain pending;
@@ -116,6 +131,11 @@ public class ResearchState implements EveryFrameScript {
 
     @Override
     public void advance(float amount) {
+        onslaughtTimer -= Global.getSector().getClock().convertToDays(amount);
+        if (onslaughtTimer <= 0f) {
+            onslaughtTimer = 0.5f;
+            if (onslaughtArmed()) prepareAllOnslaughts();
+        }
         if (pending == null || Global.getSector().getCampaignUI().isShowingDialog()) return;
         PendingCaptain p = pending;
         pending = null;
@@ -151,6 +171,7 @@ public class ResearchState implements EveryFrameScript {
         stage = Stage.AT_ACADEMY;
         deliveredAt = Global.getSector().getClock().getTimestamp();
         syncFlags();
+        prepareAllOnslaughts();
     }
 
     public boolean researchReady() {
@@ -171,9 +192,89 @@ public class ResearchState implements EveryFrameScript {
     /** Applies the recovery lock to a new Convergence fleet while the research isn't done. */
     public void applyRecoveryLock(CampaignFleetAPI fleet) {
         for (FleetMemberAPI m : fleet.getFleetData().getMembersListCopy()) convergenceMembers.add(m.getId());
-        if (isUnlocked()) return;
-        fleet.getMemoryWithoutUpdate().set(MemFlags.MEMORY_KEY_NO_SHIP_RECOVERY, true);
-        fleet.getMemoryWithoutUpdate().set(MemFlags.MEMORY_KEY_NO_SHIP_DERELICTS_IN_POST_BATTLE_DEBRIS, true);
+        if (!isUnlocked()) {
+            fleet.getMemoryWithoutUpdate().set(MemFlags.MEMORY_KEY_NO_SHIP_RECOVERY, true);
+            fleet.getMemoryWithoutUpdate().set(MemFlags.MEMORY_KEY_NO_SHIP_DERELICTS_IN_POST_BATTLE_DEBRIS, true);
+        }
+        prepareOnslaughts(fleet);
+    }
+
+    // ------------------------------------------------------------ the Onslaught lead
+
+    /** Once the first captain is at the Academy, until an Onslaught has been recovered. */
+    public boolean onslaughtArmed() {
+        return (stage == Stage.AT_ACADEMY || stage == Stage.UNLOCKED) && !onslaughtRecovered;
+    }
+
+    private Set<String> onslaughtIds() {
+        if (onslaughtIds == null) onslaughtIds = new HashSet<>();
+        return onslaughtIds;
+    }
+
+    /** A Convergence Onslaught of any stage (not the XIV or other variants of the hull). */
+    public static boolean isOnslaught(FleetMemberAPI m) {
+        if (m == null || m.getHullSpec() == null) return false;
+        StageHullTable.Entry e = StageHullTable.entryFor(m.getHullSpec().getHullId());
+        return e != null && "onslaught".equals(e.baseHullId);
+    }
+
+    /**
+     * While the lead is armed, every Onslaught in a Convergence fleet is always recoverable when it is defeated, even before the
+     * Academy's research is done: its fleet is exempt from the recovery lock. (The fleet's other ships can then be recovered too.)
+     */
+    public void prepareOnslaughts(CampaignFleetAPI fleet) {
+        if (fleet == null || !onslaughtArmed()) return;
+        boolean any = false;
+        for (FleetMemberAPI m : fleet.getFleetData().getMembersListCopy()) {
+            if (!isOnslaught(m) || m.getVariant() == null) continue;
+            m.getVariant().addTag(Tags.VARIANT_ALWAYS_RECOVERABLE);
+            onslaughtIds().add(m.getId());
+            any = true;
+        }
+        if (any) {
+            fleet.getMemoryWithoutUpdate().unset(MemFlags.MEMORY_KEY_NO_SHIP_RECOVERY);
+            fleet.getMemoryWithoutUpdate().unset(MemFlags.MEMORY_KEY_NO_SHIP_DERELICTS_IN_POST_BATTLE_DEBRIS);
+        }
+    }
+
+    /** Covers fleets that already existed when the lead was armed, and saves from before it existed. */
+    private void prepareAllOnslaughts() {
+        for (TrackedFleet t : ConvergenceFleetManager.get().fleets()) prepareOnslaughts(t.fleet);
+    }
+
+    /**
+     * After a battle the player won: if an Onslaught that was made recoverable is gone from the enemy side, tell the player once.
+     * {@code before} are the enemy fleets as the battle began, {@code after} as it ended.
+     */
+    public void onEnemyFleetsAfterBattle(List<CampaignFleetAPI> before, List<CampaignFleetAPI> after) {
+        if (!onslaughtArmed() || onslaughtSignalled) return;
+        Set<String> started = new HashSet<>(), remaining = new HashSet<>();
+        for (CampaignFleetAPI f : before) if (f != null) for (FleetMemberAPI m : f.getFleetData().getMembersListCopy()) started.add(m.getId());
+        for (CampaignFleetAPI f : after) if (f != null) for (FleetMemberAPI m : f.getFleetData().getMembersListCopy()) remaining.add(m.getId());
+        boolean defeated = false;
+        for (String id : onslaughtIds()) if (started.contains(id) && !remaining.contains(id)) defeated = true;
+        if (!defeated) return;
+        onslaughtSignalled = true;
+        Global.getSector().getCampaignUI().addMessage(Text.get("onslaught_signal"), Misc.getHighlightColor());
+        log.info("Convergence: an Onslaught was defeated; the Academy lead is signalled");
+    }
+
+    /** Called with every recovery, before the research check: the first Onslaught recovered after the message completes the lead. */
+    public void onShipsRecovered(List<FleetMemberAPI> ships) {
+        if (!onslaughtSignalled || onslaughtRecovered || ships == null) return;
+        for (FleetMemberAPI m : ships) {
+            if (!isOnslaught(m)) continue;
+            onslaughtRecovered = true;
+            onslaughtMemberId = m.getId();
+            for (TrackedFleet t : ConvergenceFleetManager.get().fleets()) {
+                for (FleetMemberAPI o : t.fleet.getFleetData().getMembersListCopy()) {
+                    if (o.getVariant() != null && onslaughtIds().contains(o.getId())) o.getVariant().removeTag(Tags.VARIANT_ALWAYS_RECOVERABLE);
+                }
+            }
+            onslaughtIds().clear();
+            log.info("Convergence: Onslaught recovered after the signal (" + m.getShipName() + ")");
+            return;
+        }
     }
 
     /** When a captain in rehabilitation started (older saves kept one time for the whole batch). */

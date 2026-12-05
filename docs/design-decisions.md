@@ -108,3 +108,13 @@ Values are in `data/config/convergence/research.json`.
 - **Recovery.** Rolled when captains are handed over for rehabilitation: 10 percent per captain, plus 60 percent per unused captain place in the Dormant Lattice Nodes used (4 captains in one 7-captain node: 3 places). They join at collection, whatever happens to the captains.
 - **Crew.** Ordinary CCC crew (CCC's role odds, ship bonuses, traits, advancement), tagged `convergence_severed`, with a Severed portrait matching their gender. They don't give CCC's standard role fleet benefit.
 - **Fleet benefit, by CCC department.** The strongest active Severed crew member in each department gives Severed and Convergence ships in the player's fleet: Command +3 percent weapon damage; Engineering +10 percent hull and armour regeneration; Science untended penalties reduced by 10 percent; Navigation +3 percent speed and manoeuvrability; Operations -5 percent supply use; Personnel -10 percent crew casualties and +5 percent CR recovery. Scaled by CCC's fleet-benefit strength. Values in `lattice.json` ("severedCrew") and LunaLib.
+
+## The Onslaught lead (Captain Ilyra Sable)
+
+Design record in the Captains, Crews & Consciousness repo (`documentation/Ilyra_Sable_Unbroken_Vigil_Design.md`). This is the first step only: the clue and the guaranteed recovery. The severing scene and the captain herself are not built yet.
+
+- **Armed** once the first captain is at the Academy (stage AT_ACADEMY or UNLOCKED) and until an Onslaught has been recovered after the signal (`onslaughtArmed`).
+- **Guaranteed recovery.** While armed, every Onslaught of any stage (not the XIV or other variants) in a Convergence fleet gets `always_recoverable` on its variant. Its fleet is also exempt from the recovery lock, even before the Academy's research is done. Side effect: that fleet's other ships can be recovered too. Fleets are checked at spawn, at hand-over, and every half day (covers older saves).
+- **The signal.** After a battle the player wins, if one of those Onslaughts was in the enemy fleets at the start and is gone at the end, a message is shown once ("Our readings on the Onslaught are going wild..."). Text key `onslaught_signal`.
+- **Done** when the first Onslaught is recovered after the signal (`onslaughtRecovered`, `onslaughtMemberId`); the tags are removed. Fields are plain booleans and a string, so older saves load with the lead unfinished.
+- Not yet: converting that ship (severing) releasing the captain, the intel entry, a setting to turn it off.
