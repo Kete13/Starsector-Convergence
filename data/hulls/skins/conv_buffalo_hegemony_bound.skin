@@ -16,7 +16,9 @@
 	"removeWeaponSlots": [],
 	"removeEngineSlots": [],
 	"removeBuiltInWeapons": [],
-	"builtInWeapons": {},
+	"builtInWeapons": {
+		"WS 001": "conv_ioncannon"
+	},
 	"builtInMods": [
 		"militarized_subsystems",
 		"conv_lattice_2"

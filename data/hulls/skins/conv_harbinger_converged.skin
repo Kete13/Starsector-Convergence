@@ -14,5 +14,12 @@
 	"restoreToBaseHull": false,
 	"builtInMods": [
 		"conv_lattice_3"
-	]
+	],
+	"builtInWeapons": {
+		"WS 001": "conv_heavyblaster",
+		"WS 002": "conv_heavyblaster",
+		"WS 003": "conv_heavyblaster",
+		"WS 004": "conv_railgun",
+		"WS 005": "conv_railgun"
+	}
 }

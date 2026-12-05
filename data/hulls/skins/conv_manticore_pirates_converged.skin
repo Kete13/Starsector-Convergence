@@ -16,7 +16,14 @@
 	"removeEngineSlots": [],
 	"removeBuiltInMods": [],
 	"removeBuiltInWeapons": [],
-	"builtInWeapons": {},
+	"builtInWeapons": {
+		"WS 000": "conv_gauss",
+		"WS 004": "conv_pilum",
+		"WS 005": "conv_pilum",
+		"WS 001": "conv_railgun",
+		"WS 002": "conv_railgun",
+		"WS 003": "conv_railgun"
+	},
 	"builtInMods": [
 		"conv_lattice_3"
 	]

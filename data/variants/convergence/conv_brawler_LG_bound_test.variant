@@ -3,7 +3,7 @@
 	"hullId": "conv_brawler_LG_bound",
 	"displayName": "Convergence Test",
 	"fluxCapacitors": 0,
-	"fluxVents": 2,
+	"fluxVents": 10,
 	"hullMods": [
 		"reinforcedhull"
 	],

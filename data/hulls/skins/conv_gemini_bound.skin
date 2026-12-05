@@ -14,5 +14,10 @@
 	"restoreToBaseHull": false,
 	"builtInMods": [
 		"conv_lattice_2"
-	]
+	],
+	"builtInWeapons": {
+		"WS 001": "conv_chaingun",
+		"WS 002": "conv_chaingun",
+		"WS 003": "conv_typhoon"
+	}
 }

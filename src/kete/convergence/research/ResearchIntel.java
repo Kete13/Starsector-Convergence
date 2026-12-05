@@ -67,6 +67,7 @@ public class ResearchIntel extends BaseIntelPlugin {
                     Text.add(info, 3f, "intel_aboard_one", "name", w.person.getNameString(),
                             "stage", w.stage.displayName, "ship", w.fromShip != null ? w.fromShip : "unknown ship");
                 }
+                Text.add(info, pad, "intel_nodes", "count", "" + LatticeNodes.count());
                 if (!s.inRehab.isEmpty()) {
                     float l = s.rehabDaysLeft();
                     Text.add(info, pad, "intel_in_rehab", "count", "" + s.inRehab.size(),

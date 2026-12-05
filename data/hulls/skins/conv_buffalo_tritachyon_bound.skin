@@ -17,7 +17,9 @@
 	"removeEngineSlots": [],
 	"removeBuiltInMods": [],
 	"removeBuiltInWeapons": [],
-	"builtInWeapons": {},
+	"builtInWeapons": {
+		"WS 001": "conv_ioncannon"
+	},
 	"engineSlotChanges": {
 		"0": {
 			"style": "HIGH_TECH"

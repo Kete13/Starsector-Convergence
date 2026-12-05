@@ -3,7 +3,7 @@
 	"hullId": "conv_manticore_pirates_bound",
 	"displayName": "Convergence Test",
 	"fluxCapacitors": 0,
-	"fluxVents": 9,
+	"fluxVents": 20,
 	"hullMods": [
 		"reinforcedhull"
 	],

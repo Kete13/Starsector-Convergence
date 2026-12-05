@@ -18,7 +18,16 @@
 	"removeEngineSlots": [],
 	"removeBuiltInMods": [],
 	"removeBuiltInWeapons": [],
-	"builtInWeapons": {},
+	"builtInWeapons": {
+		"WS 003": "conv_autopulse",
+		"WS 002": "conv_heavyblaster",
+		"WS 004": "conv_heavyblaster",
+		"WS 001": "conv_annihilator",
+		"WS 005": "conv_annihilator",
+		"WS 006": "conv_railgun",
+		"WS 007": "conv_railgun",
+		"WS 008": "conv_railgun"
+	},
 	"weaponSlotChanges": {
 		"WS 006": {
 			"type": "HYBRID"

@@ -18,7 +18,9 @@
 		"degraded_engines"
 	],
 	"removeBuiltInWeapons": [],
-	"builtInWeapons": {},
+	"builtInWeapons": {
+		"WS 001": "conv_railgun"
+	},
 	"weaponSlotChanges": {
 		"WS 001": {
 			"type": "BALLISTIC"

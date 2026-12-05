@@ -14,5 +14,14 @@
 	"restoreToBaseHull": false,
 	"builtInMods": [
 		"conv_lattice_3"
-	]
+	],
+	"builtInWeapons": {
+		"WS 003": "conv_gravitonbeam",
+		"WS 005": "conv_typhoon",
+		"WS 000": "conv_ioncannon",
+		"WS 001": "conv_ioncannon",
+		"WS 002": "conv_ioncannon",
+		"WS 006": "conv_ioncannon",
+		"WS 007": "conv_ioncannon"
+	}
 }

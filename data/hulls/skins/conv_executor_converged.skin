@@ -19,7 +19,26 @@
 	"removeEngineSlots": [],
 	"removeBuiltInMods": [],
 	"removeBuiltInWeapons": [],
-	"builtInWeapons": {},
+	"builtInWeapons": {
+		"WS 000": "conv_tachyonlance",
+		"WS 001": "conv_tachyonlance",
+		"WS 012": "conv_squall",
+		"WS 013": "conv_squall",
+		"WS 002": "conv_gravitonbeam",
+		"WS 003": "conv_gravitonbeam",
+		"WS 004": "conv_chaingun",
+		"WS 005": "conv_chaingun",
+		"WS 006": "conv_gravitonbeam",
+		"WS 007": "conv_gravitonbeam",
+		"WS 008": "conv_chaingun",
+		"WS 009": "conv_chaingun",
+		"WS 010": "conv_chaingun",
+		"WS 011": "conv_chaingun",
+		"WS 014": "conv_ioncannon",
+		"WS 015": "conv_ioncannon",
+		"WS 016": "conv_ioncannon",
+		"WS 017": "conv_ioncannon"
+	},
 	"weaponSlotChanges": {
 		"WS 000": {
 			"type": "ENERGY",

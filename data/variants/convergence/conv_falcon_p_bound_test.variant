@@ -3,7 +3,7 @@
 	"hullId": "conv_falcon_p_bound",
 	"displayName": "Convergence Test",
 	"fluxCapacitors": 0,
-	"fluxVents": 12,
+	"fluxVents": 30,
 	"hullMods": [
 		"reinforcedhull",
 		"heavyarmor"

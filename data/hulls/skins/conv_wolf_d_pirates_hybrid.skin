@@ -9,7 +9,7 @@
 		"conv_hybrid_hull"
 	],
 	"tech": "Severed Lattice",
-	"spriteName": "graphics/ships/convergence/wolf_pirates/bound.png",
+	"spriteName": "graphics/ships/convergence/wolf_pirates/hybrid.png",
 	"restoreToBaseHull": false,
 	"systemId": "displacer_degraded",
 	"ordnancePoints": 45,

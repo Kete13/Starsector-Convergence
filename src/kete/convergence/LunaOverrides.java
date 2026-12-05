@@ -132,6 +132,22 @@ public final class LunaOverrides implements LunaSettingsListener {
         ResearchConfig.freedSkills = list("conv_freedSkills", ResearchConfig.freedSkills);
         ResearchConfig.hybridDays = f("conv_hybridDays", ResearchConfig.hybridDays);
         ResearchConfig.hybridCostPerFP = i("conv_hybridCostPerFP", ResearchConfig.hybridCostPerFP);
+        ResearchConfig.rehabFitChance = f("conv_rehabFitChance", ResearchConfig.rehabFitChance);
+        ResearchConfig.lossWeightDeath = f("conv_lossWeightDeath", ResearchConfig.lossWeightDeath);
+        ResearchConfig.lossWeightMadness = f("conv_lossWeightMadness", ResearchConfig.lossWeightMadness);
+        ResearchConfig.lossWeightDespair = f("conv_lossWeightDespair", ResearchConfig.lossWeightDespair);
+        ResearchConfig.captainsPerNode = Math.max(1, i("conv_captainsPerNode", ResearchConfig.captainsPerNode));
+        ResearchConfig.costMultFrigate = f("conv_costMultFrigate", ResearchConfig.costMultFrigate);
+        ResearchConfig.costMultDestroyer = f("conv_costMultDestroyer", ResearchConfig.costMultDestroyer);
+        ResearchConfig.costMultCruiser = f("conv_costMultCruiser", ResearchConfig.costMultCruiser);
+        ResearchConfig.costMultCapital = f("conv_costMultCapital", ResearchConfig.costMultCapital);
+        ResearchConfig.nodesFrigate = i("conv_nodesFrigate", ResearchConfig.nodesFrigate);
+        ResearchConfig.nodesDestroyer = i("conv_nodesDestroyer", ResearchConfig.nodesDestroyer);
+        ResearchConfig.nodesCruiser = i("conv_nodesCruiser", ResearchConfig.nodesCruiser);
+        ResearchConfig.nodesCapital = i("conv_nodesCapital", ResearchConfig.nodesCapital);
+        ResearchConfig.nodeDropConverged = f("conv_nodeDropConverged", ResearchConfig.nodeDropConverged);
+        ResearchConfig.nodeDropBound = f("conv_nodeDropBound", ResearchConfig.nodeDropBound);
+        ResearchConfig.nodeDropTaken = f("conv_nodeDropTaken", ResearchConfig.nodeDropTaken);
 
         // Lattice
         String[] stageKeys = {"taken", "bound", "converged"};

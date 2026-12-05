@@ -23,7 +23,11 @@ public final class Hybrids {
         return e != null && e.hybrid() != null;
     }
 
-    /** Swaps the hull for its hybrid, keeping weapons, fitted and permanent hullmods (D-mods), name and CR. */
+    /**
+     * Swaps the hull for its Severed version, keeping fitted and permanent hullmods
+     * (D-mods), fighter wings, name and CR. Every weapon is lost: the Convergence
+     * weapons were part of the lattice, and the Severed hull has ordinary mounts.
+     */
     public static void convert(FleetMemberAPI m) {
         StageHullTable.Entry e = StageHullTable.entryFor(m.getHullSpec().getHullId());
         if (e == null || e.hybrid() == null) return;
@@ -31,6 +35,11 @@ public final class Hybrids {
         float cr = m.getRepairTracker().getCR();
         ShipVariantAPI v = m.getVariant().clone();
         v.setHullSpecAPI(Global.getSettings().getHullSpec(e.hybrid()));
+        for (String slot : new java.util.ArrayList<>(v.getFittedWeaponSlots())) {
+            if (v.getHullSpec().isBuiltIn(slot)) continue; // the base hull's own built-ins stay
+            v.clearSlot(slot);
+        }
+        v.getWeaponGroups().clear();
         for (int i = 1; i < ConvIds.LATTICE_MODS.length; i++) {
             v.removePermaMod(ConvIds.LATTICE_MODS[i]);
             v.removeMod(ConvIds.LATTICE_MODS[i]);

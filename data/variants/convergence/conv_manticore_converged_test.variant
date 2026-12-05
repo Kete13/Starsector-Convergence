@@ -3,7 +3,7 @@
 	"hullId": "conv_manticore_converged",
 	"displayName": "Convergence Test",
 	"fluxCapacitors": 0,
-	"fluxVents": 18,
+	"fluxVents": 20,
 	"hullMods": [
 		"reinforcedhull"
 	],

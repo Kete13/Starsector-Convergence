@@ -14,5 +14,13 @@
 	"restoreToBaseHull": false,
 	"builtInMods": [
 		"conv_lattice_3"
-	]
+	],
+	"builtInWeapons": {
+		"WS 005": "conv_dualflak",
+		"WS 001": "conv_ioncannon",
+		"WS 002": "conv_ioncannon",
+		"WS 003": "conv_ioncannon",
+		"WS 004": "conv_ioncannon",
+		"WS 009": "conv_ioncannon"
+	}
 }

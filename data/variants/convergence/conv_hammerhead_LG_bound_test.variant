@@ -3,7 +3,7 @@
 	"hullId": "conv_hammerhead_LG_bound",
 	"displayName": "Convergence Test",
 	"fluxCapacitors": 0,
-	"fluxVents": 15,
+	"fluxVents": 20,
 	"hullMods": [
 		"reinforcedhull"
 	],

@@ -3,7 +3,7 @@
 	"hullId": "conv_astral_converged",
 	"displayName": "Convergence Test",
 	"fluxCapacitors": 0,
-	"fluxVents": 18,
+	"fluxVents": 50,
 	"hullMods": [
 		"reinforcedhull",
 		"heavyarmor"

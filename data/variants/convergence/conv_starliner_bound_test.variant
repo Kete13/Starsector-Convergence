@@ -3,8 +3,11 @@
 	"hullId": "conv_starliner_bound",
 	"displayName": "Convergence Test",
 	"fluxCapacitors": 0,
-	"fluxVents": 12,
-	"hullMods": [],
+	"fluxVents": 16,
+	"hullMods": [
+		"reinforcedhull",
+		"heavyarmor"
+	],
 	"permaMods": [],
 	"sMods": [],
 	"wings": [],

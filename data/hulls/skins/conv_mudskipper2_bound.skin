@@ -20,7 +20,9 @@
 	],
 	"removeEngineSlots": [],
 	"removeBuiltInWeapons": [],
-	"builtInWeapons": {},
+	"builtInWeapons": {
+		"WS 002": "conv_hellbore"
+	},
 	"weaponSlotChanges": {
 		"WS 002": {
 			"mount": "HARDPOINT",

@@ -12,6 +12,13 @@ public class WovenCaptain {
     public final String fromShip;
     /** When this captain went into rehabilitation at the Academy (0: not yet, or an older save's batch). */
     public long rehabSince;
+    /**
+     * How rehabilitation ends for them: fit, dead, mad or broken (despair). Decided
+     * when they go in, so reloading at collection doesn't change it.
+     */
+    public String rehabOutcome;
+
+    public static final String FIT = "fit", DEAD = "dead", MAD = "mad", BROKEN = "broken";
 
     public WovenCaptain(PersonAPI person, String identityId, AssimilationStage stage, String fromShip) {
         this.person = person;

@@ -19,7 +19,24 @@
 	"removeEngineSlots": [],
 	"removeBuiltInMods": [],
 	"removeBuiltInWeapons": [],
-	"builtInWeapons": {},
+	"builtInWeapons": {
+		"WS 012": "conv_hellbore",
+		"WS 013": "conv_hellbore",
+		"WS 010": "conv_heavymortar",
+		"WS 011": "conv_heavymortar",
+		"WS 014": "conv_pilum",
+		"WS 015": "conv_pilum",
+		"WS 016": "conv_pilum",
+		"WS 001": "conv_railgun",
+		"WS 002": "conv_railgun",
+		"WS 003": "conv_railgun",
+		"WS 004": "conv_railgun",
+		"WS 005": "conv_railgun",
+		"WS 006": "conv_railgun",
+		"WS 007": "conv_railgun",
+		"WS 008": "conv_railgun",
+		"WS 009": "conv_railgun"
+	},
 	"builtInMods": [
 		"fourteenth",
 		"conv_lattice_3"

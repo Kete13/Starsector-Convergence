@@ -3,7 +3,7 @@
 	"hullId": "conv_atlas_bound",
 	"displayName": "Convergence Test",
 	"fluxCapacitors": 0,
-	"fluxVents": 7,
+	"fluxVents": 28,
 	"hullMods": [
 		"reinforcedhull"
 	],

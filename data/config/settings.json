@@ -12,7 +12,12 @@
 			"conv_captain_dark_haired_woman_converged": "graphics/portraits/convergence/complete/captain_dark_haired_woman/converged.png",
 			"conv_captain_east_asian_man_taken": "graphics/portraits/convergence/complete/captain_east_asian_man/taken.png",
 			"conv_captain_east_asian_man_bound": "graphics/portraits/convergence/complete/captain_east_asian_man/bound.png",
-			"conv_captain_east_asian_man_converged": "graphics/portraits/convergence/complete/captain_east_asian_man/converged.png"
+			"conv_captain_east_asian_man_converged": "graphics/portraits/convergence/complete/captain_east_asian_man/converged.png",
+			"conv_severed_captain_dark_haired_woman": "graphics/portraits/convergence/severed/captain_dark_haired_woman.png",
+			"conv_severed_galatia_scholar": "graphics/portraits/convergence/severed/galatia_scholar.png",
+			"conv_severed_hegemony_veteran": "graphics/portraits/convergence/severed/hegemony_veteran.png",
+			"conv_severed_independent_merchant": "graphics/portraits/convergence/severed/independent_merchant.png",
+			"conv_severed_tri_tachyon_officer": "graphics/portraits/convergence/severed/tri_tachyon_officer.png"
 		}
 	},
 	"ruleCommandPackages": [

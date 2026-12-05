@@ -24,7 +24,8 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-import loosejson  # noqa: E402
+import loosejson
+from convergence_loadout import convergence_weapons, effective, load_vanilla  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # What the Galatia Academy's rebuilt ships are called in game: "Dominator (Severed)".
@@ -73,6 +74,8 @@ def main():
             if r.get("id"):
                 names[r["id"]] = r["name"]
 
+    v_ships, v_skins, v_data = load_vanilla(hulls_dir)
+
     skins_dir = os.path.join(ROOT, "data/hulls/skins")
     for old in glob.glob(os.path.join(skins_dir, "conv_*.skin")):
         os.remove(old)
@@ -99,6 +102,8 @@ def main():
                 extra = {k: d[k] for k in CARRY if k in d}
                 desc_id, parent_mods = d.get("descriptionId", base_id), list(d.get("builtInMods", []))
             row = {"base_hull_id": hid}
+            # Bound and Converged: every weapon slot gets a built-in Convergence weapon
+            conv_builtins = convergence_weapons(hid, effective(hid, v_ships, v_skins, v_data))
             for stage, label, level in STAGES:
                 sid = f"conv_{hid}_{stage}"
                 skin = {
@@ -115,6 +120,8 @@ def main():
                 }
                 skin.update(extra)
                 skin["builtInMods"] = parent_mods + [f"conv_lattice_{level}"]
+                if level >= 2:
+                    skin["builtInWeapons"] = dict(extra.get("builtInWeapons", {}), **conv_builtins)
                 with open(os.path.join(skins_dir, sid + ".skin"), "w") as f:
                     json.dump(skin, f, indent="\t")
                     f.write("\n")

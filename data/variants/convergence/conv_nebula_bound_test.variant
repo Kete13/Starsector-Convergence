@@ -3,8 +3,10 @@
 	"hullId": "conv_nebula_bound",
 	"displayName": "Convergence Test",
 	"fluxCapacitors": 0,
-	"fluxVents": 8,
-	"hullMods": [],
+	"fluxVents": 20,
+	"hullMods": [
+		"reinforcedhull"
+	],
 	"permaMods": [],
 	"sMods": [],
 	"wings": [],

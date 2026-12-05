@@ -14,5 +14,19 @@
 	"restoreToBaseHull": false,
 	"builtInMods": [
 		"conv_lattice_2"
-	]
+	],
+	"builtInWeapons": {
+		"WS 000": "conv_gauss",
+		"WS 001": "conv_gauss",
+		"WS 002": "conv_gauss",
+		"WS 003": "conv_gauss",
+		"WS 004": "conv_hurricane",
+		"WS 005": "conv_gauss",
+		"WS 006": "conv_gauss",
+		"WS 007": "conv_hurricane",
+		"WS 008": "conv_gauss",
+		"WS 009": "conv_gauss",
+		"WS 010": "conv_gauss",
+		"WS 026": "conv_gauss"
+	}
 }

@@ -3,8 +3,10 @@
 	"hullId": "conv_medusa_converged",
 	"displayName": "Convergence Test",
 	"fluxCapacitors": 0,
-	"fluxVents": 11,
-	"hullMods": [],
+	"fluxVents": 20,
+	"hullMods": [
+		"reinforcedhull"
+	],
 	"permaMods": [],
 	"sMods": [],
 	"wings": [],

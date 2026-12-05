@@ -14,5 +14,19 @@
 	"restoreToBaseHull": false,
 	"builtInMods": [
 		"conv_lattice_3"
-	]
+	],
+	"builtInWeapons": {
+		"WS 008": "conv_tachyonlance",
+		"WS 009": "conv_cyclone",
+		"WS 006": "conv_arbalest",
+		"WS 007": "conv_arbalest",
+		"WS 000": "conv_ioncannon",
+		"WS 001": "conv_ioncannon",
+		"WS 002": "conv_ioncannon",
+		"WS 003": "conv_ioncannon",
+		"WS 004": "conv_ioncannon",
+		"WS 005": "conv_ioncannon",
+		"WS 010": "conv_ioncannon",
+		"WS 011": "conv_ioncannon"
+	}
 }

@@ -24,7 +24,13 @@ public final class ResearchConfig {
     public static List<String> freedSkills = new ArrayList<>(Arrays.asList(
             "helmsmanship", "target_analysis", "damage_control", "combat_endurance", "impact_mitigation"));
     public static float hybridDays = 45f;
-    public static int hybridCostPerFP = 1500;
+    public static int hybridCostPerFP = 2000;
+    public static float costMultFrigate = 1f, costMultDestroyer = 2f, costMultCruiser = 4f, costMultCapital = 8f;
+    public static float rehabFitChance = 0.15f;
+    public static float lossWeightDeath = 0.4f, lossWeightMadness = 0.3f, lossWeightDespair = 0.3f;
+    public static int captainsPerNode = 7;
+    public static int nodesFrigate = 1, nodesDestroyer = 2, nodesCruiser = 4, nodesCapital = 8;
+    public static float nodeDropConverged = 0.45f, nodeDropBound = 0.14f, nodeDropTaken = 0f;
 
     private ResearchConfig() {}
 
@@ -43,6 +49,22 @@ public final class ResearchConfig {
             }
             hybridDays = (float) j.optDouble("hybridDays", hybridDays);
             hybridCostPerFP = j.optInt("hybridCostPerFP", hybridCostPerFP);
+            rehabFitChance = (float) j.optDouble("rehabFitChance", rehabFitChance);
+            lossWeightDeath = (float) j.optDouble("lossWeightDeath", lossWeightDeath);
+            lossWeightMadness = (float) j.optDouble("lossWeightMadness", lossWeightMadness);
+            lossWeightDespair = (float) j.optDouble("lossWeightDespair", lossWeightDespair);
+            captainsPerNode = Math.max(1, j.optInt("captainsPerNode", captainsPerNode));
+            costMultFrigate = (float) j.optDouble("costMultFrigate", costMultFrigate);
+            costMultDestroyer = (float) j.optDouble("costMultDestroyer", costMultDestroyer);
+            costMultCruiser = (float) j.optDouble("costMultCruiser", costMultCruiser);
+            costMultCapital = (float) j.optDouble("costMultCapital", costMultCapital);
+            nodesFrigate = j.optInt("nodesFrigate", nodesFrigate);
+            nodesDestroyer = j.optInt("nodesDestroyer", nodesDestroyer);
+            nodesCruiser = j.optInt("nodesCruiser", nodesCruiser);
+            nodesCapital = j.optInt("nodesCapital", nodesCapital);
+            nodeDropConverged = (float) j.optDouble("nodeDropConverged", nodeDropConverged);
+            nodeDropBound = (float) j.optDouble("nodeDropBound", nodeDropBound);
+            nodeDropTaken = (float) j.optDouble("nodeDropTaken", nodeDropTaken);
         } catch (Exception ex) {
             log.error("Convergence: could not load " + PATH + ", using defaults", ex);
         }

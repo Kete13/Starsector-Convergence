@@ -3,7 +3,7 @@
 	"hullId": "conv_eradicator_converged",
 	"displayName": "Convergence Test",
 	"fluxCapacitors": 0,
-	"fluxVents": 4,
+	"fluxVents": 30,
 	"hullMods": [
 		"reinforcedhull",
 		"heavyarmor"

@@ -51,6 +51,7 @@ public final class StageHullTable {
         byBase.clear();
         byAnyHull.clear();
         stageOfHull.clear();
+        hybridHulls.clear();
 
         JSONArray rows = Global.getSettings().getMergedSpreadsheetDataForMod(
                 "base_hull_id", ConvIds.STAGE_HULLS_CSV, ConvIds.MOD_ID);
@@ -74,7 +75,10 @@ public final class StageHullTable {
             }
             String hybrid = row.optString("hybrid", "").trim();
             if (!hybrid.isEmpty()) {
-                if (hullExists(hybrid)) e.hybrid = hybrid;
+                if (hullExists(hybrid)) {
+                    e.hybrid = hybrid;
+                    hybridHulls.add(hybrid);
+                }
                 else log.warn("Convergence: hybrid hull '" + hybrid + "' for '" + base + "' does not exist; skipped");
             }
             byBase.put(base, e);
@@ -124,6 +128,18 @@ public final class StageHullTable {
     public static AssimilationStage stageOf(String hullId) {
         AssimilationStage st = stageOfHull.get(cleanHullId(hullId));
         return st == null ? AssimilationStage.ORIGINAL : st;
+    }
+
+    private static final java.util.Set<String> hybridHulls = new java.util.HashSet<>();
+
+    /** True for the Academy's Severed hulls. */
+    public static boolean isHybrid(String hullId) {
+        return hybridHulls.contains(cleanHullId(hullId));
+    }
+
+    /** Taken, Bound, Converged or Severed: hulls that can mount Convergence weapons. */
+    public static boolean isConvergenceHull(String hullId) {
+        return stageOf(hullId) != AssimilationStage.ORIGINAL || isHybrid(hullId);
     }
 
     public static Map<String, Entry> all() {

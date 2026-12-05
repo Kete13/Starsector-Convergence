@@ -77,7 +77,11 @@ def jobs():
         skin = loosejson.load(f)
         key = skin["spriteName"].split("/")[-2]
         hull = os.path.basename(f)[len("conv_"):-len("_hybrid.skin")]
-        concept = concepts.get(hull) or concepts.get(key) or concepts.get(skin["baseHullId"])
+        base = skin["baseHullId"]
+        concept = concepts.get(hull) or concepts.get(key) or concepts.get(base)
+        if not concept:
+            # faction "Mk" versions without their own design (buffalo2, colossus3): the family's design
+            concept = concepts.get(base.rstrip("0123456789"))
         if concept:
             out.append((concept, key, hull))
     return out

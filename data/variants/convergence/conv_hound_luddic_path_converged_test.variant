@@ -3,7 +3,7 @@
 	"hullId": "conv_hound_luddic_path_converged",
 	"displayName": "Convergence Test",
 	"fluxCapacitors": 0,
-	"fluxVents": 9,
+	"fluxVents": 10,
 	"hullMods": [
 		"reinforcedhull"
 	],

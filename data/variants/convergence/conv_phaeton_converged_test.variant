@@ -3,7 +3,7 @@
 	"hullId": "conv_phaeton_converged",
 	"displayName": "Convergence Test",
 	"fluxCapacitors": 0,
-	"fluxVents": 0,
+	"fluxVents": 20,
 	"hullMods": [
 		"reinforcedhull"
 	],
