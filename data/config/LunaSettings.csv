@@ -67,7 +67,11 @@ conv_rehabDays,Rehabilitation time (days),Double,60.0,,,1,365,Academy
 conv_rehabCostPerCaptain,Rehabilitation cost per captain (credits),Int,20000,,,0,1000000,Academy
 conv_freedLevel,Freed captain level,Int,5,,,1,10,Academy
 conv_freedSkills,Freed captain skills,String,"helmsmanship, target_analysis, damage_control, combat_endurance, impact_mitigation",,Comma-separated vanilla skill ids. Unknown ids are skipped.,,,Academy
-conv_rehabDeathChance,Chance a captain dies in rehabilitation,Double,0.6,,Decided for each captain when they're handed over.,0,1,Academy
+conv_rehabFitChance,Chance a captain comes back fit for duty,Double,0.15,,"The rest are lost to death, madness or despair. Decided when they're handed over.",0,1,Academy
+conv_lossWeightDeath,Lost captains: weight of death,Double,0.4,,,0,10,Academy
+conv_lossWeightMadness,Lost captains: weight of madness,Double,0.3,,,0,10,Academy
+conv_lossWeightDespair,Lost captains: weight of despair,Double,0.3,,,0,10,Academy
+conv_captainsPerNode,Captains per Dormant Lattice Node,Int,3,,"Rehabilitation uses one node for every this many captains, rounded up.",1,20,Academy
 conv_hybridDays,Severing time (days),Double,45.0,,,1,365,Academy
 conv_hybridCostPerFP,Severing cost per fleet point (credits),Int,2000,,,0,100000,Academy
 conv_costMultFrigate,Severing cost multiplier for a frigate,Double,1.0,,,0,100,Academy

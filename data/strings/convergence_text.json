@@ -53,29 +53,34 @@
 	# --- rehabilitation
 	# {count}
 	"academy_opt_rehab":"Leave woven captains for rehabilitation ({count} aboard)",
-	# {count}, {s}, {cost}: per captain, {survive}: how many in 10 the researchers expect to live
+	# {count}, {s}, {cost}: per captain, {odds}: e.g. "about 1 in 7" fit for duty,
+	# {per}: captains per Dormant Lattice Node, {have}: nodes in cargo
 	"academy_rehab_pick":[
-		"You have {count} catatonic captain{s} in your medical bay. The Academy charges {cost} for each one it takes into rehabilitation.",
-		"The researchers are frank: the lattice has been holding these bodies together for a long time, and cutting it out is brutal. They expect about {survive} in 10 to survive.",
+		"You have {count} catatonic captain{s} in your medical bay. The Academy charges {cost} for each one it takes into rehabilitation, and it needs a Dormant Lattice Node for every {per} of them, to draw the old lattice out without tearing the person with it. You have {have}.",
+		"The researchers are frank. The lattice has been holding these people together for a long time, and taking it away is brutal. Some die on the table. More wake up and can't hold onto themselves: they scream at nothing, or talk to a ship that isn't there. Most of the rest come back whole, but empty, and never want anything again. They expect {odds} to come out fit for duty.",
 		"How many will you leave?"
 	],
-	# {count}, {cost}: total
-	"academy_opt_rehab_count":"Leave {count} ({cost})",
-	"academy_opt_rehab_all":"Leave all {count} ({cost})",
+	# {count}, {cost}: total, {nodes}: Dormant Lattice Nodes it uses
+	"academy_opt_rehab_count":"Leave {count} ({cost}, {nodes} nodes)",
+	"academy_opt_rehab_all":"Leave all {count} ({cost}, {nodes} nodes)",
+	"academy_not_enough_nodes":"You don't have enough Dormant Lattice Nodes.",
 	"academy_opt_rehab_cancel":"Not now",
 	"academy_not_enough_credits":"You don't have enough credits.",
-	# {count}, {days}, {cost}
+	# {count}, {days}, {cost}, {nodes}
 	"academy_rehab_left":[
 		"The woven captains are taken in, one stretcher at a time. Come back in {days}.",
-		"!bad Lost {cost}"
+		"!bad Lost {cost}",
+		"!bad Lost {nodes} Dormant Lattice Nodes"
 	],
 	"academy_opt_collect_rehab":"Collect the freed captains",
 	# {name}
 	"academy_freed_one":"!good {name} walks out under their own power.",
-	# {name}
-	"academy_died_one":"!bad {name} didn't survive.",
-	"academy_freed_none":"The researcher who tells you has done this before, and it shows. None of them made it. The Academy keeps their names, and what it learned from them.",
-	"academy_freed":"The survivors are quiet, and the implants the Academy couldn't safely remove are still there. But they know their own names again, and every one of them can feel a Convergence lattice the way the rest of us feel the weather. Each has joined your fleet as an officer with Lattice Rapport.",
+	# {name}: one line per captain, by outcome
+	"academy_died_one":"!bad {name} died during the procedure.",
+	"academy_mad_one":"!bad {name} lived, but their mind didn't come back with them. The Academy will keep them.",
+	"academy_broken_one":"!bad {name} is lucid and physically well, and has no interest in ever leaving their room again.",
+	"academy_freed_none":"The researcher who tells you has done this before, and it shows. None of them are fit for duty. The Academy will look after the ones who lived, and keep the names of the ones who didn't.",
+	"academy_freed":"The ones fit for duty are quiet, and the implants the Academy couldn't safely remove are still there. But they know their own names again, and every one of them can feel a Convergence lattice the way the rest of us feel the weather. Each has joined your fleet as an officer with Lattice Rapport.",
 
 	# --- rebuilt ships
 	# {nodes}: Dormant Lattice Nodes in cargo

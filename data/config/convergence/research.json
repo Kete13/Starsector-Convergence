@@ -12,8 +12,14 @@
 	# Rehabilitating woven captains recovered from Convergence ships.
 	"rehabDays":60,
 	"rehabCostPerCaptain":20000,
-	# chance each captain dies during rehabilitation (decided when they're handed over)
-	"rehabDeathChance":0.6,
+	# Chance each captain comes back fit for duty. The rest are lost to death, madness or
+	# despair, in these proportions. Decided when they're handed over.
+	"rehabFitChance":0.15,
+	"lossWeightDeath":0.4,
+	"lossWeightMadness":0.3,
+	"lossWeightDespair":0.3,
+	# Dormant Lattice Nodes consumed: one for every this many captains handed over, rounded up
+	"captainsPerNode":3,
 	# the freed captain's officer level and skills (vanilla skill ids)
 	"freedLevel":5,
 	"freedSkills":["helmsmanship", "target_analysis", "damage_control", "combat_endurance", "impact_mitigation"],

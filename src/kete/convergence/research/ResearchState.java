@@ -210,12 +210,29 @@ public class ResearchState implements EveryFrameScript {
         while (out.size() < count && !held.isEmpty()) {
             WovenCaptain w = held.remove(0);
             w.rehabSince = now;
-            w.diesInRehab = Math.random() < ResearchConfig.rehabDeathChance;
+            w.rehabOutcome = rollOutcome();
             inRehab.add(w);
             out.add(w);
         }
         rehabSince = now;
         return out;
+    }
+
+    /** fit with rehabFitChance; otherwise death, madness or despair by their weights. */
+    static String rollOutcome() {
+        if (Math.random() < ResearchConfig.rehabFitChance) return WovenCaptain.FIT;
+        float d = Math.max(0f, ResearchConfig.lossWeightDeath), m = Math.max(0f, ResearchConfig.lossWeightMadness),
+                b = Math.max(0f, ResearchConfig.lossWeightDespair);
+        float r = (float) Math.random() * Math.max(0.0001f, d + m + b);
+        if (r < d) return WovenCaptain.DEAD;
+        if (r < d + m) return WovenCaptain.MAD;
+        return WovenCaptain.BROKEN;
+    }
+
+    /** Dormant Lattice Nodes needed to put this many captains into rehabilitation. */
+    public static int nodesForCaptains(int n) {
+        int per = Math.max(1, ResearchConfig.captainsPerNode);
+        return (n + per - 1) / per;
     }
 
     /** Catatonic captains in the player's fleet: the first subject while carried, plus every woven captain held. */

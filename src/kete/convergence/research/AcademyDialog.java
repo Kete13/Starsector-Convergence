@@ -97,6 +97,14 @@ public class AcademyDialog implements InteractionDialogPlugin {
         }
     }
 
+    /** "about 1 in 7" style odds, for text without percent signs. */
+    private static String odds(float p) {
+        if (p <= 0f) return "none";
+        if (p >= 0.95f) return "nearly all";
+        if (p >= 0.5f) return "about " + Math.round(p * 10f) + " in 10";
+        return "about 1 in " + Math.max(2, Math.round(1f / p));
+    }
+
     /** How many captains to offer: 1 to 5, then steps of 5 and 10, then all. */
     private static List<Integer> rehabCounts(int held) {
         TreeSet<Integer> c = new TreeSet<>();
@@ -111,18 +119,24 @@ public class AcademyDialog implements InteractionDialogPlugin {
 
     private void rehabOptions(ResearchState s) {
         int held = s.held.size();
+        int nodes = LatticeNodes.count();
         Text.add(text(), "academy_rehab_pick", "count", "" + held, "s", Text.plural(held),
                 "cost", Misc.getDGSCredits(ResearchConfig.rehabCostPerCaptain),
-                "survive", "" + Math.round((1f - ResearchConfig.rehabDeathChance) * 10f));
+                "odds", odds(ResearchConfig.rehabFitChance),
+                "per", "" + Math.max(1, ResearchConfig.captainsPerNode), "have", "" + nodes);
         opts().clearOptions();
         for (int n : rehabCounts(held)) {
             int cost = n * ResearchConfig.rehabCostPerCaptain;
+            int need = ResearchState.nodesForCaptains(n);
             String label = n == held && held > 1
-                    ? Text.get("academy_opt_rehab_all", "count", "" + n, "cost", Misc.getDGSCredits(cost))
-                    : Text.get("academy_opt_rehab_count", "count", "" + n, "cost", Misc.getDGSCredits(cost));
+                    ? Text.get("academy_opt_rehab_all", "count", "" + n, "cost", Misc.getDGSCredits(cost), "nodes", "" + need)
+                    : Text.get("academy_opt_rehab_count", "count", "" + n, "cost", Misc.getDGSCredits(cost), "nodes", "" + need);
             RehabCount data = new RehabCount(n);
             opts().addOption(label, data);
-            if (credits() < cost) {
+            if (need > nodes) {
+                opts().setEnabled(data, false);
+                opts().setTooltip(data, Text.get("academy_not_enough_nodes"));
+            } else if (credits() < cost) {
                 opts().setEnabled(data, false);
                 opts().setTooltip(data, Text.get("academy_not_enough_credits"));
             }
@@ -152,10 +166,13 @@ public class AcademyDialog implements InteractionDialogPlugin {
         if (data instanceof RehabCount) {
             int n = ((RehabCount) data).count;
             int cost = n * ResearchConfig.rehabCostPerCaptain;
+            int need = ResearchState.nodesForCaptains(n);
             Global.getSector().getPlayerFleet().getCargo().getCredits().subtract(cost);
+            LatticeNodes.remove(need);
             List<WovenCaptain> left = s.startRehab(n);
             Text.add(text(), "academy_rehab_left", "count", "" + left.size(), "s", Text.plural(left.size()),
-                    "days", Text.days(ResearchConfig.days(ResearchConfig.rehabDays)), "cost", Misc.getDGSCredits(cost));
+                    "days", Text.days(ResearchConfig.days(ResearchConfig.rehabDays)), "cost", Misc.getDGSCredits(cost),
+                    "nodes", "" + need);
         } else if (data == Opt.REHAB) {
             rehabOptions(s);
             return;
@@ -173,12 +190,18 @@ public class AcademyDialog implements InteractionDialogPlugin {
             List<WovenCaptain> done = s.rehabDone();
             int freed = 0;
             for (WovenCaptain w : done) {
-                if (w.diesInRehab) {
-                    Text.add(text(), "academy_died_one", "name", w.person.getNameString());
-                } else {
+                String out = w.rehabOutcome != null ? w.rehabOutcome : WovenCaptain.FIT;
+                String name = w.person.getNameString();
+                if (WovenCaptain.FIT.equals(out)) {
                     FreedCaptains.free(w);
-                    Text.add(text(), "academy_freed_one", "name", w.person.getNameString());
+                    Text.add(text(), "academy_freed_one", "name", name);
                     freed++;
+                } else if (WovenCaptain.MAD.equals(out)) {
+                    Text.add(text(), "academy_mad_one", "name", name);
+                } else if (WovenCaptain.BROKEN.equals(out)) {
+                    Text.add(text(), "academy_broken_one", "name", name);
+                } else {
+                    Text.add(text(), "academy_died_one", "name", name);
                 }
             }
             Text.add(text(), freed > 0 ? "academy_freed" : "academy_freed_none");

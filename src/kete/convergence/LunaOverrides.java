@@ -132,7 +132,11 @@ public final class LunaOverrides implements LunaSettingsListener {
         ResearchConfig.freedSkills = list("conv_freedSkills", ResearchConfig.freedSkills);
         ResearchConfig.hybridDays = f("conv_hybridDays", ResearchConfig.hybridDays);
         ResearchConfig.hybridCostPerFP = i("conv_hybridCostPerFP", ResearchConfig.hybridCostPerFP);
-        ResearchConfig.rehabDeathChance = f("conv_rehabDeathChance", ResearchConfig.rehabDeathChance);
+        ResearchConfig.rehabFitChance = f("conv_rehabFitChance", ResearchConfig.rehabFitChance);
+        ResearchConfig.lossWeightDeath = f("conv_lossWeightDeath", ResearchConfig.lossWeightDeath);
+        ResearchConfig.lossWeightMadness = f("conv_lossWeightMadness", ResearchConfig.lossWeightMadness);
+        ResearchConfig.lossWeightDespair = f("conv_lossWeightDespair", ResearchConfig.lossWeightDespair);
+        ResearchConfig.captainsPerNode = Math.max(1, i("conv_captainsPerNode", ResearchConfig.captainsPerNode));
         ResearchConfig.costMultFrigate = f("conv_costMultFrigate", ResearchConfig.costMultFrigate);
         ResearchConfig.costMultDestroyer = f("conv_costMultDestroyer", ResearchConfig.costMultDestroyer);
         ResearchConfig.costMultCruiser = f("conv_costMultCruiser", ResearchConfig.costMultCruiser);
