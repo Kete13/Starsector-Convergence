@@ -18,5 +18,55 @@
     ],
     "sha256": "44a4becd0d306d6714b437c5763b5443f9cad4857fc7f6710e6e390e9a1f21e0",
     "sha": "9ef58abc828d1ff81476dfb9b79a79c285418c3f"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/apogee-dark-steel-green-A.png",
+    "size": 2517550,
+    "sha256": "d357d3c7868bc916dea3bb2560180179978a6ca74735b2749bfd295ac40e9c63",
+    "dimensions": [
+      887,
+      1774
+    ],
+    "sha": "418040cd4f4caca2fb4182d2d28ef6cca460c1aa"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/astral-dark-steel-green-A.png",
+    "size": 2286502,
+    "sha256": "318355597bbf6e770bc49afe6554fb8c6d8d5b9c6dee20457d8acc325b9d21b4",
+    "dimensions": [
+      1070,
+      1470
+    ],
+    "sha": "d127ecb5be8ed54d17c7906255c3344eb7ddb197"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/atlas-dark-steel-green-A.png",
+    "size": 2549241,
+    "sha256": "c33b850288713eb11de0b449750ea49b82bcc2bf2e6a3df7191c9a8396a99f1c",
+    "dimensions": [
+      887,
+      1774
+    ],
+    "sha": "c53a8383721fd0e6f89593112193e682b085d01a"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/atlas-mk2-dark-steel-green-A.png",
+    "size": 2671027,
+    "sha256": "99cf44ffc746af73eba973d535d3b26f1eb7ff88b7bf3db138bf5427f64a66a5",
+    "dimensions": [
+      898,
+      1751
+    ],
+    "sha": "c83898416d1c07f9536ec27e471652a89c833807"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/aurora-dark-steel-green-A.png",
+    "size": 2669095,
+    "sha256": "a41c3896625163ae9cc66b3ad6ed7796957bca5d7d1b869a1909d281ec477d9f",
+    "dimensions": [
+      848,
+      1855
+    ],
+    "sha": "9eaec68069e5689fe0fda63bdad921f019b4f095"
   }
 ]
