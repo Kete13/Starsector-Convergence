@@ -318,5 +318,55 @@
       1347
     ],
     "sha": "715350132c51d6c505891f62200eb8cec9dac488"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/lasher-dark-steel-green-A.png",
+    "size": 1837976,
+    "sha256": "a09db0a3d0816e2f7823bed7860d0163776e58308ac704bcb572b6f8f8c7570f",
+    "dimensions": [
+      1055,
+      1490
+    ],
+    "sha": "9591b0faa4db69e72de0d35a13ff168e9312ec27"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/legion-dark-steel-green-A.png",
+    "size": 2564706,
+    "sha256": "9d1cf0c72b32ac6413225342c14b294902425cfa9641033276a178fb82e2dbff",
+    "dimensions": [
+      1269,
+      1239
+    ],
+    "sha": "30ae58a3b0478bcc713d742b6dcec54c3b90f8d1"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/manticore-dark-steel-green-A.png",
+    "size": 1972793,
+    "sha256": "8f582a8f652a411a623a01f5176ab936c65c20fbf5db0a41da6832e080f94b12",
+    "dimensions": [
+      1294,
+      1216
+    ],
+    "sha": "14ce33f917aab36bdcba5c7bdbff1048c11240c7"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/medusa-dark-steel-green-A.png",
+    "size": 2649416,
+    "sha256": "2563aad72815f75033c9d9619fe9ef4adbf78f8cc782fc2914b137c030fc96bb",
+    "dimensions": [
+      1236,
+      1273
+    ],
+    "sha": "fe7680a36373c2984f71743f9ef546d750a75e79"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/mercury-dark-steel-green-A.png",
+    "size": 1853307,
+    "sha256": "a787881efa16e579efed30bfccb80a06a47daf664cfbb1076eed4baefb2e9a6d",
+    "dimensions": [
+      1103,
+      1426
+    ],
+    "sha": "8dfcae722b1344ca0ece09dd8fb3071e61065c1a"
   }
 ]
