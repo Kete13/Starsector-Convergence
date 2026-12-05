@@ -22,16 +22,16 @@
 	"hybridDays":45,
 	# credits per fleet point of the ship, times the hull size multiplier below
 	"hybridCostPerFP":2000,
-	# Both costs double with each hull size, so severing a capital is a serious decision.
+	# Both costs triple with each hull size, so severing a capital is a serious decision.
 	"costMultFrigate":1,
-	"costMultDestroyer":2,
-	"costMultCruiser":4,
-	"costMultCapital":8,
+	"costMultDestroyer":3,
+	"costMultCruiser":9,
+	"costMultCapital":27,
 	# Dormant Lattice Nodes the Academy needs per ship, by hull size
 	"nodesFrigate":1,
-	"nodesDestroyer":2,
-	"nodesCruiser":4,
-	"nodesCapital":8,
+	"nodesDestroyer":3,
+	"nodesCruiser":9,
+	"nodesCapital":27,
 	# chance of finding a node in the loot, per Convergence ship destroyed or disabled, by stage
 	"nodeDropConverged":0.1,
 	"nodeDropBound":0.03,
