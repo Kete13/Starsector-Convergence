@@ -1,0 +1,112 @@
+[
+  {
+    "path": "assets/concepts/rehabilitated-crew/crew-batch01-01.png",
+    "role": "crew",
+    "size": 1984652,
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha256": "62c6ca622d41ea188921163239d4eb04e74c06a12f05f8759a473479c0f0be59",
+    "sha": "d7480caf9dd952b9a8f6c6a6e71719cd6cab80b8"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-crew/crew-batch01-02.png",
+    "role": "crew",
+    "size": 2274900,
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha256": "52000b27e408360b724c51ec9d39491f150fa4350ad6848f372a6ec7c8040264",
+    "sha": "0180f3280176d75a8148e12badf7d2ebf4d760fb"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-crew/crew-batch01-03.png",
+    "role": "crew",
+    "size": 2089283,
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha256": "6a20520c67fb8d34dc61fbdfd7a99c6bacdb7b274d03825b501ed9ecde660e97",
+    "sha": "f347b4a3ffa68db1e26c0ed61ac564605bb375c3"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-crew/crew-batch01-04.png",
+    "role": "crew",
+    "size": 1794364,
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha256": "87d60138a3b3679c9289685df90569d0d3ad292d10906b6a696f0888aa31bee4",
+    "sha": "d2b832a598e74f3f1ec774fc26296af9a9f43082"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-crew/crew-batch01-05.png",
+    "role": "crew",
+    "size": 2370977,
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha256": "901f94a3932381d75362a0249a34c3d41e5d81b97c6cf7db45b300f304f29990",
+    "sha": "24e4d7db37a16e4246c63d1038e05b4351b17ffa"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-crew/crew-batch01-06.png",
+    "role": "crew",
+    "size": 2113533,
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha256": "3c4a81b3876ee60b6c6cd2de275d31ecdb33d1d0c89556c91d1c956d6dab54e2",
+    "sha": "33902612ca73fafc3a919bd242e2aeda9a71ae5b"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-crew/crew-batch01-07.png",
+    "role": "crew",
+    "size": 2100460,
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha256": "c7d00581e4d4933f531edd001cc3088137c423601eb2590bcce267b015860a53",
+    "sha": "b106f551b1e22cd6b2367373723f6d3778f0f103"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-crew/crew-batch01-08.png",
+    "role": "crew",
+    "size": 1894188,
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha256": "f1c4884fbd4bbb4fa54eaf17f394057bb8b055b34193969b1a54801020f65f41",
+    "sha": "06fd277d5fde6165cd042043f70adcafc574901a"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-crew/crew-batch01-09.png",
+    "role": "crew",
+    "size": 2074569,
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha256": "17b4fd5e863eea134532c644e8d69b7dbd88d8dd56aca06312724899699c0f72",
+    "sha": "798a790597fd6b1074fe22fd20442dc9721e6d03"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-crew/crew-batch01-10.png",
+    "role": "crew",
+    "size": 2121734,
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha256": "0d0c59dd9f82f21c2af6653b513a545811156e40787a5d08bad494c8aa17b00b",
+    "sha": "2fcf8444341575e6d29fbe72f2fdbdcf23a71d64"
+  }
+]

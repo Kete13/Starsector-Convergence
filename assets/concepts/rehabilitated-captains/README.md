@@ -186,3 +186,48 @@ Approved 2026-12-05: all ten captain portraits below, numbered in generation ord
 ### command-batch02-10
 
 ![command-batch02-10.png](command-batch02-10.png)
+
+
+## Third approved command batch
+
+Approved 2026-12-05: ten captains below, numbered in review order. These accompany the [first dedicated crew batch](../rehabilitated-crew/README.md). Captains retain capable command bearing, fitted officer uniforms and restrained signs of stress around the eyes.
+
+### command-batch03-01
+
+![command-batch03-01.png](command-batch03-01.png)
+
+### command-batch03-02
+
+![command-batch03-02.png](command-batch03-02.png)
+
+### command-batch03-03
+
+![command-batch03-03.png](command-batch03-03.png)
+
+### command-batch03-04
+
+![command-batch03-04.png](command-batch03-04.png)
+
+### command-batch03-05
+
+![command-batch03-05.png](command-batch03-05.png)
+
+### command-batch03-06
+
+![command-batch03-06.png](command-batch03-06.png)
+
+### command-batch03-07
+
+![command-batch03-07.png](command-batch03-07.png)
+
+### command-batch03-08
+
+![command-batch03-08.png](command-batch03-08.png)
+
+### command-batch03-09
+
+![command-batch03-09.png](command-batch03-09.png)
+
+### command-batch03-10
+
+![command-batch03-10.png](command-batch03-10.png)
