@@ -228,6 +228,14 @@ public class AcademyDialog implements InteractionDialogPlugin {
                 Hybrids.convert(m);
                 Global.getSector().getPlayerFleet().getFleetData().addFleetMember(m);
                 Text.add(text(), "academy_hybrid_back", "ship", m.getShipName(), "hull", m.getHullSpec().getHullName());
+                // The Onslaught from the lead: the Academy found someone inside it. Only if CCC can actually bring her aboard.
+                if (!s.vigilSceneDone && m.getId().equals(s.onslaughtMemberId) && SeveredHero.available()) {
+                    Text.add(text(), "academy_vigil_found");
+                    if (SeveredHero.recruit()) {
+                        s.vigilSceneDone = true;
+                        Text.add(text(), "academy_vigil_joins");
+                    }
+                }
             }
             s.inHybrid.clear();
         }
