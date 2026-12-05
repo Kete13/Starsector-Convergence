@@ -10,6 +10,8 @@ public class WovenCaptain {
     public final AssimilationStage stage;
     /** The ship they were woven into, for the record. */
     public final String fromShip;
+    /** When this captain went into rehabilitation at the Academy (0: not yet, or an older save's batch). */
+    public long rehabSince;
 
     public WovenCaptain(PersonAPI person, String identityId, AssimilationStage stage, String fromShip) {
         this.person = person;

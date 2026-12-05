@@ -10,14 +10,14 @@
 	"wings": [],
 	"weaponGroups": [
 		{
-			"autofire": false,
+			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
 				"WS 003": "conv_autopulse"
 			}
 		},
 		{
-			"autofire": false,
+			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
 				"WS 002": "conv_heavyblaster",
@@ -25,7 +25,7 @@
 			}
 		},
 		{
-			"autofire": false,
+			"autofire": true,
 			"mode": "ALTERNATING",
 			"weapons": {
 				"WS 001": "conv_annihilator",
@@ -33,7 +33,7 @@
 			}
 		},
 		{
-			"autofire": false,
+			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
 				"WS 006": "conv_railgun",

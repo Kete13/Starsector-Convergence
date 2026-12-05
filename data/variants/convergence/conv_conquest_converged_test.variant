@@ -10,7 +10,7 @@
 	"wings": [],
 	"weaponGroups": [
 		{
-			"autofire": false,
+			"autofire": true,
 			"mode": "ALTERNATING",
 			"weapons": {
 				"WS 001": "conv_cyclone",
@@ -18,7 +18,7 @@
 			}
 		},
 		{
-			"autofire": false,
+			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
 				"WS 011": "conv_gauss",
@@ -28,7 +28,7 @@
 			}
 		},
 		{
-			"autofire": false,
+			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
 				"WS 015": "conv_heavymortar",
@@ -38,7 +38,7 @@
 			}
 		},
 		{
-			"autofire": false,
+			"autofire": true,
 			"mode": "ALTERNATING",
 			"weapons": {
 				"WS 019": "conv_pilum",
@@ -46,7 +46,7 @@
 			}
 		},
 		{
-			"autofire": false,
+			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
 				"WS 022": "conv_gravitonbeam",
@@ -54,7 +54,7 @@
 			}
 		},
 		{
-			"autofire": false,
+			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
 				"WS 003": "conv_amblaster",
@@ -67,7 +67,7 @@
 			}
 		},
 		{
-			"autofire": false,
+			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
 				"WS 010": "conv_ioncannon"

@@ -13,7 +13,7 @@
 	"wings": [],
 	"weaponGroups": [
 		{
-			"autofire": false,
+			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
 				"WS 000": "gauss",
@@ -22,7 +22,7 @@
 			}
 		},
 		{
-			"autofire": false,
+			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
 				"WS 003": "flak",
@@ -32,7 +32,7 @@
 			}
 		},
 		{
-			"autofire": false,
+			"autofire": true,
 			"mode": "ALTERNATING",
 			"weapons": {
 				"WS 007": "annihilator",
@@ -44,7 +44,7 @@
 			}
 		},
 		{
-			"autofire": false,
+			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
 				"WS 011": "railgun",

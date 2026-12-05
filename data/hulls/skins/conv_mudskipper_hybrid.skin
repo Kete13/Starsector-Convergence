@@ -1,14 +1,14 @@
 {
 	"baseHullId": "mudskipper",
 	"skinHullId": "conv_mudskipper_hybrid",
-	"hullName": "Mudskipper (Hybrid)",
+	"hullName": "Mudskipper (Reclaimed)",
 	"incompatibleWithBaseHull": true,
 	"descriptionId": "mudskipper",
 	"descriptionPrefix": "Rebuilt at the Galatia Academy around a calmed Convergence lattice. The lattice no longer spreads; it holds the ship together, repairs it, and answers to its crew.",
 	"tags": [
 		"conv_hybrid_hull"
 	],
-	"tech": "Convergence Hybrid",
+	"tech": "Reclaimed Lattice",
 	"spriteName": "graphics/ships/convergence/mudskipper/bound.png",
 	"restoreToBaseHull": false,
 	"builtInMods": [

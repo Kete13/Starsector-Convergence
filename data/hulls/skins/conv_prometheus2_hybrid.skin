@@ -1,14 +1,14 @@
 {
 	"baseHullId": "prometheus2",
 	"skinHullId": "conv_prometheus2_hybrid",
-	"hullName": "Prometheus Mk.II (Hybrid)",
+	"hullName": "Prometheus Mk.II (Reclaimed)",
 	"incompatibleWithBaseHull": true,
 	"descriptionId": "prometheus2",
 	"descriptionPrefix": "Rebuilt at the Galatia Academy around a calmed Convergence lattice. The lattice no longer spreads; it holds the ship together, repairs it, and answers to its crew.",
 	"tags": [
 		"conv_hybrid_hull"
 	],
-	"tech": "Convergence Hybrid",
+	"tech": "Reclaimed Lattice",
 	"spriteName": "graphics/ships/convergence/prometheus2_base/bound.png",
 	"restoreToBaseHull": false,
 	"builtInMods": [

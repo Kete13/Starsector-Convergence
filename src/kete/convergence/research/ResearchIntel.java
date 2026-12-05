@@ -5,9 +5,11 @@ import com.fs.starfarer.api.campaign.SectorEntityToken;
 import com.fs.starfarer.api.campaign.comm.IntelInfoPlugin.ListInfoMode;
 import com.fs.starfarer.api.impl.campaign.ids.Tags;
 import com.fs.starfarer.api.impl.campaign.intel.BaseIntelPlugin;
+import com.fs.starfarer.api.ui.LabelAPI;
 import com.fs.starfarer.api.ui.SectorMapAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
+import kete.convergence.Text;
 
 import java.awt.Color;
 import java.util.LinkedHashSet;
@@ -18,23 +20,28 @@ public class ResearchIntel extends BaseIntelPlugin {
 
     @Override
     protected String getName() {
-        return "The Convergence: Academy Research";
+        return Text.get("intel_title");
     }
 
     @Override
     public void createIntelInfo(TooltipMakerAPI info, ListInfoMode mode) {
         Color c = getTitleColor(mode);
         info.addPara(getName(), c, 0f);
-        info.addPara(summary(), 3f, Misc.getGrayColor(), Misc.getHighlightColor());
+        info.addPara(summary(), Misc.getGrayColor(), 3f);
+        int aboard = ResearchState.get().aboard();
+        if (aboard > 0) {
+            LabelAPI l = info.addPara(Text.get("intel_summary_aboard", "count", "" + aboard), Misc.getGrayColor(), 0f);
+            l.setHighlight("" + aboard);
+            l.setHighlightColor(Misc.getHighlightColor());
+        }
     }
 
     private String summary() {
         ResearchState s = ResearchState.get();
         switch (s.stage) {
-            case CARRYING: return "Take the catatonic captain to the Galatia Academy";
-            case AT_ACADEMY:
-                return s.researchReady() ? "The Academy has an answer" : "The Academy is studying the captain";
-            case UNLOCKED: return "Convergence ships can be recovered";
+            case CARRYING: return Text.get("intel_summary_carrying");
+            case AT_ACADEMY: return Text.get(s.researchReady() ? "intel_summary_ready" : "intel_summary_studying");
+            case UNLOCKED: return Text.get("intel_summary_unlocked");
             default: return "";
         }
     }
@@ -42,47 +49,37 @@ public class ResearchIntel extends BaseIntelPlugin {
     @Override
     public void createSmallDescription(TooltipMakerAPI info, float width, float height) {
         ResearchState s = ResearchState.get();
-        Color h = Misc.getHighlightColor();
         float pad = 10f;
         switch (s.stage) {
             case CARRYING:
-                info.addPara("Your boarding crews recovered a captain from a Convergence ship"
-                        + (s.subjectShip != null ? ", the " + s.subjectShip : "") + ": alive, breathing and "
-                        + "completely unresponsive. Nobody in your fleet knows what has been done to them.", pad);
-                info.addPara("The Galatia Academy is the most likely place in the Sector to find someone who might.", pad);
+                Text.add(info, pad, "intel_carrying", "ship", s.subjectShip != null ? ", the " + s.subjectShip : "");
                 break;
             case AT_ACADEMY:
-                info.addPara("You left the catatonic captain with the Galatia Academy's researchers.", pad);
+                Text.add(info, pad, "intel_at_academy");
                 float left = s.daysLeft(s.deliveredAt, ResearchConfig.researchDays);
-                if (left > 0f) {
-                    info.addPara("They asked you to come back in %s.", pad, h, days(left));
-                } else {
-                    info.addPara("Enough time has passed. The Academy should have something to tell you.", pad);
-                }
+                if (left > 0f) Text.add(info, pad, "intel_come_back", "days", Text.days(left));
+                else Text.add(info, pad, "intel_answer_waiting");
                 break;
             case UNLOCKED:
-                info.addPara("The Academy's researchers found a way to calm the Convergence's lattice. "
-                        + "Convergence ships can now be recovered after battle, and the captains woven into them "
-                        + "come with them.", pad);
-                info.addPara("Woven captains in your medical bay: %s", pad, h, "" + s.held.size());
+                Text.add(info, pad, "intel_unlocked");
+                Text.add(info, pad, "intel_aboard", "count", "" + s.held.size());
+                for (WovenCaptain w : s.held) {
+                    Text.add(info, 3f, "intel_aboard_one", "name", w.person.getNameString(),
+                            "stage", w.stage.displayName, "ship", w.fromShip != null ? w.fromShip : "unknown ship");
+                }
                 if (!s.inRehab.isEmpty()) {
-                    float l = s.daysLeft(s.rehabSince, ResearchConfig.rehabDays);
-                    info.addPara("Captains in rehabilitation at the Academy: %s, %s", pad, h,
-                            "" + s.inRehab.size(), l > 0 ? "ready in " + days(l) : "ready to collect");
+                    float l = s.rehabDaysLeft();
+                    Text.add(info, pad, "intel_in_rehab", "count", "" + s.inRehab.size(),
+                            "when", l > 0 ? Text.get("intel_ready_in", "days", Text.days(l)) : Text.get("intel_ready"));
                 }
                 if (!s.inHybrid.isEmpty()) {
                     float l = s.daysLeft(s.hybridSince, ResearchConfig.hybridDays);
-                    info.addPara("Ships being hybridised at the Academy: %s, %s", pad, h,
-                            "" + s.inHybrid.size(), l > 0 ? "ready in " + days(l) : "ready to collect");
+                    Text.add(info, pad, "intel_in_hybrid", "count", "" + s.inHybrid.size(),
+                            "when", l > 0 ? Text.get("intel_ready_in", "days", Text.days(l)) : Text.get("intel_ready"));
                 }
                 break;
             default:
         }
-    }
-
-    private static String days(float d) {
-        int n = (int) Math.ceil(d);
-        return n + (n == 1 ? " day" : " days");
     }
 
     @Override

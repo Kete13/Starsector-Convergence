@@ -1,14 +1,14 @@
 {
 	"baseHullId": "revenant",
 	"skinHullId": "conv_revenant_hybrid",
-	"hullName": "Revenant (Hybrid)",
+	"hullName": "Revenant (Reclaimed)",
 	"incompatibleWithBaseHull": true,
 	"descriptionId": "revenant",
 	"descriptionPrefix": "Rebuilt at the Galatia Academy around a calmed Convergence lattice. The lattice no longer spreads; it holds the ship together, repairs it, and answers to its crew.",
 	"tags": [
 		"conv_hybrid_hull"
 	],
-	"tech": "Convergence Hybrid",
+	"tech": "Reclaimed Lattice",
 	"spriteName": "graphics/ships/convergence/revenant/bound.png",
 	"restoreToBaseHull": false,
 	"builtInMods": [

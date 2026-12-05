@@ -369,11 +369,9 @@ public class ConvergenceFleetManager implements EveryFrameScript {
         f.addAssignment(FleetAssignment.GO_TO_LOCATION_AND_DESPAWN, player.getContainingLocation() instanceof StarSystemAPI
                 ? ((StarSystemAPI) player.getContainingLocation()).getCenter() : player, 60f, "withdrawing");
 
-        CaptainIdentity id = ConvergenceRegistry.get().getCaptain(t.identityId);
-        if (t.captain != null) t.captain.setFaction(ConvIds.FACTION);
-        if (id != null && t.captain != null) {
-            CaptainAssimilation.setStage(t.captain, id, t.captainStage, "revealed (" + how.name().toLowerCase() + ")");
-        }
+        // every captain drops the act: Convergence faction, and the face of their ship's stage
+        kete.convergence.campaign.LatticeCaptains.reveal(f.getFleetData().getMembersListCopy(),
+                "revealed (" + how.name().toLowerCase() + ")");
         switch (how) {
             case SENSORS:
                 message("Sensor analysis: the " + oldName + "'s drive signatures don't match its transponder. It is a Convergence fleet.");
@@ -391,6 +389,22 @@ public class ConvergenceFleetManager implements EveryFrameScript {
 
     private void track(FleetBuilder.Built b, FleetKind kind, boolean disguised) {
         fleets.add(new TrackedFleet(b.fleet, kind, b.captain, b.identity.identityId, b.captainStage, disguised, b.swaps));
+    }
+
+    /**
+     * Fleets from before every Convergence ship had a captain: crew the empty ships
+     * (older saves). Disguised fleets' captains stay disguised until revealed.
+     */
+    public void crewFleets() {
+        java.util.Random rng = new java.util.Random();
+        int n = 0;
+        for (TrackedFleet t : fleets) {
+            if (t.fleet == null || !t.fleet.isAlive()) continue;
+            String origin = t.disguised ? t.fleet.getFaction().getId() : null;
+            n += kete.convergence.campaign.LatticeCaptains.crew(t.fleet.getFleetData().getMembersListCopy(),
+                    origin, t.disguised, t.disguised ? t.swaps : null, rng).size();
+        }
+        if (n > 0) log.info("Convergence: gave " + n + " captain(s) to existing Convergence ships");
     }
 
     public List<TrackedFleet> fleets() {

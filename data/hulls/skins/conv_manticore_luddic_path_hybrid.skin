@@ -1,14 +1,14 @@
 {
 	"baseHullId": "manticore",
 	"skinHullId": "conv_manticore_luddic_path_hybrid",
-	"hullName": "Manticore (LP, Hybrid)",
+	"hullName": "Manticore (LP, Reclaimed)",
 	"incompatibleWithBaseHull": true,
 	"descriptionId": "manticore",
 	"descriptionPrefix": "Rebuilt at the Galatia Academy around a calmed Convergence lattice. The lattice no longer spreads; it holds the ship together, repairs it, and answers to its crew.",
 	"tags": [
 		"conv_hybrid_hull"
 	],
-	"tech": "Convergence Hybrid",
+	"tech": "Reclaimed Lattice",
 	"spriteName": "graphics/ships/convergence/manticore_pather/bound.png",
 	"restoreToBaseHull": false,
 	"suppliesToRecover": 14,

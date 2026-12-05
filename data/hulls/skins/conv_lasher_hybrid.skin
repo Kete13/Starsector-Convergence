@@ -1,14 +1,14 @@
 {
 	"baseHullId": "lasher",
 	"skinHullId": "conv_lasher_hybrid",
-	"hullName": "Lasher (Hybrid)",
+	"hullName": "Lasher (Reclaimed)",
 	"incompatibleWithBaseHull": true,
 	"descriptionId": "lasher",
 	"descriptionPrefix": "Rebuilt at the Galatia Academy around a calmed Convergence lattice. The lattice no longer spreads; it holds the ship together, repairs it, and answers to its crew.",
 	"tags": [
 		"conv_hybrid_hull"
 	],
-	"tech": "Convergence Hybrid",
+	"tech": "Reclaimed Lattice",
 	"spriteName": "graphics/ships/convergence/lasher_base/bound.png",
 	"restoreToBaseHull": false,
 	"builtInMods": [

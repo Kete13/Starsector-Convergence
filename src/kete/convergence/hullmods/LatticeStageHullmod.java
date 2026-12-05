@@ -2,51 +2,103 @@ package kete.convergence.hullmods;
 
 import com.fs.starfarer.api.combat.BaseHullMod;
 import com.fs.starfarer.api.combat.MutableShipStatsAPI;
+import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.combat.ShipAPI.HullSize;
-import com.fs.starfarer.api.fleet.FleetMemberAPI;
-import kete.convergence.research.FreedCaptains;
+import com.fs.starfarer.api.impl.campaign.ids.Stats;
+import com.fs.starfarer.api.ui.TooltipMakerAPI;
+import com.fs.starfarer.api.util.Misc;
+import kete.convergence.AssimilationStage;
+import kete.convergence.LatticeConfig;
+import kete.convergence.campaign.LatticeCaptains;
+
+import java.awt.Color;
 
 /**
  * Shared base for the three stage hullmods. Each stage hull has exactly one of
- * these built in. All stage buffs and penalties live in the subclasses'
- * constructor arguments, so balance is tuned in one place per stage.
+ * these built in. Values come from lattice.json (or the LunaLib menu).
  *
- * PLACEHOLDER VALUES: these numbers only prove the plumbing works. The real
- * buffs and penalties for each stage are still to be designed.
+ * Bonuses (regeneration) always apply, and the lattice ruptures violently when
+ * the ship dies. The penalties apply only when the ship's captain doesn't tend
+ * the lattice: every Convergence captain does, so the Convergence's own fleets
+ * never suffer them; a captain freed at the Galatia Academy does too.
  */
 public abstract class LatticeStageHullmod extends BaseHullMod {
-    private final float sensorStrengthPercent;
-    private final float maxCrPenalty;      // fraction, e.g. 0.05 = 5%
-    private final float suppliesPercent;
+    private final AssimilationStage stage;
 
-    protected LatticeStageHullmod(float sensorStrengthPercent, float maxCrPenalty, float suppliesPercent) {
-        this.sensorStrengthPercent = sensorStrengthPercent;
-        this.maxCrPenalty = maxCrPenalty;
-        this.suppliesPercent = suppliesPercent;
+    protected LatticeStageHullmod(AssimilationStage stage) {
+        this.stage = stage;
+    }
+
+    private LatticeConfig.Stage cfg() {
+        return LatticeConfig.stage(stage);
     }
 
     @Override
     public void applyEffectsBeforeShipCreation(HullSize hullSize, MutableShipStatsAPI stats, String id) {
-        stats.getSensorStrength().modifyPercent(id, sensorStrengthPercent);
-        // Lattice Rapport: a freed captain keeps the lattice calm, so its drawbacks don't apply
-        if (hasRapport(stats)) return;
-        stats.getMaxCombatReadiness().modifyFlat(id, -maxCrPenalty, "Neural lattice");
-        stats.getSuppliesPerMonth().modifyPercent(id, suppliesPercent);
-    }
+        LatticeConfig.Stage c = cfg();
+        stats.getRepairRatePercentPerDay().modifyPercent(id, c.repairRatePercent);
+        stats.getDynamic().getStat(Stats.EXPLOSION_DAMAGE_MULT).modifyMult(id, c.explosionDamageMult);
+        stats.getDynamic().getStat(Stats.EXPLOSION_RADIUS_MULT).modifyMult(id, c.explosionRadiusMult);
 
-    /** True if the ship's captain is a freed captain (rehabilitated at the Galatia Academy). */
-    public static boolean hasRapport(MutableShipStatsAPI stats) {
-        FleetMemberAPI m = stats == null ? null : stats.getFleetMember();
-        return m != null && FreedCaptains.isFreed(m.getCaptain());
+        if (LatticeCaptains.tends(stats)) return;
+        stats.getMaxCombatReadiness().modifyFlat(id, -c.maxCRPenalty, "Neural lattice");
+        stats.getSuppliesPerMonth().modifyPercent(id, c.suppliesPercent);
+        stats.getPeakCRDuration().modifyPercent(id, c.peakTimePercent);
+        stats.getCRLossPerSecondPercent().modifyPercent(id, c.crDecayPercent);
+        stats.getCrewLossMult().modifyPercent(id, c.crewLossPercent);
+        stats.getWeaponMalfunctionChance().modifyFlat(id, c.weaponMalfunctionChance);
     }
 
     @Override
-    public String getDescriptionParam(int index, HullSize hullSize) {
-        switch (index) {
-            case 0: return Math.round(sensorStrengthPercent) + "%";
-            case 1: return Math.round(maxCrPenalty * 100f) + "%";
-            case 2: return Math.round(suppliesPercent) + "%";
-            default: return null;
-        }
+    public void applyEffectsAfterShipCreation(ShipAPI ship, String id) {
+        ship.setExplosionScale(ship.getExplosionScale() * cfg().explosionRadiusMult);
+    }
+
+    @Override
+    public void advanceInCombat(ShipAPI ship, float amount) {
+        LatticeConfig.Stage c = cfg();
+        LatticeCombat.regenerate(ship, amount, c.hullRegenPerSecond, c.hullRegenCap, c.armorRegenPerSecond);
+        LatticeCombat.holdTheLine(ship);
+    }
+
+    @Override
+    public boolean shouldAddDescriptionToTooltip(HullSize hullSize, ShipAPI ship, boolean isForModSpec) {
+        return true;
+    }
+
+    @Override
+    public void addPostDescriptionSection(TooltipMakerAPI tooltip, HullSize hullSize, ShipAPI ship, float width, boolean isForModSpec) {
+        LatticeConfig.Stage c = cfg();
+        Color h = Misc.getHighlightColor(), bad = Misc.getNegativeHighlightColor(), good = Misc.getPositiveHighlightColor();
+        float pad = 10f, sub = 3f;
+        tooltip.addSectionHeading("Regeneration", com.fs.starfarer.api.ui.Alignment.MID, pad);
+        tooltip.addPara("Repairs %s of maximum hull per second in combat, up to %s.", pad, good,
+                pct(c.hullRegenPerSecond), Math.round(c.hullRegenCap * 100f) + "%");
+        tooltip.addPara("Restores %s of each armour cell's maximum per second in combat.", sub, good, pct(c.armorRegenPerSecond));
+        tooltip.addPara("Repairs %s faster between battles.", sub, good, Math.round(c.repairRatePercent) + "%");
+
+        tooltip.addSectionHeading("Rupture", com.fs.starfarer.api.ui.Alignment.MID, pad);
+        tooltip.addPara("When the ship is destroyed the lattice ruptures: explosion damage %s, radius %s.", pad, bad,
+                "x" + trim(c.explosionDamageMult), "x" + trim(c.explosionRadiusMult));
+
+        tooltip.addSectionHeading("Untended lattice", com.fs.starfarer.api.ui.Alignment.MID, pad);
+        boolean tended = ship != null && LatticeCaptains.tends(ship.getMutableStats());
+        tooltip.addPara("Unless the captain tends the lattice (a Convergence captain, or one freed at the Galatia Academy):",
+                pad, tended ? Misc.getGrayColor() : Misc.getTextColor(), h);
+        tooltip.addPara("Maximum combat readiness %s, supply use %s, peak performance time %s, CR loss after peak %s, "
+                        + "crew casualties %s, weapon malfunction chance %s.", sub, bad,
+                "-" + Math.round(c.maxCRPenalty * 100f) + "%", "+" + Math.round(c.suppliesPercent) + "%",
+                Math.round(c.peakTimePercent) + "%", "+" + Math.round(c.crDecayPercent) + "%",
+                "+" + Math.round(c.crewLossPercent) + "%", "+" + pct(c.weaponMalfunctionChance * 100f));
+        if (tended) tooltip.addPara("This ship's captain tends the lattice: no penalties.", sub, good);
+    }
+
+    static String pct(float percent) {
+        return trim(percent) + "%";
+    }
+
+    static String trim(float f) {
+        if (Math.abs(f - Math.round(f)) < 0.001f) return String.valueOf(Math.round(f));
+        return String.valueOf(Math.round(f * 100f) / 100f);
     }
 }

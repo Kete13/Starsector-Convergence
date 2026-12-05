@@ -1,14 +1,14 @@
 {
 	"baseHullId": "colossus2",
 	"skinHullId": "conv_colossus2_hybrid",
-	"hullName": "Colossus Mk.II (Hybrid)",
+	"hullName": "Colossus Mk.II (Reclaimed)",
 	"incompatibleWithBaseHull": true,
 	"descriptionId": "colossus2",
 	"descriptionPrefix": "Rebuilt at the Galatia Academy around a calmed Convergence lattice. The lattice no longer spreads; it holds the ship together, repairs it, and answers to its crew.",
 	"tags": [
 		"conv_hybrid_hull"
 	],
-	"tech": "Convergence Hybrid",
+	"tech": "Reclaimed Lattice",
 	"spriteName": "graphics/ships/convergence/colossus2_pather/bound.png",
 	"restoreToBaseHull": false,
 	"builtInMods": [

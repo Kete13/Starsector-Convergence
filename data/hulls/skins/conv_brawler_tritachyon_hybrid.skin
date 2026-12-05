@@ -1,14 +1,14 @@
 {
 	"baseHullId": "brawler",
 	"skinHullId": "conv_brawler_tritachyon_hybrid",
-	"hullName": "Brawler (TT, Hybrid)",
+	"hullName": "Brawler (TT, Reclaimed)",
 	"incompatibleWithBaseHull": true,
 	"descriptionId": "brawler",
 	"descriptionPrefix": "Rebuilt at the Galatia Academy around a calmed Convergence lattice. The lattice no longer spreads; it holds the ship together, repairs it, and answers to its crew.",
 	"tags": [
 		"conv_hybrid_hull"
 	],
-	"tech": "Convergence Hybrid",
+	"tech": "Reclaimed Lattice",
 	"spriteName": "graphics/ships/convergence/brawler_tritachyon/bound.png",
 	"restoreToBaseHull": false,
 	"systemId": "plasmajets",

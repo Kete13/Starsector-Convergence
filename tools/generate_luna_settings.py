@@ -17,6 +17,7 @@ import loosejson  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SP = loosejson.load(os.path.join(ROOT, "data/config/convergence/spawning.json"))
 RE = loosejson.load(os.path.join(ROOT, "data/config/convergence/research.json"))
+LA = loosejson.load(os.path.join(ROOT, "data/config/convergence/lattice.json"))
 
 FIELDS = ["fieldID", "fieldName", "fieldType", "defaultValue", "secondaryValue", "fieldDescription", "minValue", "maxValue", "tab"]
 rows = []
@@ -151,6 +152,46 @@ field("conv_freedSkills", "Freed captain skills", "String", csv_list(RE["freedSk
       "Comma-separated vanilla skill ids. Unknown ids are skipped.", T)
 field("conv_hybridDays", "Hybridisation time (days)", "Double", RE["hybridDays"], "", T, 1, 365)
 field("conv_hybridCostPerFP", "Hybridisation cost per fleet point (credits)", "Int", RE["hybridCostPerFP"], "", T, 0, 100000)
+
+# ------------------------------------------------------------------ Lattice
+T = "Lattice"
+STAGE_FIELDS = [
+    ("hullRegenPerSecond", "Hull regeneration per second (percent of max)", 0, 10),
+    ("hullRegenCap", "Hull regeneration limit (fraction of max)", 0, 1),
+    ("armorRegenPerSecond", "Armour regeneration per second (percent of cell max)", 0, 20),
+    ("repairRatePercent", "Campaign repair rate bonus (percent)", 0, 500),
+    ("explosionDamageMult", "Death explosion damage multiplier", 1, 20),
+    ("explosionRadiusMult", "Death explosion radius multiplier", 1, 5),
+    ("maxCRPenalty", "Untended: maximum CR reduction (fraction)", 0, 1),
+    ("suppliesPercent", "Untended: supply use increase (percent)", 0, 1000),
+    ("peakTimePercent", "Untended: peak performance time change (percent)", -100, 100),
+    ("crDecayPercent", "Untended: CR loss after peak increase (percent)", 0, 1000),
+    ("crewLossPercent", "Untended: crew casualties increase (percent)", 0, 1000),
+    ("weaponMalfunctionChance", "Untended: weapon malfunction chance (fraction)", 0, 1),
+]
+text("conv_t_lattice", "Bonuses always apply. Untended penalties apply unless the captain tends the lattice: "
+     "every Convergence captain does, and so does a captain freed at the Galatia Academy. "
+     "Changes apply to ships the next time their stats are recalculated.", T)
+for st, label in (("taken", "Taken (Lattice I)"), ("bound", "Bound (Lattice II)"), ("converged", "Converged (Lattice III)")):
+    header(f"conv_h_lattice_{st}", label, T)
+    for key, name, lo, hi in STAGE_FIELDS:
+        field(f"conv_lat_{st}_{key}", name, "Double", LA["stages"][st][key], "", T, lo, hi)
+hy = LA["hybrid"]
+header("conv_h_lattice_hybrid", "Academy-rebuilt ships (Symbiotic Lattice)", T)
+field("conv_hyb_hullRegenPerSecond", "Hull regeneration per second (percent of max)", "Double", hy["hullRegenPerSecond"], "", T, 0, 10)
+field("conv_hyb_hullRegenCap", "Hull regeneration limit (fraction of max)", "Double", hy["hullRegenCap"], "", T, 0, 1)
+field("conv_hyb_armorRegenPerSecond", "Armour regeneration per second (percent of cell max)", "Double", hy["armorRegenPerSecond"], "", T, 0, 20)
+field("conv_hyb_armorPercent", "Armour rating bonus (percent)", "Double", hy["armorPercent"], "", T, 0, 100)
+field("conv_hyb_fluxDissipationPercent", "Flux dissipation bonus (percent)", "Double", hy["fluxDissipationPercent"], "", T, 0, 200)
+ca = LA["captains"]
+header("conv_h_captains", "Convergence captains", T)
+field("conv_cap_personality", "Personality", "String", ca["personality"],
+      "Vanilla personality id: timid, cautious, steady, aggressive or reckless (shown as Fearless on AI cores).", T)
+field("conv_cap_levelTaken", "Officer level on Taken ships", "Int", ca["levelTaken"], "", T, 1, 10)
+field("conv_cap_levelBound", "Officer level on Bound ships", "Int", ca["levelBound"], "", T, 1, 10)
+field("conv_cap_levelConverged", "Officer level on Converged ships", "Int", ca["levelConverged"], "", T, 1, 10)
+field("conv_cap_neverRetreat", "Convergence ships never retreat", "Boolean", ca["neverRetreat"],
+      "Ships under a Convergence captain ignore retreat orders, and their side can't order a full retreat.", T)
 
 # LunaLib passes names and descriptions through String.format, so a bare percent
 # sign crashes its settings panel. Keep them out entirely.

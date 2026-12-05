@@ -1,8 +1,10 @@
 package kete.convergence.hullmods;
 
-/** Stage hullmod. PLACEHOLDER VALUES: sensor %, max CR penalty, supply %. */
+import kete.convergence.AssimilationStage;
+
+/** Stage hullmod for Converged hulls. Values in lattice.json. */
 public class LatticeStageThree extends LatticeStageHullmod {
     public LatticeStageThree() {
-        super(50f, 0.15f, 50f);
+        super(AssimilationStage.CONVERGED);
     }
 }

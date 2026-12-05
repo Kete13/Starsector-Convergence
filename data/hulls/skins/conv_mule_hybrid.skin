@@ -1,14 +1,14 @@
 {
 	"baseHullId": "mule",
 	"skinHullId": "conv_mule_hybrid",
-	"hullName": "Mule (Hybrid)",
+	"hullName": "Mule (Reclaimed)",
 	"incompatibleWithBaseHull": true,
 	"descriptionId": "mule",
 	"descriptionPrefix": "Rebuilt at the Galatia Academy around a calmed Convergence lattice. The lattice no longer spreads; it holds the ship together, repairs it, and answers to its crew.",
 	"tags": [
 		"conv_hybrid_hull"
 	],
-	"tech": "Convergence Hybrid",
+	"tech": "Reclaimed Lattice",
 	"spriteName": "graphics/ships/convergence/mule_base/bound.png",
 	"restoreToBaseHull": false,
 	"builtInMods": [

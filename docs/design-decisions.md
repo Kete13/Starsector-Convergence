@@ -80,3 +80,14 @@ Values are in `data/config/convergence/research.json`.
 - Whether the player's own ships and officers can be assimilated over time, and from which milestone.
 - Base design: structure, defences, where bases spawn, and what destroying or entering one does.
 - Recovery odds, rehabilitation, consent, memory loss and residual effects (Milestone 4).
+
+## Combat, captains and the lattice (December 2026)
+
+- **Weapon groups autofire.** Generated loadouts used manual groups, so the AI only fired one group at a time. Every group now autofires.
+- **Every Convergence ship has a captain.** Officers (level 1/3/5 by stage, random combat skills), personality `reckless` (shown as Fearless on AI cores), with the face of their ship's stage and a gender that matches the portrait set. Impostor captains keep their own faces and faction until the fleet is revealed. Older saves: existing fleets are crewed on load.
+- **Never retreat.** Ships under a Convergence captain cancel retreat orders and their side can't order a full retreat (`neverRetreat`).
+- **Lattice hullmods.** Bonuses are regeneration (hull and armour in combat, faster repairs between battles). Penalties are much harsher (max CR, supplies, peak time, CR decay, crew losses, weapon malfunctions) and apply only when the captain doesn't tend the lattice. Convergence captains and freed captains tend it, so NPC fleets never suffer them. Destroyed lattice ships explode harder and wider by stage. Values: `data/config/convergence/lattice.json` and the LunaLib Lattice tab.
+- **Academy-rebuilt ships** (Symbiotic Lattice): minor hull and armour regeneration, +5 armour percent, +25 flux dissipation percent.
+- **Naming.** Rebuilt ships are provisionally "Reclaimed" (`HYBRID_NAME` in `tools/generate_stage_hulls.py`). Code and file names still say hybrid.
+- **Academy text** lives in `data/strings/convergence_text.json`. Captains are always "they".
+- **Rehabilitation** takes any number of the captains aboard; each batch has its own timer. The intel entry always shows how many catatonic captains are aboard and lists them.

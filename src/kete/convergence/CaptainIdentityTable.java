@@ -20,6 +20,8 @@ public final class CaptainIdentityTable {
 
     public static final class PortraitSet {
         public final String identityId;
+        /** M or F from the csv's gender column, so the person's gender (and name) matches the face; null if unset. */
+        public com.fs.starfarer.api.characters.FullName.Gender gender;
         private final Map<AssimilationStage, String> portraits = new EnumMap<>(AssimilationStage.class);
 
         PortraitSet(String identityId) {
@@ -45,6 +47,9 @@ public final class CaptainIdentityTable {
             String id = row.optString("identity_id", "").trim();
             if (id.isEmpty()) continue;
             PortraitSet set = new PortraitSet(id);
+            String g = row.optString("gender", "").trim().toUpperCase();
+            if (g.startsWith("M")) set.gender = com.fs.starfarer.api.characters.FullName.Gender.MALE;
+            else if (g.startsWith("F")) set.gender = com.fs.starfarer.api.characters.FullName.Gender.FEMALE;
             for (AssimilationStage st : AssimilationStage.values()) {
                 String path = row.optString(st.key(), "").trim();
                 if (!path.isEmpty()) set.portraits.put(st, path);

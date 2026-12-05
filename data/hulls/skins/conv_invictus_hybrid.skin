@@ -1,14 +1,14 @@
 {
 	"baseHullId": "invictus",
 	"skinHullId": "conv_invictus_hybrid",
-	"hullName": "Invictus (Hybrid)",
+	"hullName": "Invictus (Reclaimed)",
 	"incompatibleWithBaseHull": true,
 	"descriptionId": "invictus",
 	"descriptionPrefix": "Rebuilt at the Galatia Academy around a calmed Convergence lattice. The lattice no longer spreads; it holds the ship together, repairs it, and answers to its crew.",
 	"tags": [
 		"conv_hybrid_hull"
 	],
-	"tech": "Convergence Hybrid",
+	"tech": "Reclaimed Lattice",
 	"spriteName": "graphics/ships/convergence/invictus/bound.png",
 	"restoreToBaseHull": false,
 	"builtInMods": [

@@ -1,14 +1,14 @@
 {
 	"baseHullId": "afflictor",
 	"skinHullId": "conv_afflictor_hybrid",
-	"hullName": "Afflictor (Hybrid)",
+	"hullName": "Afflictor (Reclaimed)",
 	"incompatibleWithBaseHull": true,
 	"descriptionId": "afflictor",
 	"descriptionPrefix": "Rebuilt at the Galatia Academy around a calmed Convergence lattice. The lattice no longer spreads; it holds the ship together, repairs it, and answers to its crew.",
 	"tags": [
 		"conv_hybrid_hull"
 	],
-	"tech": "Convergence Hybrid",
+	"tech": "Reclaimed Lattice",
 	"spriteName": "graphics/ships/convergence/phase_strike_ff/bound.png",
 	"restoreToBaseHull": false,
 	"builtInMods": [

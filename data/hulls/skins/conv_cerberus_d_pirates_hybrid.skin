@@ -1,14 +1,14 @@
 {
 	"baseHullId": "cerberus",
 	"skinHullId": "conv_cerberus_d_pirates_hybrid",
-	"hullName": "Cerberus (P, Hybrid)",
+	"hullName": "Cerberus (P, Reclaimed)",
 	"incompatibleWithBaseHull": true,
 	"descriptionId": "cerberus",
 	"descriptionPrefix": "Rebuilt at the Galatia Academy around a calmed Convergence lattice. The lattice no longer spreads; it holds the ship together, repairs it, and answers to its crew.",
 	"tags": [
 		"conv_hybrid_hull"
 	],
-	"tech": "Convergence Hybrid",
+	"tech": "Reclaimed Lattice",
 	"spriteName": "graphics/ships/convergence/cerberus_pirates/bound.png",
 	"restoreToBaseHull": false,
 	"removeWeaponSlots": [],
