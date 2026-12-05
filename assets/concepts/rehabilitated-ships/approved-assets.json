@@ -68,5 +68,305 @@
       1855
     ],
     "sha": "9eaec68069e5689fe0fda63bdad921f019b4f095"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/brawler-dark-steel-green-A.png",
+    "size": 2509988,
+    "sha256": "c75e66e05b0f88887545851af40521d1e410fd23ccdf06e00d08d91039fca254",
+    "dimensions": [
+      1790,
+      879
+    ],
+    "sha": "450610eb9caf8f9fffed9cdefaf9fb7bf5481606"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/buffalo-dark-steel-green-A.png",
+    "size": 2980236,
+    "sha256": "21a091a65c428f33c02d2e2c9477c79d38d4060d4d5552250dcf0f58ff976889",
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "sha": "11562285426776aad9c0f15e3fb25ce86cec9595"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/centurion-dark-steel-green-A.png",
+    "size": 2358871,
+    "sha256": "bfeb0c57be3a8bb70a061ac41268037959a9d8a5b11ee0d7626b1b934fd32dcd",
+    "dimensions": [
+      1295,
+      1215
+    ],
+    "sha": "2f71b58cb50bca459cfa948cc4188bfe64a777e3"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/cerberus-dark-steel-green-A.png",
+    "size": 1956271,
+    "sha256": "ff6c41087a5cbbad438320c9aa95e725607b38e86bc01fde6d32318007ab8b66",
+    "dimensions": [
+      1122,
+      1402
+    ],
+    "sha": "73d4b26d45717bd09fdafe9f66b4eca80bcc6f4d"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/champion-dark-steel-green-A.png",
+    "size": 2677852,
+    "sha256": "a2722f888fa30a51942c93e5358a305238085dbfbf620cb7e3d6693b862af5f0",
+    "dimensions": [
+      1086,
+      1448
+    ],
+    "sha": "9488bf1233e33580294eaa679a16edcd47e42dbe"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/colossus-dark-steel-green-A.png",
+    "size": 2625185,
+    "sha256": "8e6a265a55ac3c2c26cedea8a2872c9540c473b98130118f6e3afc393f18e935",
+    "dimensions": [
+      1136,
+      1384
+    ],
+    "sha": "e3464ea346388257064c4b6cefa65a2146fd0b75"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/condor-dark-steel-green-A.png",
+    "size": 1834162,
+    "sha256": "e52b4cbf7b06bf81c2549a1a0b9c5f967ca120b0642382f5f8c752664f119341",
+    "dimensions": [
+      921,
+      1708
+    ],
+    "sha": "f7ee352e5ac24eb9c1c3e6064043c9263521433d"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/conquest-dark-steel-green-A.png",
+    "size": 2974523,
+    "sha256": "4caf7fea387f5cf49bc922c1675ce8063820b3add5e34660b3374e2691c9d457",
+    "dimensions": [
+      864,
+      1820
+    ],
+    "sha": "5dc18607063a5ee88d928bed5eb7f83fc821eb8b"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/drover-dark-steel-green-A.png",
+    "size": 2488550,
+    "sha256": "536a9abb2c9e03f86125f6f4000da072bac183bddab4ae602bcf5c86c492f8fb",
+    "dimensions": [
+      1428,
+      1102
+    ],
+    "sha": "9c3a6ac523802a814822d62c47e01ba0db33f36d"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/eagle-dark-steel-green-A.png",
+    "size": 1971235,
+    "sha256": "06981b1fbd058e9de99b063a636385eab9b28d2d7b79b3047cf4b1e18f00a247",
+    "dimensions": [
+      1101,
+      1429
+    ],
+    "sha": "daa5f8fc1dd5aa0e00854de1c3fb6cbbdeaa4a2b"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/enforcer-dark-steel-green-A.png",
+    "size": 1992204,
+    "sha256": "2a66a19646347bc3ac312643da4f319a22e35b146258d39a9dd2de9a9b5f94dd",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha": "b6f4b34e49f56a678703da63b56b527fbd37147d"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/eradicator-dark-steel-green-A.png",
+    "size": 2338761,
+    "sha256": "c50de00b05757bba1c9a3579abdef0b941cc709bced724025e3eb17bff42bf16",
+    "dimensions": [
+      1070,
+      1470
+    ],
+    "sha": "4769b3f0301356dd39bedb1f850084be299f874d"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/executor-dark-steel-green-A.png",
+    "size": 2407042,
+    "sha256": "10e89b2e772043718dc0c9247cad1aa57e9f7b6d623922d6e99360385fc733ba",
+    "dimensions": [
+      1109,
+      1418
+    ],
+    "sha": "2af64ba0ee43d723f6e204d8413e70aac803b5c5"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/falcon-dark-steel-green-A.png",
+    "size": 2043236,
+    "sha256": "6ba7da85466d78c5d807f7c8dd3201f5422fb2f78965f1d4636ce7c0ceab0c5f",
+    "dimensions": [
+      1071,
+      1468
+    ],
+    "sha": "3df185fbcc9fc42b0b0829d7c30d2444f6b0145b"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/fury-dark-steel-green-A.png",
+    "size": 2307312,
+    "sha256": "7925df749c8b5cbe777a1a5348ed5f1d3360db5ed4337931e4544e36870e4f2f",
+    "dimensions": [
+      979,
+      1607
+    ],
+    "sha": "a348b6a08b2bd3e50c43225ebe935968e511155d"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/gemini-dark-steel-green-A.png",
+    "size": 2473286,
+    "sha256": "89d52275e62da763bb3e477eb30707e2919aa7c078f950aa1cc8cc15b7992975",
+    "dimensions": [
+      1173,
+      1341
+    ],
+    "sha": "be3f1bdf1396cebba150fbab9bfd307249a8c3e8"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/gremlin-dark-steel-green-A.png",
+    "size": 2101772,
+    "sha256": "ab7c78066a4aac0abb0ca12e41fc5515faa452e3ff777a633cf60190ef4e41d8",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha": "52226c652e1f45e9e10e82b195c2ba992faa6d54"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/gryphon-dark-steel-green-A.png",
+    "size": 2086749,
+    "sha256": "ad9d5fde2b47c15e87084518e8f4a0b355cbdcfb2be3ab95591ce1e0a7357488",
+    "dimensions": [
+      1013,
+      1552
+    ],
+    "sha": "34978f2b1ba5c176a28f42d5770a2342eeb26a65"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/hammerhead-dark-steel-green-A.png",
+    "size": 2602642,
+    "sha256": "5c5222d77a9f518d0d18608efcca597174e982a33f5718b604f498abb0bdd97a",
+    "dimensions": [
+      1018,
+      1545
+    ],
+    "sha": "549cdcc1bb3db7307598a9544fb8d8215816b6d2"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/harbinger-dark-steel-green-A.png",
+    "size": 2424402,
+    "sha256": "c38aab8cabeeb61c21b2c93cf09739d62f3e3c0fa6af00b9f20b7bb62eeacf68",
+    "dimensions": [
+      1177,
+      1336
+    ],
+    "sha": "9b2428377347112995b2e6d756eb00e10a8939fc"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/hermes-dark-steel-green-A.png",
+    "size": 2208708,
+    "sha256": "b5a5da852fb1cfec343e1f831957bf64e97a7441640d648ad37ce8a0896b071d",
+    "dimensions": [
+      1037,
+      1517
+    ],
+    "sha": "1764dbb314004e50932ab7e771ee7c22dd1f0a3a"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/heron-dark-steel-green-A.png",
+    "size": 2382545,
+    "sha256": "5adfbacf488049e3734dee4bff58afb49bf2795f997e28381881e1b119295535",
+    "dimensions": [
+      938,
+      1676
+    ],
+    "sha": "b9f3981a09bc76a53b23b9e80be397bcb77c73cb"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/hound-dark-steel-green-A.png",
+    "size": 1727907,
+    "sha256": "3bb3c748720f8f7a57837b22d907bba4bae72b0ecf046779ac8e7f22d4c083ee",
+    "dimensions": [
+      1164,
+      1351
+    ],
+    "sha": "b1935522dedf1fb5b379c9e2a328a7d675a99659"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/hyperion-dark-steel-green-A.png",
+    "size": 1829847,
+    "sha256": "4aeb5707afc82b76e066228426c01010515f3876deed7bb5a8e447316d4a69db",
+    "dimensions": [
+      1341,
+      1173
+    ],
+    "sha": "85152fb914004dc92cc7b4424f801123ac63a983"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/invictus-dark-steel-green-A.png",
+    "size": 3249975,
+    "sha256": "f0269caf891013ed42e13136aabc1055ef6afde5950791fdbce6b6f3239072c8",
+    "dimensions": [
+      1167,
+      1347
+    ],
+    "sha": "715350132c51d6c505891f62200eb8cec9dac488"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/lasher-dark-steel-green-A.png",
+    "size": 1837976,
+    "sha256": "a09db0a3d0816e2f7823bed7860d0163776e58308ac704bcb572b6f8f8c7570f",
+    "dimensions": [
+      1055,
+      1490
+    ],
+    "sha": "9591b0faa4db69e72de0d35a13ff168e9312ec27"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/legion-dark-steel-green-A.png",
+    "size": 2564706,
+    "sha256": "9d1cf0c72b32ac6413225342c14b294902425cfa9641033276a178fb82e2dbff",
+    "dimensions": [
+      1269,
+      1239
+    ],
+    "sha": "30ae58a3b0478bcc713d742b6dcec54c3b90f8d1"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/manticore-dark-steel-green-A.png",
+    "size": 1972793,
+    "sha256": "8f582a8f652a411a623a01f5176ab936c65c20fbf5db0a41da6832e080f94b12",
+    "dimensions": [
+      1294,
+      1216
+    ],
+    "sha": "14ce33f917aab36bdcba5c7bdbff1048c11240c7"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/medusa-dark-steel-green-A.png",
+    "size": 2649416,
+    "sha256": "2563aad72815f75033c9d9619fe9ef4adbf78f8cc782fc2914b137c030fc96bb",
+    "dimensions": [
+      1236,
+      1273
+    ],
+    "sha": "fe7680a36373c2984f71743f9ef546d750a75e79"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/mercury-dark-steel-green-A.png",
+    "size": 1853307,
+    "sha256": "a787881efa16e579efed30bfccb80a06a47daf664cfbb1076eed4baefb2e9a6d",
+    "dimensions": [
+      1103,
+      1426
+    ],
+    "sha": "8dfcae722b1344ca0ece09dd8fb3071e61065c1a"
   }
 ]

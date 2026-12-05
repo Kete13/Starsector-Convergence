@@ -118,3 +118,8 @@ Preserve this hull's exact proportions, footprint, orientation and component pla
 - Weapon mounts and engines remain in their original relative positions.
 - Full hull fits within the canvas; inspect the alpha channel and check for clipping/halos before a game export.
 - AI edits are not guaranteed pixel-aligned even when prompted; verify geometry rather than assuming exact registration.
+
+
+## Base hull scope (2026-12-05)
+
+Generate one rehabilitated artwork per base hull only. Do not generate separate LP/Pather, P/pirate, Hegemony/XIV, LG, Tri-Tachyon or other faction-specific livery variants. Base-game hulls with distinct structures remain distinct; faction recolours are skipped.
