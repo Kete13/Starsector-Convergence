@@ -29,3 +29,28 @@ These are full-resolution concept sources. No new identities have been assigned 
 ### independent-merchant
 
 ![independent-merchant.png](independent-merchant.png)
+
+
+## Second approved batch
+
+Approved 2026-12-05: nasal, mouth, jaw and central facial lattice concepts below.
+
+### Updated expression direction
+
+Future portraits should show pink, puffy eyelids and darker under-eye areas reflecting extreme stress and suffering. Watery eyes are welcome. Keep composed, exhausted expressions and regained agency. Include variation in lattice placement, including growth up over the chin to the bottom lip.
+
+### galatia-nasal-lattice
+
+![galatia-nasal-lattice.png](galatia-nasal-lattice.png)
+
+### spacer-lip-jaw
+
+![spacer-lip-jaw.png](spacer-lip-jaw.png)
+
+### league-nostril-upper-lip
+
+![league-nostril-upper-lip.png](league-nostril-upper-lip.png)
+
+### galatia-central-facial-lattice
+
+![galatia-central-facial-lattice.png](galatia-central-facial-lattice.png)

@@ -48,5 +48,45 @@
     ],
     "sha256": "bc0261e44cf71064189ad94f5e3fda91aded26e22ef69c5774c1daaf6dc9ed94",
     "sha": "f2b0edd317235d67cae6a69e20e28b5080448f41"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-captains/galatia-nasal-lattice.png",
+    "size": 2077584,
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha256": "e2dfb1419484cd4b942a4302143b72f42b028e12529d3befb8b759df35006c97",
+    "sha": "1b1d55590674c728069878ca27273a00dffee029"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-captains/spacer-lip-jaw.png",
+    "size": 1811501,
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha256": "90f549b9343763a51133e2ff1b9fa247609cd8b058db776d7de00f9729164e37",
+    "sha": "60a02b9d4734bc4d0522602c254054fa66d01e31"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-captains/league-nostril-upper-lip.png",
+    "size": 1973547,
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha256": "83429edc6459097bc9c977bb910f37dfeaf71e1c5d55bd50d3447161488f2812",
+    "sha": "ee4dab051c65419678eb1f0ce57d2b3a3c59273d"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-captains/galatia-central-facial-lattice.png",
+    "size": 2442874,
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha256": "fae1ebb316de29ccdfbeeac850f3e9455005a718fa049d82ee598fdacaa8da25",
+    "sha": "ce959989056e17398fa3e8a5e596b4ee8e9fe52f"
   }
 ]
