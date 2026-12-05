@@ -233,6 +233,7 @@ public class AcademyDialog implements InteractionDialogPlugin {
                     Text.add(text(), "academy_vigil_found");
                     if (SeveredHero.recruit()) {
                         s.vigilSceneDone = true;
+                        SeveredHero.refit(m);
                         Text.add(text(), "academy_vigil_joins");
                     }
                 }

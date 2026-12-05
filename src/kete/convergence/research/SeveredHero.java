@@ -13,6 +13,7 @@ import java.lang.invoke.MethodType;
  */
 public final class SeveredHero {
     public static final String KEY = "convergence_severed";
+    public static final String REFIT_MOD = "lh_sealed_compartments";
     public static final String AVAILABLE = "AVAILABLE", RECRUITED = "RECRUITED";
 
     private static boolean resolved;
@@ -44,6 +45,17 @@ public final class SeveredHero {
             return AVAILABLE.equals((String) status.invoke(KEY));
         } catch (Throwable t) {
             return false;
+        }
+    }
+
+    /** Her refit of the ship she was found in: CCC's Sealed Compartments, as a permanent hullmod. Skipped if CCC does not have it. */
+    public static void refit(com.fs.starfarer.api.fleet.FleetMemberAPI ship) {
+        try {
+            if (ship == null || Global.getSettings().getHullModSpec(REFIT_MOD) == null) return;
+            ship.getVariant().addPermaMod(REFIT_MOD);
+            ship.updateStats();
+        } catch (Throwable t) {
+            Global.getLogger(SeveredHero.class).warn("Convergence: could not add " + REFIT_MOD + " (" + t + ")");
         }
     }
 
