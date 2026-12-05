@@ -9,7 +9,7 @@
 		"conv_hybrid_hull"
 	],
 	"tech": "Severed Lattice",
-	"spriteName": "graphics/ships/convergence/mudskipper2/bound.png",
+	"spriteName": "graphics/ships/convergence/mudskipper2/hybrid.png",
 	"restoreToBaseHull": false,
 	"ordnancePoints": 30,
 	"fleetPoints": 4,

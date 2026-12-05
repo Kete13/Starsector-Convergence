@@ -9,7 +9,7 @@
 		"conv_hybrid_hull"
 	],
 	"tech": "Severed Lattice",
-	"spriteName": "graphics/ships/convergence/mule_pirates/bound.png",
+	"spriteName": "graphics/ships/convergence/mule_pirates/hybrid.png",
 	"restoreToBaseHull": false,
 	"baseValueMult": 1.2,
 	"removeWeaponSlots": [],

@@ -33,7 +33,7 @@ OUT = os.path.join(ROOT, "graphics/ships/convergence")
 REPORT = os.path.join(ROOT, "tools/hybrid_report.csv")
 SUFFIX = "-dark-steel-green-A.png"
 # concept name -> hull id where they differ
-ALIASES = {"atlas-mk2": "atlas2"}
+ALIASES = {}
 # below this outline match the design doesn't fit the variant's frame (a structurally different skin)
 MIN_IOU = 0.83
 
@@ -68,7 +68,10 @@ def jobs():
     concepts = {}
     for f in glob.glob(os.path.join(CONCEPTS, "*" + SUFFIX)):
         name = os.path.basename(f)[:-len(SUFFIX)]
-        concepts[ALIASES.get(name, name)] = os.path.basename(f)
+        hull = ALIASES.get(name, name)
+        if hull.endswith("-mk2"):  # atlas-mk2 -> atlas2, mudskipper-mk2 -> mudskipper2
+            hull = hull[:-len("-mk2")] + "2"
+        concepts[hull] = os.path.basename(f)
     out = []
     for f in sorted(glob.glob(os.path.join(ROOT, "data/hulls/skins/conv_*_hybrid.skin"))):
         skin = loosejson.load(f)
