@@ -88,7 +88,12 @@ public class AcademyDialog implements InteractionDialogPlugin {
             opts().addOption(Text.get("academy_opt_rehab", "count", "" + s.held.size()), Opt.REHAB);
         }
         if (s.inHybrid.isEmpty() && !hybridCandidates().isEmpty()) {
-            opts().addOption(Text.get("academy_opt_hybrid"), Opt.HYBRID);
+            int nodes = LatticeNodes.count();
+            opts().addOption(Text.get("academy_opt_hybrid", "nodes", "" + nodes), Opt.HYBRID);
+            if (nodes <= 0) {
+                opts().setEnabled(Opt.HYBRID, false);
+                opts().setTooltip(Opt.HYBRID, Text.get("academy_hybrid_need_nodes"));
+            }
         }
     }
 
@@ -107,7 +112,8 @@ public class AcademyDialog implements InteractionDialogPlugin {
     private void rehabOptions(ResearchState s) {
         int held = s.held.size();
         Text.add(text(), "academy_rehab_pick", "count", "" + held, "s", Text.plural(held),
-                "cost", Misc.getDGSCredits(ResearchConfig.rehabCostPerCaptain));
+                "cost", Misc.getDGSCredits(ResearchConfig.rehabCostPerCaptain),
+                "survive", "" + Math.round((1f - ResearchConfig.rehabDeathChance) * 10f));
         opts().clearOptions();
         for (int n : rehabCounts(held)) {
             int cost = n * ResearchConfig.rehabCostPerCaptain;
@@ -165,11 +171,17 @@ public class AcademyDialog implements InteractionDialogPlugin {
             s.unlock();
         } else if (data == Opt.COLLECT_REHAB) {
             List<WovenCaptain> done = s.rehabDone();
+            int freed = 0;
             for (WovenCaptain w : done) {
-                FreedCaptains.free(w);
-                Text.add(text(), "academy_freed_one", "name", w.person.getNameString());
+                if (w.diesInRehab) {
+                    Text.add(text(), "academy_died_one", "name", w.person.getNameString());
+                } else {
+                    FreedCaptains.free(w);
+                    Text.add(text(), "academy_freed_one", "name", w.person.getNameString());
+                    freed++;
+                }
             }
-            Text.add(text(), "academy_freed");
+            Text.add(text(), freed > 0 ? "academy_freed" : "academy_freed_none");
             s.inRehab.removeAll(done);
         } else if (data == Opt.HYBRID) {
             pickShips();
@@ -187,6 +199,10 @@ public class AcademyDialog implements InteractionDialogPlugin {
 
     private void pickShips() {
         final List<FleetMemberAPI> pool = hybridCandidates();
+        Text.add(text(), "academy_hybrid_prices", "cost", Misc.getDGSCredits(ResearchConfig.hybridCostPerFP),
+                "frigate", "" + ResearchConfig.nodesFrigate, "destroyer", "" + ResearchConfig.nodesDestroyer,
+                "cruiser", "" + ResearchConfig.nodesCruiser, "capital", "" + ResearchConfig.nodesCapital,
+                "have", "" + LatticeNodes.count());
         dialog.showFleetMemberPickerDialog(Text.get("academy_pick_ships_title"), "Confirm", "Cancel",
                 3, 7, 58f, true, true, pool, new FleetMemberPickerListener() {
                     @Override
@@ -197,6 +213,12 @@ public class AcademyDialog implements InteractionDialogPlugin {
                         }
                         int cost = 0;
                         for (FleetMemberAPI m : members) cost += m.getFleetPointCost() * ResearchConfig.hybridCostPerFP;
+                        int need = LatticeNodes.needed(members), have = LatticeNodes.count();
+                        if (have < need) {
+                            Text.add(text(), "academy_hybrid_not_enough_nodes", "need", "" + need, "have", "" + have);
+                            options();
+                            return;
+                        }
                         if (credits() < cost) {
                             Text.add(text(), "academy_hybrid_too_expensive", "cost", Misc.getDGSCredits(cost));
                             options();
@@ -204,13 +226,15 @@ public class AcademyDialog implements InteractionDialogPlugin {
                         }
                         ResearchState s = ResearchState.get();
                         Global.getSector().getPlayerFleet().getCargo().getCredits().subtract(cost);
+                        LatticeNodes.remove(need);
                         for (FleetMemberAPI m : members) {
                             Global.getSector().getPlayerFleet().getFleetData().removeFleetMember(m);
                             s.inHybrid.add(m);
                         }
                         s.hybridSince = Global.getSector().getClock().getTimestamp();
                         Text.add(text(), "academy_hybrid_left", "count", "" + members.size(), "s", Text.plural(members.size()),
-                                "days", Text.days(ResearchConfig.days(ResearchConfig.hybridDays)), "cost", Misc.getDGSCredits(cost));
+                                "days", Text.days(ResearchConfig.days(ResearchConfig.hybridDays)), "cost", Misc.getDGSCredits(cost),
+                                "nodes", "" + need);
                         options();
                     }
 

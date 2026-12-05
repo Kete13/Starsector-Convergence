@@ -150,8 +150,15 @@ field("conv_rehabCostPerCaptain", "Rehabilitation cost per captain (credits)", "
 field("conv_freedLevel", "Freed captain level", "Int", RE["freedLevel"], "", T, 1, 10)
 field("conv_freedSkills", "Freed captain skills", "String", csv_list(RE["freedSkills"]),
       "Comma-separated vanilla skill ids. Unknown ids are skipped.", T)
-field("conv_hybridDays", "Hybridisation time (days)", "Double", RE["hybridDays"], "", T, 1, 365)
-field("conv_hybridCostPerFP", "Hybridisation cost per fleet point (credits)", "Int", RE["hybridCostPerFP"], "", T, 0, 100000)
+field("conv_rehabDeathChance", "Chance a captain dies in rehabilitation", "Double", RE["rehabDeathChance"],
+      "Decided for each captain when they're handed over.", T, 0, 1)
+field("conv_hybridDays", "Severing time (days)", "Double", RE["hybridDays"], "", T, 1, 365)
+field("conv_hybridCostPerFP", "Severing cost per fleet point (credits)", "Int", RE["hybridCostPerFP"], "", T, 0, 100000)
+for size in ("Frigate", "Destroyer", "Cruiser", "Capital"):
+    field(f"conv_nodes{size}", f"Dormant Lattice Nodes needed per {size.lower()}", "Int", RE[f"nodes{size}"], "", T, 0, 20)
+for st in ("Converged", "Bound", "Taken"):
+    field(f"conv_nodeDrop{st}", f"Node drop chance per {st} ship lost", "Double", RE[f"nodeDrop{st}"],
+          "Chance of a Dormant Lattice Node in the loot for each Convergence ship of this stage destroyed or disabled.", T, 0, 1)
 
 # ------------------------------------------------------------------ Lattice
 T = "Lattice"

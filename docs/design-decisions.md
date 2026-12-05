@@ -91,3 +91,9 @@ Values are in `data/config/convergence/research.json`.
 - **Naming.** Rebuilt ships are called "Severed" (`HYBRID_NAME` in `tools/generate_stage_hulls.py`). Code and file names still say hybrid.
 - **Academy text** lives in `data/strings/convergence_text.json`. Captains are always "they".
 - **Rehabilitation** takes any number of the captains aboard; each batch has its own timer. The intel entry always shows how many catatonic captains are aboard and lists them.
+
+## Rehabilitation deaths and severing costs (December 2026)
+
+- **Rehabilitation is dangerous.** Each captain has a 60 percent chance (`rehabDeathChance`) of dying in rehabilitation. It's decided when they're handed over, so reloading at collection doesn't change it. The Academy tells the player the odds up front.
+- **Severing is expensive.** 4,000 credits per fleet point (was 1,500), plus Dormant Lattice Nodes: 1 per frigate or destroyer, 2 per cruiser, 3 per capital.
+- **Dormant Lattice Node** (`conv_lattice_node`, special item, not in markets or random salvage): rolled into battle loot for every Convergence ship the enemy loses, 10 percent per Converged, 3 percent per Bound, 0 per Taken. Test mode makes every roll succeed. The intel entry shows how many you carry.

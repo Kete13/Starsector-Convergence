@@ -12,12 +12,23 @@
 	# Rehabilitating woven captains recovered from Convergence ships.
 	"rehabDays":60,
 	"rehabCostPerCaptain":20000,
+	# chance each captain dies during rehabilitation (decided when they're handed over)
+	"rehabDeathChance":0.6,
 	# the freed captain's officer level and skills (vanilla skill ids)
 	"freedLevel":5,
 	"freedSkills":["helmsmanship", "target_analysis", "damage_control", "combat_endurance", "impact_mitigation"],
 
-	# Hybridising recovered Convergence ships.
+	# Severing recovered Convergence ships (the Academy's rebuilt "Severed" hulls).
 	"hybridDays":45,
 	# credits per fleet point of the ship
-	"hybridCostPerFP":1500
+	"hybridCostPerFP":4000,
+	# Dormant Lattice Nodes the Academy needs per ship, by hull size
+	"nodesFrigate":1,
+	"nodesDestroyer":1,
+	"nodesCruiser":2,
+	"nodesCapital":3,
+	# chance of finding a node in the loot, per Convergence ship destroyed or disabled, by stage
+	"nodeDropConverged":0.1,
+	"nodeDropBound":0.03,
+	"nodeDropTaken":0.0
 }

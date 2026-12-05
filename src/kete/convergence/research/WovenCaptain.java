@@ -12,6 +12,8 @@ public class WovenCaptain {
     public final String fromShip;
     /** When this captain went into rehabilitation at the Academy (0: not yet, or an older save's batch). */
     public long rehabSince;
+    /** Decided when they go into rehabilitation, so reloading at collection doesn't change it. */
+    public boolean diesInRehab;
 
     public WovenCaptain(PersonAPI person, String identityId, AssimilationStage stage, String fromShip) {
         this.person = person;

@@ -1,0 +1,91 @@
+package kete.convergence.research;
+
+import com.fs.starfarer.api.Global;
+import com.fs.starfarer.api.campaign.BaseCampaignEventListener;
+import com.fs.starfarer.api.campaign.CargoAPI;
+import com.fs.starfarer.api.campaign.CargoAPI.CargoItemType;
+import com.fs.starfarer.api.campaign.FleetEncounterContextPlugin;
+import com.fs.starfarer.api.campaign.SpecialItemData;
+import com.fs.starfarer.api.fleet.FleetMemberAPI;
+import kete.convergence.AssimilationStage;
+import kete.convergence.StageHullTable;
+import org.apache.log4j.Logger;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+
+/**
+ * Dormant Lattice Nodes (special item conv_lattice_node): rare loot from
+ * Convergence ships, needed by the Galatia Academy to sever a recovered ship.
+ */
+public final class LatticeNodes {
+    private static final Logger log = Global.getLogger(LatticeNodes.class);
+    public static final String ID = "conv_lattice_node";
+    private static final SpecialItemData ITEM = new SpecialItemData(ID, null);
+
+    private LatticeNodes() {}
+
+    private static CargoAPI cargo() {
+        return Global.getSector().getPlayerFleet().getCargo();
+    }
+
+    /** Nodes in the player's cargo. */
+    public static int count() {
+        return Math.round(cargo().getQuantity(CargoItemType.SPECIAL, ITEM));
+    }
+
+    public static void remove(int n) {
+        cargo().removeItems(CargoItemType.SPECIAL, ITEM, n);
+    }
+
+    /** Nodes the Academy needs to sever this ship. */
+    public static int needed(FleetMemberAPI m) {
+        switch (m.getHullSpec().getHullSize()) {
+            case CAPITAL_SHIP: return ResearchConfig.nodesCapital;
+            case CRUISER: return ResearchConfig.nodesCruiser;
+            case DESTROYER: return ResearchConfig.nodesDestroyer;
+            default: return ResearchConfig.nodesFrigate;
+        }
+    }
+
+    public static int needed(List<FleetMemberAPI> ms) {
+        int n = 0;
+        for (FleetMemberAPI m : ms) n += needed(m);
+        return n;
+    }
+
+    /** Adds nodes to battle loot: a roll for every Convergence stage ship the enemy lost. */
+    public static class Loot extends BaseCampaignEventListener {
+        private final Random rng = new Random();
+
+        public Loot() {
+            super(false);
+        }
+
+        @Override
+        public void reportEncounterLootGenerated(FleetEncounterContextPlugin plugin, CargoAPI loot) {
+            if (plugin == null || loot == null || plugin.getLoserData() == null) return;
+            List<FleetMemberAPI> lost = new ArrayList<>();
+            lost.addAll(plugin.getLoserData().getDestroyedInLastEngagement());
+            lost.addAll(plugin.getLoserData().getDisabledInLastEngagement());
+            int found = 0;
+            for (FleetMemberAPI m : lost) {
+                if (m == null || m.getHullSpec() == null) continue;
+                AssimilationStage st = StageHullTable.stageOf(m.getHullSpec().getHullId());
+                float c;
+                switch (st) {
+                    case CONVERGED: c = ResearchConfig.nodeDropConverged; break;
+                    case BOUND: c = ResearchConfig.nodeDropBound; break;
+                    case TAKEN: c = ResearchConfig.nodeDropTaken; break;
+                    default: continue;
+                }
+                if (c > 0f && rng.nextFloat() < ResearchConfig.chance(c)) found++;
+            }
+            if (found > 0) {
+                loot.addSpecial(ITEM, found);
+                log.info("Convergence: " + found + " Dormant Lattice Node(s) in the loot");
+            }
+        }
+    }
+}

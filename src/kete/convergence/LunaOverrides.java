@@ -132,6 +132,14 @@ public final class LunaOverrides implements LunaSettingsListener {
         ResearchConfig.freedSkills = list("conv_freedSkills", ResearchConfig.freedSkills);
         ResearchConfig.hybridDays = f("conv_hybridDays", ResearchConfig.hybridDays);
         ResearchConfig.hybridCostPerFP = i("conv_hybridCostPerFP", ResearchConfig.hybridCostPerFP);
+        ResearchConfig.rehabDeathChance = f("conv_rehabDeathChance", ResearchConfig.rehabDeathChance);
+        ResearchConfig.nodesFrigate = i("conv_nodesFrigate", ResearchConfig.nodesFrigate);
+        ResearchConfig.nodesDestroyer = i("conv_nodesDestroyer", ResearchConfig.nodesDestroyer);
+        ResearchConfig.nodesCruiser = i("conv_nodesCruiser", ResearchConfig.nodesCruiser);
+        ResearchConfig.nodesCapital = i("conv_nodesCapital", ResearchConfig.nodesCapital);
+        ResearchConfig.nodeDropConverged = f("conv_nodeDropConverged", ResearchConfig.nodeDropConverged);
+        ResearchConfig.nodeDropBound = f("conv_nodeDropBound", ResearchConfig.nodeDropBound);
+        ResearchConfig.nodeDropTaken = f("conv_nodeDropTaken", ResearchConfig.nodeDropTaken);
 
         // Lattice
         String[] stageKeys = {"taken", "bound", "converged"};

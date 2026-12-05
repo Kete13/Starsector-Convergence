@@ -53,8 +53,12 @@
 	# --- rehabilitation
 	# {count}
 	"academy_opt_rehab":"Leave woven captains for rehabilitation ({count} aboard)",
-	# {count}, {cost}: per captain
-	"academy_rehab_pick":"You have {count} catatonic captain{s} in your medical bay. The Academy charges {cost} for each one it takes into rehabilitation. How many will you leave?",
+	# {count}, {s}, {cost}: per captain, {survive}: how many in 10 the researchers expect to live
+	"academy_rehab_pick":[
+		"You have {count} catatonic captain{s} in your medical bay. The Academy charges {cost} for each one it takes into rehabilitation.",
+		"The researchers are frank: the lattice has been holding these bodies together for a long time, and cutting it out is brutal. They expect about {survive} in 10 to survive.",
+		"How many will you leave?"
+	],
 	# {count}, {cost}: total
 	"academy_opt_rehab_count":"Leave {count} ({cost})",
 	"academy_opt_rehab_all":"Leave all {count} ({cost})",
@@ -68,19 +72,29 @@
 	"academy_opt_collect_rehab":"Collect the freed captains",
 	# {name}
 	"academy_freed_one":"!good {name} walks out under their own power.",
-	"academy_freed":"They're quiet, and the implants the Academy couldn't safely remove are still there. But they know their own names again, and every one of them can feel a Convergence lattice the way the rest of us feel the weather. Each has joined your fleet as an officer with Lattice Rapport.",
+	# {name}
+	"academy_died_one":"!bad {name} didn't survive.",
+	"academy_freed_none":"The researcher who tells you has done this before, and it shows. None of them made it. The Academy keeps their names, and what it learned from them.",
+	"academy_freed":"The survivors are quiet, and the implants the Academy couldn't safely remove are still there. But they know their own names again, and every one of them can feel a Convergence lattice the way the rest of us feel the weather. Each has joined your fleet as an officer with Lattice Rapport.",
 
 	# --- rebuilt ships
-	"academy_opt_hybrid":"Leave Convergence ships to be rebuilt",
-	"academy_pick_ships_title":"Choose Convergence ships to leave with the Academy",
+	# {nodes}: Dormant Lattice Nodes in cargo
+	"academy_opt_hybrid":"Leave Convergence ships to be severed ({nodes} Dormant Lattice Nodes in cargo)",
+	"academy_hybrid_need_nodes":"Severing a ship needs Dormant Lattice Nodes, cut from destroyed Convergence ships. You have none.",
+	# {cost}: per fleet point; {frigate} {destroyer} {cruiser} {capital}: nodes per hull size; {have}
+	"academy_hybrid_prices":"The yard chief runs through it: {cost} per fleet point, and Dormant Lattice Nodes to seed each new lattice, {frigate} for a frigate, {destroyer} for a destroyer, {cruiser} for a cruiser and {capital} for a capital ship. You have {have}.",
+	"academy_pick_ships_title":"Choose Convergence ships to sever",
+	# {need}, {have}
+	"academy_hybrid_not_enough_nodes":"!bad Those ships need {need} Dormant Lattice Nodes. You have {have}.",
 	# {cost}
 	"academy_hybrid_too_expensive":"!bad That would cost {cost}, more than you have.",
-	# {count}, {s}, {days}, {cost}
+	# {count}, {s}, {days}, {cost}, {nodes}
 	"academy_hybrid_left":[
 		"The Academy's yard crews take {count} ship{s} into the long dock. Come back in {days}.",
-		"!bad Lost {cost}"
+		"!bad Lost {cost}",
+		"!bad Lost {nodes} Dormant Lattice Nodes"
 	],
-	"academy_opt_collect_hybrid":"Collect the rebuilt ships",
+	"academy_opt_collect_hybrid":"Collect the severed ships",
 	# {ship}, {hull}
 	"academy_hybrid_back":"!h The {ship} rejoins your fleet as a {hull}.",
 
@@ -106,9 +120,11 @@
 	"intel_aboard":"Catatonic captains in your medical bay: {count}",
 	# {name}, {stage}, {ship}
 	"intel_aboard_one":"{name}, {stage}, from the {ship}",
+	# {count}
+	"intel_nodes":"Dormant Lattice Nodes in cargo: {count}",
 	# {count}, {when}
 	"intel_in_rehab":"Captains in rehabilitation at the Academy: {count}, {when}",
-	"intel_in_hybrid":"Ships being rebuilt at the Academy: {count}, {when}",
+	"intel_in_hybrid":"Ships being severed at the Academy: {count}, {when}",
 	# {days}
 	"intel_ready_in":"ready in {days}",
 	"intel_ready":"ready to collect"

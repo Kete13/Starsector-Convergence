@@ -54,6 +54,7 @@ public class ConvergenceModPlugin extends BaseModPlugin {
         ConvergenceFleetManager.get().crewFleets();
         SectorAPI sector = Global.getSector();
         sector.addTransientListener(new CommsListener());
+        sector.addTransientListener(new kete.convergence.research.LatticeNodes.Loot());
 
         // the Galatia Academy arc
         ResearchState.get().syncFlags();

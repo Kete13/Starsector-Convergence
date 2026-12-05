@@ -210,6 +210,7 @@ public class ResearchState implements EveryFrameScript {
         while (out.size() < count && !held.isEmpty()) {
             WovenCaptain w = held.remove(0);
             w.rehabSince = now;
+            w.diesInRehab = Math.random() < ResearchConfig.rehabDeathChance;
             inRehab.add(w);
             out.add(w);
         }

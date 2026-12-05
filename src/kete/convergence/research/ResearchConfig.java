@@ -24,7 +24,10 @@ public final class ResearchConfig {
     public static List<String> freedSkills = new ArrayList<>(Arrays.asList(
             "helmsmanship", "target_analysis", "damage_control", "combat_endurance", "impact_mitigation"));
     public static float hybridDays = 45f;
-    public static int hybridCostPerFP = 1500;
+    public static int hybridCostPerFP = 4000;
+    public static float rehabDeathChance = 0.6f;
+    public static int nodesFrigate = 1, nodesDestroyer = 1, nodesCruiser = 2, nodesCapital = 3;
+    public static float nodeDropConverged = 0.1f, nodeDropBound = 0.03f, nodeDropTaken = 0f;
 
     private ResearchConfig() {}
 
@@ -43,6 +46,14 @@ public final class ResearchConfig {
             }
             hybridDays = (float) j.optDouble("hybridDays", hybridDays);
             hybridCostPerFP = j.optInt("hybridCostPerFP", hybridCostPerFP);
+            rehabDeathChance = (float) j.optDouble("rehabDeathChance", rehabDeathChance);
+            nodesFrigate = j.optInt("nodesFrigate", nodesFrigate);
+            nodesDestroyer = j.optInt("nodesDestroyer", nodesDestroyer);
+            nodesCruiser = j.optInt("nodesCruiser", nodesCruiser);
+            nodesCapital = j.optInt("nodesCapital", nodesCapital);
+            nodeDropConverged = (float) j.optDouble("nodeDropConverged", nodeDropConverged);
+            nodeDropBound = (float) j.optDouble("nodeDropBound", nodeDropBound);
+            nodeDropTaken = (float) j.optDouble("nodeDropTaken", nodeDropTaken);
         } catch (Exception ex) {
             log.error("Convergence: could not load " + PATH + ", using defaults", ex);
         }
