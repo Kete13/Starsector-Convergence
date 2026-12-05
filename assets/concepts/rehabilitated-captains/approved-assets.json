@@ -1,0 +1,52 @@
+[
+  {
+    "path": "assets/concepts/rehabilitated-captains/dark-haired-woman-B.png",
+    "size": 1946089,
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha256": "d840511d392b1667ef422ddf8d53384676cb22788f9f005fc84d74571d8af467",
+    "sha": "42b4de9d361b537da20dd68e8361a13959a21df3"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-captains/galatia-scholar.png",
+    "size": 1940806,
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha256": "84085d1ea2e9d0697a8af317edf9c2292975e44fc2055bbd340d0db82609ab1a",
+    "sha": "44ff0097dfe0d38be58bc0e3d258342ae386f338"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-captains/hegemony-veteran.png",
+    "size": 2189650,
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha256": "a7d60df1fd6bfab4c0de53746067bde8d11e1fd0149a433f9593d94fb5481fe3",
+    "sha": "b0fbbfcc24bc771ab8d8618bc1bfa63afecd9328"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-captains/tri-tachyon-officer.png",
+    "size": 1749223,
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha256": "914e25c3c934516cefe0d2f8ab84c8b2138f95eea906e88bf56af1900e380ded",
+    "sha": "26b95da41d467158f51563951203177f49038d92"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-captains/independent-merchant.png",
+    "size": 2055163,
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha256": "bc0261e44cf71064189ad94f5e3fda91aded26e22ef69c5774c1daaf6dc9ed94",
+    "sha": "f2b0edd317235d67cae6a69e20e28b5080448f41"
+  }
+]
