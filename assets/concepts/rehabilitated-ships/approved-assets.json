@@ -468,5 +468,55 @@
       1254
     ],
     "sha": "f7773407b305cc2bd8a9eeba59c9946802e0e9f1"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/paragon-dark-steel-green-A.png",
+    "size": 2627599,
+    "sha256": "dec7dfee73c53093d99b86dd3307a447aeafa59b547c56edc3c7310d9eba6888",
+    "dimensions": [
+      1194,
+      1317
+    ],
+    "sha": "6a6d82bdcea73582abbbb40a23dd7fb1dc4f68d7"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/pegasus-dark-steel-green-A.png",
+    "size": 2560833,
+    "sha256": "cf88d8600ced5039f832be9afc96d949025de3fae121c7c4758f5f072410b232",
+    "dimensions": [
+      1109,
+      1418
+    ],
+    "sha": "a3fc76624a237d0cc8946da4f7afcd4e1daf37b3"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/phantom-dark-steel-green-A.png",
+    "size": 2300665,
+    "sha256": "f4219b8ebe074ba02801912fc38b195d15451f5509d443e436616e73e6eabb17",
+    "dimensions": [
+      1448,
+      1086
+    ],
+    "sha": "6157932b66301fb67359a840d6a25c455a1f4dc9"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/shade-dark-steel-green-A.png",
+    "size": 2046275,
+    "sha256": "863a869c8803a09530ee73072393dd814ba71f69ea72c9908be0e55a77c32efb",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha": "18e36369f509a0d5a69316e9d03263c74e86cdf4"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/doom-dark-steel-green-A.png",
+    "size": 2409498,
+    "sha256": "3ef25b307e74dd138204ac545108fc9031d0b80686333e36b935218a4a8ede0c",
+    "dimensions": [
+      1149,
+      1368
+    ],
+    "sha": "c514972813d88d8301ce70890eb88e88dfa1c341"
   }
 ]
