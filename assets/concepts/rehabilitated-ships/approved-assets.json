@@ -118,5 +118,55 @@
       1448
     ],
     "sha": "9488bf1233e33580294eaa679a16edcd47e42dbe"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/colossus-dark-steel-green-A.png",
+    "size": 2625185,
+    "sha256": "8e6a265a55ac3c2c26cedea8a2872c9540c473b98130118f6e3afc393f18e935",
+    "dimensions": [
+      1136,
+      1384
+    ],
+    "sha": "e3464ea346388257064c4b6cefa65a2146fd0b75"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/condor-dark-steel-green-A.png",
+    "size": 1834162,
+    "sha256": "e52b4cbf7b06bf81c2549a1a0b9c5f967ca120b0642382f5f8c752664f119341",
+    "dimensions": [
+      921,
+      1708
+    ],
+    "sha": "f7ee352e5ac24eb9c1c3e6064043c9263521433d"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/conquest-dark-steel-green-A.png",
+    "size": 2974523,
+    "sha256": "4caf7fea387f5cf49bc922c1675ce8063820b3add5e34660b3374e2691c9d457",
+    "dimensions": [
+      864,
+      1820
+    ],
+    "sha": "5dc18607063a5ee88d928bed5eb7f83fc821eb8b"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/drover-dark-steel-green-A.png",
+    "size": 2488550,
+    "sha256": "536a9abb2c9e03f86125f6f4000da072bac183bddab4ae602bcf5c86c492f8fb",
+    "dimensions": [
+      1428,
+      1102
+    ],
+    "sha": "9c3a6ac523802a814822d62c47e01ba0db33f36d"
+  },
+  {
+    "path": "assets/concepts/rehabilitated-ships/eagle-dark-steel-green-A.png",
+    "size": 1971235,
+    "sha256": "06981b1fbd058e9de99b063a636385eab9b28d2d7b79b3047cf4b1e18f00a247",
+    "dimensions": [
+      1101,
+      1429
+    ],
+    "sha": "daa5f8fc1dd5aa0e00854de1c3fb6cbbdeaa4a2b"
   }
 ]
