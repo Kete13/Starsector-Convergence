@@ -1,7 +1,7 @@
 {
 	"variantId": "conv_astral_taken_test",
 	"hullId": "conv_astral_taken",
-	"displayName": "Convergence Test",
+	"displayName": "Lattice",
 	"fluxCapacitors": 0,
 	"fluxVents": 18,
 	"hullMods": [

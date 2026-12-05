@@ -1,7 +1,7 @@
 {
 	"variantId": "conv_starliner_taken_test",
 	"hullId": "conv_starliner_taken",
-	"displayName": "Convergence Test",
+	"displayName": "Lattice",
 	"fluxCapacitors": 0,
 	"fluxVents": 12,
 	"hullMods": [],

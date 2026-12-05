@@ -1,7 +1,7 @@
 {
 	"variantId": "conv_test_onslaught",
 	"hullId": "onslaught",
-	"displayName": "Test",
+	"displayName": "Lattice",
 	"fluxCapacitors": 0,
 	"fluxVents": 33,
 	"hullMods": [

@@ -1,7 +1,7 @@
 {
 	"variantId": "conv_legion_xiv_taken_test",
 	"hullId": "conv_legion_xiv_taken",
-	"displayName": "Convergence Test",
+	"displayName": "Lattice",
 	"fluxCapacitors": 0,
 	"fluxVents": 50,
 	"hullMods": [

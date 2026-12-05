@@ -1,7 +1,7 @@
 {
 	"variantId": "conv_valkyrie_bound_test",
 	"hullId": "conv_valkyrie_bound",
-	"displayName": "Convergence Test",
+	"displayName": "Lattice",
 	"fluxCapacitors": 0,
 	"fluxVents": 20,
 	"hullMods": [

@@ -1,7 +1,7 @@
 {
 	"variantId": "conv_manticore_luddic_path_bound_test",
 	"hullId": "conv_manticore_luddic_path_bound",
-	"displayName": "Convergence Test",
+	"displayName": "Lattice",
 	"fluxCapacitors": 0,
 	"fluxVents": 20,
 	"hullMods": [

@@ -1,7 +1,7 @@
 {
 	"variantId": "conv_test_aurora",
 	"hullId": "aurora",
-	"displayName": "Test",
+	"displayName": "Lattice",
 	"fluxCapacitors": 0,
 	"fluxVents": 13,
 	"hullMods": [

@@ -1,7 +1,7 @@
 {
 	"variantId": "conv_eagle_xiv_taken_test",
 	"hullId": "conv_eagle_xiv_taken",
-	"displayName": "Convergence Test",
+	"displayName": "Lattice",
 	"fluxCapacitors": 0,
 	"fluxVents": 17,
 	"hullMods": [

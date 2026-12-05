@@ -1,7 +1,7 @@
 {
 	"variantId": "conv_buffalo_hegemony_bound_test",
 	"hullId": "conv_buffalo_hegemony_bound",
-	"displayName": "Convergence Test",
+	"displayName": "Lattice",
 	"fluxCapacitors": 0,
 	"fluxVents": 13,
 	"hullMods": [

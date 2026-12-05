@@ -1,7 +1,7 @@
 {
 	"variantId": "conv_test_falcon",
 	"hullId": "falcon",
-	"displayName": "Test",
+	"displayName": "Lattice",
 	"fluxCapacitors": 0,
 	"fluxVents": 2,
 	"hullMods": [

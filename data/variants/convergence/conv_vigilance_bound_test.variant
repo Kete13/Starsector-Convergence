@@ -1,7 +1,7 @@
 {
 	"variantId": "conv_vigilance_bound_test",
 	"hullId": "conv_vigilance_bound",
-	"displayName": "Convergence Test",
+	"displayName": "Lattice",
 	"fluxCapacitors": 0,
 	"fluxVents": 10,
 	"hullMods": [

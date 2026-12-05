@@ -1,7 +1,7 @@
 {
 	"variantId": "conv_doom_converged_test",
 	"hullId": "conv_doom_converged",
-	"displayName": "Convergence Test",
+	"displayName": "Lattice",
 	"fluxCapacitors": 0,
 	"fluxVents": 30,
 	"hullMods": [

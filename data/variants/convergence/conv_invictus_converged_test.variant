@@ -1,7 +1,7 @@
 {
 	"variantId": "conv_invictus_converged_test",
 	"hullId": "conv_invictus_converged",
-	"displayName": "Convergence Test",
+	"displayName": "Lattice",
 	"fluxCapacitors": 0,
 	"fluxVents": 50,
 	"hullMods": [

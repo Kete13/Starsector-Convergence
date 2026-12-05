@@ -1,7 +1,7 @@
 {
 	"variantId": "conv_aurora_taken_test",
 	"hullId": "conv_aurora_taken",
-	"displayName": "Convergence Test",
+	"displayName": "Lattice",
 	"fluxCapacitors": 0,
 	"fluxVents": 13,
 	"hullMods": [
