@@ -48,7 +48,27 @@
 			"conv_severed_command02_07": "graphics/portraits/convergence/severed/command02_07.png",
 			"conv_severed_command02_08": "graphics/portraits/convergence/severed/command02_08.png",
 			"conv_severed_command02_09": "graphics/portraits/convergence/severed/command02_09.png",
-			"conv_severed_command02_10": "graphics/portraits/convergence/severed/command02_10.png"
+			"conv_severed_command02_10": "graphics/portraits/convergence/severed/command02_10.png",
+			"conv_severed_command03_01": "graphics/portraits/convergence/severed/command03_01.png",
+			"conv_severed_command03_02": "graphics/portraits/convergence/severed/command03_02.png",
+			"conv_severed_command03_03": "graphics/portraits/convergence/severed/command03_03.png",
+			"conv_severed_command03_04": "graphics/portraits/convergence/severed/command03_04.png",
+			"conv_severed_command03_05": "graphics/portraits/convergence/severed/command03_05.png",
+			"conv_severed_command03_06": "graphics/portraits/convergence/severed/command03_06.png",
+			"conv_severed_command03_07": "graphics/portraits/convergence/severed/command03_07.png",
+			"conv_severed_command03_08": "graphics/portraits/convergence/severed/command03_08.png",
+			"conv_severed_command03_09": "graphics/portraits/convergence/severed/command03_09.png",
+			"conv_severed_command03_10": "graphics/portraits/convergence/severed/command03_10.png",
+			"conv_severed_crew01_01": "graphics/portraits/convergence/severed/crew01_01.png",
+			"conv_severed_crew01_02": "graphics/portraits/convergence/severed/crew01_02.png",
+			"conv_severed_crew01_03": "graphics/portraits/convergence/severed/crew01_03.png",
+			"conv_severed_crew01_04": "graphics/portraits/convergence/severed/crew01_04.png",
+			"conv_severed_crew01_05": "graphics/portraits/convergence/severed/crew01_05.png",
+			"conv_severed_crew01_06": "graphics/portraits/convergence/severed/crew01_06.png",
+			"conv_severed_crew01_07": "graphics/portraits/convergence/severed/crew01_07.png",
+			"conv_severed_crew01_08": "graphics/portraits/convergence/severed/crew01_08.png",
+			"conv_severed_crew01_09": "graphics/portraits/convergence/severed/crew01_09.png",
+			"conv_severed_crew01_10": "graphics/portraits/convergence/severed/crew01_10.png"
 		}
 	},
 	"ruleCommandPackages": [
