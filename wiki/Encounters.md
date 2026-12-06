@@ -64,4 +64,4 @@ A beacon is raised the first time you meet a Convergence fleet **inside a Conver
 A message tells you when one lights. Fights with strays and ambushes outside Convergence systems don't raise one.
 
 ## Before the Academy
-Until the [[Galatia Academy|The-Galatia-Academy]] research is done, Convergence ships **can't be recovered** and leave no derelicts.
+Until the [Galatia Academy](The-Galatia-Academy) research is done, Convergence ships **can't be recovered** and leave no derelicts.
