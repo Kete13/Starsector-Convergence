@@ -20,18 +20,108 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Convergence hulls (Taken, Bound, Converged) can't be sold. The game has no sale restriction for
- * ships, and blocking it in the market screen would mean replacing the vanilla submarket plugins,
- * which other mods (Nexerelin) also replace. So a sale is undone instead: the ship goes back to the
- * player's fleet and the credits are taken back. Storing a ship (a free transfer) is not a sale.
+ * Convergence hulls (Taken, Bound, Converged) are restricted like AI ships: markets won't take them,
+ * only the black market. The game's one ship restriction is BaseSubmarketPlugin.isIllegalOnSubmarket:
+ * a ship it counts as automated (Misc.isAutomated: the "automated" hullmod or tag) can't be sold
+ * anywhere but a black market. Being automated permanently would bring the automated-ship rules
+ * (AI-core captains only, the Automated Ships skill), so the Convergence hull specs carry the tag only
+ * while the player is at a market, and lose it when they leave: hull specs aren't saved, so nothing
+ * can be left behind. Storage is a free transfer and is unaffected.
  *
- * Belt and braces, since it's not certain which listener the game tells about a sale:
- * - registered both as a campaign event listener and as a colony interaction listener (the same
- *   reportPlayerMarketTransaction); a ship is only returned once;
- * - and when the player leaves a market, any Convergence ship that left the fleet there and sits in
- *   a non-storage submarket is returned too, charged at its base sale value.
+ * Backup, in case the market screen ever lets one through: a sale outside a black market is undone
+ * (ship back, credits taken back), whichever listener the game tells about it, and on leaving the
+ * market any Convergence ship that ended up in a non-storage, non-black-market submarket is returned.
  */
-public class NoSale extends BaseCampaignEventListener implements ColonyInteractionListener {
+public class NoSale extends BaseCampaignEventListener implements ColonyInteractionListener,
+        com.fs.starfarer.api.campaign.listeners.SubmarketInteractionListener {
+    /** The hull tag Misc.isAutomated looks for. */
+    static final String AUTOMATED = "automated";
+    private static final java.util.Set<String> tagged = new java.util.HashSet<>();
+
+    /** Null until checked: whether a hull spec's tags can be taken off again (getTags() is the live set). */
+    private static Boolean removable;
+
+    /**
+     * Checks once that a tag added to a hull spec can be removed again. If it can't, the restriction stays off
+     * (only the backup undo runs), so a Convergence ship can never be left counting as automated.
+     */
+    private static boolean tagsRemovable() {
+        if (removable != null) return removable;
+        removable = false;
+        try {
+            for (com.fs.starfarer.api.combat.ShipHullSpecAPI spec : Global.getSettings().getAllShipHullSpecs()) {
+                if (spec == null || StageHullTable.stageOf(spec.getHullId()) == AssimilationStage.ORIGINAL) continue;
+                String probe = "conv_tag_probe";
+                spec.addTag(probe);
+                spec.getTags().remove(probe);
+                removable = !spec.hasTag(probe);
+                break;
+            }
+        } catch (RuntimeException ex) {
+            removable = false;
+        }
+        Global.getLogger(NoSale.class).info("Convergence: market restriction for Convergence hulls "
+                + (removable ? "enabled" : "disabled (hull tags can't be removed; sales are undone instead)"));
+        return removable;
+    }
+
+    /** Restricts every Convergence hull spec (stage hulls and their d-modded versions) while at a market. */
+    public static void restrict() {
+        if (!tagged.isEmpty() || !tagsRemovable()) return;
+        for (com.fs.starfarer.api.combat.ShipHullSpecAPI spec : Global.getSettings().getAllShipHullSpecs()) {
+            if (spec == null || StageHullTable.stageOf(spec.getHullId()) == AssimilationStage.ORIGINAL) continue;
+            if (spec.hasTag(AUTOMATED)) continue; // genuinely automated hulls keep theirs
+            spec.addTag(AUTOMATED);
+            tagged.add(spec.getHullId());
+        }
+    }
+
+    /** Lifts the market restriction (leaving the market, or any time no dialog or screen is open). */
+    public static void unrestrict() {
+        if (tagged.isEmpty()) return;
+        for (String id : tagged) {
+            try {
+                com.fs.starfarer.api.combat.ShipHullSpecAPI spec = Global.getSettings().getHullSpec(id);
+                if (spec != null) {
+                    spec.getTags().remove(AUTOMATED);
+                    if (spec.hasTag(AUTOMATED)) Global.getLogger(NoSale.class).error("Convergence: couldn't lift the market restriction from " + id);
+                }
+            } catch (RuntimeException ex) {
+                Global.getLogger(NoSale.class).error("Convergence: couldn't lift the market restriction from " + id, ex);
+            }
+        }
+        tagged.clear();
+    }
+
+    public static boolean restricted() {
+        return !tagged.isEmpty();
+    }
+
+    @Override
+    public void reportPlayerOpenedSubmarket(SubmarketAPI submarket,
+            com.fs.starfarer.api.campaign.listeners.SubmarketInteractionListener.SubmarketInteractionType type) {
+        restrict();
+    }
+
+    /** Lifts the restriction once the player is back on the campaign map with nothing open. */
+    public static class Lifter implements com.fs.starfarer.api.EveryFrameScript {
+        @Override
+        public boolean isDone() {
+            return false;
+        }
+
+        @Override
+        public boolean runWhilePaused() {
+            return true;
+        }
+
+        @Override
+        public void advance(float amount) {
+            if (!restricted()) return;
+            com.fs.starfarer.api.campaign.CampaignUIAPI ui = Global.getSector().getCampaignUI();
+            if (ui != null && !ui.isShowingDialog() && ui.getCurrentCoreTab() == null) unrestrict();
+        }
+    }
     private static final Logger log = Global.getLogger(NoSale.class);
 
     /** Convergence ships in the player's fleet when the market was opened: member id -> member. */
@@ -73,7 +163,7 @@ public class NoSale extends BaseCampaignEventListener implements ColonyInteracti
     private static void announce(List<String> names) {
         if (names.isEmpty()) return;
         Global.getSector().getCampaignUI().addMessage(
-                "Convergence hulls can't be sold. " + Misc.getAndJoined(names) + " returned to your fleet, and the credits taken back.",
+                "Convergence hulls are restricted: only a black market will take them. " + Misc.getAndJoined(names) + " returned to your fleet, and the credits taken back.",
                 Misc.getNegativeHighlightColor());
         log.info("Convergence: undid the sale of " + names);
     }
@@ -82,10 +172,15 @@ public class NoSale extends BaseCampaignEventListener implements ColonyInteracti
         return sub.getPlugin() != null && sub.getPlugin().isFreeTransfer();
     }
 
+    /** Black markets take restricted ships, as they do AI ships. */
+    private static boolean isBlackMarket(SubmarketAPI sub) {
+        return sub.getPlugin() != null && sub.getPlugin().isBlackMarket();
+    }
+
     @Override
     public void reportPlayerMarketTransaction(PlayerMarketTransaction t) {
         if (t == null || t.getShipsSold() == null || t.getSubmarket() == null) return;
-        if (isStorage(t.getSubmarket())) return;
+        if (isStorage(t.getSubmarket()) || isBlackMarket(t.getSubmarket())) return;
         List<String> names = new ArrayList<>();
         for (PlayerMarketTransaction.ShipSaleInfo info : new ArrayList<>(t.getShipsSold())) {
             FleetMemberAPI m = info.getMember();
@@ -96,6 +191,7 @@ public class NoSale extends BaseCampaignEventListener implements ColonyInteracti
 
     @Override
     public void reportPlayerOpenedMarket(MarketAPI market) {
+        restrict();
         atOpen.clear();
         if (player() == null) return;
         for (FleetMemberAPI m : player().getFleetData().getMembersListCopy()) if (isUnsellable(m)) atOpen.put(m.getId(), m);
@@ -103,6 +199,7 @@ public class NoSale extends BaseCampaignEventListener implements ColonyInteracti
 
     @Override
     public void reportPlayerClosedMarket(MarketAPI market) {
+        unrestrict();
         if (market == null || atOpen.isEmpty() || player() == null) {
             atOpen.clear();
             return;
@@ -111,7 +208,7 @@ public class NoSale extends BaseCampaignEventListener implements ColonyInteracti
         for (FleetMemberAPI m : new ArrayList<>(atOpen.values())) {
             if (inPlayerFleet(m)) continue;
             for (SubmarketAPI sub : market.getSubmarketsCopy()) {
-                if (isStorage(sub) || sub.getCargo() == null || sub.getCargo().getMothballedShips() == null) continue;
+                if (isStorage(sub) || isBlackMarket(sub) || sub.getCargo() == null || sub.getCargo().getMothballedShips() == null) continue;
                 boolean there = false;
                 for (FleetMemberAPI s : sub.getCargo().getMothballedShips().getMembersListCopy()) {
                     if (s == m || s.getId().equals(m.getId())) {

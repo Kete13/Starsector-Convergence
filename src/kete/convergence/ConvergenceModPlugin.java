@@ -72,6 +72,8 @@ public class ConvergenceModPlugin extends BaseModPlugin {
         kete.convergence.campaign.NoSale noSale = new kete.convergence.campaign.NoSale();
         sector.getListenerManager().addListener(noSale, true);
         sector.addTransientListener(noSale);
+        sector.addTransientScript(new kete.convergence.campaign.NoSale.Lifter());
+        kete.convergence.campaign.NoSale.unrestrict();
     }
 
     /** The Convergence negotiates with no one. */
