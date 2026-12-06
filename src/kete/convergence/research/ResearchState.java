@@ -3,6 +3,8 @@ package kete.convergence.research;
 import com.fs.starfarer.api.EveryFrameScript;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.CampaignFleetAPI;
+import com.fs.starfarer.api.campaign.InteractionDialogAPI;
+import com.fs.starfarer.api.impl.campaign.FleetInteractionDialogPluginImpl;
 import com.fs.starfarer.api.characters.PersonAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.ids.MemFlags;
@@ -73,6 +75,8 @@ public class ResearchState implements EveryFrameScript {
     private float onslaughtTimer;
 
     /** Convergence ships the player defeated in the last battle, waiting for the salvage dialog to close (not saved). */
+    /** Text queued for the open dialog (the Onslaught signal). */
+    private transient String dialogNote;
     private transient List<FleetMemberAPI> defeated;
     private transient float defeatedDelay;
     /** Convergence fleets' ships as last seen with no dialog open (not saved). */
@@ -154,6 +158,7 @@ public class ResearchState implements EveryFrameScript {
             }
         }
         refreshRosters(amount);
+        showDialogSignal();
         if (defeated != null && !Global.getSector().getCampaignUI().isShowingDialog() && (defeatedDelay -= amount) <= 0f) {
             resolveDefeated();
         }
@@ -311,11 +316,48 @@ public class ResearchState implements EveryFrameScript {
         if (!onslaughtArmed() || onslaughtSignalled) return;
         for (FleetMemberAPI m : gone) {
             if (!isOnslaught(m)) continue;
+            if (!onslaughtSignalled) log.info("Convergence: an Onslaught was defeated; the Academy lead is signalled (silently: the dialog missed it)");
             onslaughtSignalled = true;
-            Global.getSector().getCampaignUI().addMessage(Text.get("onslaught_signal"), Misc.getHighlightColor());
-            log.info("Convergence: an Onslaught was defeated; the Academy lead is signalled");
             return;
         }
+    }
+
+    /**
+     * The Onslaught signal is a highlighted paragraph in the post-battle dialog, at the end of the text just above
+     * the recovery/continue options. While the fleet dialog is up, an Onslaught missing from its fleet's roster
+     * (the roster is frozen while dialogs are open) triggers it; a queued note is written to whatever dialog is open.
+     */
+    private void showDialogSignal() {
+        InteractionDialogAPI d = Global.getSector().getCampaignUI().getCurrentInteractionDialog();
+        if (d == null) return;
+        if (dialogNote == null && !onslaughtSignalled && onslaughtArmed()
+                && d.getPlugin() instanceof FleetInteractionDialogPluginImpl
+                && (d.getOptionPanel().hasOption(FleetInteractionDialogPluginImpl.OptionId.RECOVERY_SELECT)
+                    || d.getOptionPanel().hasOption(FleetInteractionDialogPluginImpl.OptionId.RECOVERY_CONTINUE)
+                    || d.getOptionPanel().hasOption(FleetInteractionDialogPluginImpl.OptionId.CONTINUE_LOOT))) {
+            for (FleetMemberAPI m : peekLost()) {
+                if (!isOnslaught(m)) continue;
+                onslaughtSignalled = true;
+                dialogNote = Text.get("onslaught_signal");
+                break;
+            }
+        }
+        if (dialogNote != null) {
+            d.getTextPanel().addPara(dialogNote, Misc.getHighlightColor());
+            dialogNote = null;
+        }
+    }
+
+    /** Like lostSinceLastRoster, but leaves the rosters alone. */
+    private List<FleetMemberAPI> peekLost() {
+        List<FleetMemberAPI> gone = new ArrayList<>();
+        if (rosters == null) return gone;
+        for (Map.Entry<CampaignFleetAPI, Map<String, FleetMemberAPI>> e : rosters.entrySet()) {
+            Set<String> now = new HashSet<>();
+            for (FleetMemberAPI m : e.getKey().getFleetData().getMembersListCopy()) now.add(m.getId());
+            for (Map.Entry<String, FleetMemberAPI> r : e.getValue().entrySet()) if (!now.contains(r.getKey())) gone.add(r.getValue());
+        }
+        return gone;
     }
 
     /** Members of Convergence fleets that were there at the last roster and aren't in their fleet now. */
@@ -376,7 +418,7 @@ public class ResearchState implements EveryFrameScript {
     private void completeOnslaughtLead(FleetMemberAPI m) {
         if (!onslaughtSignalled) {
             onslaughtSignalled = true;
-            Global.getSector().getCampaignUI().addMessage(Text.get("onslaught_signal_aboard"), Misc.getHighlightColor());
+            dialogNote = Text.get("onslaught_signal_aboard");
         }
         onslaughtRecovered = true;
         onslaughtMemberId = m.getId();
