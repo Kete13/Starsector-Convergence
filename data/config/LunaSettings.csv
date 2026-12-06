@@ -62,7 +62,6 @@ conv_impostor_liveryWeight,Preference for the faction's own liveries,Double,3.0,
 conv_impostor_hullMarkers,Faction livery markers,String,hegemony: _hegemony _xiv; tritachyon: _tritachyon; luddic_church: _luddic_church; luddic_path: _luddic_path _pather; pirates: _pirates _d_pirates _p; sindrian_diktat: _LG,,faction: suffix suffix; faction: suffix ... A hull id ending in a suffix carries that faction's livery.,,,Impostors
 conv_h_academy,Galatia Academy,Header,Galatia Academy,,,,,Academy
 conv_captainChance,Chance of finding the catatonic captain,Double,0.35,,"After each battle won against a Convergence fleet, until the first captain is found.",0,1,Academy
-conv_lostCaptainChance,Chance of a catatonic captain from a destroyed ship,Double,0.6,,"After the Academy research is complete: chance that a Convergence ship you destroy and do not recover still gives up its captain, pulled out by the salvage crews.",0,1,Academy
 conv_researchDays,Research time (days),Double,30.0,,,1,365,Academy
 conv_rehabDays,Rehabilitation time (days),Double,60.0,,,1,365,Academy
 conv_rehabCostPerCaptain,Rehabilitation cost per captain (credits),Int,20000,,,0,1000000,Academy
@@ -91,7 +90,7 @@ conv_nodeDropTaken,Node drop chance per Taken ship lost,Double,0.0,,Chance of a 
 conv_t_lattice,,Text,"Bonuses always apply. Untended penalties apply unless the captain tends the lattice: every Convergence captain does, and so does a captain freed at the Galatia Academy. Changes apply to ships the next time their stats are recalculated.",,,,,Lattice
 conv_h_lattice_taken,Taken (Lattice I),Header,Taken (Lattice I),,,,,Lattice
 conv_lat_taken_hullRegenPerSecond,Hull regeneration per second (percent of max),Double,0.18,,,0,10,Lattice
-conv_lat_taken_hullRegenCap,Hull regeneration limit (fraction of max),Double,0.5,,,0,1,Lattice
+conv_lat_taken_reserve,Regeneration reserve (fraction of max hull),Double,0.33,,,0,5,Lattice
 conv_lat_taken_armorRegenPerSecond,Armour regeneration per second (percent of cell max),Double,0.6,,,0,20,Lattice
 conv_lat_taken_repairRatePercent,Campaign repair rate bonus (percent),Double,25.0,,,0,500,Lattice
 conv_lat_taken_explosionDamageMult,Death explosion damage multiplier,Double,1.5,,,1,20,Lattice
@@ -104,7 +103,7 @@ conv_lat_taken_crewLossPercent,Untended: crew casualties increase (percent),Doub
 conv_lat_taken_weaponMalfunctionChance,Untended: weapon malfunction chance (fraction),Double,0.015,,,0,1,Lattice
 conv_h_lattice_bound,Bound (Lattice II),Header,Bound (Lattice II),,,,,Lattice
 conv_lat_bound_hullRegenPerSecond,Hull regeneration per second (percent of max),Double,0.36,,,0,10,Lattice
-conv_lat_bound_hullRegenCap,Hull regeneration limit (fraction of max),Double,0.7,,,0,1,Lattice
+conv_lat_bound_reserve,Regeneration reserve (fraction of max hull),Double,0.66,,,0,5,Lattice
 conv_lat_bound_armorRegenPerSecond,Armour regeneration per second (percent of cell max),Double,1.2,,,0,20,Lattice
 conv_lat_bound_repairRatePercent,Campaign repair rate bonus (percent),Double,50.0,,,0,500,Lattice
 conv_lat_bound_explosionDamageMult,Death explosion damage multiplier,Double,2.5,,,1,20,Lattice
@@ -117,7 +116,7 @@ conv_lat_bound_crewLossPercent,Untended: crew casualties increase (percent),Doub
 conv_lat_bound_weaponMalfunctionChance,Untended: weapon malfunction chance (fraction),Double,0.045,,,0,1,Lattice
 conv_h_lattice_converged,Converged (Lattice III),Header,Converged (Lattice III),,,,,Lattice
 conv_lat_converged_hullRegenPerSecond,Hull regeneration per second (percent of max),Double,0.6,,,0,10,Lattice
-conv_lat_converged_hullRegenCap,Hull regeneration limit (fraction of max),Double,0.9,,,0,1,Lattice
+conv_lat_converged_reserve,Regeneration reserve (fraction of max hull),Double,1.0,,,0,5,Lattice
 conv_lat_converged_armorRegenPerSecond,Armour regeneration per second (percent of cell max),Double,1.8,,,0,20,Lattice
 conv_lat_converged_repairRatePercent,Campaign repair rate bonus (percent),Double,100.0,,,0,500,Lattice
 conv_lat_converged_explosionDamageMult,Death explosion damage multiplier,Double,4.0,,,1,20,Lattice
@@ -130,7 +129,11 @@ conv_lat_converged_crewLossPercent,Untended: crew casualties increase (percent),
 conv_lat_converged_weaponMalfunctionChance,Untended: weapon malfunction chance (fraction),Double,0.075,,,0,1,Lattice
 conv_h_lattice_hybrid,Academy-rebuilt ships (Symbiotic Lattice),Header,Academy-rebuilt ships (Symbiotic Lattice),,,,,Lattice
 conv_hyb_hullRegenPerSecond,Hull regeneration per second (percent of max),Double,0.12,,,0,10,Lattice
-conv_hyb_hullRegenCap,Hull regeneration limit (fraction of max),Double,0.4,,,0,1,Lattice
+conv_hyb_reserve,Regeneration reserve (fraction of max hull),Double,1.0,,,0,5,Lattice
+conv_h_reserve,Lattice reserve,Header,Lattice reserve,,,,,Lattice
+conv_reserve_recoveryMult,Reserve recovery (multiple of CR recovery rate),Double,1.0,,Between battles the reserve refills at the ship's combat readiness recovery rate times this.,0,10,Lattice
+conv_reserve_armorCost,Cost of a full armour repair (fraction of max hull),Double,0.5,,,0,5,Lattice
+conv_reserve_starvedBonusMult,Starving: combat bonus multiplier,Double,0.7,,"Once the reserve is empty, the lattice's combat bonuses are multiplied by this.",0,1,Lattice
 conv_hyb_armorRegenPerSecond,Armour regeneration per second (percent of cell max),Double,0.3,,,0,20,Lattice
 conv_hyb_armorPercent,Armour rating bonus (percent),Double,5.0,,,0,100,Lattice
 conv_hyb_fluxDissipationPercent,Flux dissipation bonus (percent),Double,25.0,,,0,200,Lattice

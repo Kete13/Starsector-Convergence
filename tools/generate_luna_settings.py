@@ -175,7 +175,7 @@ for st in ("Converged", "Bound", "Taken"):
 T = "Lattice"
 STAGE_FIELDS = [
     ("hullRegenPerSecond", "Hull regeneration per second (percent of max)", 0, 10),
-    ("hullRegenCap", "Hull regeneration limit (fraction of max)", 0, 1),
+    ("reserve", "Regeneration reserve (fraction of max hull)", 0, 5),
     ("armorRegenPerSecond", "Armour regeneration per second (percent of cell max)", 0, 20),
     ("repairRatePercent", "Campaign repair rate bonus (percent)", 0, 500),
     ("explosionDamageMult", "Death explosion damage multiplier", 1, 20),
@@ -197,7 +197,14 @@ for st, label in (("taken", "Taken (Lattice I)"), ("bound", "Bound (Lattice II)"
 hy = LA["hybrid"]
 header("conv_h_lattice_hybrid", "Academy-rebuilt ships (Symbiotic Lattice)", T)
 field("conv_hyb_hullRegenPerSecond", "Hull regeneration per second (percent of max)", "Double", hy["hullRegenPerSecond"], "", T, 0, 10)
-field("conv_hyb_hullRegenCap", "Hull regeneration limit (fraction of max)", "Double", hy["hullRegenCap"], "", T, 0, 1)
+field("conv_hyb_reserve", "Regeneration reserve (fraction of max hull)", "Double", hy["reserve"], "", T, 0, 5)
+rv = LA["reserve"]
+header("conv_h_reserve", "Lattice reserve", T)
+field("conv_reserve_recoveryMult", "Reserve recovery (multiple of CR recovery rate)", "Double", rv["recoveryMult"],
+      "Between battles the reserve refills at the ship's combat readiness recovery rate times this.", T, 0, 10)
+field("conv_reserve_armorCost", "Cost of a full armour repair (fraction of max hull)", "Double", rv["armorCost"], "", T, 0, 5)
+field("conv_reserve_starvedBonusMult", "Starving: combat bonus multiplier", "Double", rv["starvedBonusMult"],
+      "Once the reserve is empty, the lattice's combat bonuses are multiplied by this.", T, 0, 1)
 field("conv_hyb_armorRegenPerSecond", "Armour regeneration per second (percent of cell max)", "Double", hy["armorRegenPerSecond"], "", T, 0, 20)
 field("conv_hyb_armorPercent", "Armour rating bonus (percent)", "Double", hy["armorPercent"], "", T, 0, 100)
 field("conv_hyb_fluxDissipationPercent", "Flux dissipation bonus (percent)", "Double", hy["fluxDissipationPercent"], "", T, 0, 200)

@@ -159,7 +159,7 @@ public final class LunaOverrides implements LunaSettingsListener {
             LatticeConfig.Stage c = LatticeConfig.stage(stages[k]);
             String p = "conv_lat_" + stageKeys[k] + "_";
             c.hullRegenPerSecond = f(p + "hullRegenPerSecond", c.hullRegenPerSecond);
-            c.hullRegenCap = f(p + "hullRegenCap", c.hullRegenCap);
+            c.reserve = f(p + "reserve", c.reserve);
             c.armorRegenPerSecond = f(p + "armorRegenPerSecond", c.armorRegenPerSecond);
             c.repairRatePercent = f(p + "repairRatePercent", c.repairRatePercent);
             c.explosionDamageMult = f(p + "explosionDamageMult", c.explosionDamageMult);
@@ -172,7 +172,10 @@ public final class LunaOverrides implements LunaSettingsListener {
             c.weaponMalfunctionChance = f(p + "weaponMalfunctionChance", c.weaponMalfunctionChance);
         }
         LatticeConfig.hybridHullRegenPerSecond = f("conv_hyb_hullRegenPerSecond", LatticeConfig.hybridHullRegenPerSecond);
-        LatticeConfig.hybridHullRegenCap = f("conv_hyb_hullRegenCap", LatticeConfig.hybridHullRegenCap);
+        LatticeConfig.hybridReserve = f("conv_hyb_reserve", LatticeConfig.hybridReserve);
+        LatticeConfig.reserveRecoveryMult = f("conv_reserve_recoveryMult", LatticeConfig.reserveRecoveryMult);
+        LatticeConfig.reserveArmorCost = f("conv_reserve_armorCost", LatticeConfig.reserveArmorCost);
+        LatticeConfig.reserveStarvedBonusMult = f("conv_reserve_starvedBonusMult", LatticeConfig.reserveStarvedBonusMult);
         LatticeConfig.hybridArmorRegenPerSecond = f("conv_hyb_armorRegenPerSecond", LatticeConfig.hybridArmorRegenPerSecond);
         LatticeConfig.hybridArmorPercent = f("conv_hyb_armorPercent", LatticeConfig.hybridArmorPercent);
         LatticeConfig.hybridFluxDissipationPercent = f("conv_hyb_fluxDissipationPercent", LatticeConfig.hybridFluxDissipationPercent);

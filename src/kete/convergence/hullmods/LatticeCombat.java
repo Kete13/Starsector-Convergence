@@ -22,45 +22,6 @@ final class LatticeCombat {
         if (npc) ship.getMutableStats().getShieldDamageTakenMult().modifyMult("conv_npc_shields", 1f + LatticeConfig.npcShieldWeakness);
     }
 
-    /**
-     * Hull and armour regeneration.
-     *
-     * @param hullPerSecond  percent of maximum hull per second
-     * @param hullCap        fraction of maximum hull it repairs up to
-     * @param armorPerSecond percent of each cell's maximum armour per second
-     */
-    static void regenerate(ShipAPI ship, float amount, float hullPerSecond, float hullCap, float armorPerSecond) {
-        if (ship == null || !ship.isAlive() || ship.isHulk() || amount <= 0f) return;
-        CombatEngineAPI engine = Global.getCombatEngine();
-        if (engine == null || engine.isPaused()) return;
-
-        if (hullPerSecond > 0f) {
-            float max = ship.getMaxHitpoints();
-            float cap = max * hullCap;
-            float hp = ship.getHitpoints();
-            if (hp < cap) ship.setHitpoints(Math.min(cap, hp + max * hullPerSecond / 100f * amount));
-        }
-
-        if (armorPerSecond > 0f) {
-            ArmorGridAPI grid = ship.getArmorGrid();
-            if (grid == null) return;
-            float maxCell = grid.getMaxArmorInCell();
-            float add = maxCell * armorPerSecond / 100f * amount;
-            float[][] cells = grid.getGrid();
-            boolean changed = false;
-            for (int x = 0; x < cells.length; x++) {
-                for (int y = 0; y < cells[x].length; y++) {
-                    float v = cells[x][y];
-                    if (v < maxCell) {
-                        grid.setArmorValue(x, y, Math.min(maxCell, v + add));
-                        changed = true;
-                    }
-                }
-            }
-            if (changed) ship.syncWithArmorGridState();
-        }
-    }
-
     /** Regeneration multiplier from Severed engineering crew (1 if none). */
     static float crewRegen(ShipAPI ship) {
         if (ship == null) return 1f;
