@@ -107,6 +107,10 @@ public class ConvergenceFleetManager implements EveryFrameScript {
             chooseSystems();
             assignRatings();
         }
+        if (!testChecked) {
+            testChecked = true;
+            testSystems();
+        }
         cleanup();
 
         LocationAPI loc = player.getContainingLocation();
@@ -254,6 +258,45 @@ public class ConvergenceFleetManager implements EveryFrameScript {
         for (StarSystemAPI sys : systems) names.append(names.length() > 0 ? ", " : "").append(sys.getName());
         log.info("Convergence: " + systems.size() + " Convergence system(s) for " + remnant
                 + " active Remnant system(s): " + names);
+    }
+
+    /** Not saved: checked once per session. */
+    private transient boolean testChecked;
+    private static final String TEST_TAG = "conv_test_system";
+
+    /**
+     * Test mode: every unclaimed system (no markets, not core, Remnant, hidden or cut off) becomes a Convergence
+     * system for testing, rated like the rest. Turning test mode off hands them back on the next load; the ones
+     * picked normally stay.
+     */
+    private void testSystems() {
+        if (SpawnConfig.testMode) {
+            int added = 0;
+            for (StarSystemAPI sys : Global.getSector().getStarSystems()) {
+                if (sys.hasTag(SYSTEM_TAG) || sys.hasTag(Tags.THEME_REMNANT) || sys.hasTag(Tags.THEME_HIDDEN)
+                        || sys.hasTag(Tags.SYSTEM_CUT_OFF_FROM_HYPER) || sys.hasTag(Tags.THEME_CORE)
+                        || sys.getHyperspaceAnchor() == null || !Global.getSector().getEconomy().getMarkets(sys).isEmpty()) continue;
+                sys.addTag(SYSTEM_TAG);
+                sys.addTag(TEST_TAG);
+                if (!systems.contains(sys)) systems.add(sys);
+                added++;
+            }
+            if (added > 0) {
+                assignRatings();
+                log.info("Convergence: TEST MODE: " + added + " more system(s) made Convergence systems");
+                message("Test mode: " + added + " unclaimed systems are now Convergence systems.");
+            }
+        } else {
+            int removed = 0;
+            for (StarSystemAPI sys : Global.getSector().getStarSystems()) {
+                if (!sys.hasTag(TEST_TAG)) continue;
+                sys.removeTag(TEST_TAG);
+                sys.removeTag(SYSTEM_TAG);
+                systems.remove(sys);
+                removed++;
+            }
+            if (removed > 0) log.info("Convergence: test mode off: " + removed + " test system(s) handed back");
+        }
     }
 
     private boolean tooClose(StarSystemAPI sys) {

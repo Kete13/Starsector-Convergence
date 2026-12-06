@@ -15,9 +15,10 @@ import java.util.Map;
 
 /**
  * The lattice's glow: the ship's lattice mask (sprite_glow.png, built by tools/make_lattice_glow.py) drawn over the
- * ship. Its light follows the reserve: bright and quickly pulsing when full, fading, slowing and losing colour as
- * it drains; a dark copy fades in at the same time so a spent lattice looks dead, not just unlit. Red for the
- * Convergence stages, green for Severed ships. Ships without a mask get a faint coloured outline instead.
+ * ship, following the reserve. Above half it glows (red for Convergence stages, green for Severed), brighter and
+ * pulsing faster the fuller it is; at half the ship looks like its plain sprite; below half a grey copy of its
+ * coloured parts (sprite_dead.png) fades in until, empty, the ship is grey and lifeless. Ships whose sprite has no
+ * detectable lattice get a faint coloured outline above half instead.
  */
 public final class LatticeGlow extends BaseCombatLayeredRenderingPlugin {
     private static final String KEY = "conv_lattice_glow";
@@ -27,7 +28,7 @@ public final class LatticeGlow extends BaseCombatLayeredRenderingPlugin {
 
     private final ShipAPI ship;
     private final boolean severed;
-    private final SpriteAPI mask;
+    private final SpriteAPI mask, drained;
     private final CombatEngineLayers layer;
     private float time = (float) Math.random() * 10f;
 
@@ -44,7 +45,8 @@ public final class LatticeGlow extends BaseCombatLayeredRenderingPlugin {
         this.ship = ship;
         this.severed = severed;
         this.layer = layerAbove(ship.getLayer());
-        this.mask = load(ship.getHullSpec().getSpriteName());
+        this.mask = load(ship.getHullSpec().getSpriteName(), "_glow.png");
+        this.drained = load(ship.getHullSpec().getSpriteName(), "_dead.png");
     }
 
     /** Ships are drawn by size; drawing in the next layer up puts the glow just over its own ship. */
@@ -56,9 +58,9 @@ public final class LatticeGlow extends BaseCombatLayeredRenderingPlugin {
         return CombatEngineLayers.ABOVE_SHIPS_LAYER;
     }
 
-    private static SpriteAPI load(String sprite) {
+    private static SpriteAPI load(String sprite, String suffix) {
         if (sprite == null || !sprite.endsWith(".png")) return null;
-        String path = sprite.substring(0, sprite.length() - 4) + "_glow.png";
+        String path = sprite.substring(0, sprite.length() - 4) + suffix;
         Boolean ok = loaded.get(path);
         if (ok == null) {
             try {
@@ -101,27 +103,15 @@ public final class LatticeGlow extends BaseCombatLayeredRenderingPlugin {
         float level = level();
         time += amount * (0.6f + 1.6f * level); // the pulse slows as the reserve drains
         if (entity != null) entity.getLocation().set(ship.getLocation());
-        if (mask == null && level > 0f) {
-            // no mask: a faint outline in the lattice's colour, fading with the reserve
-            Color c = colour(level);
-            ship.setJitterUnder(KEY, new Color(c.getRed(), c.getGreen(), c.getBlue(), 60), 0.5f * level * pulse(), 3, 0f, 6f);
+        if (mask == null && level > 0.5f) {
+            // no mask: a faint outline in the lattice's colour above half reserve
+            Color c = severed ? GREEN : RED;
+            ship.setJitterUnder(KEY, new Color(c.getRed(), c.getGreen(), c.getBlue(), 60), (level - 0.5f) * pulse(), 3, 0f, 6f);
         }
     }
 
     private float pulse() {
         return 0.75f + 0.25f * (float) Math.sin(time * 2.2f);
-    }
-
-    /** The lattice's colour, losing saturation toward a dull grey as the reserve drains. */
-    private Color colour(float level) {
-        Color base = severed ? GREEN : RED;
-        float s = 0.25f + 0.75f * level;
-        int grey = 140;
-        return new Color(mix(grey, base.getRed(), s), mix(grey, base.getGreen(), s), mix(grey, base.getBlue(), s));
-    }
-
-    private static int mix(int a, int b, float t) {
-        return Math.max(0, Math.min(255, Math.round(a + (b - a) * t)));
     }
 
     private static boolean logged;
@@ -135,33 +125,42 @@ public final class LatticeGlow extends BaseCombatLayeredRenderingPlugin {
 
     @Override
     public void render(CombatEngineLayers l, ViewportAPI viewport) {
-        if (mask == null || l != layer) return;
+        if (l != layer || (mask == null && drained == null)) return;
         float alpha = ship.getCombinedAlphaMult() * viewport.getAlphaMult();
         if (ship.isPhased()) alpha *= 0.3f;
         if (alpha <= 0f) return;
         SpriteAPI hull = ship.getSpriteAPI();
         float level = level();
+        float x = ship.getLocation().x, y = ship.getLocation().y;
 
-        mask.setSize(hull.getWidth(), hull.getHeight());
-        mask.setCenter(hull.getCenterX(), hull.getCenterY());
-        mask.setAngle(ship.getFacing() - 90f);
-
-        // a spent lattice: darken it as the reserve drains
-        float dead = (1f - level) * 0.7f;
-        if (dead > 0.01f) {
-            mask.setNormalBlend();
-            mask.setColor(new Color(22, 18, 18));
-            mask.setAlphaMult(alpha * dead);
-            mask.renderAtCenter(ship.getLocation().x, ship.getLocation().y);
-        }
-        // the light of what's left
-        float lit = (float) Math.pow(level, 0.8) * pulse();
-        if (lit > 0.01f) {
+        // Above half reserve the lattice glows, brighter the fuller it is; at half it looks like the plain sprite;
+        // below half its colour drains until, empty, the ship is grey.
+        if (level > 0.5f && mask != null) {
+            float t = (level - 0.5f) * 2f;
+            fit(mask, hull);
             mask.setAdditiveBlend();
-            mask.setColor(colour(level));
-            mask.setAlphaMult(alpha * Math.min(1f, lit));
+            mask.setColor(severed ? GREEN : RED);
+            mask.setAlphaMult(alpha * Math.min(1f, t * pulse()));
+            mask.renderAtCenter(x, y);
+            float extra = Math.max(0f, (t - 0.4f) / 0.6f) * 0.7f * pulse(); // a full lattice burns hotter
+            if (extra > 0.01f) {
+                mask.setAlphaMult(alpha * extra);
+                mask.renderAtCenter(x, y);
+            }
             logOnce();
-            mask.renderAtCenter(ship.getLocation().x, ship.getLocation().y);
+        } else if (level < 0.5f && drained != null) {
+            float u = (0.5f - level) * 2f;
+            fit(drained, hull);
+            drained.setNormalBlend();
+            drained.setColor(Color.WHITE);
+            drained.setAlphaMult(alpha * Math.min(1f, u));
+            drained.renderAtCenter(x, y);
         }
+    }
+
+    private void fit(SpriteAPI s, SpriteAPI hull) {
+        s.setSize(hull.getWidth(), hull.getHeight());
+        s.setCenter(hull.getCenterX(), hull.getCenterY());
+        s.setAngle(ship.getFacing() - 90f);
     }
 }
