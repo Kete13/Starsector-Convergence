@@ -133,6 +133,12 @@
 	],
 	# {name}: her name is set by CCC; the scene does not need it
 	"academy_onslaught_notice":"!h The Onslaught in your fleet is the one the Academy was waiting for. Whatever is inside its lattice, they will want it opened carefully.",
+	# Arriving at the Academy with the Onslaught from the lead (only with Captains, Crews & Consciousness). {ship}
+	"academy_onslaught_arrival":"!h The yard chief is waiting at the dock before you've finished docking. The {ship} is the Onslaught their instruments have been screaming about since your salvage crews reported in. Leave it with the yard to be severed, and they'll open its lattice carefully.",
+	# ...and it is the player's flagship
+	"academy_onslaught_flagship":"It's your flagship, though. Shift your flag to another ship before you leave it with the yard.",
+	# ...and the player has no room for another notable captain in CCC
+	"academy_onslaught_limit":"!bad Make room among your notable captains before you collect it.",
 	"academy_vigil_notice":"!h The Onslaught's lattice is not empty.",
 	"academy_vigil_joins":"!h Captain Ilyra Sable has joined your fleet. The Onslaught was hers to begin with.",
 
