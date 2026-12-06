@@ -35,6 +35,8 @@ def skins():
         sprite = j.get("spriteName")
         if not sprite:
             continue
+        if j["skinHullId"].endswith("_taken"):
+            continue  # Taken ships have no regeneration, so no glow
         severed = "conv_hybrid_hull" in j.get("tags", [])
         out[j["skinHullId"]] = (sprite, severed)
     return out

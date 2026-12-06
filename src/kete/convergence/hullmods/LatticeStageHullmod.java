@@ -113,6 +113,11 @@ public abstract class LatticeStageHullmod extends BaseHullMod {
     private void advanceInCombatGuarded(ShipAPI ship, float amount) {
         LatticeCombat.npcShields(ship);
         LatticeConfig.Stage c = cfg();
+        // Taken ships' lattice hasn't taken hold: no regeneration, reserve or glow
+        if (stage == AssimilationStage.TAKEN) {
+            LatticeCombat.holdTheLine(ship);
+            return;
+        }
         float r = LatticeCombat.crewRegen(ship);
         LatticeReserve.Live reserve = LatticeReserve.of(ship, c.reserve);
         LatticeReserve.regenerate(ship, reserve, amount, c.hullRegenPerSecond * r, c.armorRegenPerSecond * r);
@@ -159,9 +164,13 @@ public abstract class LatticeStageHullmod extends BaseHullMod {
         Color h = Misc.getHighlightColor(), bad = Misc.getNegativeHighlightColor(), good = Misc.getPositiveHighlightColor();
         float pad = 10f, sub = 3f;
         tooltip.addSectionHeading("Regeneration", com.fs.starfarer.api.ui.Alignment.MID, pad);
-        tooltip.addPara("Repairs %s of maximum hull and %s of each armour cell's maximum per second in combat.", pad, good,
-                pct(c.hullRegenPerSecond), pct(c.armorRegenPerSecond));
-        reserveTooltip(tooltip, ship, c.reserve, false);
+        if (stage == AssimilationStage.TAKEN) {
+            tooltip.addPara("The lattice hasn't taken hold yet: no regeneration in combat.", pad, Misc.getGrayColor());
+        } else {
+            tooltip.addPara("Repairs %s of maximum hull and %s of each armour cell's maximum per second in combat.", pad, good,
+                    pct(c.hullRegenPerSecond), pct(c.armorRegenPerSecond));
+            reserveTooltip(tooltip, ship, c.reserve, false);
+        }
         tooltip.addPara("Repairs %s faster between battles.", sub, good, Math.round(c.repairRatePercent) + "%");
         tooltip.addPara("Peak performance time extended by %s.", sub, good, trim(LatticeConfig.stagePeakTimeBonusSeconds / 60f) + " minutes");
         if (stage != AssimilationStage.TAKEN) {
