@@ -19,6 +19,7 @@ Comments in each file explain every key. Changes to stats apply to a ship the ne
 | `convergenceSystem.regrowDays` | 90 | Days before a cleared system repopulates |
 | `systemEntry.chance`, `cooldownDays` | 0.03, 30 | Strays |
 | `salvage.*` | 25% / 3%, ×1.1 player rating, 30 ships | Salvage ambushes |
+| `salvage.mist`, `mistRadius`, `mistDays` | true, 1400, 10 | The nebula ambushes emerge from |
 | `impostor.detectChance`, `revealRange` | 0.15, 450 | Seeing through disguises |
 | `impostor.disguiseFactions`, `names`, `factionDisguiseNames` | | Who impostors pretend to be, and their fleet names |
 | `ratings."1"`–`"3"` | | Per threat rating: sleepers, fleet points, impostor chance, max ships, stage mix |

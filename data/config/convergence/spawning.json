@@ -59,7 +59,12 @@
 		# Its stage mix follows the challenge rating of the system, if it is a Convergence system.
 		"fleetRatingMult":1.1,
 		# an ambush may hold more ships than a resident fleet, so it can match a big player fleet
-		"maxShips":30
+		"maxShips":30,
+		# the ambush emerges from a nebula that forms around it (real nebula terrain: fleets inside are hard to see,
+		# and battles in it are fought in the clouds); not in hyperspace. It clears after "mistDays".
+		"mist":true,
+		"mistRadius":1400,
+		"mistDays":10
 	},
 
 	# Dormant fleets parked at a derelict or salvage site. Revealed and hostile; they guard the site.

@@ -47,6 +47,8 @@ public class ConvergenceFleetManager implements EveryFrameScript {
     public static final String SYSTEM_TAG = "conv_system";
 
     private final List<TrackedFleet> fleets = new ArrayList<>();
+    /** Ambush nebulae still to clear. Null in saves from before they existed. */
+    private List<Mist.Cloud> mists;
     /** This save's Convergence systems; chosen on the first frame. */
     private final List<StarSystemAPI> systems = new ArrayList<>();
     private boolean systemsChosen;
@@ -130,6 +132,17 @@ public class ConvergenceFleetManager implements EveryFrameScript {
             TrackedFleet t = it.next();
             if (!t.fleet.isAlive() || t.fleet.isEmpty()) it.remove();
         }
+        if (mists != null) {
+            Iterator<Mist.Cloud> m = mists.iterator();
+            while (m.hasNext()) {
+                Mist.Cloud c = m.next();
+                if (c == null) { m.remove(); continue; }
+                if (c.due()) {
+                    c.clear();
+                    m.remove();
+                }
+            }
+        }
     }
 
     // ------------------------------------------------------------------ triggers
@@ -168,14 +181,33 @@ public class ConvergenceFleetManager implements EveryFrameScript {
         float dist = 900f + rng.nextFloat() * 400f;
         // the site is gone; spawn relative to the player, who is right next to where it was
         loc.spawnFleet(pf, cos(angle) * dist, sin(angle) * dist, b.fleet);
+        // a nebula forms around them, and they come out of it straight at the player
+        boolean mist = false;
+        if (SpawnConfig.ambushMist) {
+            try {
+                Mist.Cloud cloud = Mist.add(loc, b.fleet.getLocation().x, b.fleet.getLocation().y,
+                        SpawnConfig.ambushMistRadius, SpawnConfig.ambushMistDays, rng);
+                if (cloud != null) {
+                    if (mists == null) mists = new ArrayList<>();
+                    mists.add(cloud);
+                    mist = true;
+                }
+            } catch (RuntimeException ex) {
+                log.warn("Convergence: couldn't raise the ambush nebula", ex);
+            }
+        }
+        b.fleet.clearAssignments();
         b.fleet.addAssignment(FleetAssignment.INTERCEPT, pf, 20f, "converging");
         b.fleet.addAssignment(FleetAssignment.GO_TO_LOCATION_AND_DESPAWN,
                 loc instanceof StarSystemAPI ? ((StarSystemAPI) loc).getCenter() : pf, 60f, "withdrawing");
         track(b, FleetKind.AMBUSH, false);
         lastSalvageSpawn = now();
 
-        message("As the salvage teams finish, drive signatures light one by one in the dark nearby. "
-                + "The transponders belong to ships reported missing. They are coming towards you.");
+        message(mist
+                ? "As the salvage teams finish, a mist blooms out of nothing nearby and swallows the stars. Drive signatures "
+                        + "light one by one inside it. The transponders belong to ships reported missing. They are coming towards you."
+                : "As the salvage teams finish, drive signatures light one by one in the dark nearby. "
+                        + "The transponders belong to ships reported missing. They are coming towards you.");
     }
 
     private void onEnterSystem(StarSystemAPI system, CampaignFleetAPI player) {

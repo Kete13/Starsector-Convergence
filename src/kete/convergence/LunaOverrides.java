@@ -82,6 +82,9 @@ public final class LunaOverrides implements LunaSettingsListener {
         SpawnConfig.salvageConvergenceSystemChance = f("conv_salvage_convergenceSystemChance", SpawnConfig.salvageConvergenceSystemChance);
         SpawnConfig.salvageChance = f("conv_salvage_unclaimedChance", SpawnConfig.salvageChance);
         SpawnConfig.salvageCooldownDays = f("conv_salvage_cooldownDays", SpawnConfig.salvageCooldownDays);
+        SpawnConfig.ambushMist = b("conv_salvage_mist", SpawnConfig.ambushMist);
+        SpawnConfig.ambushMistRadius = f("conv_salvage_mistRadius", SpawnConfig.ambushMistRadius);
+        SpawnConfig.ambushMistDays = f("conv_salvage_mistDays", SpawnConfig.ambushMistDays);
 
         // Fleets
         SpawnConfig.salvageFP = new float[]{f("conv_salvage_fpMin", SpawnConfig.salvageFP[0]), f("conv_salvage_fpMax", SpawnConfig.salvageFP[1])};
