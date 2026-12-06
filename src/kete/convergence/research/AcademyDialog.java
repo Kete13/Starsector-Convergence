@@ -224,12 +224,14 @@ public class AcademyDialog implements InteractionDialogPlugin {
             pickShips();
             return;
         } else if (data == Opt.COLLECT_HYBRID) {
+            FleetMemberAPI vigilShip = s.vigilSceneDone || !SeveredHero.available() ? null : vigilTarget(s.inHybrid, s);
             for (FleetMemberAPI m : s.inHybrid) {
                 Hybrids.convert(m);
                 Global.getSector().getPlayerFleet().getFleetData().addFleetMember(m);
                 Text.add(text(), "academy_hybrid_back", "ship", m.getShipName(), "hull", m.getHullSpec().getHullName());
                 // The Onslaught from the lead: the Academy found someone inside it. Only if CCC can actually bring her aboard.
-                if (!s.vigilSceneDone && m.getId().equals(s.onslaughtMemberId) && SeveredHero.available()) {
+                if (m == vigilShip) {
+                    Text.add(text(), "academy_vigil_notice");
                     Text.add(text(), "academy_vigil_found");
                     if (SeveredHero.recruit()) {
                         s.vigilSceneDone = true;
@@ -243,8 +245,25 @@ public class AcademyDialog implements InteractionDialogPlugin {
         options();
     }
 
+    /**
+     * The Onslaught the Academy's lead is about: the one remembered from the recovery, otherwise (the member's
+     * id doesn't always survive a recovery) any Convergence Onslaught while the lead is complete.
+     */
+    private static FleetMemberAPI vigilTarget(List<FleetMemberAPI> ships, ResearchState s) {
+        FleetMemberAPI any = null;
+        for (FleetMemberAPI m : ships) {
+            if (!ResearchState.isOnslaught(m)) continue;
+            if (m.getId().equals(s.onslaughtMemberId)) return m;
+            if (any == null && s.onslaughtRecovered) any = m;
+        }
+        return any;
+    }
+
     private void pickShips() {
         final List<FleetMemberAPI> pool = hybridCandidates();
+        if (!ResearchState.get().vigilSceneDone && SeveredHero.available() && vigilTarget(pool, ResearchState.get()) != null) {
+            Text.add(text(), "academy_onslaught_notice");
+        }
         Text.add(text(), "academy_hybrid_prices",
                 "frigate", "" + ResearchConfig.nodesPerShip(ResearchConfig.nodesFrigate), "destroyer", "" + ResearchConfig.nodesPerShip(ResearchConfig.nodesDestroyer),
                 "cruiser", "" + ResearchConfig.nodesPerShip(ResearchConfig.nodesCruiser), "capital", "" + ResearchConfig.nodesPerShip(ResearchConfig.nodesCapital),

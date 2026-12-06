@@ -98,6 +98,7 @@ public abstract class LatticeStageHullmod extends BaseHullMod {
 
     @Override
     public void advanceInCombat(ShipAPI ship, float amount) {
+        LatticeCombat.npcShields(ship);
         LatticeConfig.Stage c = cfg();
         float r = LatticeCombat.crewRegen(ship);
         LatticeCombat.regenerate(ship, amount, c.hullRegenPerSecond * r, c.hullRegenCap, c.armorRegenPerSecond * r);

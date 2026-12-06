@@ -25,6 +25,7 @@ public class SymbioticLattice extends BaseHullMod {
 
     @Override
     public void advanceInCombat(ShipAPI ship, float amount) {
+        LatticeCombat.npcShields(ship);
         float r = LatticeCombat.crewRegen(ship);
         LatticeCombat.regenerate(ship, amount, LatticeConfig.hybridHullRegenPerSecond * r,
                 LatticeConfig.hybridHullRegenCap, LatticeConfig.hybridArmorRegenPerSecond * r);
