@@ -60,10 +60,11 @@
 		"fleetRatingMult":1.1,
 		# an ambush may hold more ships than a resident fleet, so it can match a big player fleet
 		"maxShips":30,
-		# the ambush emerges from a nebula that forms around it (real nebula terrain: fleets inside are hard to see,
-		# and battles in it are fought in the clouds); not in hyperspace. It clears after "mistDays".
+		# a nebula forms around the player as the ambush appears, and the ambush comes out of it (real nebula terrain:
+		# sensor range inside is reduced, and battles in it are fought in the clouds); not in hyperspace. It clears
+		# after "mistDays".
 		"mist":true,
-		"mistRadius":1400,
+		"mistRadius":840,
 		"mistDays":10
 	},
 

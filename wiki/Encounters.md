@@ -38,7 +38,7 @@ Fleets that look like ordinary fleets and move towards you:
 Rare encounters in other remote systems: a 3% chance (× remoteness) on entering a system, with a 30-day cooldown. A stray is either a sleeper (only where there are derelicts) or an impostor, impostors twice as likely.
 
 ### Salvage ambushes
-After you **salvage** a derelict ship, station, probe, survey ship or similar site (anything used up by salvaging; debris fields don't count), a Convergence fleet may appear nearby and close in. A mist blooms out of nothing around it, and the fleet comes out of it straight at you. The mist is a real nebula, about 1,400 units across: fleets inside it are hard to see, and a battle fought there is fought in the clouds. It clears after about 10 days. In hyperspace there's no mist.
+After you **salvage** a derelict ship, station, probe, survey ship or similar site (anything used up by salvaging; debris fields don't count), a Convergence fleet may appear nearby and close in. A mist blooms out of nothing around you, and the fleet comes out of it straight at you. The mist is a real nebula, about 1,700 units across: fleets inside it are hard to see, and a battle fought there is fought in the clouds. It clears after about 10 days. In hyperspace there's no mist.
 
 | Where | Chance |
 | --- | --- |
