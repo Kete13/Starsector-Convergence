@@ -68,7 +68,12 @@ public class ConvergenceModPlugin extends BaseModPlugin {
         ResearchState.get().syncFlags();
         Academy.mark();
         sector.getListenerManager().addListener(new RecoveryListener(), true);
-        sector.getListenerManager().addListener(new kete.convergence.campaign.NoSale(), true);
+        // one instance under both listener types: whichever the game tells about a sale, it's undone once
+        kete.convergence.campaign.NoSale noSale = new kete.convergence.campaign.NoSale();
+        sector.getListenerManager().addListener(noSale, true);
+        sector.addTransientListener(noSale);
+        sector.addTransientScript(new kete.convergence.campaign.NoSale.Lifter());
+        kete.convergence.campaign.NoSale.unrestrict();
     }
 
     /** The Convergence negotiates with no one. */

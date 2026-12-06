@@ -140,3 +140,7 @@ The "readings going wild" line is a highlighted paragraph written into the post-
 ## Vigil trigger, regeneration, NPC shields
 
 The Ilyra scene at hybrid collection no longer relies on the recovered Onslaught keeping its member id: any Convergence Onslaught being hybridised counts once the lead is complete (the remembered one is preferred). Entering the hybrid ship picker with such an Onslaught shows a highlighted note. Regeneration rates (hull and armour per second, all stages and hybrids) are cut by 40%; caps unchanged. NPC fleets' Convergence ships take 25% more shield damage (`npcShieldWeakness`, lattice.json); the player's ships are unaffected.
+
+## Restricted Convergence hulls
+
+Taken, Bound and Converged hulls are restricted like AI ships: open and military markets won't take them, black markets will. The game's only ship sale restriction is `BaseSubmarketPlugin.isIllegalOnSubmarket`, which refuses automated ships (`Misc.isAutomated`: the `automated` hullmod or tag) outside black markets. Permanently automated hulls would bring the automated-ship rules (AI-core captains only, the Automated Ships skill), so `NoSale` tags the Convergence hull specs (and their d-modded versions) `automated` only while the player is at a market, and removes it on leaving, or whenever no dialog or screen is open. Hull specs aren't saved, so the tag can't outlive a session. A sale outside a black market that still gets through is undone as a backup. Replacing the vanilla submarket plugins was rejected: Nexerelin replaces the same rows.

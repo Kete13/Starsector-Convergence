@@ -1,7 +1,9 @@
 package kete.convergence.campaign;
 
 import com.fs.starfarer.api.Global;
+import com.fs.starfarer.api.campaign.BaseCampaignEventListener;
 import com.fs.starfarer.api.campaign.CargoAPI;
+import com.fs.starfarer.api.campaign.CampaignFleetAPI;
 import com.fs.starfarer.api.campaign.PlayerMarketTransaction;
 import com.fs.starfarer.api.campaign.econ.MarketAPI;
 import com.fs.starfarer.api.campaign.econ.SubmarketAPI;
@@ -13,55 +15,216 @@ import kete.convergence.StageHullTable;
 import org.apache.log4j.Logger;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
- * Convergence hulls can't be sold. The game has no sale restriction for ships (only for weapons and
- * items), so a sale is undone as soon as it completes: the ship goes back to the player's fleet and
- * the credits are taken back. Storing a ship (a free transfer) is not a sale and is left alone.
- * Registered as a transient listener.
+ * Convergence hulls (Taken, Bound, Converged) are restricted like AI ships: markets won't take them,
+ * only the black market. The game's one ship restriction is BaseSubmarketPlugin.isIllegalOnSubmarket:
+ * a ship it counts as automated (Misc.isAutomated: the "automated" hullmod or tag) can't be sold
+ * anywhere but a black market. Being automated permanently would bring the automated-ship rules
+ * (AI-core captains only, the Automated Ships skill), so the Convergence hull specs carry the tag only
+ * while the player is at a market, and lose it when they leave: hull specs aren't saved, so nothing
+ * can be left behind. Storage is a free transfer and is unaffected.
+ *
+ * Backup, in case the market screen ever lets one through: a sale outside a black market is undone
+ * (ship back, credits taken back), whichever listener the game tells about it, and on leaving the
+ * market any Convergence ship that ended up in a non-storage, non-black-market submarket is returned.
  */
-public class NoSale implements ColonyInteractionListener {
+public class NoSale extends BaseCampaignEventListener implements ColonyInteractionListener,
+        com.fs.starfarer.api.campaign.listeners.SubmarketInteractionListener {
+    /** The hull tag Misc.isAutomated looks for. */
+    static final String AUTOMATED = "automated";
+    private static final java.util.Set<String> tagged = new java.util.HashSet<>();
+
+    /** Null until checked: whether a hull spec's tags can be taken off again (getTags() is the live set). */
+    private static Boolean removable;
+
+    /**
+     * Checks once that a tag added to a hull spec can be removed again. If it can't, the restriction stays off
+     * (only the backup undo runs), so a Convergence ship can never be left counting as automated.
+     */
+    private static boolean tagsRemovable() {
+        if (removable != null) return removable;
+        removable = false;
+        try {
+            for (com.fs.starfarer.api.combat.ShipHullSpecAPI spec : Global.getSettings().getAllShipHullSpecs()) {
+                if (spec == null || StageHullTable.stageOf(spec.getHullId()) == AssimilationStage.ORIGINAL) continue;
+                String probe = "conv_tag_probe";
+                spec.addTag(probe);
+                spec.getTags().remove(probe);
+                removable = !spec.hasTag(probe);
+                break;
+            }
+        } catch (RuntimeException ex) {
+            removable = false;
+        }
+        Global.getLogger(NoSale.class).info("Convergence: market restriction for Convergence hulls "
+                + (removable ? "enabled" : "disabled (hull tags can't be removed; sales are undone instead)"));
+        return removable;
+    }
+
+    /** Restricts every Convergence hull spec (stage hulls and their d-modded versions) while at a market. */
+    public static void restrict() {
+        if (!tagged.isEmpty() || !tagsRemovable()) return;
+        for (com.fs.starfarer.api.combat.ShipHullSpecAPI spec : Global.getSettings().getAllShipHullSpecs()) {
+            if (spec == null || StageHullTable.stageOf(spec.getHullId()) == AssimilationStage.ORIGINAL) continue;
+            if (spec.hasTag(AUTOMATED)) continue; // genuinely automated hulls keep theirs
+            spec.addTag(AUTOMATED);
+            tagged.add(spec.getHullId());
+        }
+    }
+
+    /** Lifts the market restriction (leaving the market, or any time no dialog or screen is open). */
+    public static void unrestrict() {
+        if (tagged.isEmpty()) return;
+        for (String id : tagged) {
+            try {
+                com.fs.starfarer.api.combat.ShipHullSpecAPI spec = Global.getSettings().getHullSpec(id);
+                if (spec != null) {
+                    spec.getTags().remove(AUTOMATED);
+                    if (spec.hasTag(AUTOMATED)) Global.getLogger(NoSale.class).error("Convergence: couldn't lift the market restriction from " + id);
+                }
+            } catch (RuntimeException ex) {
+                Global.getLogger(NoSale.class).error("Convergence: couldn't lift the market restriction from " + id, ex);
+            }
+        }
+        tagged.clear();
+    }
+
+    public static boolean restricted() {
+        return !tagged.isEmpty();
+    }
+
+    @Override
+    public void reportPlayerOpenedSubmarket(SubmarketAPI submarket,
+            com.fs.starfarer.api.campaign.listeners.SubmarketInteractionListener.SubmarketInteractionType type) {
+        restrict();
+    }
+
+    /** Lifts the restriction once the player is back on the campaign map with nothing open. */
+    public static class Lifter implements com.fs.starfarer.api.EveryFrameScript {
+        @Override
+        public boolean isDone() {
+            return false;
+        }
+
+        @Override
+        public boolean runWhilePaused() {
+            return true;
+        }
+
+        @Override
+        public void advance(float amount) {
+            if (!restricted()) return;
+            com.fs.starfarer.api.campaign.CampaignUIAPI ui = Global.getSector().getCampaignUI();
+            if (ui != null && !ui.isShowingDialog() && ui.getCurrentCoreTab() == null) unrestrict();
+        }
+    }
     private static final Logger log = Global.getLogger(NoSale.class);
+
+    /** Convergence ships in the player's fleet when the market was opened: member id -> member. */
+    private final Map<String, FleetMemberAPI> atOpen = new HashMap<>();
+
+    public NoSale() {
+        super(false);
+    }
 
     public static boolean isUnsellable(FleetMemberAPI m) {
         return m != null && m.getHullSpec() != null
                 && StageHullTable.stageOf(m.getHullSpec().getHullId()) != AssimilationStage.ORIGINAL;
     }
 
-    @Override
-    public void reportPlayerMarketTransaction(PlayerMarketTransaction t) {
-        if (t == null || t.getShipsSold() == null || t.getSubmarket() == null) return;
-        SubmarketAPI sub = t.getSubmarket();
-        if (sub.getPlugin() != null && sub.getPlugin().isFreeTransfer()) return; // storage, not a sale
-        List<PlayerMarketTransaction.ShipSaleInfo> sold = new ArrayList<>(t.getShipsSold());
-        List<String> names = new ArrayList<>();
-        for (PlayerMarketTransaction.ShipSaleInfo info : sold) {
-            FleetMemberAPI m = info.getMember();
-            if (!isUnsellable(m)) continue;
-            try {
-                CargoAPI cargo = sub.getCargo();
-                if (cargo != null && cargo.getMothballedShips() != null) cargo.getMothballedShips().removeFleetMember(m);
-                Global.getSector().getPlayerFleet().getFleetData().addFleetMember(m);
-                Global.getSector().getPlayerFleet().getCargo().getCredits().subtract(info.getPrice());
-                names.add(m.getShipName());
-            } catch (RuntimeException ex) {
-                log.warn("Convergence: couldn't undo the sale of " + m.getShipName(), ex);
-            }
-        }
-        if (!names.isEmpty()) {
-            Global.getSector().getCampaignUI().addMessage(
-                    "Convergence hulls can't be sold. " + String.join(", ", names) + " returned to your fleet, and the credits taken back.",
-                    Misc.getNegativeHighlightColor());
-            log.info("Convergence: undid the sale of " + names);
+    private static CampaignFleetAPI player() {
+        return Global.getSector().getPlayerFleet();
+    }
+
+    private static boolean inPlayerFleet(FleetMemberAPI m) {
+        for (FleetMemberAPI f : player().getFleetData().getMembersListCopy()) if (f == m || f.getId().equals(m.getId())) return true;
+        return false;
+    }
+
+    /** Moves the ship from the submarket back to the player's fleet and takes the credits back. */
+    private static boolean undo(FleetMemberAPI m, SubmarketAPI sub, float price) {
+        if (inPlayerFleet(m)) return false; // already returned by the other listener
+        try {
+            CargoAPI cargo = sub == null ? null : sub.getCargo();
+            if (cargo != null && cargo.getMothballedShips() != null) cargo.getMothballedShips().removeFleetMember(m);
+            player().getFleetData().addFleetMember(m);
+            if (price > 0f) player().getCargo().getCredits().subtract(price);
+            return true;
+        } catch (RuntimeException ex) {
+            log.warn("Convergence: couldn't undo the sale of " + m.getShipName(), ex);
+            return false;
         }
     }
 
-    @Override
-    public void reportPlayerOpenedMarket(MarketAPI market) {}
+    private static void announce(List<String> names) {
+        if (names.isEmpty()) return;
+        Global.getSector().getCampaignUI().addMessage(
+                "Convergence hulls are restricted: only a black market will take them. " + Misc.getAndJoined(names) + " returned to your fleet, and the credits taken back.",
+                Misc.getNegativeHighlightColor());
+        log.info("Convergence: undid the sale of " + names);
+    }
+
+    private static boolean isStorage(SubmarketAPI sub) {
+        return sub.getPlugin() != null && sub.getPlugin().isFreeTransfer();
+    }
+
+    /** Black markets take restricted ships, as they do AI ships. */
+    private static boolean isBlackMarket(SubmarketAPI sub) {
+        return sub.getPlugin() != null && sub.getPlugin().isBlackMarket();
+    }
 
     @Override
-    public void reportPlayerClosedMarket(MarketAPI market) {}
+    public void reportPlayerMarketTransaction(PlayerMarketTransaction t) {
+        if (t == null || t.getShipsSold() == null || t.getSubmarket() == null) return;
+        if (isStorage(t.getSubmarket()) || isBlackMarket(t.getSubmarket())) return;
+        List<String> names = new ArrayList<>();
+        for (PlayerMarketTransaction.ShipSaleInfo info : new ArrayList<>(t.getShipsSold())) {
+            FleetMemberAPI m = info.getMember();
+            if (isUnsellable(m) && undo(m, t.getSubmarket(), info.getPrice())) names.add(m.getShipName());
+        }
+        announce(names);
+    }
+
+    @Override
+    public void reportPlayerOpenedMarket(MarketAPI market) {
+        restrict();
+        atOpen.clear();
+        if (player() == null) return;
+        for (FleetMemberAPI m : player().getFleetData().getMembersListCopy()) if (isUnsellable(m)) atOpen.put(m.getId(), m);
+    }
+
+    @Override
+    public void reportPlayerClosedMarket(MarketAPI market) {
+        unrestrict();
+        if (market == null || atOpen.isEmpty() || player() == null) {
+            atOpen.clear();
+            return;
+        }
+        List<String> names = new ArrayList<>();
+        for (FleetMemberAPI m : new ArrayList<>(atOpen.values())) {
+            if (inPlayerFleet(m)) continue;
+            for (SubmarketAPI sub : market.getSubmarketsCopy()) {
+                if (isStorage(sub) || isBlackMarket(sub) || sub.getCargo() == null || sub.getCargo().getMothballedShips() == null) continue;
+                boolean there = false;
+                for (FleetMemberAPI s : sub.getCargo().getMothballedShips().getMembersListCopy()) {
+                    if (s == m || s.getId().equals(m.getId())) {
+                        there = true;
+                        break;
+                    }
+                }
+                if (there && undo(m, sub, m.getBaseSellValue())) {
+                    names.add(m.getShipName());
+                    break;
+                }
+            }
+        }
+        atOpen.clear();
+        announce(names);
+    }
 
     @Override
     public void reportPlayerOpenedMarketAndCargoUpdated(MarketAPI market) {}
