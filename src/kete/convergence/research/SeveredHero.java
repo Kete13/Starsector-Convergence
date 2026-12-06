@@ -28,12 +28,30 @@ public final class SeveredHero {
             if (!Global.getSettings().getModManager().isModEnabled(SeveredCrew.CCC_MOD_ID)) return;
             Class<?> api = Class.forName("kete.fo.CrewApi", true, SeveredHero.class.getClassLoader());
             MethodHandles.Lookup lookup = MethodHandles.publicLookup();
-            if (((Integer) api.getField("VERSION").get(null)) < 2) return;
+            // VERSION through a method handle: Starsector doesn't allow java.lang.reflect (getField threw,
+            // which silently switched the whole notable-captain hand-off off)
+            int version = (int) lookup.findStaticGetter(api, "VERSION", int.class).invoke();
+            if (version < 2) {
+                Global.getLogger(SeveredHero.class).info("Convergence: CCC CrewApi is version " + version + "; the severed captain needs 2");
+                return;
+            }
             status = lookup.findStatic(api, "heroStatus", MethodType.methodType(String.class, String.class));
             recruit = lookup.findStatic(api, "recruitHero", MethodType.methodType(String.class, String.class));
+            Global.getLogger(SeveredHero.class).info("Convergence: CCC notable-captain API found (CrewApi version " + version + ")");
         } catch (Throwable t) {
             status = recruit = null;
             Global.getLogger(SeveredHero.class).info("Convergence: CCC notable-captain API not available (" + t + ")");
+        }
+    }
+
+    /** CCC's answer for her (AVAILABLE, LIMIT, RECRUITED, ...), or null when CCC or its hero API isn't there. */
+    public static String status() {
+        resolve();
+        if (status == null) return null;
+        try {
+            return (String) status.invoke(KEY);
+        } catch (Throwable t) {
+            return null;
         }
     }
 

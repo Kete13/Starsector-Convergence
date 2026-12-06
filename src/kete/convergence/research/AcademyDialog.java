@@ -48,7 +48,26 @@ public class AcademyDialog implements InteractionDialogPlugin {
     @Override
     public void init(InteractionDialogAPI dialog) {
         this.dialog = dialog;
+        onslaughtArrival();
         options();
+    }
+
+    /**
+     * Arriving with the Onslaught from the lead: the Academy says so straight away, not only in the ship picker,
+     * and says what's in the way (it's the flagship; no room among notable captains). Only with CCC's hero API.
+     */
+    private void onslaughtArrival() {
+        ResearchState s = ResearchState.get();
+        if (s.vigilSceneDone || s.stage != ResearchState.Stage.UNLOCKED) return;
+        FleetMemberAPI onslaught = vigilTarget(Global.getSector().getPlayerFleet().getFleetData().getMembersListCopy(), s);
+        if (onslaught == null) return;
+        String status = SeveredHero.status();
+        Global.getLogger(AcademyDialog.class).info("Convergence: the lead's Onslaught is at the Academy (" + onslaught.getShipName()
+                + "); CCC says the severed captain is " + status);
+        if (status == null || SeveredHero.RECRUITED.equals(status)) return;
+        Text.add(text(), "academy_onslaught_arrival", "ship", onslaught.getShipName());
+        if (onslaught.isFlagship()) Text.add(text(), "academy_onslaught_flagship");
+        if ("LIMIT".equals(status)) Text.add(text(), "academy_onslaught_limit");
     }
 
     private TextPanelAPI text() {
