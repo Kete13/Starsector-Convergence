@@ -37,4 +37,4 @@ The lattice hasn't taken hold yet. Only Bound, Converged and Severed ships regen
 In hyperspace beside each Convergence system, raised the first time you meet a Convergence fleet inside that system. See [[Encounters#warning-beacons]].
 
 **How do I test things quickly?**
-Turn on **test mode**. See [[Configuration#test-mode]].
+Set `"testMode": true` in `data/config/convergence/spawning.json` (it isn't in the mod menu). See [[Configuration#test-mode]].

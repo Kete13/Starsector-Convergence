@@ -30,4 +30,4 @@ These show once per session when something is quietly unavailable:
 | `Convergence: Captains, Crews & Consciousness found; Severed crew enabled` | Severed crew are on |
 | `Convergence: lattice glow drawn on <hull>` | The glow is rendering |
 | `Convergence: market restriction for Convergence hulls enabled` | The sale restriction is working |
-| `Convergence: LunaLib settings applied (TEST MODE)` | Test mode is on |
+| `Convergence: spawning config loaded (TEST MODE)` | Test mode is on |
