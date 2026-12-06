@@ -22,6 +22,7 @@ The Convergence is an **exceptionally rare exploration threat**, not a conventio
 - Optional integration with Captains, Crews & Consciousness; no hard dependency.
 
 ## Documents
+- **[Wiki](https://github.com/Kete13/Starsector-Convergence/wiki)** for players and modders. Its pages live in `wiki/` and are published with `tools/publish_wiki.sh`.
 - [Design decisions](docs/design-decisions.md) — takes precedence over earlier proposals
 - [Faction and encounters](docs/faction-and-encounters.md)
 - [Assimilation and assets](docs/assimilation-and-assets.md)
