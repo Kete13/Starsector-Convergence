@@ -98,7 +98,7 @@ field("conv_salvage_unclaimedChance", "Chance in other unclaimed space", "Double
       "Any system without a market, or hyperspace; doubled at full remoteness. Never in Remnant or core systems.", T, 0, 1)
 field("conv_salvage_cooldownDays", "Cooldown outside Convergence systems (days)", "Double", v["cooldownDays"], "", T, 0, 365)
 field("conv_salvage_mist", "Ambushes emerge from a nebula", "Boolean", v["mist"],
-      "A nebula forms around a salvage ambush as it appears (not in hyperspace), then clears after some days.", T)
+      "A nebula forms around your fleet as a salvage ambush appears (not in hyperspace), then clears after some days.", T)
 field("conv_salvage_mistRadius", "Ambush nebula radius (map units)", "Double", v["mistRadius"], "", T, 400, 4000)
 field("conv_salvage_mistDays", "Ambush nebula lasts (days)", "Double", v["mistDays"], "", T, 1, 120)
 

@@ -99,7 +99,7 @@ public final class SpawnConfig {
     public static int ambushMaxShips = 30;
     /** Salvage ambushes emerge from a nebula that forms around them (not in hyperspace). */
     public static boolean ambushMist = true;
-    public static float ambushMistRadius = 1400f;
+    public static float ambushMistRadius = 840f;
     public static float ambushMistDays = 10f;
 
     /** Rating 1..3 (0 or less counts as 1, more than 3 as 3). */

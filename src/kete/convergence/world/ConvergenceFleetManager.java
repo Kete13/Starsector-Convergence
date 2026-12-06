@@ -181,11 +181,11 @@ public class ConvergenceFleetManager implements EveryFrameScript {
         float dist = 900f + rng.nextFloat() * 400f;
         // the site is gone; spawn relative to the player, who is right next to where it was
         loc.spawnFleet(pf, cos(angle) * dist, sin(angle) * dist, b.fleet);
-        // a nebula forms around them, and they come out of it straight at the player
+        // a nebula forms around the player, and the ambush comes out of it straight at them
         boolean mist = false;
         if (SpawnConfig.ambushMist) {
             try {
-                Mist.Cloud cloud = Mist.add(loc, b.fleet.getLocation().x, b.fleet.getLocation().y,
+                Mist.Cloud cloud = Mist.add(loc, pf.getLocation().x, pf.getLocation().y,
                         SpawnConfig.ambushMistRadius, SpawnConfig.ambushMistDays, rng);
                 if (cloud != null) {
                     if (mists == null) mists = new ArrayList<>();
@@ -204,8 +204,8 @@ public class ConvergenceFleetManager implements EveryFrameScript {
         lastSalvageSpawn = now();
 
         message(mist
-                ? "As the salvage teams finish, a mist blooms out of nothing nearby and swallows the stars. Drive signatures "
-                        + "light one by one inside it. The transponders belong to ships reported missing. They are coming towards you."
+                ? "As the salvage teams finish, a mist blooms out of nothing around your fleet and swallows the stars. Drive signatures "
+                        + "light one by one in it. The transponders belong to ships reported missing. They are coming towards you."
                 : "As the salvage teams finish, drive signatures light one by one in the dark nearby. "
                         + "The transponders belong to ships reported missing. They are coming towards you.");
     }
