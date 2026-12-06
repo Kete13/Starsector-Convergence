@@ -33,6 +33,8 @@ public final class WarningBeacons {
     public static final String[] LEVEL_FLAGS = {"$convergenceLow", "$convergenceMedium", "$convergenceHigh"};
     /** Older saves: beacons raised before they matched vanilla had this id prefix. */
     private static final String OLD_ID_PREFIX = "conv_warning_";
+    /** Furthest from the system's hyperspace anchor a beacon goes. */
+    static final float MAX_RADIUS = 1400f;
 
     private WarningBeacons() {}
 
@@ -84,6 +86,8 @@ public final class WarningBeacons {
         CustomCampaignEntityAPI beacon = Global.getSector().getHyperspace().addCustomEntity(
                 null, null, Entities.WARNING_BEACON, Factions.NEUTRAL);
         beacon.addTag(TAG);
+        // the game's generic beacon tag too, for anything that looks beacons up by tag (rules, other mods)
+        beacon.addTag(Tags.WARNING_BEACON);
         int level = Math.max(1, Math.min(3, rating));
         beacon.getMemoryWithoutUpdate().set(LEVEL_FLAGS[level - 1], true);
         beacon.addTag(level == 3 ? Tags.BEACON_HIGH : level == 2 ? Tags.BEACON_MEDIUM : Tags.BEACON_LOW);
@@ -94,7 +98,9 @@ public final class WarningBeacons {
         } else {
             float angleOffset = 20f + rng.nextFloat() * 20f;
             float angle = Misc.getAngleInDegrees(anchor.getLocation(), closestPoint.getLocation()) + angleOffset;
-            float radius = closestRange;
+            // vanilla uses the jump point's distance; capped so mods that tie a hyperspace beacon to the system
+            // within 1500 of its anchor (Captains, Crews & Consciousness' autonomous fleets) still find it
+            float radius = Math.min(closestRange, MAX_RADIUS);
             if (closestPoint.getOrbit() != null) {
                 beacon.setOrbit(Global.getFactory().createCircularOrbitPointingDown(
                         anchor, angle, radius, closestPoint.getOrbit().getOrbitalPeriod()));
@@ -127,7 +133,8 @@ public final class WarningBeacons {
         if (Global.getSector() == null || Global.getSector().getHyperspace() == null) return;
         List<SectorEntityToken> old = new ArrayList<>();
         for (CustomCampaignEntityAPI e : Global.getSector().getHyperspace().getCustomEntities()) {
-            if (e.getId() != null && e.getId().startsWith(OLD_ID_PREFIX) && !e.hasTag(TAG)) old.add(e);
+            // raised before they matched vanilla: custom id, and our tag missing or added without a danger level
+            if (e.getId() != null && e.getId().startsWith(OLD_ID_PREFIX)) old.add(e);
         }
         for (SectorEntityToken e : old) {
             String sysId = e.getId().substring(OLD_ID_PREFIX.length());
