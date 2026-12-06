@@ -12,6 +12,16 @@ import kete.convergence.campaign.LatticeCaptains;
 final class LatticeCombat {
     private LatticeCombat() {}
 
+    /** NPC fleets' Convergence ships have weaker shields (idempotent: keyed modifier). */
+    static void npcShields(ShipAPI ship) {
+        boolean npc = ship.getOwner() == 1;
+        com.fs.starfarer.api.fleet.FleetMemberAPI m = ship.getFleetMember();
+        if (m != null && m.getFleetData() != null && m.getFleetData().getFleet() != null) {
+            npc = !m.getFleetData().getFleet().isPlayerFleet();
+        }
+        if (npc) ship.getMutableStats().getShieldDamageTakenMult().modifyMult("conv_npc_shields", 1f + LatticeConfig.npcShieldWeakness);
+    }
+
     /**
      * Hull and armour regeneration.
      *

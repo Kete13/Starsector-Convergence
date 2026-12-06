@@ -132,6 +132,8 @@
 		"The engineer looks back toward the lock. \"She asked us to stop cutting. Then she asked who had command.\""
 	],
 	# {name}: her name is set by CCC; the scene does not need it
+	"academy_onslaught_notice":"!h The Onslaught in your fleet is the one the Academy was waiting for. Whatever is inside its lattice, they will want it opened carefully.",
+	"academy_vigil_notice":"!h The Onslaught's lattice is not empty.",
 	"academy_vigil_joins":"!h Captain Ilyra Sable has joined your fleet. The Onslaught was hers to begin with.",
 
 	# ------------------------------------------------------------------ intel
