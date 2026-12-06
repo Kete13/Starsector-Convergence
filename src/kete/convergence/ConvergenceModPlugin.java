@@ -52,6 +52,7 @@ public class ConvergenceModPlugin extends BaseModPlugin {
         LunaBridge.apply();  // LunaLib may have loaded after us at startup; re-read its values
         SettledSpace.invalidate();
         ConvergenceFleetManager.get().crewFleets();
+        kete.convergence.world.WarningBeacons.upgradeOld();
         SectorAPI sector = Global.getSector();
         sector.addTransientListener(new CommsListener());
         sector.addTransientScript(new kete.convergence.campaign.WeaponLock());

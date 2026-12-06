@@ -1,4 +1,29 @@
 id,trigger,conditions,script,text,options,notes
 convAcademyOption,PopulateOptions,"$conv_academy
-$global.conv_research",,,"45:convAcademy:Discuss the Convergence research","Galatia Academy: shown once the player is carrying a catatonic Convergence captain (kete.convergence.research)"
-convAcademySelected,DialogOptionSelected,$option == convAcademy,ConvAcademy,,,"Opens kete.convergence.research.AcademyDialog; its Back option returns to the Academy's options"
+$global.conv_research",,,45:convAcademy:Discuss the Convergence research,Galatia Academy: shown once the player is carrying a catatonic Convergence captain (kete.convergence.research)
+convAcademySelected,DialogOptionSelected,$option == convAcademy,ConvAcademy,,,Opens kete.convergence.research.AcademyDialog; its Back option returns to the Academy's options
+convBeaconLow,OpenInteractionDialog,"$tag:warning_beacon
+$tag:conv_warning_beacon
+$convergenceLow","ShowDefaultVisual
+SetShortcut convBeaconLeave ""ESCAPE""","An old Domain quarantine beacon, its housing scarred and resealed many times over. It drifted dark for cycles, until something in this system woke it again. Its transmitter still carries the Exploration Directorate's seal.
+
+This autonomous warning beacon emits a looping message.
+
+""CAUTION: Quarantine notice. Traces of a biomechanical contagion have been recorded in this star system. Do not board derelict vessels. Do not answer distress calls. Report all contacts to the nearest Domain Navy post.""",convBeaconLeave:Leave,"Convergence warning beacon, threat level low (kete.convergence.world.WarningBeacons). Edit the text here."
+convBeaconMedium,OpenInteractionDialog,"$tag:warning_beacon
+$tag:conv_warning_beacon
+$convergenceMedium","ShowDefaultVisual
+SetShortcut convBeaconLeave ""ESCAPE""","An old Domain quarantine beacon, its housing scarred and resealed many times over. It drifted dark for cycles, until something in this system woke it again. Its transmitter still carries the Exploration Directorate's seal.
+
+This autonomous warning beacon emits a looping message.
+
+""WARNING: Quarantine in force. An established biomechanical contagion is active in this star system. Infected vessels may mimic civilian traffic and friendly fleets. Do not board derelicts. Do not recover the dead. Entry by unauthorized parties is forbidden.""",convBeaconLeave:Leave,"Convergence warning beacon, threat level medium (kete.convergence.world.WarningBeacons). Edit the text here."
+convBeaconHigh,OpenInteractionDialog,"$tag:warning_beacon
+$tag:conv_warning_beacon
+$convergenceHigh","ShowDefaultVisual
+SetShortcut convBeaconLeave ""ESCAPE""","An old Domain quarantine beacon, its housing scarred and resealed many times over. It drifted dark for cycles, until something in this system woke it again. Its transmitter still carries the Exploration Directorate's seal.
+
+This autonomous warning beacon emits a looping message.
+
+""DANGER: Quarantine in force. This star system is overrun by a biomechanical contagion. Treat every vessel here as infected, including those that say otherwise. Domain Navy assets lost in this system: record corrupted. Do not enter. Do not board. Do not recover the dead.""",convBeaconLeave:Leave,"Convergence warning beacon, threat level high (kete.convergence.world.WarningBeacons). Edit the text here."
+convBeaconLeave,DialogOptionSelected,$option == convBeaconLeave,DismissDialog,,,
