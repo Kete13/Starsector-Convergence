@@ -21,7 +21,7 @@
 The mod has no hard dependency on any of them. If CCC is installed but too old to use, you get a one-time in-game notice instead of a crash.
 
 ## Nexerelin
-Compatible. The mod never replaces vanilla submarket plugins (Nexerelin replaces the same rows). The sale restriction on Convergence ships uses the game's own automated-ship rule instead. See [[Severed-Ships#selling]].
+Compatible. The mod never replaces vanilla submarket plugins (Nexerelin replaces the same rows). The sale restriction on Convergence ships uses the game's own automated-ship rule instead. See [Severed Ships](Severed-Ships#selling).
 
 ## Adding the mod to an existing save
 Works. On the first frame after loading, the mod:

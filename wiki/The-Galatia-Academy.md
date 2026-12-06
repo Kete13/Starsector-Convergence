@@ -12,7 +12,7 @@ At the Academy, choose **Hand over the catatonic captain**. The researchers ask 
 
 ## 3. The answer
 When you come back, the captain has died, but not before the researchers mapped how the lattice holds its hosts. They can calm it:
-- From now on **Convergence ships can be recovered** after battle like any other, including fleets already in the world. They keep their stage hull and its [[untended penalties|Assimilation-Stages#untended-lattice-penalties]].
+- From now on **Convergence ships can be recovered** after battle like any other, including fleets already in the world. They keep their stage hull and its [untended penalties](Assimilation-Stages#untended-lattice-penalties).
 - Every recovered Convergence ship comes with its **woven captain**: catatonic, kept in your medical bay. They aren't officers yet.
 - A Convergence ship you **destroy and don't recover** still has a **60%** chance that your salvage crews pull its captain out of the wreck.
 
@@ -28,12 +28,12 @@ Choose **Leave woven captains for rehabilitation**, then pick how many to hand o
 | Dormant Lattice Nodes | 1 per 7 captains, rounded up |
 | Outcome | **15%** come back **fit for duty**; the rest are lost to death, madness or despair (40 / 30 / 30) |
 
-Outcomes are decided at hand-over, so reloading before collection doesn't change them. Those lost to madness or despair stay with the Academy. Collect the survivors with **Collect the freed captains**. They become [[Freed Captains|Freed-Captains]].
+Outcomes are decided at hand-over, so reloading before collection doesn't change them. Those lost to madness or despair stay with the Academy. Collect the survivors with **Collect the freed captains**. They become [Freed Captains](Freed-Captains).
 
-With [[CCC|Captains-Crews-and-Consciousness]] installed, Severed command crew can come back as well.
+With [CCC](Captains-Crews-and-Consciousness) installed, Severed command crew can come back as well.
 
 ## 5. Severing (repeatable)
-Choose **Leave Convergence ships to be severed**. The Academy rebuilds Taken, Bound or Converged ships into [[Severed Ships|Severed-Ships]]. Costs double with each hull size:
+Choose **Leave Convergence ships to be severed**. The Academy rebuilds Taken, Bound or Converged ships into [Severed Ships](Severed-Ships). Costs double with each hull size:
 
 | Hull size | Credits | Dormant Lattice Nodes |
 | --- | --- | --- |
@@ -56,4 +56,4 @@ A special item cut from destroyed Convergence ships, needed for both rehabilitat
 The numbers are tuned so that about 100 Convergence kills yield about 12 nodes, enough to sever one capital and one cruiser. The intel entry shows how many you carry.
 
 ## The Onslaught
-Once the research is done, the Academy is also interested in a particular **Onslaught**. See [[Captain Ilyra Sable|Captain-Ilyra-Sable]] (spoilers).
+Once the research is done, the Academy is also interested in a particular **Onslaught**. See [Captain Ilyra Sable](Captain-Ilyra-Sable) (spoilers).

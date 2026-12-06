@@ -1,6 +1,6 @@
 # Severed Ships
 
-A **Severed** ship is a Convergence ship the [[Galatia Academy|The-Galatia-Academy]] has rebuilt around a calmed lattice. The lattice no longer spreads: it holds the ship together, repairs it, and answers to its crew. Every assimilated hull has a Severed version, e.g. *Onslaught (Severed)*, `conv_onslaught_hybrid`. Code and files call them "hybrid".
+A **Severed** ship is a Convergence ship the [Galatia Academy](The-Galatia-Academy) has rebuilt around a calmed lattice. The lattice no longer spreads: it holds the ship together, repairs it, and answers to its crew. Every assimilated hull has a Severed version, e.g. *Onslaught (Severed)*, `conv_onslaught_hybrid`. Code and files call them "hybrid".
 
 ## Symbiotic Lattice
 Severed hulls have **Symbiotic Lattice** built in, in place of the stage hullmod. **It has no penalties.**
@@ -9,7 +9,7 @@ Severed hulls have **Symbiotic Lattice** built in, in place of the stage hullmod
 | --- | --- |
 | Hull regeneration in combat | 0.12% of max per second |
 | Armour regeneration in combat | 0.3% of each cell's max per second |
-| Regeneration reserve | 100% of max hull ([[how it works|Lattice-Reserve-and-Glow]]) |
+| Regeneration reserve | 100% of max hull ([how it works](Lattice-Reserve-and-Glow)) |
 | Armour rating | +5% |
 | Flux dissipation | +25% |
 | Minimum crew | −50% |
@@ -25,4 +25,4 @@ When the reserve runs dry, the flux and armour bonuses are 30% weaker until the 
 Severed, Taken, Bound and Converged ships are **restricted** like AI-core ships: open and military markets won't take them, black markets will. Storage is unaffected.
 
 ## The Unbroken Vigil
-One Severed Onslaught is unique. See [[Captain Ilyra Sable|Captain-Ilyra-Sable]].
+One Severed Onslaught is unique. See [Captain Ilyra Sable](Captain-Ilyra-Sable).
