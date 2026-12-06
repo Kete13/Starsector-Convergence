@@ -4,6 +4,8 @@
 
 She was a damage-control commander aboard an Onslaught. As the Convergence consumed her ship, she kept moving deeper into its machinery, sealing compartments one by one to keep the people aboard alive. She ended up woven into the lattice herself, and, unlike every other recovered captain, she's still in her own mind.
 
+![Captain Ilyra Sable and her crest, Still Occupied](images/ilyra.png)
+
 ## The lead
 1. **It starts** when the [Academy's research](The-Galatia-Academy#3-the-answer) is done and Convergence ships become recoverable.
 2. **Every Onslaught in a Convergence fleet is guaranteed recoverable** while the lead is open: the plain Onslaught at any stage, not the XIV or other variants.
@@ -14,7 +16,7 @@ She was a damage-control commander aboard an Onslaught. As the Convergence consu
 
 ## What you get
 - **Captain Ilyra Sable** joins as a CCC notable captain, and takes command of her ship.
-- Her ship becomes the **Unbroken Vigil**, *Onslaught (Vigil)*: the Severed Onslaught in her own ivory and burgundy livery. It has the normal [Severed](Severed-Ships) Symbiotic Lattice, plus CCC's **Sealed Compartments**, her refit, which makes weapons and engines much harder to knock out and EMP arcs weaker, at a small cost in speed.
+- Her ship becomes the **Unbroken Vigil**, *Onslaught (Vigil)*, pictured on [Severed Ships](Severed-Ships#the-unbroken-vigil): the Severed Onslaught in her own ivory and burgundy livery. It has the normal [Severed](Severed-Ships) Symbiotic Lattice, plus CCC's **Sealed Compartments**, her refit, which makes weapons and engines much harder to knock out and EMP arcs weaker, at a small cost in speed.
 - Her own abilities come from CCC, including her signature skill, *Still Occupied*.
 
 ## If something gets in the way

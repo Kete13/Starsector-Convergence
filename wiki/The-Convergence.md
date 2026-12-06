@@ -9,6 +9,8 @@ Almost everything you encounter is **modern**: ships, crews and captains of the 
 The captains are victims, not villains. Their portraits move from fear and confusion through suffering to something hollow.
 
 ## The three stages
+![An Onslaught at each stage: Original, Taken, Bound, Converged and Severed](images/onslaught_stages.png)
+
 Ships and captains advance through the stages **independently**: a Taken captain can command a Converged ship.
 
 | Stage | Ship | Captain |
@@ -17,6 +19,8 @@ Ships and captains advance through the stages **independently**: a Taken captain
 | **I. The Taken** | Cables, implants, the first red conduits; mostly original systems | Early implants; afraid, confused, still partly themselves |
 | **II. The Bound** | Organic ribs and tendons, dark chitin; the hull still recognisable | Extensive integration; broken, exhausted, fragmented |
 | **III. The Converged** | Dark carapace, dense neural lattice, crimson sensor organs | Near-total integration; hollow, vacant |
+
+![One captain through the stages, and freed](images/captain_stages.png)
 
 What each stage does in play is on [[Assimilation-Stages]].
 

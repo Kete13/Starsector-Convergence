@@ -25,4 +25,6 @@ When the reserve runs dry, the flux and armour bonuses are 30% weaker until the 
 Severed, Taken, Bound and Converged ships are **restricted** like AI-core ships: open and military markets won't take them, black markets will. Storage is unaffected.
 
 ## The Unbroken Vigil
+![The Severed Onslaught and the Unbroken Vigil](images/vigil.png)
+
 One Severed Onslaught is unique. See [Captain Ilyra Sable](Captain-Ilyra-Sable).

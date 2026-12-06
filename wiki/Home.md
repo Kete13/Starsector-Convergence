@@ -1,3 +1,5 @@
+![The Convergence](images/banner.jpg)
+
 # The Convergence
 
 *An ancient, hidden Domain-era biomechanical collective that assimilates ships and people.*

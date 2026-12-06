@@ -2,6 +2,8 @@
 
 **Bound** and **Converged** ships carry Convergence weapons. **Taken** ships still carry ordinary vanilla weapons in ordinary mounts.
 
+![A few Convergence weapons: Hellbore, Tachyon Lance, Gauss, Plasma, Hurricane, Heavy Blaster, Arbalest, Squall](images/weapons.png)
+
 ## Built in
 On Bound and Converged hulls every weapon slot is **built in** with a Convergence weapon, chosen per hull and the same for both stages. You can't swap them in refit, so these ships spend all their ordnance points on hullmods and vents.
 

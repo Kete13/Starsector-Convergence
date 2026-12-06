@@ -8,6 +8,8 @@ The captains who come back from [rehabilitation](The-Galatia-Academy#4-rehabilit
 - **Officers:** Space Lieutenant, personality **Steady**, **level 5**.
 - **Skills:** 5 combat skills chosen at random from the skills an ordinary officer can learn. Skills reserved for particular characters (npc-only, such as other mods' notable-captain signatures), the player, AI cores or retired skills are never picked.
 
+![Some of the Severed captain faces](images/severed_captains.png)
+
 ## Lattice Rapport
 A freed captain partly tends the lattice. Commanding a Taken, Bound or Converged ship, they:
 - **remove the maximum-CR cap** outright;
