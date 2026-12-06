@@ -1,0 +1,18 @@
+The Convergence (mod id convergence)
+Copyright (c) 2026 Kete
+
+CODE - MIT LICENSE
+Applies to the source code in src/, the build scripts and tools/, and the compiled jars/convergence.jar.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+ART AND WRITING - CC BY-NC 4.0
+Applies to the original art (ship, weapon and icon sprites, portraits, banners), text and design documents made for this mod. You may share and adapt them for non-commercial purposes, with credit to Kete. Full terms: https://creativecommons.org/licenses/by-nc/4.0/
+
+NOT COVERED
+- Starsector's own art, data and code remain the property of Fractal Softworks. Only the changes made for this mod are licensed here.
+- Third-party portraits, icons and other assets keep their original authors' terms and credit.

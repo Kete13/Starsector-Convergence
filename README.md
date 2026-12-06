@@ -2,7 +2,7 @@
 
 An ancient, hidden Domain-era biomechanical collective that assimilates ships and people. A Starsector faction mod.
 
-**Status:** approved design / pre-implementation  
+**Version:** 0.2.0 (playable)  
 **Author:** Kete  
 **Target Starsector version:** 0.98.5a-RC8
 
