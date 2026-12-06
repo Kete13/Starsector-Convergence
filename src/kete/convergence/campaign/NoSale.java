@@ -23,10 +23,11 @@ import java.util.Map;
  * Convergence hulls (Taken, Bound, Converged) are restricted like AI ships: markets won't take them,
  * only the black market. The game's one ship restriction is BaseSubmarketPlugin.isIllegalOnSubmarket:
  * a ship it counts as automated (Misc.isAutomated: the "automated" hullmod or tag) can't be sold
- * anywhere but a black market. Being automated permanently would bring the automated-ship rules
- * (AI-core captains only, the Automated Ships skill), so the Convergence hull specs carry the tag only
- * while the player is at a market, and lose it when they leave: hull specs aren't saved, so nothing
- * can be left behind. Storage is a free transfer and is unaffected.
+ * anywhere but a black market. Being automated brings the automated-ship rules (AI-core captains only),
+ * so the hull specs carry the tag only while the market's trade screen is open, and lose it the moment
+ * any other screen is showing (fleet, refit, the market dialog itself): hull specs aren't saved, so
+ * nothing can be left behind. Captains the game unassigns while the tag is on are put back when it
+ * comes off. Storage is a free transfer and is unaffected.
  *
  * Backup, in case the market screen ever lets one through: a sale outside a black market is undone
  * (ship back, credits taken back), whichever listener the game tells about it, and on leaving the
@@ -68,6 +69,15 @@ public class NoSale extends BaseCampaignEventListener implements ColonyInteracti
     /** Restricts every Convergence and Severed hull spec (with their d-modded versions) while at a market. */
     public static void restrict() {
         if (!tagged.isEmpty() || !tagsRemovable()) return;
+        // remember who commands each restricted ship, in case the game unassigns them while it counts as automated
+        captains.clear();
+        CampaignFleetAPI pf = Global.getSector().getPlayerFleet();
+        if (pf != null) {
+            for (FleetMemberAPI m : pf.getFleetData().getMembersListCopy()) {
+                com.fs.starfarer.api.characters.PersonAPI c = m.getCaptain();
+                if (isUnsellable(m) && c != null && !c.isDefault() && !c.isAICore()) captains.put(m.getId(), c);
+            }
+        }
         for (com.fs.starfarer.api.combat.ShipHullSpecAPI spec : Global.getSettings().getAllShipHullSpecs()) {
             if (spec == null || !covered(spec.getHullId())) continue;
             if (spec.hasTag(AUTOMATED)) continue; // genuinely automated hulls keep theirs
@@ -91,6 +101,32 @@ public class NoSale extends BaseCampaignEventListener implements ColonyInteracti
             }
         }
         tagged.clear();
+        restoreCaptains();
+    }
+
+    /** Captains of restricted ships when the restriction went on: member id -> captain. */
+    private static final Map<String, com.fs.starfarer.api.characters.PersonAPI> captains = new HashMap<>();
+
+    /** Puts back any captain the game took off a restricted ship, if they are still an unassigned officer. */
+    private static void restoreCaptains() {
+        CampaignFleetAPI pf = Global.getSector().getPlayerFleet();
+        if (pf == null || captains.isEmpty()) {
+            captains.clear();
+            return;
+        }
+        java.util.Set<com.fs.starfarer.api.characters.PersonAPI> assigned = new java.util.HashSet<>();
+        for (FleetMemberAPI m : pf.getFleetData().getMembersListCopy()) {
+            if (m.getCaptain() != null && !m.getCaptain().isDefault()) assigned.add(m.getCaptain());
+        }
+        for (FleetMemberAPI m : pf.getFleetData().getMembersListCopy()) {
+            com.fs.starfarer.api.characters.PersonAPI c = captains.get(m.getId());
+            if (c == null || (m.getCaptain() != null && !m.getCaptain().isDefault()) || assigned.contains(c)) continue;
+            if (pf.getFleetData().getOfficerData(c) == null) continue; // dismissed meanwhile
+            m.setCaptain(c);
+            assigned.add(c);
+            log.info("Convergence: " + c.getNameString() + " put back in command of " + m.getShipName());
+        }
+        captains.clear();
     }
 
     public static boolean restricted() {
@@ -106,7 +142,10 @@ public class NoSale extends BaseCampaignEventListener implements ColonyInteracti
         restrict();
     }
 
-    /** Lifts the restriction once the player is back on the campaign map with nothing open. */
+    /**
+     * Keeps the restriction on only while a market's trade screen is showing: on as it opens, off on any other screen
+     * (fleet, refit, the market dialog) or back on the map, so officers can be assigned to these ships anywhere.
+     */
     public static class Lifter implements com.fs.starfarer.api.EveryFrameScript {
         @Override
         public boolean isDone() {
@@ -124,9 +163,14 @@ public class NoSale extends BaseCampaignEventListener implements ColonyInteracti
         }
 
         private void advanceGuarded(float amount) {
-            if (!restricted()) return;
             com.fs.starfarer.api.campaign.CampaignUIAPI ui = Global.getSector().getCampaignUI();
-            if (ui != null && !ui.isShowingDialog() && ui.getCurrentCoreTab() == null) unrestrict();
+            boolean trading = false;
+            if (ui != null && ui.isShowingDialog() && ui.getCurrentCoreTab() == com.fs.starfarer.api.campaign.CoreUITabId.CARGO) {
+                com.fs.starfarer.api.campaign.InteractionDialogAPI d = ui.getCurrentInteractionDialog();
+                trading = d != null && d.getInteractionTarget() != null && d.getInteractionTarget().getMarket() != null;
+            }
+            if (trading && !restricted()) restrict();
+            else if (!trading && restricted()) unrestrict();
         }
     }
     private static final Logger log = Global.getLogger(NoSale.class);
@@ -211,7 +255,7 @@ public class NoSale extends BaseCampaignEventListener implements ColonyInteracti
     }
 
     private void reportPlayerOpenedMarketGuarded(MarketAPI market) {
-        restrict();
+        // no restriction yet: only the trade screen gets it (Lifter), so the fleet and refit screens here stay normal
         atOpen.clear();
         if (player() == null) return;
         for (FleetMemberAPI m : player().getFleetData().getMembersListCopy()) if (isUnsellable(m)) atOpen.put(m.getId(), m);
