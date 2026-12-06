@@ -68,11 +68,15 @@ def mask(sprite_path, severed):
             if k > 0:
                 mp[x, y] = int(255 * k * a / 255.0)
     small = m.resize((max(1, int(w * SCALE)), max(1, int(h * SCALE))), Image.LANCZOS)
-    # a soft halo around a sharper core; Severed nodes are small, so give them a wider halo
-    halo = small.filter(ImageFilter.GaussianBlur(3.0 if severed else 2.0))
-    halo = halo.point(lambda v: min(255, int(v * (3.0 if severed else 1.8))))
-    core = small.filter(ImageFilter.GaussianBlur(0.6))
-    alpha = ImageChops.lighter(core, halo)
+    # a bright core, plus a bloom that spills onto the hull around the lattice (light added onto red lattice
+    # barely shows; on the grey hull beside it, it does). Severed nodes are small, so their bloom is wider.
+    core = small.filter(ImageFilter.GaussianBlur(0.6)).point(lambda v: min(255, int(v * 1.6)))
+    near = small.filter(ImageFilter.GaussianBlur(3.5 if severed else 2.5)).point(lambda v: min(255, int(v * (6.0 if severed else 3.0))))
+    far = small.filter(ImageFilter.GaussianBlur(8.0 if severed else 6.0)).point(lambda v: min(255, int(v * (5.0 if severed else 2.2))))
+    alpha = ImageChops.lighter(ImageChops.lighter(core, near), far)
+    # keep the light on the ship: nothing outside the hull's own silhouette (slightly grown)
+    sil = im.getchannel("A").resize(small.size, Image.LANCZOS).filter(ImageFilter.MaxFilter(3))
+    alpha = ImageChops.multiply(alpha, sil)
     out = Image.new("RGBA", small.size, (255, 255, 255, 0))
     out.putalpha(alpha)
     return out

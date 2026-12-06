@@ -50,7 +50,7 @@ public class NoSale extends BaseCampaignEventListener implements ColonyInteracti
         removable = false;
         try {
             for (com.fs.starfarer.api.combat.ShipHullSpecAPI spec : Global.getSettings().getAllShipHullSpecs()) {
-                if (spec == null || StageHullTable.stageOf(spec.getHullId()) == AssimilationStage.ORIGINAL) continue;
+                if (spec == null || !covered(spec.getHullId())) continue;
                 String probe = "conv_tag_probe";
                 spec.addTag(probe);
                 spec.getTags().remove(probe);
@@ -65,11 +65,11 @@ public class NoSale extends BaseCampaignEventListener implements ColonyInteracti
         return removable;
     }
 
-    /** Restricts every Convergence hull spec (stage hulls and their d-modded versions) while at a market. */
+    /** Restricts every Convergence and Severed hull spec (with their d-modded versions) while at a market. */
     public static void restrict() {
         if (!tagged.isEmpty() || !tagsRemovable()) return;
         for (com.fs.starfarer.api.combat.ShipHullSpecAPI spec : Global.getSettings().getAllShipHullSpecs()) {
-            if (spec == null || StageHullTable.stageOf(spec.getHullId()) == AssimilationStage.ORIGINAL) continue;
+            if (spec == null || !covered(spec.getHullId())) continue;
             if (spec.hasTag(AUTOMATED)) continue; // genuinely automated hulls keep theirs
             spec.addTag(AUTOMATED);
             tagged.add(spec.getHullId());
@@ -138,9 +138,14 @@ public class NoSale extends BaseCampaignEventListener implements ColonyInteracti
         super(false);
     }
 
+    /** Convergence stage hulls and Severed hulls (the Unbroken Vigil included), with their d-modded versions. */
+    static boolean covered(String hullId) {
+        return StageHullTable.stageOf(hullId) != AssimilationStage.ORIGINAL || StageHullTable.isHybrid(hullId);
+    }
+
     public static boolean isUnsellable(FleetMemberAPI m) {
         return m != null && m.getHullSpec() != null
-                && StageHullTable.stageOf(m.getHullSpec().getHullId()) != AssimilationStage.ORIGINAL;
+                && covered(m.getHullSpec().getHullId());
     }
 
     private static CampaignFleetAPI player() {

@@ -21,7 +21,7 @@ import java.util.Map;
  */
 public final class LatticeGlow extends BaseCombatLayeredRenderingPlugin {
     private static final String KEY = "conv_lattice_glow";
-    private static final Color RED = new Color(255, 45, 30), GREEN = new Color(70, 255, 120);
+    private static final Color RED = new Color(255, 95, 60), GREEN = new Color(110, 255, 150);
     /** Mask path -> whether it loaded; textures load the first time a hull appears in battle. */
     private static final Map<String, Boolean> loaded = new HashMap<>();
 
@@ -124,6 +124,15 @@ public final class LatticeGlow extends BaseCombatLayeredRenderingPlugin {
         return Math.max(0, Math.min(255, Math.round(a + (b - a) * t)));
     }
 
+    private static boolean logged;
+
+    /** One line in starsector.log the first time a glow is drawn, to confirm it's working. */
+    private void logOnce() {
+        if (logged) return;
+        logged = true;
+        Global.getLogger(LatticeGlow.class).info("Convergence: lattice glow drawn on " + ship.getHullSpec().getHullId());
+    }
+
     @Override
     public void render(CombatEngineLayers l, ViewportAPI viewport) {
         if (mask == null || l != layer) return;
@@ -150,7 +159,8 @@ public final class LatticeGlow extends BaseCombatLayeredRenderingPlugin {
         if (lit > 0.01f) {
             mask.setAdditiveBlend();
             mask.setColor(colour(level));
-            mask.setAlphaMult(alpha * Math.min(1f, lit * (severed ? 1.2f : 0.9f)));
+            mask.setAlphaMult(alpha * Math.min(1f, lit));
+            logOnce();
             mask.renderAtCenter(ship.getLocation().x, ship.getLocation().y);
         }
     }
