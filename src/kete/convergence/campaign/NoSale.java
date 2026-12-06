@@ -98,8 +98,11 @@ public class NoSale extends BaseCampaignEventListener implements ColonyInteracti
     }
 
     @Override
-    public void reportPlayerOpenedSubmarket(SubmarketAPI submarket,
-            com.fs.starfarer.api.campaign.listeners.SubmarketInteractionListener.SubmarketInteractionType type) {
+    public void reportPlayerOpenedSubmarket(SubmarketAPI submarket, com.fs.starfarer.api.campaign.listeners.SubmarketInteractionListener.SubmarketInteractionType type) {
+        kete.convergence.Guard.run("the market restriction", () -> reportPlayerOpenedSubmarketGuarded(submarket, type));
+    }
+
+    private void reportPlayerOpenedSubmarketGuarded(SubmarketAPI submarket, com.fs.starfarer.api.campaign.listeners.SubmarketInteractionListener.SubmarketInteractionType type) {
         restrict();
     }
 
@@ -117,6 +120,10 @@ public class NoSale extends BaseCampaignEventListener implements ColonyInteracti
 
         @Override
         public void advance(float amount) {
+            kete.convergence.Guard.run("the market restriction", () -> advanceGuarded(amount));
+        }
+
+        private void advanceGuarded(float amount) {
             if (!restricted()) return;
             com.fs.starfarer.api.campaign.CampaignUIAPI ui = Global.getSector().getCampaignUI();
             if (ui != null && !ui.isShowingDialog() && ui.getCurrentCoreTab() == null) unrestrict();
@@ -179,6 +186,10 @@ public class NoSale extends BaseCampaignEventListener implements ColonyInteracti
 
     @Override
     public void reportPlayerMarketTransaction(PlayerMarketTransaction t) {
+        kete.convergence.Guard.run("the market restriction", () -> reportPlayerMarketTransactionGuarded(t));
+    }
+
+    private void reportPlayerMarketTransactionGuarded(PlayerMarketTransaction t) {
         if (t == null || t.getShipsSold() == null || t.getSubmarket() == null) return;
         if (isStorage(t.getSubmarket()) || isBlackMarket(t.getSubmarket())) return;
         List<String> names = new ArrayList<>();
@@ -191,6 +202,10 @@ public class NoSale extends BaseCampaignEventListener implements ColonyInteracti
 
     @Override
     public void reportPlayerOpenedMarket(MarketAPI market) {
+        kete.convergence.Guard.run("the market restriction", () -> reportPlayerOpenedMarketGuarded(market));
+    }
+
+    private void reportPlayerOpenedMarketGuarded(MarketAPI market) {
         restrict();
         atOpen.clear();
         if (player() == null) return;
@@ -199,6 +214,10 @@ public class NoSale extends BaseCampaignEventListener implements ColonyInteracti
 
     @Override
     public void reportPlayerClosedMarket(MarketAPI market) {
+        kete.convergence.Guard.run("the market restriction", () -> reportPlayerClosedMarketGuarded(market));
+    }
+
+    private void reportPlayerClosedMarketGuarded(MarketAPI market) {
         unrestrict();
         if (market == null || atOpen.isEmpty() || player() == null) {
             atOpen.clear();

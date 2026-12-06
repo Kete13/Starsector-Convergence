@@ -31,6 +31,8 @@ public final class Academy {
             e.getMemoryWithoutUpdate().set(MEM_FLAG, true);
         } else {
             Global.getLogger(Academy.class).warn("Convergence: Galatia Academy not found; its research option won't appear");
+            kete.convergence.Guard.notice("no-academy", "The Convergence: the Galatia Academy couldn't be found in this Sector, so "
+                    + "its Convergence research can't be started. Details are in starsector.log.");
         }
     }
 }

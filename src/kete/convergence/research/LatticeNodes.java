@@ -77,6 +77,10 @@ public final class LatticeNodes {
 
         @Override
         public void reportEncounterLootGenerated(FleetEncounterContextPlugin plugin, CargoAPI loot) {
+            kete.convergence.Guard.run("Dormant Lattice Node loot", () -> reportEncounterLootGeneratedGuarded(plugin, loot));
+        }
+
+        private void reportEncounterLootGeneratedGuarded(FleetEncounterContextPlugin plugin, CargoAPI loot) {
             if (plugin == null || loot == null || plugin.getLoserData() == null) return;
             List<FleetMemberAPI> lost = new ArrayList<>();
             lost.addAll(plugin.getLoserData().getDestroyedInLastEngagement());

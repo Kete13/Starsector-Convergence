@@ -17,6 +17,10 @@ public class SymbioticLattice extends BaseHullMod {
 
     @Override
     public void applyEffectsBeforeShipCreation(HullSize hullSize, MutableShipStatsAPI stats, String id) {
+        kete.convergence.Guard.run("the lattice hullmods", () -> applyEffectsBeforeShipCreationGuarded(hullSize, stats, id));
+    }
+
+    private void applyEffectsBeforeShipCreationGuarded(HullSize hullSize, MutableShipStatsAPI stats, String id) {
         stats.getArmorBonus().modifyPercent(id, LatticeConfig.hybridArmorPercent);
         stats.getFluxDissipation().modifyPercent(id, LatticeConfig.hybridFluxDissipationPercent);
         stats.getMinCrewMod().modifyMult(id, LatticeConfig.MIN_CREW_MULT);
@@ -25,6 +29,10 @@ public class SymbioticLattice extends BaseHullMod {
 
     @Override
     public void advanceInCombat(ShipAPI ship, float amount) {
+        kete.convergence.Guard.run("lattice regeneration", () -> advanceInCombatGuarded(ship, amount));
+    }
+
+    private void advanceInCombatGuarded(ShipAPI ship, float amount) {
         LatticeCombat.npcShields(ship);
         float r = LatticeCombat.crewRegen(ship);
         LatticeCombat.regenerate(ship, amount, LatticeConfig.hybridHullRegenPerSecond * r,

@@ -60,7 +60,9 @@ public final class SeveredCrew {
             log.info("Convergence: Captains, Crews & Consciousness found; Severed crew enabled");
         } catch (Throwable t) {
             registerTag = addCrew = leaders = null;
-            log.info("Convergence: Captains, Crews & Consciousness CrewApi not available; Severed crew disabled (" + t + ")");
+            log.warn("Convergence: Captains, Crews & Consciousness CrewApi not available; Severed crew disabled (" + t + ")");
+            kete.convergence.Guard.notice("ccc-crew", "The Convergence: Captains, Crews & Consciousness is installed, but its crew "
+                    + "interface couldn't be used, so Severed crew are off. Update CCC; details are in starsector.log.");
         }
     }
 

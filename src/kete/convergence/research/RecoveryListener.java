@@ -21,6 +21,10 @@ import java.util.List;
 public class RecoveryListener implements ShipRecoveryListener {
     @Override
     public void reportShipsRecovered(List<FleetMemberAPI> ships, InteractionDialogAPI dialog) {
+        kete.convergence.Guard.run("recovering Convergence ships", () -> reportShipsRecoveredGuarded(ships, dialog));
+    }
+
+    private void reportShipsRecoveredGuarded(List<FleetMemberAPI> ships, InteractionDialogAPI dialog) {
         ResearchState s = ResearchState.get();
         s.onShipsRecovered(ships);
         if (!s.isUnlocked() || ships == null) return;

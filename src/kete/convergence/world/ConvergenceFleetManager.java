@@ -83,6 +83,10 @@ public class ConvergenceFleetManager implements EveryFrameScript {
 
     @Override
     public void advance(float amount) {
+        kete.convergence.Guard.run("Convergence fleets", () -> advanceGuarded(amount));
+    }
+
+    private void advanceGuarded(float amount) {
         CampaignFleetAPI player = Global.getSector().getPlayerFleet();
         if (player == null) return;
 
@@ -155,6 +159,7 @@ public class ConvergenceFleetManager implements EveryFrameScript {
         int rating = loc instanceof StarSystemAPI ? ratingOf((StarSystemAPI) loc) : 0;
         FleetBuilder.Built b = FleetBuilder.build(FleetKind.AMBUSH, r, false, rng,
                 new FleetBuilder.Spec(rating, budget, SpawnConfig.ambushMaxShips));
+        if (b == null) return;
         float angle = rng.nextFloat() * 360f;
         float dist = 900f + rng.nextFloat() * 400f;
         // the site is gone; spawn relative to the player, who is right next to where it was
@@ -336,6 +341,7 @@ public class ConvergenceFleetManager implements EveryFrameScript {
 
     private void spawnSleeper(StarSystemAPI system, SectorEntityToken site, float r, Random rng, int rating) {
         FleetBuilder.Built b = FleetBuilder.build(FleetKind.SLEEPER, r, false, rng, rating > 0 ? new FleetBuilder.Spec(rating, 0f, 0) : null);
+        if (b == null) return;
         float angle = rng.nextFloat() * 360f;
         float dist = 150f + rng.nextFloat() * 150f;
         system.spawnFleet(site, cos(angle) * dist, sin(angle) * dist, b.fleet);
@@ -348,6 +354,7 @@ public class ConvergenceFleetManager implements EveryFrameScript {
 
     private void spawnImpostor(StarSystemAPI system, float r, Random rng, int rating) {
         FleetBuilder.Built b = FleetBuilder.build(FleetKind.IMPOSTOR, r, true, rng, rating > 0 ? new FleetBuilder.Spec(rating, 0f, 0) : null);
+        if (b == null) return;
         float angle = rng.nextFloat() * 360f;
         float dist = 4000f + rng.nextFloat() * 3000f;
         system.spawnFleet(system.getCenter(), cos(angle) * dist, sin(angle) * dist, b.fleet);

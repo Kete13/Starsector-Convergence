@@ -32,7 +32,9 @@ public final class SeveredHero {
             // which silently switched the whole notable-captain hand-off off)
             int version = (int) lookup.findStaticGetter(api, "VERSION", int.class).invoke();
             if (version < 2) {
-                Global.getLogger(SeveredHero.class).info("Convergence: CCC CrewApi is version " + version + "; the severed captain needs 2");
+                Global.getLogger(SeveredHero.class).warn("Convergence: CCC CrewApi is version " + version + "; the severed captain needs 2");
+                kete.convergence.Guard.notice("ccc-hero", "The Convergence: your Captains, Crews & Consciousness is too old for Captain "
+                        + "Ilyra Sable to join. Update CCC.");
                 return;
             }
             status = lookup.findStatic(api, "heroStatus", MethodType.methodType(String.class, String.class));
@@ -40,7 +42,9 @@ public final class SeveredHero {
             Global.getLogger(SeveredHero.class).info("Convergence: CCC notable-captain API found (CrewApi version " + version + ")");
         } catch (Throwable t) {
             status = recruit = null;
-            Global.getLogger(SeveredHero.class).info("Convergence: CCC notable-captain API not available (" + t + ")");
+            Global.getLogger(SeveredHero.class).warn("Convergence: CCC notable-captain API not available (" + t + ")");
+            kete.convergence.Guard.notice("ccc-hero", "The Convergence: Captains, Crews & Consciousness is installed, but Captain "
+                    + "Ilyra Sable can't be handed over to it. Update CCC; details are in starsector.log.");
         }
     }
 

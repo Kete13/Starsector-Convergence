@@ -44,6 +44,10 @@ public class WeaponLock implements EveryFrameScript {
 
     @Override
     public void advance(float amount) {
+        kete.convergence.Guard.run("the Convergence weapon lock", () -> advanceGuarded(amount));
+    }
+
+    private void advanceGuarded(float amount) {
         timer -= Math.max(amount, 0.016f);
         if (timer > 0f) return;
         timer = 1f;
