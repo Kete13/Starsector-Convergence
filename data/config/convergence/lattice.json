@@ -29,10 +29,11 @@
 
 	"stages":{
 		"taken":{
-			# --- bonuses: regeneration
-			"hullRegenPerSecond":0.18,     # percent of maximum hull repaired per second in combat
-			"reserve":0.33,               # regeneration reserve, as a fraction of maximum hull (see "reserve" below)
-			"armorRegenPerSecond":0.6,    # percent of each armour cell's maximum restored per second in combat
+			# --- bonuses. Taken ships have no combat regeneration (and no lattice glow); the regeneration
+			# values below apply to Bound and Converged only (each stage has its own block).
+			"hullRegenPerSecond":0,       # percent of maximum hull repaired per second in combat (Bound, Converged)
+			"reserve":0,                  # regeneration reserve, as a fraction of maximum hull (see "reserve" above)
+			"armorRegenPerSecond":0,      # percent of each armour cell's maximum restored per second in combat
 			"repairRatePercent":25,       # faster hull and CR repair in the campaign
 			# --- death: the lattice ruptures when the ship is destroyed
 			"explosionDamageMult":1.5,

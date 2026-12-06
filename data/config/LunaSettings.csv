@@ -89,9 +89,9 @@ conv_nodeDropBound,Node drop chance per Bound ship lost,Double,0.14,,Chance of a
 conv_nodeDropTaken,Node drop chance per Taken ship lost,Double,0.0,,Chance of a Dormant Lattice Node in the loot for each Convergence ship of this stage destroyed or disabled.,0,1,Academy
 conv_t_lattice,,Text,"Bonuses always apply. Untended penalties apply unless the captain tends the lattice: every Convergence captain does, and so does a captain freed at the Galatia Academy. Changes apply to ships the next time their stats are recalculated.",,,,,Lattice
 conv_h_lattice_taken,Taken (Lattice I),Header,Taken (Lattice I),,,,,Lattice
-conv_lat_taken_hullRegenPerSecond,Hull regeneration per second (percent of max),Double,0.18,,,0,10,Lattice
-conv_lat_taken_reserve,Regeneration reserve (fraction of max hull),Double,0.33,,,0,5,Lattice
-conv_lat_taken_armorRegenPerSecond,Armour regeneration per second (percent of cell max),Double,0.6,,,0,20,Lattice
+conv_lat_taken_hullRegenPerSecond,Hull regeneration per second (percent of max),Double,0.0,,,0,10,Lattice
+conv_lat_taken_reserve,Regeneration reserve (fraction of max hull),Double,0.0,,,0,5,Lattice
+conv_lat_taken_armorRegenPerSecond,Armour regeneration per second (percent of cell max),Double,0.0,,,0,20,Lattice
 conv_lat_taken_repairRatePercent,Campaign repair rate bonus (percent),Double,25.0,,,0,500,Lattice
 conv_lat_taken_explosionDamageMult,Death explosion damage multiplier,Double,1.5,,,1,20,Lattice
 conv_lat_taken_explosionRadiusMult,Death explosion radius multiplier,Double,1.25,,,1,5,Lattice

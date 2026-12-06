@@ -57,7 +57,7 @@ public final class LatticeConfig {
     public static final Map<AssimilationStage, Stage> stages = new EnumMap<>(AssimilationStage.class);
 
     static {
-        stages.put(AssimilationStage.TAKEN, new Stage(0.18f, 0.33f, 0.6f, 25f, 1.5f, 1.25f, 0.40f, 75f, -30f, 75f, 37.5f, 0.015f));
+        stages.put(AssimilationStage.TAKEN, new Stage(0f, 0f, 0f, 25f, 1.5f, 1.25f, 0.40f, 75f, -30f, 75f, 37.5f, 0.015f));
         stages.put(AssimilationStage.BOUND, new Stage(0.36f, 0.66f, 1.2f, 50f, 2.5f, 1.5f, 0.50f, 150f, -52.5f, 150f, 75f, 0.045f));
         stages.put(AssimilationStage.CONVERGED, new Stage(0.6f, 1f, 1.8f, 100f, 4f, 2f, 0.60f, 300f, -75f, 300f, 150f, 0.075f));
     }

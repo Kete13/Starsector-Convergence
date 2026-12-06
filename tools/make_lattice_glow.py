@@ -3,7 +3,7 @@
 
 For every stage skin (data/hulls/skins/conv_*.skin) this finds the glowing lattice in the ship sprite
 (bright saturated red on Taken, Bound and Converged hulls; bright green on Severed hulls) and writes
-<sprite>_glow.png next to it: a white mask at half resolution whose alpha is the glow's strength. The
+<sprite>_glow.png next to it (and <sprite>_dead.png, its colour drained): a white mask at half resolution whose alpha is the glow's strength. The
 game tints it, draws it additively while the lattice reserve lasts, and draws it dark as the reserve runs out.
 
     python3 tools/make_lattice_glow.py            # build missing masks
@@ -35,6 +35,8 @@ def skins():
         sprite = j.get("spriteName")
         if not sprite:
             continue
+        if j["skinHullId"].endswith("_taken"):
+            continue  # Taken ships have no regeneration, so no glow
         severed = "conv_hybrid_hull" in j.get("tags", [])
         out[j["skinHullId"]] = (sprite, severed)
     return out
@@ -68,14 +70,44 @@ def mask(sprite_path, severed):
             if k > 0:
                 mp[x, y] = int(255 * k * a / 255.0)
     small = m.resize((max(1, int(w * SCALE)), max(1, int(h * SCALE))), Image.LANCZOS)
-    # a soft halo around a sharper core; Severed nodes are small, so give them a wider halo
-    halo = small.filter(ImageFilter.GaussianBlur(3.0 if severed else 2.0))
-    halo = halo.point(lambda v: min(255, int(v * (3.0 if severed else 1.8))))
-    core = small.filter(ImageFilter.GaussianBlur(0.6))
-    alpha = ImageChops.lighter(core, halo)
+    # a bright core, plus a bloom that spills onto the hull around the lattice (light added onto red lattice
+    # barely shows; on the grey hull beside it, it does). Severed nodes are small, so their bloom is wider.
+    core = small.filter(ImageFilter.GaussianBlur(0.6)).point(lambda v: min(255, int(v * 1.6)))
+    near = small.filter(ImageFilter.GaussianBlur(3.5 if severed else 2.5)).point(lambda v: min(255, int(v * (6.0 if severed else 3.0))))
+    far = small.filter(ImageFilter.GaussianBlur(8.0 if severed else 6.0)).point(lambda v: min(255, int(v * (5.0 if severed else 2.2))))
+    alpha = ImageChops.lighter(ImageChops.lighter(core, near), far)
+    # keep the light on the ship: nothing outside the hull's own silhouette (slightly grown)
+    sil = im.getchannel("A").resize(small.size, Image.LANCZOS).filter(ImageFilter.MaxFilter(3))
+    alpha = ImageChops.multiply(alpha, sil)
     out = Image.new("RGBA", small.size, (255, 255, 255, 0))
     out.putalpha(alpha)
     return out
+
+
+def drained(sprite_path):
+    """The ship with its colour drained: a grey copy of every coloured pixel, opaque where the colour was
+    strongest. Drawn over the ship as the reserve runs out; uncoloured metal (and damage decals on it) is left alone."""
+    im = Image.open(sprite_path).convert("RGBA")
+    w, h = im.size
+    px = im.load()
+    out = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    op = out.load()
+    for y in range(h):
+        for x in range(w):
+            r, g, b, a = px[x, y]
+            if a == 0:
+                continue
+            _, s, v = colorsys.rgb_to_hsv(r / 255.0, g / 255.0, b / 255.0)
+            k = min(1.0, max(0.0, (s - 0.12) * 2.6))
+            if k <= 0:
+                continue
+            lum = int((0.30 * r + 0.59 * g + 0.11 * b) * 0.82)
+            op[x, y] = (lum, lum, min(255, lum + 4), int(a * k))
+    return out
+
+
+def dead_path(sprite):
+    return sprite[:-4] + "_dead.png"
 
 
 def glow_path(sprite):
@@ -126,9 +158,10 @@ def main(argv):
         if not os.path.exists(src):
             print("missing sprite for", sid, sprite)
             continue
-        if os.path.exists(dst) and not force:
+        if os.path.exists(dst) and os.path.exists(os.path.join(ROOT, dead_path(sprite))) and not force:
             continue
         mask(src, severed).save(dst, optimize=True)
+        drained(src).save(os.path.join(ROOT, dead_path(sprite)), optimize=True)
         made += 1
     print("glow masks written:", made, "of", len(done))
 
