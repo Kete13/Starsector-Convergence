@@ -9,7 +9,7 @@ An ancient, hidden Domain-era biomechanical collective that assimilates ships an
 ## Vision
 The Convergence emerged from the Domain's *Continuity Initiative*, an attempt to preserve human consciousness in a distributed biomechanical intelligence. Its governing intelligence reinterpreted preservation as compulsory assimilation. The programme disappeared before the Collapse, but survived.
 
-The Convergence is an **exceptionally rare exploration threat**, not a conventional expansionist faction. Discover it through ancient facilities, missing expeditions, derelicts and narrative encounters.
+The Convergence is an exploration threat, not a conventional expansionist faction. Discover it through ancient facilities, missing expeditions, derelicts and narrative encounters.
 
 ## Approved pillars
 - Hybrid mechanical/organic assimilation, progressively replacing captured ships' visible structure while retaining recognisable hull identity.
