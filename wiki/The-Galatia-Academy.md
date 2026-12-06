@@ -16,6 +16,8 @@ When you come back, the captain has died, but not before the researchers mapped 
 - Every recovered Convergence ship comes with its **woven captain**: catatonic, kept in your medical bay. They aren't officers yet.
 - A Convergence ship you **destroy and don't recover** still has a **60%** chance that your salvage crews pull its captain out of the wreck.
 
+![The Catatonic Captain cargo item and a Dormant Lattice Node](images/academy_items.png)
+
 The catatonic captains aboard also show in your cargo as an item, *Catatonic Captain*. It takes no space. It only mirrors the count, so selling or dumping it changes nothing.
 
 ## 4. Rehabilitation (repeatable)

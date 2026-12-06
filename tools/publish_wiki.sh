@@ -7,6 +7,7 @@ REPO="https://github.com/Kete13/Starsector-Convergence.wiki.git"
 TMP=$(mktemp -d)
 git clone -q "$REPO" "$TMP"
 cp wiki/*.md "$TMP"/
+mkdir -p "$TMP/images" && cp wiki/images/* "$TMP/images/"
 cd "$TMP"
 git add -A
 git commit -qm "Update wiki from wiki/ in the main repository" || { echo "Wiki already up to date"; exit 0; }

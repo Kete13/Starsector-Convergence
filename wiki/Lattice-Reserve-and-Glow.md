@@ -31,6 +31,8 @@ A ship that starts a battle with an empty reserve starts it starving.
 ## The glow
 You can read any lattice ship's reserve, friend or foe, from its sprite:
 
+![A Converged and a Severed Onslaught at 100, 75, 50, 25 and 0 percent reserve](images/reserve_levels.png)
+
 | Reserve | What you see |
 | --- | --- |
 | **100%** | The lattice burns: a strong glow, red on Convergence stages and green on Severed ships, pulsing quickly |
@@ -38,5 +40,9 @@ You can read any lattice ship's reserve, friend or foe, from its sprite:
 | **50%** | The plain sprite |
 | **0–50%** | The colour drains out of the lattice |
 | **0%** | Grey and lifeless |
+
+In battle: Convergence ships with full reserves burn along their lattice, while the drained one at the top right has gone grey.
+
+![Convergence ships in battle, glowing and drained](images/glow_in_battle.jpg)
 
 Damage decals on plain metal stay visible throughout. Taken ships don't glow. A few small sprites with no lattice the mod could detect get a faint coloured outline above 50% instead.
