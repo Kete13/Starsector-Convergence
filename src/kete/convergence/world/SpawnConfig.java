@@ -231,6 +231,8 @@ public final class SpawnConfig {
             log.info("Convergence: spawning config loaded" + (testMode ? " (TEST MODE)" : ""));
         } catch (Exception ex) {
             log.error("Convergence: could not load " + PATH + ", using defaults", ex);
+            kete.convergence.Guard.notice("config:" + PATH, "The Convergence couldn't read " + PATH + " and is using its default spawning settings. "
+                    + "Details are in starsector.log.");
         }
     }
 

@@ -22,11 +22,19 @@ public class CommsListener extends BaseCampaignEventListener {
 
     @Override
     public void reportShownInteractionDialog(InteractionDialogAPI dialog) {
+        kete.convergence.Guard.run("Convergence comms", () -> reportShownInteractionDialogGuarded(dialog));
+    }
+
+    private void reportShownInteractionDialogGuarded(InteractionDialogAPI dialog) {
         ConvergenceFleetManager.get().onInteraction(dialog);
     }
 
     @Override
     public void reportBattleFinished(CampaignFleetAPI primaryWinner, BattleAPI battle) {
+        kete.convergence.Guard.run("Convergence battles", () -> reportBattleFinishedGuarded(primaryWinner, battle));
+    }
+
+    private void reportBattleFinishedGuarded(CampaignFleetAPI primaryWinner, BattleAPI battle) {
         if (battle == null || primaryWinner == null || !battle.isPlayerInvolved()) return;
         if (!battle.isPlayerSide(Collections.singletonList(primaryWinner))) return;
         List<CampaignFleetAPI> enemies = new ArrayList<>(battle.getNonPlayerSideSnapshot());

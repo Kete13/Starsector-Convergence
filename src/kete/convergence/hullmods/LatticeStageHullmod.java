@@ -36,6 +36,10 @@ public abstract class LatticeStageHullmod extends BaseHullMod {
 
     @Override
     public void applyEffectsBeforeShipCreation(HullSize hullSize, MutableShipStatsAPI stats, String id) {
+        kete.convergence.Guard.run("the lattice hullmods", () -> applyEffectsBeforeShipCreationGuarded(hullSize, stats, id));
+    }
+
+    private void applyEffectsBeforeShipCreationGuarded(HullSize hullSize, MutableShipStatsAPI stats, String id) {
         LatticeConfig.Stage c = cfg();
         stats.getRepairRatePercentPerDay().modifyPercent(id, c.repairRatePercent);
         stats.getPeakCRDuration().modifyFlat(id + "_bonus", LatticeConfig.stagePeakTimeBonusSeconds);
@@ -70,6 +74,10 @@ public abstract class LatticeStageHullmod extends BaseHullMod {
 
     @Override
     public void applyEffectsAfterShipCreation(ShipAPI ship, String id) {
+        kete.convergence.Guard.run("the lattice hullmods", () -> applyEffectsAfterShipCreationGuarded(ship, id));
+    }
+
+    private void applyEffectsAfterShipCreationGuarded(ShipAPI ship, String id) {
         ship.setExplosionScale(ship.getExplosionScale() * cfg().explosionRadiusMult);
         if (stage != AssimilationStage.TAKEN) ConvergenceWeapons.attach(ship); // Taken ships carry vanilla weapons
         // In combat the captain is on the ship itself; if the fleet member couldn't tell us
@@ -98,6 +106,10 @@ public abstract class LatticeStageHullmod extends BaseHullMod {
 
     @Override
     public void advanceInCombat(ShipAPI ship, float amount) {
+        kete.convergence.Guard.run("lattice regeneration", () -> advanceInCombatGuarded(ship, amount));
+    }
+
+    private void advanceInCombatGuarded(ShipAPI ship, float amount) {
         LatticeCombat.npcShields(ship);
         LatticeConfig.Stage c = cfg();
         float r = LatticeCombat.crewRegen(ship);

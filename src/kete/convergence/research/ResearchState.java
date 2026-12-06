@@ -149,6 +149,10 @@ public class ResearchState implements EveryFrameScript {
 
     @Override
     public void advance(float amount) {
+        kete.convergence.Guard.run("the Academy research", () -> advanceGuarded(amount));
+    }
+
+    private void advanceGuarded(float amount) {
         onslaughtTimer -= Global.getSector().getClock().convertToDays(amount);
         if (onslaughtTimer <= 0f) {
             onslaughtTimer = 0.5f;

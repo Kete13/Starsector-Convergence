@@ -32,6 +32,10 @@ public class CaptainCargo implements EveryFrameScript {
 
     @Override
     public void advance(float amount) {
+        kete.convergence.Guard.run("the catatonic captain cargo item", () -> advanceGuarded(amount));
+    }
+
+    private void advanceGuarded(float amount) {
         timer -= amount;
         if (timer > 0f) return;
         timer = INTERVAL;

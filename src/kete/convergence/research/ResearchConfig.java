@@ -88,6 +88,8 @@ public final class ResearchConfig {
             nodeDropTaken = (float) j.optDouble("nodeDropTaken", nodeDropTaken);
         } catch (Exception ex) {
             log.error("Convergence: could not load " + PATH + ", using defaults", ex);
+            kete.convergence.Guard.notice("config:" + PATH, "The Convergence couldn't read " + PATH + " and is using its default research settings. "
+                    + "Details are in starsector.log.");
         }
     }
 

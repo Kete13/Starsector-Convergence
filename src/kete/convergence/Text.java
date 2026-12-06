@@ -49,6 +49,8 @@ public final class Text {
             log.info("Convergence: loaded " + text.size() + " text entries");
         } catch (Exception ex) {
             log.error("Convergence: could not load " + PATH, ex);
+            Guard.notice("config:" + PATH, "The Convergence couldn't read " + PATH + "; its dialogs will show placeholders. "
+                    + "Details are in starsector.log.");
         }
     }
 

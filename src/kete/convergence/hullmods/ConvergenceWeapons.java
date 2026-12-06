@@ -127,6 +127,10 @@ public class ConvergenceWeapons implements DamageDealtModifier {
 
         @Override
         public void advance(float amount, List<InputEventAPI> events) {
+            kete.convergence.Guard.run("Convergence weapon effects", () -> advanceGuarded(amount, events));
+        }
+
+        private void advanceGuarded(float amount, List<InputEventAPI> events) {
             if (engine == null || engine.isPaused() || burns.isEmpty()) return;
             tick += amount;
             if (tick < TICK) return;

@@ -21,14 +21,14 @@ public class ConvergenceModPlugin extends BaseModPlugin {
 
     @Override
     public void onApplicationLoad() throws Exception {
-        StageHullTable.load();
-        CaptainIdentityTable.load();
-        ReskinTable.load();
-        SpawnConfig.load();
-        ResearchConfig.load();
-        LatticeConfig.load();
-        Text.load();
-        LunaBridge.apply();
+        Guard.load("stage hulls", () -> { try { StageHullTable.load(); } catch (Exception e) { throw new RuntimeException(e); } });
+        Guard.load("captain portraits", () -> { try { CaptainIdentityTable.load(); } catch (Exception e) { throw new RuntimeException(e); } });
+        Guard.load("reskin list", () -> { try { ReskinTable.load(); } catch (Exception e) { throw new RuntimeException(e); } });
+        Guard.load("spawning settings", () -> { try { SpawnConfig.load(); } catch (Exception e) { throw new RuntimeException(e); } });
+        Guard.load("research settings", () -> { try { ResearchConfig.load(); } catch (Exception e) { throw new RuntimeException(e); } });
+        Guard.load("lattice settings", () -> { try { LatticeConfig.load(); } catch (Exception e) { throw new RuntimeException(e); } });
+        Guard.load("dialog text", () -> { try { Text.load(); } catch (Exception e) { throw new RuntimeException(e); } });
+        Guard.run("loading the mod data", () -> LunaBridge.apply());
     }
 
     @Override
@@ -43,37 +43,41 @@ public class ConvergenceModPlugin extends BaseModPlugin {
 
     @Override
     public void onGameLoad(boolean newGame) {
-        ConvergenceRegistry.get();
+        Guard.run("setting up the campaign", () -> ConvergenceRegistry.get());
         // Re-applied on every load so factions from mods added mid-save are covered.
-        enforceHostility();
+        Guard.run("setting up the campaign", () -> enforceHostility());
 
         // Convergence fleets in the world: the manager is saved with the game,
         // the listeners are transient and re-added on every load.
-        LunaBridge.apply();  // LunaLib may have loaded after us at startup; re-read its values
-        SettledSpace.invalidate();
-        ConvergenceFleetManager.get().crewFleets();
-        kete.convergence.world.WarningBeacons.upgradeOld();
+        // LunaLib may have loaded after us at startup; re-read its values
+        Guard.run("setting up the campaign", () -> LunaBridge.apply());
+        Guard.run("setting up the campaign", () -> SettledSpace.invalidate());
+        Guard.run("setting up the campaign", () -> ConvergenceFleetManager.get().crewFleets());
+        Guard.run("setting up the campaign", () -> kete.convergence.world.WarningBeacons.upgradeOld());
         SectorAPI sector = Global.getSector();
-        sector.addTransientListener(new CommsListener());
-        sector.addTransientScript(new kete.convergence.campaign.WeaponLock());
-        sector.addTransientListener(new kete.convergence.research.LatticeNodes.Loot());
-        sector.addTransientScript(new kete.convergence.research.CaptainCargo());
+        sector.addTransientScript(new Guard.Notices());
+        Guard.run("setting up the campaign", () -> sector.addTransientListener(new CommsListener()));
+        Guard.run("setting up the campaign", () -> sector.addTransientScript(new kete.convergence.campaign.WeaponLock()));
+        Guard.run("setting up the campaign", () -> sector.addTransientListener(new kete.convergence.research.LatticeNodes.Loot()));
+        Guard.run("setting up the campaign", () -> sector.addTransientScript(new kete.convergence.research.CaptainCargo()));
         // Severed crew (only with Captains, Crews & Consciousness)
-        if (kete.convergence.research.SeveredCrew.available()) {
-            kete.convergence.research.SeveredCrew.register();
-            sector.addTransientScript(new kete.convergence.research.SeveredCrew.Watcher());
-        }
+        Guard.run("Severed crew", () -> {
+            if (kete.convergence.research.SeveredCrew.available()) {
+                kete.convergence.research.SeveredCrew.register();
+                sector.addTransientScript(new kete.convergence.research.SeveredCrew.Watcher());
+            }
+        });
 
         // the Galatia Academy arc
-        ResearchState.get().syncFlags();
-        Academy.mark();
-        sector.getListenerManager().addListener(new RecoveryListener(), true);
+        Guard.run("setting up the campaign", () -> ResearchState.get().syncFlags());
+        Guard.run("setting up the campaign", () -> Academy.mark());
+        Guard.run("setting up the campaign", () -> sector.getListenerManager().addListener(new RecoveryListener(), true));
         // one instance under both listener types: whichever the game tells about a sale, it's undone once
         kete.convergence.campaign.NoSale noSale = new kete.convergence.campaign.NoSale();
-        sector.getListenerManager().addListener(noSale, true);
-        sector.addTransientListener(noSale);
-        sector.addTransientScript(new kete.convergence.campaign.NoSale.Lifter());
-        kete.convergence.campaign.NoSale.unrestrict();
+        Guard.run("setting up the campaign", () -> sector.getListenerManager().addListener(noSale, true));
+        Guard.run("setting up the campaign", () -> sector.addTransientListener(noSale));
+        Guard.run("setting up the campaign", () -> sector.addTransientScript(new kete.convergence.campaign.NoSale.Lifter()));
+        Guard.run("setting up the campaign", () -> kete.convergence.campaign.NoSale.unrestrict());
     }
 
     /** The Convergence negotiates with no one. */
@@ -82,6 +86,8 @@ public class ConvergenceModPlugin extends BaseModPlugin {
         FactionAPI conv = sector.getFaction(ConvIds.FACTION);
         if (conv == null) {
             log.error("Convergence: faction '" + ConvIds.FACTION + "' is missing");
+            Guard.notice("no-faction", "The Convergence: its faction is missing, so Convergence fleets can't be hostile. "
+                    + "Details are in starsector.log.");
             return;
         }
         for (FactionAPI other : sector.getAllFactions()) {

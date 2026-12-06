@@ -174,6 +174,12 @@ public final class FleetBuilder {
     }
 
     public static Built build(FleetKind kind, float remoteness, boolean disguised, Random rng, Spec spec) {
+        if (pool().isEmpty()) {
+            // nothing to build with: the stage hulls or their variants didn't load
+            kete.convergence.Guard.notice("no-ships", "The Convergence: no Convergence ships could be loaded, so no "
+                    + "Convergence fleets will appear. Details are in starsector.log.");
+            return null;
+        }
         int rating = spec == null ? 0 : spec.rating;
         SpawnConfig.Rating rt = rating > 0 ? SpawnConfig.rating(rating) : null;
         float[] fpRange = kind == FleetKind.SLEEPER ? (rt != null ? rt.sleeperFP : SpawnConfig.sleeperFP)
@@ -186,6 +192,7 @@ public final class FleetBuilder {
         boolean asIndependent = Factions.INDEPENDENT.equals(factionId);
         String name = !disguised ? "Convergence"
                 : asIndependent ? SpawnConfig.impostorNames.get(rng.nextInt(SpawnConfig.impostorNames.size()))
+                : SpawnConfig.factionDisguiseNames.isEmpty() ? "Patrol"
                 : SpawnConfig.factionDisguiseNames.get(rng.nextInt(SpawnConfig.factionDisguiseNames.size()));
         CampaignFleetAPI fleet = Global.getFactory().createEmptyFleet(factionId, name, true);
         // independents read "Survey Expedition"; faction disguises read e.g. "Hegemony Patrol"
