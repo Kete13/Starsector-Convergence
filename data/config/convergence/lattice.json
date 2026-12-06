@@ -7,6 +7,8 @@
 	# Seconds of extra peak performance time for Taken, Bound and Converged ships. Applies even when the lattice is tended.
 	"stagePeakTimeBonusSeconds":300,
 
+	"npcShieldWeakness":0.25,   # NPC Convergence ships only: shields take this much more damage
+
 	# Convergence weapons (built into Bound and Converged hulls).
 	"weapons":{
 		"hullArmorDamageMult":1.25,   # damage multiplier on hits that reach armour or hull; shield hits are unchanged
@@ -18,9 +20,9 @@
 	"stages":{
 		"taken":{
 			# --- bonuses: regeneration
-			"hullRegenPerSecond":0.3,     # percent of maximum hull repaired per second in combat
+			"hullRegenPerSecond":0.18,     # percent of maximum hull repaired per second in combat
 			"hullRegenCap":0.5,           # fraction of maximum hull it can repair up to
-			"armorRegenPerSecond":1.0,    # percent of each armour cell's maximum restored per second in combat
+			"armorRegenPerSecond":0.6,    # percent of each armour cell's maximum restored per second in combat
 			"repairRatePercent":25,       # faster hull and CR repair in the campaign
 			# --- death: the lattice ruptures when the ship is destroyed
 			"explosionDamageMult":1.5,
@@ -34,9 +36,9 @@
 			"weaponMalfunctionChance":0.015
 		},
 		"bound":{
-			"hullRegenPerSecond":0.6,
+			"hullRegenPerSecond":0.36,
 			"hullRegenCap":0.7,
-			"armorRegenPerSecond":2.0,
+			"armorRegenPerSecond":1.2,
 			"repairRatePercent":50,
 			"explosionDamageMult":2.5,
 			"explosionRadiusMult":1.5,
@@ -48,9 +50,9 @@
 			"weaponMalfunctionChance":0.045
 		},
 		"converged":{
-			"hullRegenPerSecond":1.0,
+			"hullRegenPerSecond":0.6,
 			"hullRegenCap":0.9,
-			"armorRegenPerSecond":3.0,
+			"armorRegenPerSecond":1.8,
 			"repairRatePercent":100,
 			"explosionDamageMult":4.0,
 			"explosionRadiusMult":2.0,
@@ -65,9 +67,9 @@
 
 	# The Academy's rebuilt ships (Symbiotic Lattice). No penalties.
 	"hybrid":{
-		"hullRegenPerSecond":0.2,
+		"hullRegenPerSecond":0.12,
 		"hullRegenCap":0.4,
-		"armorRegenPerSecond":0.5,
+		"armorRegenPerSecond":0.3,
 		"armorPercent":5,             # armour rating increase
 		"fluxDissipationPercent":25   # flux dissipation increase
 	},

@@ -57,15 +57,18 @@ public final class LatticeConfig {
     public static final Map<AssimilationStage, Stage> stages = new EnumMap<>(AssimilationStage.class);
 
     static {
-        stages.put(AssimilationStage.TAKEN, new Stage(0.3f, 0.5f, 1f, 25f, 1.5f, 1.25f, 0.40f, 75f, -30f, 75f, 37.5f, 0.015f));
-        stages.put(AssimilationStage.BOUND, new Stage(0.6f, 0.7f, 2f, 50f, 2.5f, 1.5f, 0.50f, 150f, -52.5f, 150f, 75f, 0.045f));
-        stages.put(AssimilationStage.CONVERGED, new Stage(1f, 0.9f, 3f, 100f, 4f, 2f, 0.60f, 300f, -75f, 300f, 150f, 0.075f));
+        stages.put(AssimilationStage.TAKEN, new Stage(0.18f, 0.5f, 0.6f, 25f, 1.5f, 1.25f, 0.40f, 75f, -30f, 75f, 37.5f, 0.015f));
+        stages.put(AssimilationStage.BOUND, new Stage(0.36f, 0.7f, 1.2f, 50f, 2.5f, 1.5f, 0.50f, 150f, -52.5f, 150f, 75f, 0.045f));
+        stages.put(AssimilationStage.CONVERGED, new Stage(0.6f, 0.9f, 1.8f, 100f, 4f, 2f, 0.60f, 300f, -75f, 300f, 150f, 0.075f));
     }
 
+    /** NPC Convergence ships only: their shields take this fraction more damage. */
+    public static float npcShieldWeakness = 0.25f;
+
     // hybrids (Symbiotic Lattice)
-    public static float hybridHullRegenPerSecond = 0.2f;
+    public static float hybridHullRegenPerSecond = 0.12f;
     public static float hybridHullRegenCap = 0.4f;
-    public static float hybridArmorRegenPerSecond = 0.5f;
+    public static float hybridArmorRegenPerSecond = 0.3f;
     public static float hybridArmorPercent = 5f;
     public static float hybridFluxDissipationPercent = 25f;
 
@@ -120,6 +123,7 @@ public final class LatticeConfig {
                 hybridArmorPercent = (float) h.optDouble("armorPercent", hybridArmorPercent);
                 hybridFluxDissipationPercent = (float) h.optDouble("fluxDissipationPercent", hybridFluxDissipationPercent);
             }
+            npcShieldWeakness = (float) j.optDouble("npcShieldWeakness", npcShieldWeakness);
             JSONObject w = j.optJSONObject("weapons");
             if (w != null) {
                 weaponHullArmorMult = (float) w.optDouble("hullArmorDamageMult", weaponHullArmorMult);
