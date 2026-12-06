@@ -45,6 +45,57 @@ public final class FreedCaptains {
         return from.isEmpty() ? null : from.get(new java.util.Random().nextInt(from.size()));
     }
 
+    /**
+     * The skills an ordinary officer can learn: combat officer skills, minus the ones kept for particular characters
+     * (npc_only, such as other mods' notable-captain signatures), the player, AI cores, or retired.
+     */
+    static java.util.List<String> officerSkills() {
+        java.util.List<String> pool = new java.util.ArrayList<>();
+        for (String skill : Global.getSettings().getSkillIds()) {
+            com.fs.starfarer.api.characters.SkillSpecAPI sp = Global.getSettings().getSkillSpec(skill);
+            if (normal(sp)) pool.add(skill);
+        }
+        return pool;
+    }
+
+    private static boolean normal(com.fs.starfarer.api.characters.SkillSpecAPI sp) {
+        if (sp == null || !sp.isCombatOfficerSkill() || sp.isAptitudeEffect() || sp.isAdminSkill()) return false;
+        for (String tag : new String[]{"npc_only", "player_only", "ai_core_only", "deprecated"}) {
+            if (sp.hasTag(tag)) return false;
+        }
+        return sp.getName() != null && !sp.getName().trim().isEmpty();
+    }
+
+    /**
+     * Saves from before the skill pool was limited: a freed captain holding a skill an ordinary officer can't learn
+     * gets an ordinary one in its place, at the same level. Runs on load.
+     */
+    public static void repairSkills() {
+        if (Global.getSector().getPlayerFleet() == null) return;
+        java.util.List<String> pool = officerSkills();
+        if (pool.isEmpty()) return;
+        java.util.Random rng = new java.util.Random();
+        for (com.fs.starfarer.api.characters.OfficerDataAPI o : Global.getSector().getPlayerFleet().getFleetData().getOfficersCopy()) {
+            PersonAPI p = o.getPerson();
+            if (p == null || !p.getMemoryWithoutUpdate().getBoolean(MEM_FREED)) continue;
+            for (com.fs.starfarer.api.characters.MutableCharacterStatsAPI.SkillLevelAPI sl : p.getStats().getSkillsCopy()) {
+                com.fs.starfarer.api.characters.SkillSpecAPI sp = sl.getSkill();
+                if (sl.getLevel() <= 0f || sp == null || normal(sp) || !sp.isCombatOfficerSkill()) continue;
+                String replacement = null;
+                java.util.List<String> options = new java.util.ArrayList<>(pool);
+                java.util.Collections.shuffle(options, rng);
+                for (String s : options) {
+                    if (p.getStats().getSkillLevel(s) <= 0f) { replacement = s; break; }
+                }
+                float level = sl.getLevel();
+                p.getStats().setSkillLevel(sp.getId(), 0f);
+                if (replacement != null) p.getStats().setSkillLevel(replacement, level);
+                Global.getLogger(FreedCaptains.class).info("Convergence: freed captain " + p.getNameString() + ": "
+                        + sp.getId() + " -> " + replacement);
+            }
+        }
+    }
+
     public static void free(WovenCaptain w) {
         PersonAPI p = w.person;
         CaptainIdentity id = ConvergenceRegistry.get().getCaptain(w.identityId);
@@ -66,12 +117,8 @@ public final class FreedCaptains {
         p.setPostId(Ranks.POST_OFFICER);
         p.setPersonality(Personalities.STEADY);
         p.getStats().setLevel(ResearchConfig.freedLevel);
-        // random combat skills: as many as the configured list is long, drawn from every combat officer skill
-        java.util.List<String> pool = new java.util.ArrayList<>();
-        for (String skill : Global.getSettings().getSkillIds()) {
-            com.fs.starfarer.api.characters.SkillSpecAPI sp = Global.getSettings().getSkillSpec(skill);
-            if (sp != null && sp.isCombatOfficerSkill() && !sp.isAptitudeEffect() && !sp.isAdminSkill()) pool.add(skill);
-        }
+        // random combat skills: as many as the configured list is long, from the skills an ordinary officer can learn
+        java.util.List<String> pool = officerSkills();
         if (pool.isEmpty()) pool.addAll(ResearchConfig.freedSkills);
         java.util.Collections.shuffle(pool);
         int n = Math.min(Math.max(1, ResearchConfig.freedSkills.size()), pool.size());

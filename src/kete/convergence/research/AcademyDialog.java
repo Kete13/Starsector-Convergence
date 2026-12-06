@@ -252,9 +252,17 @@ public class AcademyDialog implements InteractionDialogPlugin {
                 if (m == vigilShip) {
                     Text.add(text(), "academy_vigil_notice");
                     Text.add(text(), "academy_vigil_found");
+                    java.util.Set<com.fs.starfarer.api.characters.PersonAPI> before = officers();
                     if (SeveredHero.recruit()) {
                         s.vigilSceneDone = true;
                         SeveredHero.refit(m);
+                        // she takes command of her own ship: the officer CCC just added
+                        for (com.fs.starfarer.api.characters.PersonAPI p : officers()) {
+                            if (!before.contains(p)) {
+                                m.setCaptain(p);
+                                break;
+                            }
+                        }
                         Text.add(text(), "academy_vigil_joins");
                     }
                 }
@@ -268,6 +276,14 @@ public class AcademyDialog implements InteractionDialogPlugin {
      * The Onslaught the Academy's lead is about: the one remembered from the recovery, otherwise (the member's
      * id doesn't always survive a recovery) any Convergence Onslaught while the lead is complete.
      */
+    private static java.util.Set<com.fs.starfarer.api.characters.PersonAPI> officers() {
+        java.util.Set<com.fs.starfarer.api.characters.PersonAPI> out = new java.util.HashSet<>();
+        for (com.fs.starfarer.api.characters.OfficerDataAPI o : Global.getSector().getPlayerFleet().getFleetData().getOfficersCopy()) {
+            if (o.getPerson() != null) out.add(o.getPerson());
+        }
+        return out;
+    }
+
     private static FleetMemberAPI vigilTarget(List<FleetMemberAPI> ships, ResearchState s) {
         FleetMemberAPI any = null;
         for (FleetMemberAPI m : ships) {
