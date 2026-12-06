@@ -83,6 +83,8 @@ public final class StageHullTable {
             }
             byBase.put(base, e);
         }
+        // Captain Ilyra Sable's personal Severed Onslaught
+        if (hullExists(ConvIds.VIGIL_HULL)) hybridHulls.add(ConvIds.VIGIL_HULL);
         log.info("Convergence: loaded stage hulls for " + byBase.size() + " base hull(s)");
     }
 

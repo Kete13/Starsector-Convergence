@@ -70,14 +70,59 @@ public final class SeveredHero {
         }
     }
 
-    /** Her refit of the ship she was found in: CCC's Sealed Compartments, as a permanent hullmod. Skipped if CCC does not have it. */
+    /**
+     * Her refit of the ship she was found in: it becomes the Unbroken Vigil (her own hull and livery, same slots,
+     * fitting and D-mods kept), with CCC's Sealed Compartments as a permanent hullmod when CCC has it.
+     */
     public static void refit(com.fs.starfarer.api.fleet.FleetMemberAPI ship) {
+        makeVigil(ship);
         try {
             if (ship == null || Global.getSettings().getHullModSpec(REFIT_MOD) == null) return;
             ship.getVariant().addPermaMod(REFIT_MOD);
             ship.updateStats();
         } catch (Throwable t) {
             Global.getLogger(SeveredHero.class).warn("Convergence: could not add " + REFIT_MOD + " (" + t + ")");
+        }
+    }
+
+    /** Swaps a Severed Onslaught to the Unbroken Vigil hull and renames it. Fitting, D-mods and CR are kept. */
+    public static void makeVigil(com.fs.starfarer.api.fleet.FleetMemberAPI m) {
+        try {
+            if (m == null || kete.convergence.ConvIds.VIGIL_HULL.equals(m.getHullSpec().getBaseHullId())
+                    || kete.convergence.ConvIds.VIGIL_HULL.equals(m.getHullSpec().getHullId())) return;
+            com.fs.starfarer.api.combat.ShipHullSpecAPI spec = Global.getSettings().getHullSpec(kete.convergence.ConvIds.VIGIL_HULL);
+            if (spec == null) return;
+            float cr = m.getRepairTracker().getCR();
+            com.fs.starfarer.api.combat.ShipVariantAPI v = m.getVariant().clone();
+            v.setHullSpecAPI(spec);
+            v.setSource(com.fs.starfarer.api.loading.VariantSource.REFIT);
+            m.setVariant(v, false, true);
+            m.setShipName(kete.convergence.ConvIds.VIGIL_NAME);
+            m.updateStats();
+            m.getRepairTracker().setCR(Math.min(cr, m.getRepairTracker().getMaxCR()));
+            Global.getLogger(SeveredHero.class).info("Convergence: " + m.getId() + " is now the Unbroken Vigil");
+        } catch (Throwable t) {
+            Global.getLogger(SeveredHero.class).warn("Convergence: could not make the Unbroken Vigil (" + t + ")");
+        }
+    }
+
+    /**
+     * Saves from before the Vigil hull existed: her Onslaught is the Severed one carrying Sealed Compartments.
+     * Checked in the player's fleet and in storage on every load.
+     */
+    public static void upgradeOld() {
+        java.util.List<com.fs.starfarer.api.fleet.FleetMemberAPI> ships = new java.util.ArrayList<>();
+        if (Global.getSector().getPlayerFleet() != null) ships.addAll(Global.getSector().getPlayerFleet().getFleetData().getMembersListCopy());
+        for (com.fs.starfarer.api.campaign.econ.MarketAPI market : Global.getSector().getEconomy().getMarketsCopy()) {
+            com.fs.starfarer.api.campaign.econ.SubmarketAPI storage = market.getSubmarket(com.fs.starfarer.api.impl.campaign.ids.Submarkets.SUBMARKET_STORAGE);
+            if (storage != null && storage.getCargo() != null && storage.getCargo().getMothballedShips() != null)
+                ships.addAll(storage.getCargo().getMothballedShips().getMembersListCopy());
+        }
+        for (com.fs.starfarer.api.fleet.FleetMemberAPI m : ships) {
+            if (!m.getVariant().getPermaMods().contains(REFIT_MOD)) continue;
+            if (!kete.convergence.StageHullTable.isHybrid(m.getHullSpec().getHullId())) continue;
+            if (!"onslaught".equals(m.getHullSpec().getBaseHullId()) && !m.getHullSpec().getHullId().startsWith("conv_onslaught")) continue;
+            makeVigil(m);
         }
     }
 

@@ -1,0 +1,17 @@
+{
+	"baseHullId": "onslaught",
+	"skinHullId": "conv_unbroken_vigil",
+	"hullName": "Onslaught (Vigil)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "onslaught",
+	"descriptionPrefix": "Captain Ilyra Sable's ship, Severed at the Galatia Academy. She spent her assimilation deep in its machinery, sealing compartments one by one to keep the people aboard alive, and she has refitted it in her own colours: ivory and burgundy paint, engineering armour over the hatches, and a watch emblem over the reactor.",
+	"tags": [
+		"conv_hybrid_hull"
+	],
+	"tech": "Severed Lattice",
+	"spriteName": "graphics/ships/convergence/onslaught_base/unbroken_vigil.png",
+	"restoreToBaseHull": false,
+	"builtInMods": [
+		"conv_symbiosis"
+	]
+}

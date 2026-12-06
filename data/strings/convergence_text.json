@@ -140,7 +140,7 @@
 	# ...and the player has no room for another notable captain in CCC
 	"academy_onslaught_limit":"!bad Make room among your notable captains before you collect it.",
 	"academy_vigil_notice":"!h The Onslaught's lattice is not empty.",
-	"academy_vigil_joins":"!h Captain Ilyra Sable has joined your fleet. The Onslaught was hers to begin with.",
+	"academy_vigil_joins":"!h Captain Ilyra Sable has joined your fleet. The Onslaught was hers to begin with: it is the Unbroken Vigil again.",
 
 	# ------------------------------------------------------------------ intel
 	"intel_title":"The Convergence: Academy Research",
