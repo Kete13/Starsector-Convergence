@@ -46,9 +46,12 @@ public class ConvergenceWeapons implements DamageDealtModifier {
         if (shieldHit || target == null || damage == null) return null;
         WeaponAPI weapon = weaponOf(param);
         if (!isConvergence(weapon)) return null;
-        damage.getModifier().modifyMult(ID, LatticeConfig.weaponHullArmorMult);
+        // a starving lattice (empty reserve) weakens the bonus and the burn
+        float k = LatticeReserve.bonusMult(weapon.getShip());
+        float mult = 1f + (LatticeConfig.weaponHullArmorMult - 1f) * k;
+        damage.getModifier().modifyMult(ID, mult);
         if (target instanceof ShipAPI && weapon.getShip() != null) {
-            float burn = damage.getDamage() * LatticeConfig.weaponBurnFraction * LatticeConfig.weaponHullArmorMult;
+            float burn = damage.getDamage() * LatticeConfig.weaponBurnFraction * k * mult;
             if (param instanceof BeamAPI) {
                 // a beam's damage is per second and it ticks many times a second: hold a steady burn at that rate
                 Burns.get().add((ShipAPI) target, point, burn, false, weapon.getShip());

@@ -1,5 +1,6 @@
 package kete.convergence.hullmods;
 
+import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.characters.PersonAPI;
 import com.fs.starfarer.api.combat.BaseHullMod;
 import com.fs.starfarer.api.combat.MutableShipStatsAPI;
@@ -113,8 +114,38 @@ public abstract class LatticeStageHullmod extends BaseHullMod {
         LatticeCombat.npcShields(ship);
         LatticeConfig.Stage c = cfg();
         float r = LatticeCombat.crewRegen(ship);
-        LatticeCombat.regenerate(ship, amount, c.hullRegenPerSecond * r, c.hullRegenCap, c.armorRegenPerSecond * r);
+        LatticeReserve.Live reserve = LatticeReserve.of(ship, c.reserve);
+        LatticeReserve.regenerate(ship, reserve, amount, c.hullRegenPerSecond * r, c.armorRegenPerSecond * r);
+        LatticeReserve.status(ship, reserve);
+        LatticeGlow.attach(ship, false);
+        if (reserve.starving && !ship.getCustomData().containsKey("conv_starved")) {
+            // starving: the peak time bonus shrinks with the other bonuses (Convergence weapons check the reserve themselves)
+            ship.setCustomData("conv_starved", Boolean.TRUE);
+            ship.getMutableStats().getPeakCRDuration().modifyFlat(spec.getId() + "_bonus",
+                    LatticeConfig.stagePeakTimeBonusSeconds * LatticeConfig.reserveStarvedBonusMult);
+        }
         LatticeCombat.holdTheLine(ship);
+    }
+
+    /** The reserve section shared with the Severed hullmod. */
+    static void reserveTooltip(TooltipMakerAPI tooltip, ShipAPI ship, float fraction, boolean severed) {
+        Color h = Misc.getHighlightColor(), bad = Misc.getNegativeHighlightColor();
+        float sub = 3f;
+        tooltip.addPara("Regeneration draws on a finite lattice reserve of %s of maximum hull (a full armour repair costs %s). "
+                        + "It does not refill during a battle; between battles it recovers at the ship's combat readiness recovery rate.",
+                sub, h, Math.round(fraction * 100f) + "%", Math.round(LatticeConfig.reserveArmorCost * 100f) + "%");
+        tooltip.addPara("When the reserve runs dry the lattice starves: regeneration stops and its other combat bonuses are %s weaker.",
+                sub, bad, Math.round((1f - LatticeConfig.reserveStarvedBonusMult) * 100f) + "%");
+        com.fs.starfarer.api.fleet.FleetMemberAPI m = null;
+        try {
+            if (ship != null) m = ship.getFleetMember();
+        } catch (Throwable ignored) {
+        }
+        if (m != null && Global.getSector() != null) {
+            float level = LatticeReserve.level(m);
+            tooltip.addPara("This ship's reserve: %s.", sub, level >= 1f ? Misc.getPositiveHighlightColor() : level <= 0f ? bad : h,
+                    Math.round(level * 100f) + "%");
+        }
     }
 
     @Override
@@ -128,9 +159,9 @@ public abstract class LatticeStageHullmod extends BaseHullMod {
         Color h = Misc.getHighlightColor(), bad = Misc.getNegativeHighlightColor(), good = Misc.getPositiveHighlightColor();
         float pad = 10f, sub = 3f;
         tooltip.addSectionHeading("Regeneration", com.fs.starfarer.api.ui.Alignment.MID, pad);
-        tooltip.addPara("Repairs %s of maximum hull per second in combat, up to %s.", pad, good,
-                pct(c.hullRegenPerSecond), Math.round(c.hullRegenCap * 100f) + "%");
-        tooltip.addPara("Restores %s of each armour cell's maximum per second in combat.", sub, good, pct(c.armorRegenPerSecond));
+        tooltip.addPara("Repairs %s of maximum hull and %s of each armour cell's maximum per second in combat.", pad, good,
+                pct(c.hullRegenPerSecond), pct(c.armorRegenPerSecond));
+        reserveTooltip(tooltip, ship, c.reserve, false);
         tooltip.addPara("Repairs %s faster between battles.", sub, good, Math.round(c.repairRatePercent) + "%");
         tooltip.addPara("Peak performance time extended by %s.", sub, good, trim(LatticeConfig.stagePeakTimeBonusSeconds / 60f) + " minutes");
         if (stage != AssimilationStage.TAKEN) {

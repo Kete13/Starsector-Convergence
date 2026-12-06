@@ -7,7 +7,17 @@
 	# Seconds of extra peak performance time for Taken, Bound and Converged ships. Applies even when the lattice is tended.
 	"stagePeakTimeBonusSeconds":300,
 
-	"npcShieldWeakness":0.25,   # NPC Convergence ships only: shields take this much more damage
+	"npcShieldWeakness":0.25,
+
+	# The lattice reserve. Every hull and armour point the lattice regenerates in combat is paid from a
+	# finite reserve (each stage's "reserve", a fraction of maximum hull). It doesn't refill in battle; between
+	# battles it recovers like combat readiness. Empty, the lattice starves: regeneration stops and its other
+	# combat bonuses are weakened. Applies to every fleet, the Convergence's own included.
+	"reserve":{
+		"recoveryMult":1.0,       # multiplier on the ship's CR recovery rate for refilling the reserve
+		"armorCost":0.5,          # restoring the whole armour grid costs this fraction of maximum hull
+		"starvedBonusMult":0.7    # combat bonuses are multiplied by this once the reserve is empty
+	},   # NPC Convergence ships only: shields take this much more damage
 
 	# Convergence weapons (built into Bound and Converged hulls).
 	"weapons":{
@@ -21,7 +31,7 @@
 		"taken":{
 			# --- bonuses: regeneration
 			"hullRegenPerSecond":0.18,     # percent of maximum hull repaired per second in combat
-			"hullRegenCap":0.5,           # fraction of maximum hull it can repair up to
+			"reserve":0.33,               # regeneration reserve, as a fraction of maximum hull (see "reserve" below)
 			"armorRegenPerSecond":0.6,    # percent of each armour cell's maximum restored per second in combat
 			"repairRatePercent":25,       # faster hull and CR repair in the campaign
 			# --- death: the lattice ruptures when the ship is destroyed
@@ -37,7 +47,7 @@
 		},
 		"bound":{
 			"hullRegenPerSecond":0.36,
-			"hullRegenCap":0.7,
+			"reserve":0.66,
 			"armorRegenPerSecond":1.2,
 			"repairRatePercent":50,
 			"explosionDamageMult":2.5,
@@ -51,7 +61,7 @@
 		},
 		"converged":{
 			"hullRegenPerSecond":0.6,
-			"hullRegenCap":0.9,
+			"reserve":1.0,
 			"armorRegenPerSecond":1.8,
 			"repairRatePercent":100,
 			"explosionDamageMult":4.0,
@@ -68,7 +78,7 @@
 	# The Academy's rebuilt ships (Symbiotic Lattice). No penalties.
 	"hybrid":{
 		"hullRegenPerSecond":0.12,
-		"hullRegenCap":0.4,
+		"reserve":1.0,
 		"armorRegenPerSecond":0.3,
 		"armorPercent":5,             # armour rating increase
 		"fluxDissipationPercent":25   # flux dissipation increase

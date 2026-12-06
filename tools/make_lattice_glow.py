@@ -1,0 +1,137 @@
+#!/usr/bin/env python3
+"""Builds the lattice glow masks drawn over Convergence and Severed ships in combat.
+
+For every stage skin (data/hulls/skins/conv_*.skin) this finds the glowing lattice in the ship sprite
+(bright saturated red on Taken, Bound and Converged hulls; bright green on Severed hulls) and writes
+<sprite>_glow.png next to it: a white mask at half resolution whose alpha is the glow's strength. The
+game tints it, draws it additively while the lattice reserve lasts, and draws it dark as the reserve runs out.
+
+    python3 tools/make_lattice_glow.py            # build missing masks
+    python3 tools/make_lattice_glow.py --force    # rebuild all
+    python3 tools/make_lattice_glow.py --preview out.png conv_onslaught_converged ...
+"""
+import colorsys
+import glob
+import json
+import os
+import re
+import sys
+
+from PIL import Image, ImageChops, ImageFilter
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SCALE = 0.5
+
+
+def skins():
+    out = {}
+    for path in glob.glob(os.path.join(ROOT, "data/hulls/skins/conv_*.skin")):
+        with open(path) as f:
+            text = re.sub(r"(?m)^\s*#.*$", "", f.read())
+        try:
+            j = json.loads(text)
+        except ValueError:
+            continue
+        sprite = j.get("spriteName")
+        if not sprite:
+            continue
+        severed = "conv_hybrid_hull" in j.get("tags", [])
+        out[j["skinHullId"]] = (sprite, severed)
+    return out
+
+
+def strength(r, g, b, severed):
+    h, s, v = colorsys.rgb_to_hsv(r / 255.0, g / 255.0, b / 255.0)
+    h *= 360.0
+    if severed:
+        if not (75.0 < h < 175.0) or s < 0.45 or v < 0.35:
+            return 0.0
+    else:
+        # bright lattice red, not the rust-brown hull paint of Taken ships
+        if not (h < 18.0 or h > 340.0) or s < 0.62 or v < 0.42 or r < 2.1 * max(g, 1):
+            return 0.0
+    return min(1.0, (s - 0.4) * 1.6) * min(1.0, v * 1.3)
+
+
+def mask(sprite_path, severed):
+    im = Image.open(sprite_path).convert("RGBA")
+    w, h = im.size
+    px = im.load()
+    m = Image.new("L", (w, h), 0)
+    mp = m.load()
+    for y in range(h):
+        for x in range(w):
+            r, g, b, a = px[x, y]
+            if a < 96:
+                continue
+            k = strength(r, g, b, severed)
+            if k > 0:
+                mp[x, y] = int(255 * k * a / 255.0)
+    small = m.resize((max(1, int(w * SCALE)), max(1, int(h * SCALE))), Image.LANCZOS)
+    # a soft halo around a sharper core; Severed nodes are small, so give them a wider halo
+    halo = small.filter(ImageFilter.GaussianBlur(3.0 if severed else 2.0))
+    halo = halo.point(lambda v: min(255, int(v * (3.0 if severed else 1.8))))
+    core = small.filter(ImageFilter.GaussianBlur(0.6))
+    alpha = ImageChops.lighter(core, halo)
+    out = Image.new("RGBA", small.size, (255, 255, 255, 0))
+    out.putalpha(alpha)
+    return out
+
+
+def glow_path(sprite):
+    return sprite[:-4] + "_glow.png"
+
+
+def main(argv):
+    force = "--force" in argv
+    all_skins = skins()
+    if "--preview" in argv:
+        i = argv.index("--preview")
+        target, ids = argv[i + 1], argv[i + 2:]
+        tiles = []
+        for sid in ids:
+            sprite, severed = all_skins[sid]
+            base = Image.open(os.path.join(ROOT, sprite)).convert("RGBA")
+            g = mask(os.path.join(ROOT, sprite), severed).resize(base.size, Image.BILINEAR)
+            colour = (60, 255, 120) if severed else (255, 40, 30)
+            tint = Image.new("RGBA", base.size, colour + (0,))
+            tint.putalpha(g.getchannel("A"))
+            lit = base.copy()
+            lit = Image.alpha_composite(lit, tint)
+            dark = Image.new("RGBA", base.size, (25, 22, 22, 0))
+            dark.putalpha(g.getchannel("A").point(lambda v: int(v * 0.6)))
+            dead = Image.alpha_composite(base.copy(), dark)
+            row = Image.new("RGBA", (base.width * 3, base.height), (20, 20, 28, 255))
+            row.alpha_composite(base, (0, 0))
+            row.alpha_composite(lit, (base.width, 0))
+            row.alpha_composite(dead, (base.width * 2, 0))
+            tiles.append(row)
+        W = max(t.width for t in tiles)
+        H = sum(t.height for t in tiles)
+        sheet = Image.new("RGBA", (W, H), (20, 20, 28, 255))
+        y = 0
+        for t in tiles:
+            sheet.alpha_composite(t, (0, y))
+            y += t.height
+        sheet.save(target)
+        return
+    done = set()
+    made = 0
+    for sid, (sprite, severed) in sorted(all_skins.items()):
+        if sprite in done:
+            continue
+        done.add(sprite)
+        src = os.path.join(ROOT, sprite)
+        dst = os.path.join(ROOT, glow_path(sprite))
+        if not os.path.exists(src):
+            print("missing sprite for", sid, sprite)
+            continue
+        if os.path.exists(dst) and not force:
+            continue
+        mask(src, severed).save(dst, optimize=True)
+        made += 1
+    print("glow masks written:", made, "of", len(done))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

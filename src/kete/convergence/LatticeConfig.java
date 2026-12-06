@@ -17,14 +17,14 @@ public final class LatticeConfig {
 
     /** One stage's lattice. Percent values are percent; fractions are 0..1. */
     public static final class Stage {
-        public float hullRegenPerSecond, hullRegenCap, armorRegenPerSecond, repairRatePercent;
+        public float hullRegenPerSecond, reserve, armorRegenPerSecond, repairRatePercent;
         public float explosionDamageMult, explosionRadiusMult;
         public float maxCRPenalty, suppliesPercent, peakTimePercent, crDecayPercent, crewLossPercent, weaponMalfunctionChance;
 
-        Stage(float hullRegen, float hullCap, float armorRegen, float repair, float explDmg, float explRad,
+        Stage(float hullRegen, float reserveFraction, float armorRegen, float repair, float explDmg, float explRad,
               float maxCR, float supplies, float peak, float crDecay, float crew, float malfunction) {
             hullRegenPerSecond = hullRegen;
-            hullRegenCap = hullCap;
+            reserve = reserveFraction;
             armorRegenPerSecond = armorRegen;
             repairRatePercent = repair;
             explosionDamageMult = explDmg;
@@ -40,7 +40,7 @@ public final class LatticeConfig {
         void read(JSONObject j) {
             if (j == null) return;
             hullRegenPerSecond = (float) j.optDouble("hullRegenPerSecond", hullRegenPerSecond);
-            hullRegenCap = (float) j.optDouble("hullRegenCap", hullRegenCap);
+            reserve = (float) j.optDouble("reserve", reserve);
             armorRegenPerSecond = (float) j.optDouble("armorRegenPerSecond", armorRegenPerSecond);
             repairRatePercent = (float) j.optDouble("repairRatePercent", repairRatePercent);
             explosionDamageMult = (float) j.optDouble("explosionDamageMult", explosionDamageMult);
@@ -57,9 +57,9 @@ public final class LatticeConfig {
     public static final Map<AssimilationStage, Stage> stages = new EnumMap<>(AssimilationStage.class);
 
     static {
-        stages.put(AssimilationStage.TAKEN, new Stage(0.18f, 0.5f, 0.6f, 25f, 1.5f, 1.25f, 0.40f, 75f, -30f, 75f, 37.5f, 0.015f));
-        stages.put(AssimilationStage.BOUND, new Stage(0.36f, 0.7f, 1.2f, 50f, 2.5f, 1.5f, 0.50f, 150f, -52.5f, 150f, 75f, 0.045f));
-        stages.put(AssimilationStage.CONVERGED, new Stage(0.6f, 0.9f, 1.8f, 100f, 4f, 2f, 0.60f, 300f, -75f, 300f, 150f, 0.075f));
+        stages.put(AssimilationStage.TAKEN, new Stage(0.18f, 0.33f, 0.6f, 25f, 1.5f, 1.25f, 0.40f, 75f, -30f, 75f, 37.5f, 0.015f));
+        stages.put(AssimilationStage.BOUND, new Stage(0.36f, 0.66f, 1.2f, 50f, 2.5f, 1.5f, 0.50f, 150f, -52.5f, 150f, 75f, 0.045f));
+        stages.put(AssimilationStage.CONVERGED, new Stage(0.6f, 1f, 1.8f, 100f, 4f, 2f, 0.60f, 300f, -75f, 300f, 150f, 0.075f));
     }
 
     /** NPC Convergence ships only: their shields take this fraction more damage. */
@@ -67,10 +67,18 @@ public final class LatticeConfig {
 
     // hybrids (Symbiotic Lattice)
     public static float hybridHullRegenPerSecond = 0.12f;
-    public static float hybridHullRegenCap = 0.4f;
+    public static float hybridReserve = 1f;
     public static float hybridArmorRegenPerSecond = 0.3f;
     public static float hybridArmorPercent = 5f;
     public static float hybridFluxDissipationPercent = 25f;
+
+    // The lattice reserve (LatticeReserve): stage sizes are each Stage's "reserve", Severed ships' is hybridReserve
+    /** Multiplier on the ship's CR recovery rate for refilling the reserve between battles. */
+    public static float reserveRecoveryMult = 1f;
+    /** Restoring the whole armour grid costs this fraction of maximum hull from the reserve. */
+    public static float reserveArmorCost = 0.5f;
+    /** The lattice's combat bonuses are multiplied by this once the reserve runs dry. */
+    public static float reserveStarvedBonusMult = 0.7f;
 
     // Convergence weapons (built into Bound and Converged hulls): extra hull and armour damage, and a burn
     /** Damage multiplier on hits that reach armour or hull (shield hits are unchanged). */
@@ -118,12 +126,18 @@ public final class LatticeConfig {
             JSONObject h = j.optJSONObject("hybrid");
             if (h != null) {
                 hybridHullRegenPerSecond = (float) h.optDouble("hullRegenPerSecond", hybridHullRegenPerSecond);
-                hybridHullRegenCap = (float) h.optDouble("hullRegenCap", hybridHullRegenCap);
+                hybridReserve = (float) h.optDouble("reserve", hybridReserve);
                 hybridArmorRegenPerSecond = (float) h.optDouble("armorRegenPerSecond", hybridArmorRegenPerSecond);
                 hybridArmorPercent = (float) h.optDouble("armorPercent", hybridArmorPercent);
                 hybridFluxDissipationPercent = (float) h.optDouble("fluxDissipationPercent", hybridFluxDissipationPercent);
             }
             npcShieldWeakness = (float) j.optDouble("npcShieldWeakness", npcShieldWeakness);
+            JSONObject rv = j.optJSONObject("reserve");
+            if (rv != null) {
+                reserveRecoveryMult = (float) rv.optDouble("recoveryMult", reserveRecoveryMult);
+                reserveArmorCost = (float) rv.optDouble("armorCost", reserveArmorCost);
+                reserveStarvedBonusMult = (float) rv.optDouble("starvedBonusMult", reserveStarvedBonusMult);
+            }
             JSONObject w = j.optJSONObject("weapons");
             if (w != null) {
                 weaponHullArmorMult = (float) w.optDouble("hullArmorDamageMult", weaponHullArmorMult);
