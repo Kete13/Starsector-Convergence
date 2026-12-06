@@ -3,8 +3,8 @@
 	"modName": "The Convergence",
 	"modVersion": {
 		"major": 0,
-		"minor": 2,
+		"minor": 20,
 		"patch": 0
 	},
-	"directDownloadURL": "https://github.com/Kete13/Starsector-Convergence/releases/latest/download/The-Convergence-0.2.0.zip"
+	"directDownloadURL": "https://github.com/Kete13/Starsector-Convergence/releases/latest/download/The-Convergence-0.20.0.zip"
 }
