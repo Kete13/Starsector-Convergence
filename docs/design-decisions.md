@@ -129,3 +129,7 @@ Design record in the Captains, Crews & Consciousness repo (`documentation/Ilyra_
 - **Warning beacons.** Once a Convergence fleet has been identified (an impostor revealed) or met (comms or a battle) in a rated Convergence system, the game's own warning beacon (`warning_beacon`) is placed in hyperspace 550-800 units from the system's star, one per system, and a message says so. Strays and ambushes outside Convergence systems raise none.
 - **Test mode** also sets the Academy's credit and Lattice Node costs for severing ships and rehabilitating captains to 1.
 
+
+## Freed captain skills and unsellable hulls
+
+Freed captains get randomly chosen combat officer skills (count = length of `freedSkills`, which now sets how many rather than which). All four stage hulls (Taken, Bound, Converged, Hybrid) are unsellable; the sale is reversed after the transaction.

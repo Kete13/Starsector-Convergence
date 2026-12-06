@@ -16,7 +16,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Converged hulls can't be sold. The game has no sale restriction for ships (only for weapons and
+ * Convergence hulls can't be sold. The game has no sale restriction for ships (only for weapons and
  * items), so a sale is undone as soon as it completes: the ship goes back to the player's fleet and
  * the credits are taken back. Storing a ship (a free transfer) is not a sale and is left alone.
  * Registered as a transient listener.
@@ -26,7 +26,7 @@ public class NoSale implements ColonyInteractionListener {
 
     public static boolean isUnsellable(FleetMemberAPI m) {
         return m != null && m.getHullSpec() != null
-                && StageHullTable.stageOf(m.getHullSpec().getHullId()) == AssimilationStage.CONVERGED;
+                && StageHullTable.stageOf(m.getHullSpec().getHullId()) != AssimilationStage.ORIGINAL;
     }
 
     @Override
@@ -51,7 +51,7 @@ public class NoSale implements ColonyInteractionListener {
         }
         if (!names.isEmpty()) {
             Global.getSector().getCampaignUI().addMessage(
-                    "Converged hulls can't be sold. " + String.join(", ", names) + " returned to your fleet, and the credits taken back.",
+                    "Convergence hulls can't be sold. " + String.join(", ", names) + " returned to your fleet, and the credits taken back.",
                     Misc.getNegativeHighlightColor());
             log.info("Convergence: undid the sale of " + names);
         }
