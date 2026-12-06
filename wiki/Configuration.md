@@ -56,10 +56,10 @@ Comments in each file explain every key. Changes to stats apply to a ship the ne
 - **`severedCrew`**: department benefits (CCC).
 
 ## Test mode
-Set `"testMode": true` in `spawning.json`. It's deliberately not in the LunaLib menu. For playtesting only:
+Set `"testMode": true` in `spawning.json`, or turn on *Test mode* in LunaLib's Encounters tab. For playtesting only:
 - **Encounters:** every spawn chance is 100%, cooldowns are skipped and the distance limit is 0, so fleets appear anywhere outside market systems. Every Convergence fleet includes at least one Onslaught.
 - **Convergence systems:** on load, every unclaimed system (no markets; not core, Remnant, hidden or cut off) becomes a rated Convergence system, so beacons and sleepers can be tested anywhere. Turning test mode off hands those systems back on the next load.
 - **The Academy:** the first catatonic captain is certain, every wait is 1 day, and severing and rehabilitation cost 1 credit and 1 node.
 - **Loot:** every Dormant Lattice Node roll succeeds.
 
-A change takes effect the next time the game starts.
+Toggling it in LunaLib takes effect on the next load.
