@@ -42,6 +42,12 @@ public final class WarningBeacons {
             beacon.setFixedLocation(anchor.getLocation().x + (float) Math.cos(angle) * radius,
                     anchor.getLocation().y + (float) Math.sin(angle) * radius);
             Misc.setWarningBeaconColors(beacon, GLOW, PING);
+            // the game's own danger tags, which other mods (Fleet Command's autonomous fleets) read: rating 1 low, 2 medium, 3 high
+            int rating = ConvergenceFleetManager.ratingOf(sys);
+            beacon.addTag(com.fs.starfarer.api.impl.campaign.ids.Tags.WARNING_BEACON);
+            beacon.addTag(rating >= 3 ? com.fs.starfarer.api.impl.campaign.ids.Tags.BEACON_HIGH
+                    : rating == 2 ? com.fs.starfarer.api.impl.campaign.ids.Tags.BEACON_MEDIUM
+                    : com.fs.starfarer.api.impl.campaign.ids.Tags.BEACON_LOW);
             sys.getMemoryWithoutUpdate().set(MEM_RAISED, true);
             Global.getSector().getCampaignUI().addMessage(
                     "A warning beacon has lit in hyperspace by " + sys.getName() + ". The Convergence is there.",
