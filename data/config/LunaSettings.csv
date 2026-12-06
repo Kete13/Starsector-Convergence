@@ -1,5 +1,6 @@
 fieldID,fieldName,fieldType,defaultValue,secondaryValue,fieldDescription,minValue,maxValue,tab
 conv_h_general,General,Header,General,,,,,Encounters
+conv_testMode,Test mode,Boolean,false,,"For playtesting. Every chance becomes certain, cooldowns are skipped, any unsettled system counts as fully remote, every unclaimed system becomes a Convergence system, the captain discovery is certain and every Academy wait is 1 day. Takes effect on the next load.",,,Encounters
 conv_minDistanceLY,Minimum distance from settled space (LY),Double,8.0,,No Convergence encounters closer than this to the nearest system with a market of size 3 or more.,0,50,Encounters
 conv_fullDistanceLY,Full-strength distance (LY),Double,20.0,,Chances and fleet strength rise from the minimum distance up to full at this distance.,1,80,Encounters
 conv_maxActiveFleets,Maximum Convergence fleets at once,Int,12,,Strays and ambushes stop spawning at this many. Convergence-system residents don't count against it.,1,50,Encounters
@@ -22,6 +23,9 @@ conv_h_salvage,Salvage ambushes,Header,Salvage ambushes,,,,,Encounters
 conv_salvage_convergenceSystemChance,Chance in a Convergence system,Double,0.25,,"After salvaging a derelict ship, station, probe or similar site.",0,1,Encounters
 conv_salvage_unclaimedChance,Chance in other unclaimed space,Double,0.03,,"Any system without a market, or hyperspace; doubled at full remoteness. Never in Remnant or core systems.",0,1,Encounters
 conv_salvage_cooldownDays,Cooldown outside Convergence systems (days),Double,30.0,,,0,365,Encounters
+conv_salvage_mist,Ambushes emerge from a nebula,Boolean,true,,"A nebula forms around a salvage ambush as it appears (not in hyperspace), then clears after some days.",,,Encounters
+conv_salvage_mistRadius,Ambush nebula radius (map units),Double,1400.0,,,400,4000,Encounters
+conv_salvage_mistDays,Ambush nebula lasts (days),Double,10.0,,,1,120,Encounters
 conv_h_sizes,"Fleet sizes (fleet points, near to far)",Header,"Fleet sizes (fleet points, near to far)",,,,,Fleets
 conv_salvage_fpMin,Ambush: minimum FP,Double,25.0,,,1,500,Fleets
 conv_salvage_fpMax,Ambush: maximum FP,Double,80.0,,,1,500,Fleets

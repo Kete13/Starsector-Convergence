@@ -61,7 +61,7 @@ public final class LunaOverrides implements LunaSettingsListener {
 
     static void apply() {
         // Encounters
-        // test mode isn't in the menu (a saved value from an older version is ignored); only spawning.json sets it
+        SpawnConfig.testMode = b("conv_testMode", SpawnConfig.testMode);
         SpawnConfig.minDistanceLY = f("conv_minDistanceLY", SpawnConfig.minDistanceLY);
         SpawnConfig.fullDistanceLY = f("conv_fullDistanceLY", SpawnConfig.fullDistanceLY);
         SpawnConfig.maxActiveFleets = i("conv_maxActiveFleets", SpawnConfig.maxActiveFleets);
@@ -82,6 +82,9 @@ public final class LunaOverrides implements LunaSettingsListener {
         SpawnConfig.salvageConvergenceSystemChance = f("conv_salvage_convergenceSystemChance", SpawnConfig.salvageConvergenceSystemChance);
         SpawnConfig.salvageChance = f("conv_salvage_unclaimedChance", SpawnConfig.salvageChance);
         SpawnConfig.salvageCooldownDays = f("conv_salvage_cooldownDays", SpawnConfig.salvageCooldownDays);
+        SpawnConfig.ambushMist = b("conv_salvage_mist", SpawnConfig.ambushMist);
+        SpawnConfig.ambushMistRadius = f("conv_salvage_mistRadius", SpawnConfig.ambushMistRadius);
+        SpawnConfig.ambushMistDays = f("conv_salvage_mistDays", SpawnConfig.ambushMistDays);
 
         // Fleets
         SpawnConfig.salvageFP = new float[]{f("conv_salvage_fpMin", SpawnConfig.salvageFP[0]), f("conv_salvage_fpMax", SpawnConfig.salvageFP[1])};

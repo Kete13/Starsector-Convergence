@@ -23,6 +23,8 @@ import java.util.Map;
 public final class LatticeGlow extends BaseCombatLayeredRenderingPlugin {
     private static final String KEY = "conv_lattice_glow";
     private static final Color RED = new Color(255, 95, 60), GREEN = new Color(110, 255, 150);
+    /** Severed ships' green glow is this much stronger than the red. */
+    private static final float SEVERED_BOOST = 1.5f;
     /** Mask path -> whether it loaded; textures load the first time a hull appears in battle. */
     private static final Map<String, Boolean> loaded = new HashMap<>();
 
@@ -140,12 +142,14 @@ public final class LatticeGlow extends BaseCombatLayeredRenderingPlugin {
             fit(mask, hull);
             mask.setAdditiveBlend();
             mask.setColor(severed ? GREEN : RED);
-            mask.setAlphaMult(alpha * Math.min(1f, t * pulse()));
-            mask.renderAtCenter(x, y);
-            float extra = Math.max(0f, (t - 0.4f) / 0.6f) * 0.7f * pulse(); // a full lattice burns hotter
-            if (extra > 0.01f) {
-                mask.setAlphaMult(alpha * extra);
+            // total light: the reserve's share, plus extra near full (a full lattice burns hotter); Severed nodes
+            // are small, so their green is boosted. Drawn in passes of at most full strength each.
+            float light = (Math.min(1f, t * pulse()) + Math.max(0f, (t - 0.4f) / 0.6f) * 0.7f * pulse())
+                    * (severed ? SEVERED_BOOST : 1f);
+            while (light > 0.01f) {
+                mask.setAlphaMult(alpha * Math.min(1f, light));
                 mask.renderAtCenter(x, y);
+                light -= 1f;
             }
             logOnce();
         } else if (level < 0.5f && drained != null) {

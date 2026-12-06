@@ -53,7 +53,10 @@ def markers(d):
 # ------------------------------------------------------------------ Encounters
 T = "Encounters"
 header("conv_h_general", "General", T)
-# Test mode is deliberately not in the menu: set "testMode" in spawning.json to playtest.
+field("conv_testMode", "Test mode", "Boolean", SP["testMode"],
+      "For playtesting. Every chance becomes certain, cooldowns are skipped, any unsettled system counts as fully remote, "
+      "every unclaimed system becomes a Convergence system, the captain discovery is certain and every Academy wait is 1 day. "
+      "Takes effect on the next load.", T)
 field("conv_minDistanceLY", "Minimum distance from settled space (LY)", "Double", SP["minDistanceLY"],
       "No Convergence encounters closer than this to the nearest system with a market of size 3 or more.", T, 0, 50)
 field("conv_fullDistanceLY", "Full-strength distance (LY)", "Double", SP["fullDistanceLY"],
@@ -94,6 +97,10 @@ field("conv_salvage_convergenceSystemChance", "Chance in a Convergence system", 
 field("conv_salvage_unclaimedChance", "Chance in other unclaimed space", "Double", v["unclaimedChance"],
       "Any system without a market, or hyperspace; doubled at full remoteness. Never in Remnant or core systems.", T, 0, 1)
 field("conv_salvage_cooldownDays", "Cooldown outside Convergence systems (days)", "Double", v["cooldownDays"], "", T, 0, 365)
+field("conv_salvage_mist", "Ambushes emerge from a nebula", "Boolean", v["mist"],
+      "A nebula forms around a salvage ambush as it appears (not in hyperspace), then clears after some days.", T)
+field("conv_salvage_mistRadius", "Ambush nebula radius (map units)", "Double", v["mistRadius"], "", T, 400, 4000)
+field("conv_salvage_mistDays", "Ambush nebula lasts (days)", "Double", v["mistDays"], "", T, 1, 120)
 
 # ------------------------------------------------------------------ Fleets
 T = "Fleets"

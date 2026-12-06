@@ -97,6 +97,10 @@ public final class SpawnConfig {
     /** A salvage ambush is this many times the player's fleet rating (fleet points of the warships). */
     public static float ambushRatingMult = 1.1f;
     public static int ambushMaxShips = 30;
+    /** Salvage ambushes emerge from a nebula that forms around them (not in hyperspace). */
+    public static boolean ambushMist = true;
+    public static float ambushMistRadius = 1400f;
+    public static float ambushMistDays = 10f;
 
     /** Rating 1..3 (0 or less counts as 1, more than 3 as 3). */
     public static Rating rating(int r) {
@@ -136,6 +140,9 @@ public final class SpawnConfig {
                 salvageFP = range(s, "fleetPoints", salvageFP);
                 ambushRatingMult = (float) s.optDouble("fleetRatingMult", ambushRatingMult);
                 ambushMaxShips = s.optInt("maxShips", ambushMaxShips);
+                ambushMist = s.optBoolean("mist", ambushMist);
+                ambushMistRadius = (float) s.optDouble("mistRadius", ambushMistRadius);
+                ambushMistDays = (float) s.optDouble("mistDays", ambushMistDays);
             }
             JSONObject e = j.optJSONObject("systemEntry");
             if (e != null) {
