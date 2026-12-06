@@ -66,11 +66,20 @@ public final class FreedCaptains {
         p.setPostId(Ranks.POST_OFFICER);
         p.setPersonality(Personalities.STEADY);
         p.getStats().setLevel(ResearchConfig.freedLevel);
-        for (String skill : ResearchConfig.freedSkills) {
+        // random combat skills: as many as the configured list is long, drawn from every combat officer skill
+        java.util.List<String> pool = new java.util.ArrayList<>();
+        for (String skill : Global.getSettings().getSkillIds()) {
+            com.fs.starfarer.api.characters.SkillSpecAPI sp = Global.getSettings().getSkillSpec(skill);
+            if (sp != null && sp.isCombatOfficerSkill() && !sp.isAptitudeEffect() && !sp.isAdminSkill()) pool.add(skill);
+        }
+        if (pool.isEmpty()) pool.addAll(ResearchConfig.freedSkills);
+        java.util.Collections.shuffle(pool);
+        int n = Math.min(Math.max(1, ResearchConfig.freedSkills.size()), pool.size());
+        for (String skill : pool.subList(0, n)) {
             try {
                 p.getStats().setSkillLevel(skill, 1f);
             } catch (RuntimeException ex) {
-                Global.getLogger(FreedCaptains.class).warn("Convergence: unknown skill '" + skill + "' for freed captain");
+                Global.getLogger(FreedCaptains.class).warn("Convergence: couldn't give freed captain skill '" + skill + "'");
             }
         }
         p.getMemoryWithoutUpdate().set(MEM_FREED, true);

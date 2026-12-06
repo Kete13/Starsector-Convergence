@@ -130,6 +130,9 @@ Design record in the Captains, Crews & Consciousness repo (`documentation/Ilyra_
 - **Test mode** also sets the Academy's credit and Lattice Node costs for severing ships and rehabilitating captains to 1.
 
 
+## Freed captain skills and unsellable hulls
+
+Freed captains get randomly chosen combat officer skills (count = length of `freedSkills`, which now sets how many rather than which). All four stage hulls (Taken, Bound, Converged, Hybrid) are unsellable; the sale is reversed after the transaction.
 ## Onslaught signal in the dialog
 
 The "readings going wild" line is a highlighted paragraph written into the post-battle fleet dialog (above the recovery/continue options), not a campaign-screen message. It triggers while the dialog is open when an Onslaught is missing from its fleet's frozen roster; the "aboard" variant is queued and written to whichever dialog is open. Exact placement relative to the vanilla options is unverified in game.
