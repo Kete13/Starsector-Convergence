@@ -39,13 +39,28 @@ public final class Mist {
             return Math.min(Math.min(1f, age / 0.25f), Math.max(0f, days - age));
         }
 
+        private static final String TRACKING = "conv_ambush_mist_tracking";
+
+        private void tracking(boolean enabled) {
+            if (ambusher == null) return;
+            if (enabled) {
+                ambusher.getStats().getSensorStrengthMod().modifyMult(TRACKING, 20f);
+                ambusher.getStats().getSensorRangeMod().modifyFlat(TRACKING, 10000f);
+            } else {
+                ambusher.getStats().getSensorStrengthMod().unmodify(TRACKING);
+                ambusher.getStats().getSensorRangeMod().unmodify(TRACKING);
+            }
+        }
+
         void endBattle() {
             if (battleEnded != null) return;
+            tracking(false);
             fadeStartOpacity = opacity();
             battleEnded = Global.getSector().getClock().getTimestamp();
         }
 
         void update() {
+            tracking(battleEnded == null && !due());
             if (visual != null && visual.getCustomPlugin() instanceof MistStorm) {
                 ((MistStorm) visual.getCustomPlugin()).setOpacity(opacity());
             }
@@ -64,6 +79,7 @@ public final class Mist {
         }
 
         void clear() {
+            tracking(false);
             if (where != null && nebula != null) where.removeEntity(nebula);
             if (where != null && visual != null) where.removeEntity(visual);
         }
