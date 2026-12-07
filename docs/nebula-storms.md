@@ -13,7 +13,7 @@ When a player battle involving the associated ambush fleet finishes, the cloud f
 
 ## Validation and current limitation
 
-PNG dimensions, RGBA transparency, source hashes, config references and lifecycle maths were checked. This workspace does not contain the Starsector API jars or game runtime. The new Java sources have not been compiled or tested in game; the existing jars/convergence.jar is deliberately unchanged. Build with STARSECTOR_CORE set using ./build.sh before testing. Source upload alone does not activate these changes in the distributed jar.
+PNG dimensions, RGBA transparency, source hashes, config references and lifecycle maths were checked. This workspace does not contain the Starsector API jars or game runtime. The new Java sources have not been compiled or tested in game; the existing jars/convergence.jar is deliberately unchanged. Build with STARSECTOR_CORE set using ./build.sh before testing. Source upload alone does not activate these changes in the distributed jar. Until rebuilt, data/config/custom_entities.json is empty so the game does not load a missing MistStorm class. The full registration is staged in tools/config/nebula-custom-entities.json. After compilation, build.sh verifies MistStorm.class is present, publishes the jar, then activates that registration. Distribute the resulting jar and config together.
 
 In game, test an ambush: watch fade-in and at least several discharges, pause, save/reload, then win or retreat and check opacity at 0, 0.5 and 1 day after battle. Also test an unrelated battle and an ambush avoided until its configured expiry. Check cloud scale, visual occlusion, zoom, GL state and frame rate, and tune density/brightness based on play testing.
 

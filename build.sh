@@ -47,5 +47,13 @@ fi
 rm -rf build/classes && mkdir -p build/classes jars
 # Starsector runs on Java 17; targeting 8 bytecode keeps the jar loadable on any supported runtime.
 javac --release 8 -nowarn -encoding UTF-8 -cp "$CP$STUB_CP" -d build/classes $SOURCES
-jar cf jars/convergence.jar -C build/classes .
-echo "Built jars/convergence.jar"
+# Publish the storm registration only with a jar that contains its plugin.
+jar cf build/convergence.jar -C build/classes .
+jar tf build/convergence.jar > build/jar-contents.txt
+if ! grep -Fxq 'kete/convergence/world/MistStorm.class' build/jar-contents.txt; then
+  echo "Build failed: MistStorm.class missing; storm config not activated" >&2
+  exit 1
+fi
+mv build/convergence.jar jars/convergence.jar
+cp tools/config/nebula-custom-entities.json data/config/custom_entities.json
+echo "Built jars/convergence.jar and activated nebula storm configuration"
