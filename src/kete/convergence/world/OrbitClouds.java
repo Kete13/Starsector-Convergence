@@ -14,6 +14,8 @@ public final class OrbitClouds {
         SectorEntityToken cloud, star;
         boolean debug, armed = true;
         float age;
+        float radius;
+        int geometryVersion;
         Long triggered;
         float nextSpawn;
         int spawned;
@@ -48,14 +50,25 @@ public final class OrbitClouds {
             float days = Global.getSector().getClock().convertToDays(amount);
             n.age += days;
             MistStorm plugin = (MistStorm)n.cloud.getCustomPlugin();
+            if (n.geometryVersion < 1) {
+                float oldAngle = (float)Math.toDegrees(Math.atan2(n.cloud.getLocation().y - n.star.getLocation().y,
+                        n.cloud.getLocation().x - n.star.getLocation().x));
+                n.radius = Math.max(n.star.getRadius() + 5000f, Math.max(10000f, Misc.getDistance(n.star, n.cloud)));
+                n.cloud.setCircularOrbit(n.star, oldAngle, n.radius, period(n.radius));
+                n.geometryVersion = 1;
+                plugin.configure(7, -1);
+            }
+            plugin.setOrbitRadius(n.radius);
             plugin.setOpacity(Math.min(1f, n.age / 0.25f));
             float dx = n.star.getLocation().x - n.cloud.getLocation().x;
             float dy = n.star.getLocation().y - n.cloud.getLocation().y;
-            plugin.setAngle((float)Math.toDegrees(Math.atan2(dy, dx)));
+            plugin.setAngle((float)Math.toDegrees(Math.atan2(-dy, -dx)) - 90f);
             cleanupChildren(n);
             if (n.cloud.getContainingLocation() != loc) continue;
             if (!SpawnConfig.orbitClouds && !n.debug) continue;
-            float distance = Misc.getDistance(n.cloud, player);
+            float midAngle = (float)Math.atan2(-dy, -dx);
+            float distance = OrbitalArc.distance(n.star.getLocation().x, n.star.getLocation().y, midAngle, n.radius,
+                    player.getLocation().x, player.getLocation().y);
             if (distance > SpawnConfig.orbitTriggerRange * 1.5f) n.armed = true;
             float elapsed = n.triggered == null ? Float.MAX_VALUE : Global.getSector().getClock().getElapsedDaysSince(n.triggered);
             if (CloudWindow.trigger(distance <= SpawnConfig.orbitTriggerRange, n.armed, elapsed, SpawnConfig.orbitCooldownDays)) {
@@ -97,25 +110,28 @@ public final class OrbitClouds {
         SectorEntityToken star = system.getStar();
         Random rng = new Random();
         float angle = rng.nextFloat() * 360f;
-        float radius = Math.max(star.getRadius() + 1800f, 3500f + rng.nextFloat() * 3500f);
+        float radius = Math.max(star.getRadius() + 5000f, 10000f + rng.nextFloat() * 6000f);
         if (nearby) {
             CampaignFleetAPI p = Global.getSector().getPlayerFleet();
-            radius = Math.max(star.getRadius() + 1800f, Misc.getDistance(star, p));
+            radius = Math.max(star.getRadius() + 5000f, Math.max(10000f, Misc.getDistance(star, p)));
             angle = (float)Math.toDegrees(Math.atan2(p.getLocation().y - star.getLocation().y, p.getLocation().x - star.getLocation().x));
         }
         SectorEntityToken entity = system.addCustomEntity(null, "Orbiting Convergence cloud", "conv_mist_storm", "neutral");
-        entity.setCircularOrbit(star, angle, radius, 100f + rng.nextFloat() * 80f);
+        entity.setCircularOrbit(star, angle, radius, period(radius));
         MistStorm plugin = (MistStorm)entity.getCustomPlugin();
-        plugin.setup(700f, rng); plugin.configure(7, 3);
-        Node node = new Node(); node.cloud = entity; node.star = star; node.debug = debug; nodes.add(node);
-        return "Orbiting crescent added. Approach within " + Math.round(SpawnConfig.orbitTriggerRange) + " units; window "
+        plugin.setup(700f, rng); plugin.configure(7, 3); plugin.setOrbitRadius(radius);
+        plugin.setAngle(angle - 90f);
+        Node node = new Node(); node.cloud = entity; node.star = star; node.debug = debug; node.radius = radius; node.geometryVersion = 1; nodes.add(node);
+        return "45-degree orbital storm added: radius " + Math.round(radius) + ", chord " + Math.round(OrbitalArc.width(radius)) + ". Approach within " + Math.round(SpawnConfig.orbitTriggerRange) + " units; window "
                 + SpawnConfig.orbitWindowDays + "d, maximum " + SpawnConfig.orbitMaxFleets + " fleets, cooldown " + SpawnConfig.orbitCooldownDays + "d.";
     }
+    private static float period(float radius) { return 180f * (float)Math.pow(radius / 12000f, 1.5); }
+
     public String status() {
         StringBuilder out = new StringBuilder();
         for (Node n : nodes) if (n.cloud.getContainingLocation() == Global.getSector().getCurrentLocation()) {
             float elapsed = n.triggered == null ? -1 : Global.getSector().getClock().getElapsedDaysSince(n.triggered);
-            out.append(n.debug ? "Debug" : "Natural").append(" crescent: spawned=").append(n.spawned)
+            out.append(n.debug ? "Debug" : "Natural").append(" storm R=").append(Math.round(n.radius)).append(", spawned=").append(n.spawned)
                 .append(", window remaining=").append(elapsed < 0 ? "untriggered" : Math.max(0, SpawnConfig.orbitWindowDays - elapsed))
                 .append(", cooldown remaining=").append(elapsed < 0 ? 0 : Math.max(0, SpawnConfig.orbitCooldownDays - elapsed))
                 .append(", exit latch=").append(!n.armed).append('\n');

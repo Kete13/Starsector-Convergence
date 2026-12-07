@@ -172,11 +172,14 @@ public class ConvergenceFleetManager implements EveryFrameScript {
         FleetBuilder.Built b = FleetBuilder.build(FleetKind.AMBUSH, 1f, false, rng, request);
         if (b == null) return null;
         LocationAPI loc = cloud.getContainingLocation();
-        // Spawn in the thick outer bank of the crescent, away from its transparent hollow.
-        float dx = cloud.getLocation().x - ((StarSystemAPI)loc).getStar().getLocation().x;
-        float dy = cloud.getLocation().y - ((StarSystemAPI)loc).getStar().getLocation().y;
-        float length = Math.max(1f, (float)Math.hypot(dx, dy));
-        loc.spawnFleet(cloud, dx / length * 350f, dy / length * 350f, b.fleet);
+        SectorEntityToken star = ((StarSystemAPI)loc).getStar();
+        float radius = ((MistStorm)cloud.getCustomPlugin()).getOrbitRadius();
+        if (star == null || radius <= 0f) return null;
+        double mid = Math.atan2(cloud.getLocation().y - star.getLocation().y, cloud.getLocation().x - star.getLocation().x);
+        double spawnAngle = mid + (rng.nextFloat() * 2f - 1f) * OrbitalArc.HALF_ANGLE * 0.8f;
+        float sx = star.getLocation().x + radius * (float)Math.cos(spawnAngle);
+        float sy = star.getLocation().y + radius * (float)Math.sin(spawnAngle);
+        loc.spawnFleet(cloud, sx - cloud.getLocation().x, sy - cloud.getLocation().y, b.fleet);
         b.fleet.addAssignment(FleetAssignment.INTERCEPT, player, 2f, "emerging from the storm");
         b.fleet.addAssignment(FleetAssignment.GO_TO_LOCATION_AND_DESPAWN, cloud, 8f, "returning to the storm");
         track(b, FleetKind.AMBUSH, false);

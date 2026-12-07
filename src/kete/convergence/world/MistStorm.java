@@ -16,6 +16,7 @@ public class MistStorm extends BaseCustomEntityPlugin {
     private int image = 1;
     private float diameter = 3000f;
     private float angle;
+    private float orbitRadius;
     private float opacity;
     private float wait = 1f;
     private float flash;
@@ -44,6 +45,12 @@ public class MistStorm extends BaseCustomEntityPlugin {
         motionConfigured = true;
         sprite = null;
     }
+    public void setOrbitRadius(float radius) {
+        orbitRadius = Math.max(1f, radius);
+        diameter = OrbitalArc.width(orbitRadius);
+    }
+    public float getOrbitRadius() { return orbitRadius; }
+    private float arcRadius() { return orbitRadius > 0f ? orbitRadius : diameter / (2f * (float)Math.sin(OrbitalArc.HALF_ANGLE)); }
     public int getSpriteIndex() { return image; }
     public void setAngle(float value) { angle = value; }
     public void lighting(int type) {
@@ -70,8 +77,8 @@ public class MistStorm extends BaseCustomEntityPlugin {
             sheetWait = 0.7f + rng.nextFloat() * 2.8f;
             sheetFlash = 1f;
             // Texture-local coordinates keep the illumination attached to cloud detail.
-            sheetX = image == 7 ? 0.18f + rng.nextFloat() * 0.18f : 0.25f + rng.nextFloat() * 0.5f;
-            sheetY = 0.25f + rng.nextFloat() * 0.5f;
+            sheetX = 0.2f + rng.nextFloat() * 0.6f;
+            sheetY = image == 7 ? OrbitalArc.centre(sheetX) : 0.25f + rng.nextFloat() * 0.5f;
             sheetRadius = 0.12f + rng.nextFloat() * 0.12f;
         }
         flash = Math.max(0f, flash - amount / 0.65f);
@@ -82,9 +89,9 @@ public class MistStorm extends BaseCustomEntityPlugin {
         bolts.clear();
         int channels = rng.nextFloat() < 0.3f ? 2 : 1;
         for (int channel = 0; channel < channels; channel++) {
-            float cx = image == 7 ? -diameter * 0.25f : (rng.nextFloat() - 0.5f) * diameter * 0.2f;
-            float cy = (rng.nextFloat() - 0.5f) * diameter * 0.2f;
-            float direction = rng.nextFloat() * (float) (Math.PI * 2);
+            float cx = (rng.nextFloat() - 0.5f) * diameter * (image == 7 ? 0.65f : 0.2f);
+            float cy = image == 7 ? (OrbitalArc.centre(cx / diameter + 0.5f) - 0.5f) * diameter : (rng.nextFloat() - 0.5f) * diameter * 0.2f;
+            float direction = image == 7 ? (rng.nextBoolean() ? 0f : (float)Math.PI) : rng.nextFloat() * (float) (Math.PI * 2);
             float length = diameter * (image == 7 ? 0.18f : (0.25f + rng.nextFloat() * 0.15f));
             float dx = (float) Math.cos(direction) * length;
             float dy = (float) Math.sin(direction) * length;
@@ -165,10 +172,17 @@ public class MistStorm extends BaseCustomEntityPlugin {
         GL11.glTexCoord2f(u * sprite.getTextureWidth(), v * sprite.getTextureHeight());
         cloudVertex(u, v);
     }
-    private void cloudVertex(float u, float v) {
-        GL11.glVertex2f((u - 0.5f + CloudMotion.x(u, v, waveTime, motion)) * diameter,
-                (v - 0.5f + CloudMotion.y(u, v, waveTime, motion)) * diameter);
+    private float localX(float u, float v) {
+        float du = CloudMotion.x(u, v, waveTime, motion);
+        float dv = CloudMotion.y(u, v, waveTime, motion);
+        return image == 7 ? OrbitalArc.x(u + du * 0.3f, v + dv * 0.3f, arcRadius()) : (u - 0.5f + du) * diameter;
     }
+    private float localY(float u, float v) {
+        float du = CloudMotion.x(u, v, waveTime, motion);
+        float dv = CloudMotion.y(u, v, waveTime, motion);
+        return image == 7 ? OrbitalArc.y(u + du * 0.3f, v + dv * 0.3f, arcRadius()) : (v - 0.5f + dv) * diameter;
+    }
+    private void cloudVertex(float u, float v) { GL11.glVertex2f(localX(u, v), localY(u, v)); }
 
     /** Re-light the actual cloud texture locally; its alpha masks transparent space. */
     private void renderInternalFlash(float x, float y, float alpha) {
@@ -209,17 +223,13 @@ public class MistStorm extends BaseCustomEntityPlugin {
 
     private float boltX(float x, float y) {
         float u = x / diameter + 0.5f, v = y / diameter + 0.5f;
-        x += CloudMotion.x(u, v, waveTime, motion) * diameter;
-        y += CloudMotion.y(u, v, waveTime, motion) * diameter;
         double radians = Math.toRadians(angle);
-        return (float)(x * Math.cos(radians) - y * Math.sin(radians));
+        return (float)(localX(u, v) * Math.cos(radians) - localY(u, v) * Math.sin(radians));
     }
     private float boltY(float x, float y) {
         float u = x / diameter + 0.5f, v = y / diameter + 0.5f;
-        x += CloudMotion.x(u, v, waveTime, motion) * diameter;
-        y += CloudMotion.y(u, v, waveTime, motion) * diameter;
         double radians = Math.toRadians(angle);
-        return (float)(x * Math.sin(radians) + y * Math.cos(radians));
+        return (float)(localX(u, v) * Math.sin(radians) + localY(u, v) * Math.cos(radians));
     }
 
     /** World-space quads avoid driver-dependent GL line-width limits. */

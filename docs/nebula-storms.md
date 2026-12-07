@@ -45,7 +45,7 @@ Visible forks are near-white with a cool white halo. Independent, randomly posit
 
 The cloud sprite is now drawn on a 32×32 continuous textured mesh. Slow overlapping waves provide ripple and sway without opening holes in its dense centre. Gas, internal light patches and bolt endpoints share the deformation. Motion pauses with the campaign and resumes from its saved phase. Existing clouds default to the combined motion style. Fade-in and post-battle fade-out remain 0.25 and 1 campaign days.
 
-A newly generated crescent is included as sprite 7 for this draft, pending visual review. It opens toward its parent star. Orbital crescents are visual-only clouds, so they do not introduce a circular vanilla nebula across the crescent's transparent hollow. Two are seeded when visiting a Convergence system with a primary star, once per system per save, including existing saves. They orbit at safe separation from the stellar surface on 100–180-day periods. Other systems are unchanged except explicit debug placement.
+The approved 45-degree orbital cloud is sprite 7. Its curve is aligned to its parent star using exact circular world-space geometry. Orbital crescents are visual-only clouds, so they do not introduce a circular vanilla nebula across the crescent's transparent hollow. Two are seeded when visiting a Convergence system with a primary star, once per system per save, including existing saves. They orbit at radii of 10,000–16,000 units (or farther when needed to clear a large star by 5,000 units), with periods scaling from 180 days at a 12,000-unit radius. Other systems are unchanged except explicit debug placement.
 
 Approaching within 1,400 units starts a 0.5-day spawn window. A cloud may produce at most two small fleets, spaced by at least 0.2 days. Each targets 15–25% of player warship FP with an 8–60 FP budget and five-ship cap (actual composition follows available hulls). Global active fleet limits still apply; the special test-mode Onslaught injection is excluded for these small fleets. Fleets pursue for two days, then receive a return/despawn assignment. They get the temporary ambush sensor bonus during pursuit. The cutoff stops new spawns; it does not erase existing fleets. The cloud remains in orbit.
 
@@ -53,7 +53,7 @@ After triggering, a 30-day cooldown applies, and the player must leave beyond 2,
 
 ### Console Commands debug options
 
-Requires Console Commands. Run on the campaign map in a normal star system. Sprite 1–6 are approved full clouds; sprite 7 is the new crescent.
+Requires Console Commands. Run on the campaign map in a normal star system. Sprite 1–6 are approved full clouds; sprite 7 is the approved 45-degree arc.
 
 | Command | Effect |
 | --- | --- |
@@ -69,3 +69,13 @@ Requires Console Commands. Run on the campaign map in a normal star system. Spri
 | `conv_cloud clear` | Remove only debug clouds; natural clouds and fleets are retained |
 
 Compilation and standalone checks passed for timer cutoff boundaries, re-entry/cooldown restrictions, spawn caps and continuous, bounded, non-folding mesh deformation. In-game appearance, orbit placement, actual fleet AI, save/reload and frame rate still require testing. Run the standalone checks by compiling `tests/CloudMechanicsTest.java` with `CloudMotion.java` and `CloudWindow.java`, then running `CloudMechanicsTest`.
+
+## Approved large 45-degree orbital storm
+
+Replaces the earlier C-shaped prototype with the approved 2172×724 horizontal arc, byte-for-byte. The renderer preserves its aspect and texture detail rather than stretching it into a square. A measured alpha-weighted texture centreline is mapped to a mathematically exact 45-degree circular arc around the star. The gas thickness, internal flashes, forks and subtle ripple/sway all use that shared mapping.
+
+Natural radii are 10,000–16,000 campaign units, increased if necessary to remain at least 5,000 units above the star's surface. At these radii the chord is about 7,654–12,246 units and the orbital arc length about 7,854–12,566 units. Orbital period is 180 × (radius / 12,000)^1.5 days. The local positive Y direction points away from the star; the storm midpoint follows its entity orbit.
+
+Encounter distance is now measured to the nearest point of the whole curved band, including its ends, rather than only to the entity midpoint. Spawn positions are sampled along the arc itself. The 0.5-day cutoff, two-fleet cap, 30-day cooldown and re-entry latch are unchanged. Existing saved orbital clouds migrate in place to the large-radius geometry without adding duplicates or resetting their encounter timestamps/counts. `conv_cloud orbit` creates a large storm at the player's orbital direction; near a star it may be farther away to satisfy the minimum radius. `conv_cloud status` reports its radius.
+
+Full compilation and standalone geometry tests passed: centreline radius, chord width, proximity at midpoint/endpoints, radial offset, angle wrap and opposite-side exclusion. Existing motion/timer checks also pass. In-game scale, visuals and save migration remain to be verified.
