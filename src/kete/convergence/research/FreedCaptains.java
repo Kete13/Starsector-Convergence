@@ -70,6 +70,28 @@ public final class FreedCaptains {
      * Saves from before the skill pool was limited: a freed captain holding a skill an ordinary officer can't learn
      * gets an ordinary one in its place, at the same level. Runs on load.
      */
+    /** Set once a freed captain's personality has been drawn, so it is never redrawn. */
+    private static final String MEM_TEMPERAMENT = "$conv_freedTemperament";
+
+    /** Rehabilitation leaves each survivor differently: any of the five vanilla personalities, with equal odds. */
+    static String randomPersonality(java.util.Random rng) {
+        String[] all = {Personalities.TIMID, Personalities.CAUTIOUS, Personalities.STEADY, Personalities.AGGRESSIVE,
+                Personalities.RECKLESS};
+        return all[rng.nextInt(all.length)];
+    }
+
+    /** Freed captains from before personalities were random (all Steady) each draw one, once. Runs on load. */
+    public static void randomiseOld() {
+        if (Global.getSector().getPlayerFleet() == null) return;
+        java.util.Random rng = new java.util.Random();
+        for (com.fs.starfarer.api.characters.OfficerDataAPI o : Global.getSector().getPlayerFleet().getFleetData().getOfficersCopy()) {
+            PersonAPI p = o.getPerson();
+            if (p == null || !p.getMemoryWithoutUpdate().getBoolean(MEM_FREED) || p.getMemoryWithoutUpdate().getBoolean(MEM_TEMPERAMENT)) continue;
+            p.setPersonality(randomPersonality(rng));
+            p.getMemoryWithoutUpdate().set(MEM_TEMPERAMENT, true);
+        }
+    }
+
     public static void repairSkills() {
         if (Global.getSector().getPlayerFleet() == null) return;
         java.util.List<String> pool = officerSkills();
@@ -115,7 +137,8 @@ public final class FreedCaptains {
         p.setFaction(Factions.PLAYER);
         p.setRankId(Ranks.SPACE_LIEUTENANT);
         p.setPostId(Ranks.POST_OFFICER);
-        p.setPersonality(Personalities.STEADY);
+        p.setPersonality(randomPersonality(new java.util.Random()));
+        p.getMemoryWithoutUpdate().set(MEM_TEMPERAMENT, true);
         p.getStats().setLevel(ResearchConfig.freedLevel);
         // random combat skills: as many as the configured list is long, from the skills an ordinary officer can learn
         java.util.List<String> pool = officerSkills();
