@@ -5,7 +5,7 @@ Six approved sprites are preserved byte-for-byte in graphics/terrain/convergence
 
 ## Behaviour
 
-Salvage ambush mist retains vanilla nebula terrain for sensors and battlefield generation. A separate campaign entity overlays one randomly selected approved sprite, at a random rotation, above fleets. It fades in over 0.1 campaign days. Its broad central cloud obscures the surrounding view.
+Salvage ambush mist retains vanilla nebula terrain for sensors and battlefield generation. A separate campaign entity overlays one randomly selected approved sprite, at a random rotation, above fleets. It fades in over 0.25 campaign days. Its broad central cloud obscures the surrounding view.
 
 The visual storm uses irregular 2–9 second quiet intervals, short branching crimson bolts and a brief additive red illumination of the alpha-masked cloud. The storm is visual only; it does not cause damage, flux or EMP. Animation stops while paused. Storm brightness follows cloud opacity.
 
