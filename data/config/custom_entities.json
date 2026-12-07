@@ -1,1 +1,11 @@
-{}
+{
+  "conv_mist_storm": {
+    "defaultName": "Convergence mist",
+    "defaultRadius": 100,
+    "showInCampaign": true,
+    "showIconOnMap": false,
+    "isClickable": false,
+    "layers": ["TERRAIN_8"],
+    "pluginClass": "kete.convergence.world.MistStorm"
+  }
+}
