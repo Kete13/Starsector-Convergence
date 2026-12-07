@@ -36,7 +36,7 @@ public final class Mist {
                 return fadeStartOpacity * Math.max(0f, 1f - elapsed); // one campaign day
             }
             // Also fade unattended clouds over their final day instead of popping away.
-            return Math.min(Math.min(1f, age / 0.1f), Math.max(0f, days - age));
+            return Math.min(Math.min(1f, age / 0.25f), Math.max(0f, days - age));
         }
 
         void endBattle() {
