@@ -114,6 +114,7 @@ public class ConvergenceFleetManager implements EveryFrameScript {
             testSystems();
         }
         cleanup();
+        OrbitClouds.get().advance(amount);
 
         LocationAPI loc = player.getContainingLocation();
         if (loc != lastLocation) {
@@ -154,6 +155,72 @@ public class ConvergenceFleetManager implements EveryFrameScript {
         for (Mist.Cloud cloud : mists) {
             if (cloud != null && cloud.ambusher != null && enemies.contains(cloud.ambusher)) cloud.endBattle();
         }
+    }
+
+    public CampaignFleetAPI spawnFromOrbit(SectorEntityToken cloud) {
+        CampaignFleetAPI player = Global.getSector().getPlayerFleet();
+        if (player == null || player.getContainingLocation() != cloud.getContainingLocation()
+                || fleets.size() >= SpawnConfig.maxActiveFleets) return null;
+        Random rng = new Random();
+        float score = FleetBuilder.playerFleetRating();
+        if (score <= 0f) return null;
+        float budget = Math.max(8f, Math.min(60f, score * (0.15f + 0.1f * rng.nextFloat())));
+        int rating = cloud.getContainingLocation() instanceof StarSystemAPI
+                ? ratingOf((StarSystemAPI)cloud.getContainingLocation()) : 0;
+        FleetBuilder.Spec request = new FleetBuilder.Spec(rating, budget, 5);
+        request.skipTestOnslaught = true;
+        FleetBuilder.Built b = FleetBuilder.build(FleetKind.AMBUSH, 1f, false, rng, request);
+        if (b == null) return null;
+        LocationAPI loc = cloud.getContainingLocation();
+        // Spawn in the thick outer bank of the crescent, away from its transparent hollow.
+        float dx = cloud.getLocation().x - ((StarSystemAPI)loc).getStar().getLocation().x;
+        float dy = cloud.getLocation().y - ((StarSystemAPI)loc).getStar().getLocation().y;
+        float length = Math.max(1f, (float)Math.hypot(dx, dy));
+        loc.spawnFleet(cloud, dx / length * 350f, dy / length * 350f, b.fleet);
+        b.fleet.addAssignment(FleetAssignment.INTERCEPT, player, 2f, "emerging from the storm");
+        b.fleet.addAssignment(FleetAssignment.GO_TO_LOCATION_AND_DESPAWN, cloud, 8f, "returning to the storm");
+        track(b, FleetKind.AMBUSH, false);
+        return b.fleet;
+    }
+
+    public String debugCloud(String action, int image, int style) {
+        CampaignFleetAPI player = Global.getSector().getPlayerFleet();
+        if (player == null) return "No player fleet.";
+        LocationAPI loc = player.getContainingLocation();
+        if ("orbit".equals(action)) return OrbitClouds.get().add(loc instanceof StarSystemAPI ? (StarSystemAPI)loc : null, true, true);
+        if ("status".equals(action)) return OrbitClouds.get().status();
+        if ("clear".equals(action)) {
+            if (mists != null) {
+                Iterator<Mist.Cloud> it = mists.iterator();
+                while (it.hasNext()) { Mist.Cloud c = it.next(); if (c != null && c.debug) { c.clear(); it.remove(); } }
+            }
+            OrbitClouds.get().clearDebug();
+            return "Debug clouds removed; natural clouds and fleets retained.";
+        }
+        if ("spawn".equals(action)) {
+            Mist.Cloud c;
+            if (image == 7 && loc != null && !loc.isHyperspace()) {
+                c = new Mist.Cloud(null, loc, Global.getSector().getClock().getTimestamp(), 10f);
+                c.visual = loc.addCustomEntity(null, null, "conv_mist_storm", "neutral");
+                c.visual.getLocation().set(player.getLocation());
+                ((MistStorm)c.visual.getCustomPlugin()).setup(840f, new Random());
+            } else c = Mist.add(loc, player.getLocation().x, player.getLocation().y, 840f, 10f, new Random());
+            if (c == null) return "Debug mist needs a normal star system.";
+            c.debug = true;
+            ((MistStorm)c.visual.getCustomPlugin()).configure(image, style);
+            if (mists == null) mists = new ArrayList<>();
+            mists.add(c);
+            return "Debug cloud " + image + " spawned, motion=" + style + ". Fade-in: 0.25d.";
+        }
+        Mist.Cloud selected = null;
+        if (mists != null) for (Mist.Cloud c : mists) if (c != null && c.debug && c.where == loc) selected = c;
+        if (selected == null) return "Spawn a debug cloud first.";
+        MistStorm plugin = (MistStorm)selected.visual.getCustomPlugin();
+        if ("motion".equals(action) || "sprite".equals(action)) plugin.configure(image, style);
+        else if ("flash".equals(action)) plugin.triggerFlash();
+        else if ("lighting".equals(action)) plugin.lighting(image);
+        else if ("fade".equals(action)) selected.endBattle();
+        return "Debug cloud updated: " + action;
     }
 
     // ------------------------------------------------------------------ triggers

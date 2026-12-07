@@ -22,15 +22,36 @@ public class MistStorm extends BaseCustomEntityPlugin {
     private final Random rng = new Random();
     private final List<float[]> bolts = new ArrayList<>();
     private transient SpriteAPI sprite;
+    private double waveTime;
+    private int motion = 3;
+    private boolean motionConfigured;
+    private boolean showBolts = true, showInternal = true;
+    private boolean debugLighting;
     private float sheetWait;
     private float sheetFlash;
     private float sheetX, sheetY, sheetRadius;
 
     public void setup(float radius, Random random) {
         diameter = radius * 2.8f;
+        waveTime = random.nextDouble() * 120;
         image = 1 + random.nextInt(6);
         angle = random.nextFloat() * 360f;
     }
+
+    public void configure(int spriteIndex, int style) {
+        if (spriteIndex > 0) image = Math.max(1, Math.min(7, spriteIndex));
+        if (style >= 0) motion = Math.max(0, Math.min(3, style));
+        motionConfigured = true;
+        sprite = null;
+    }
+    public int getSpriteIndex() { return image; }
+    public void setAngle(float value) { angle = value; }
+    public void lighting(int type) {
+        debugLighting = true;
+        showBolts = type == 0 || type == 1;
+        showInternal = type == 0 || type == 2;
+    }
+    public void triggerFlash() { sheetWait = 0f; wait = 0f; }
 
     public void setOpacity(float value) { opacity = Math.max(0f, Math.min(1f, value)); }
 
@@ -40,13 +61,16 @@ public class MistStorm extends BaseCustomEntityPlugin {
     @Override
     public void advance(float amount) {
         if (Global.getSector().isPaused()) return;
+        if (!motionConfigured) { motion = 3; motionConfigured = true; }
+        if (!debugLighting) { showBolts = true; showInternal = true; }
+        waveTime += amount;
         sheetFlash = Math.max(0f, sheetFlash - amount / 0.9f);
         sheetWait -= amount;
         if (sheetWait <= 0f) {
             sheetWait = 0.7f + rng.nextFloat() * 2.8f;
             sheetFlash = 1f;
             // Texture-local coordinates keep the illumination attached to cloud detail.
-            sheetX = 0.25f + rng.nextFloat() * 0.5f;
+            sheetX = image == 7 ? 0.18f + rng.nextFloat() * 0.18f : 0.25f + rng.nextFloat() * 0.5f;
             sheetY = 0.25f + rng.nextFloat() * 0.5f;
             sheetRadius = 0.12f + rng.nextFloat() * 0.12f;
         }
@@ -58,10 +82,10 @@ public class MistStorm extends BaseCustomEntityPlugin {
         bolts.clear();
         int channels = rng.nextFloat() < 0.3f ? 2 : 1;
         for (int channel = 0; channel < channels; channel++) {
-            float cx = (rng.nextFloat() - 0.5f) * diameter * 0.2f;
+            float cx = image == 7 ? -diameter * 0.25f : (rng.nextFloat() - 0.5f) * diameter * 0.2f;
             float cy = (rng.nextFloat() - 0.5f) * diameter * 0.2f;
             float direction = rng.nextFloat() * (float) (Math.PI * 2);
-            float length = diameter * (0.25f + rng.nextFloat() * 0.15f);
+            float length = diameter * (image == 7 ? 0.18f : (0.25f + rng.nextFloat() * 0.15f));
             float dx = (float) Math.cos(direction) * length;
             float dy = (float) Math.sin(direction) * length;
             float x = cx - dx * 0.5f, y = cy - dy * 0.5f;
@@ -100,14 +124,9 @@ public class MistStorm extends BaseCustomEntityPlugin {
         if (sprite == null) sprite = Global.getSettings().getSprite("conv_mist", "cloud_0" + image);
         float alpha = opacity * viewport.getAlphaMult();
         float x = entity.getLocation().x, y = entity.getLocation().y;
-        sprite.setSize(diameter, diameter);
-        sprite.setAngle(angle);
-        sprite.setNormalBlend();
-        sprite.setColor(Color.WHITE);
-        sprite.setAlphaMult(alpha);
-        sprite.renderAtCenter(x, y);
+        renderCloud(x, y, alpha);
         renderInternalFlash(x, y, alpha);
-        if (flash <= 0f) return;
+        if (flash <= 0f || !showBolts) return;
         GL11.glPushAttrib(GL11.GL_ALL_ATTRIB_BITS);
         try {
             GL11.glDisable(GL11.GL_TEXTURE_2D);
@@ -120,9 +139,40 @@ public class MistStorm extends BaseCustomEntityPlugin {
         } finally { GL11.glPopAttrib(); }
     }
 
+    private void renderCloud(float x, float y, float alpha) {
+        GL11.glPushAttrib(GL11.GL_ALL_ATTRIB_BITS);
+        GL11.glMatrixMode(GL11.GL_MODELVIEW);
+        GL11.glPushMatrix();
+        try {
+            GL11.glTranslatef(x, y, 0f);
+            GL11.glRotatef(angle, 0f, 0f, 1f);
+            GL11.glEnable(GL11.GL_TEXTURE_2D);
+            sprite.bindTexture();
+            GL11.glEnable(GL11.GL_BLEND);
+            GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
+            GL11.glColor4f(1f, 1f, 1f, alpha);
+            GL11.glBegin(GL11.GL_QUADS);
+            for (int iy = 0; iy < 32; iy++) for (int ix = 0; ix < 32; ix++) {
+                gasVertex(ix / 32f, iy / 32f);
+                gasVertex((ix + 1) / 32f, iy / 32f);
+                gasVertex((ix + 1) / 32f, (iy + 1) / 32f);
+                gasVertex(ix / 32f, (iy + 1) / 32f);
+            }
+            GL11.glEnd();
+        } finally { GL11.glPopMatrix(); GL11.glPopAttrib(); }
+    }
+    private void gasVertex(float u, float v) {
+        GL11.glTexCoord2f(u * sprite.getTextureWidth(), v * sprite.getTextureHeight());
+        cloudVertex(u, v);
+    }
+    private void cloudVertex(float u, float v) {
+        GL11.glVertex2f((u - 0.5f + CloudMotion.x(u, v, waveTime, motion)) * diameter,
+                (v - 0.5f + CloudMotion.y(u, v, waveTime, motion)) * diameter);
+    }
+
     /** Re-light the actual cloud texture locally; its alpha masks transparent space. */
     private void renderInternalFlash(float x, float y, float alpha) {
-        if (sheetFlash <= 0f || sheetRadius <= 0f) return;
+        if (!showInternal || sheetFlash <= 0f || sheetRadius <= 0f) return;
         float pulse = sheetFlash * (0.55f + 0.45f * (float) Math.abs(Math.sin(sheetFlash * 18f)));
         GL11.glPushAttrib(GL11.GL_ALL_ATTRIB_BITS);
         GL11.glMatrixMode(GL11.GL_MODELVIEW);
@@ -154,7 +204,22 @@ public class MistStorm extends BaseCustomEntityPlugin {
         float falloff = Math.max(0f, 1f - dx * dx - dy * dy);
         GL11.glColor4f(0.94f, 0.96f, 1f, brightness * falloff * falloff * 1.8f);
         GL11.glTexCoord2f(u * sprite.getTextureWidth(), v * sprite.getTextureHeight());
-        GL11.glVertex2f((u - 0.5f) * diameter, (v - 0.5f) * diameter);
+        cloudVertex(u, v);
+    }
+
+    private float boltX(float x, float y) {
+        float u = x / diameter + 0.5f, v = y / diameter + 0.5f;
+        x += CloudMotion.x(u, v, waveTime, motion) * diameter;
+        y += CloudMotion.y(u, v, waveTime, motion) * diameter;
+        double radians = Math.toRadians(angle);
+        return (float)(x * Math.cos(radians) - y * Math.sin(radians));
+    }
+    private float boltY(float x, float y) {
+        float u = x / diameter + 0.5f, v = y / diameter + 0.5f;
+        x += CloudMotion.x(u, v, waveTime, motion) * diameter;
+        y += CloudMotion.y(u, v, waveTime, motion) * diameter;
+        double radians = Math.toRadians(angle);
+        return (float)(x * Math.sin(radians) + y * Math.cos(radians));
     }
 
     /** World-space quads avoid driver-dependent GL line-width limits. */
@@ -162,14 +227,16 @@ public class MistStorm extends BaseCustomEntityPlugin {
         GL11.glColor4f(core ? 1f : 0.85f, core ? 0.98f : 0.88f, 1f, alpha);
         GL11.glBegin(GL11.GL_QUADS);
         for (float[] b : bolts) {
-            float dx = b[2] - b[0], dy = b[3] - b[1];
+            float ax = boltX(b[0], b[1]), ay = boltY(b[0], b[1]);
+            float bx = boltX(b[2], b[3]), by = boltY(b[2], b[3]);
+            float dx = bx - ax, dy = by - ay;
             float length = (float) Math.hypot(dx, dy);
             if (length < 0.001f) continue;
             float px = -dy / length * width * 0.5f, py = dx / length * width * 0.5f;
-            GL11.glVertex2f(x + b[0] + px, y + b[1] + py);
-            GL11.glVertex2f(x + b[2] + px, y + b[3] + py);
-            GL11.glVertex2f(x + b[2] - px, y + b[3] - py);
-            GL11.glVertex2f(x + b[0] - px, y + b[1] - py);
+            GL11.glVertex2f(x + ax + px, y + ay + py);
+            GL11.glVertex2f(x + bx + px, y + by + py);
+            GL11.glVertex2f(x + bx - px, y + by - py);
+            GL11.glVertex2f(x + ax - px, y + ay - py);
         }
         GL11.glEnd();
     }

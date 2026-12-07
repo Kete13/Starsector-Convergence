@@ -26,6 +26,7 @@ public final class Mist {
         final long made;
         final float days;
         SectorEntityToken visual;
+        boolean debug;
         CampaignFleetAPI ambusher;
         Long battleEnded;
         float fadeStartOpacity = 1f;
@@ -73,7 +74,9 @@ public final class Mist {
                     nebula = replacement;
                     plugin = ((CampaignTerrainAPI) nebula).getPlugin();
                 }
-                if (plugin instanceof MistTerrain) ((MistTerrain) plugin).setOpacity(opacity());
+                boolean crescentPreview = debug && visual != null && visual.getCustomPlugin() instanceof MistStorm
+                        && ((MistStorm)visual.getCustomPlugin()).getSpriteIndex() == 7;
+                if (plugin instanceof MistTerrain) ((MistTerrain) plugin).setOpacity(crescentPreview ? 0f : opacity());
             }
             if (visual != null && visual.getCustomPlugin() instanceof MistStorm) {
                 ((MistStorm) visual.getCustomPlugin()).setOpacity(opacity());

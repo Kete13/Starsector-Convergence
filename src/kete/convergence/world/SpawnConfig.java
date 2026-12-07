@@ -97,6 +97,12 @@ public final class SpawnConfig {
     /** Uniform random ambush budget multiplier against the player's warship fleet points. */
     public static float ambushRatingMin = 0.9f;
     public static float ambushRatingMax = 1.3f;
+    public static boolean orbitClouds = true;
+    public static int orbitCloudCount = 2;
+    public static float orbitTriggerRange = 1400f;
+    public static float orbitWindowDays = 0.5f;
+    public static float orbitCooldownDays = 30f;
+    public static int orbitMaxFleets = 2;
     public static int ambushMaxShips = 30;
     /** Salvage ambushes emerge from a nebula that forms around them (not in hyperspace). */
     public static boolean ambushMist = true;
@@ -119,6 +125,15 @@ public final class SpawnConfig {
             fullDistanceLY = (float) j.optDouble("fullDistanceLY", fullDistanceLY);
             maxActiveFleets = j.optInt("maxActiveFleets", maxActiveFleets);
 
+            JSONObject orbital = j.optJSONObject("orbitalClouds");
+            if (orbital != null) {
+                orbitClouds = orbital.optBoolean("enabled", true);
+                orbitCloudCount = Math.max(0, Math.min(4, orbital.optInt("countPerSystem", 2)));
+                orbitTriggerRange = Math.max(100f, (float)orbital.optDouble("triggerRange", 1400));
+                orbitWindowDays = Math.max(0.01f, (float)orbital.optDouble("windowDays", 0.5));
+                orbitCooldownDays = Math.max(orbitWindowDays, (float)orbital.optDouble("cooldownDays", 30));
+                orbitMaxFleets = Math.max(1, Math.min(4, orbital.optInt("maxFleetsPerWindow", 2)));
+            }
             JSONObject sys = j.optJSONObject("systems");
             if (sys != null) {
                 systemsRemnantMultiplier = (float) sys.optDouble("remnantMultiplier", systemsRemnantMultiplier);

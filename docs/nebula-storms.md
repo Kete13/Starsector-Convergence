@@ -40,3 +40,32 @@ Each salvage ambush rolls a fresh uniform multiplier from 0.9 to 1.3 against the
 Ambush terrain now uses MistTerrain, a vanilla nebula subclass whose render colour alpha follows exactly the overlay opacity, including on the map. Existing saved ambush nebulae are replaced with the subclass using the same tile parameters and position. Natural nebulae are untouched. This removes the fully visible vanilla layer that previously remained until cleanup.
 
 Visible forks are near-white with a cool white halo. Independent, randomly positioned sheet-lightning flashes brighten local patches of the actual cloud texture with soft radial falloff and multiple pulses; the texture alpha masks the flash to cloud gas. Internal flashes can occur without a visible bolt.
+
+## Cloud motion, debug tools and orbital crescents
+
+The cloud sprite is now drawn on a 32×32 continuous textured mesh. Slow overlapping waves provide ripple and sway without opening holes in its dense centre. Gas, internal light patches and bolt endpoints share the deformation. Motion pauses with the campaign and resumes from its saved phase. Existing clouds default to the combined motion style. Fade-in and post-battle fade-out remain 0.25 and 1 campaign days.
+
+A newly generated crescent is included as sprite 7 for this draft, pending visual review. It opens toward its parent star. Orbital crescents are visual-only clouds, so they do not introduce a circular vanilla nebula across the crescent's transparent hollow. Two are seeded when visiting a Convergence system with a primary star, once per system per save, including existing saves. They orbit at safe separation from the stellar surface on 100–180-day periods. Other systems are unchanged except explicit debug placement.
+
+Approaching within 1,400 units starts a 0.5-day spawn window. A cloud may produce at most two small fleets, spaced by at least 0.2 days. Each targets 15–25% of player warship FP with an 8–60 FP budget and five-ship cap (actual composition follows available hulls). Global active fleet limits still apply; the special test-mode Onslaught injection is excluded for these small fleets. Fleets pursue for two days, then receive a return/despawn assignment. They get the temporary ambush sensor bonus during pursuit. The cutoff stops new spawns; it does not erase existing fleets. The cloud remains in orbit.
+
+After triggering, a 30-day cooldown applies, and the player must leave beyond 2,100 units before another approach can trigger it. Leaving the system or returning after the cutoff never produces catch-up waves. Trigger timestamps, wave count, exit latch, orbit and cooldown are saved. All six orbital settings are in `orbitalClouds` in `data/config/convergence/spawning.json`; setting `enabled` false stops natural seeding/spawning. Defaults: `countPerSystem: 2`, `triggerRange: 1400`, `windowDays: 0.5`, `cooldownDays: 30`, `maxFleetsPerWindow: 2`.
+
+### Console Commands debug options
+
+Requires Console Commands. Run on the campaign map in a normal star system. Sprite 1–6 are approved full clouds; sprite 7 is the new crescent.
+
+| Command | Effect |
+| --- | --- |
+| `conv_cloud spawn 1 all` | Spawn a debug cloud at the player, with combined ripple and sway |
+| `conv_cloud spawn 7 ripple` | Preview the new crescent with rippling motion |
+| `conv_cloud sprite 4` | Switch the latest debug cloud's image |
+| `conv_cloud motion still` | Disable motion for comparison; also accepts `ripple`, `sway`, `all` |
+| `conv_cloud lighting internal` | Isolate internal sheet lightning; also accepts `bolts`, `both`, `off` |
+| `conv_cloud flash` | Trigger both flash generators on the next unpaused frame |
+| `conv_cloud fade` | Start the latest debug cloud's one-day dispersal |
+| `conv_cloud orbit` | Add an orbiting debug crescent near the player, with live spawning rules |
+| `conv_cloud status` | Report orbital window/cooldown, spawn count and exit latch in this location |
+| `conv_cloud clear` | Remove only debug clouds; natural clouds and fleets are retained |
+
+Compilation and standalone checks passed for timer cutoff boundaries, re-entry/cooldown restrictions, spawn caps and continuous, bounded, non-folding mesh deformation. In-game appearance, orbit placement, actual fleet AI, save/reload and frame rate still require testing. Run the standalone checks by compiling `tests/CloudMechanicsTest.java` with `CloudMotion.java` and `CloudWindow.java`, then running `CloudMechanicsTest`.

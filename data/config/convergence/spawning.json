@@ -1,4 +1,12 @@
 {
+    "orbitalClouds": {
+        "enabled": true,
+        "countPerSystem": 2,
+        "triggerRange": 1400,
+        "windowDays": 0.5,
+        "cooldownDays": 30,
+        "maxFleetsPerWindow": 2
+    },
 	# Convergence fleets in the campaign. First implementation; all values are starting points to tune.
 
 	# Set true to test: every chance becomes 100%, cooldowns are skipped, and
