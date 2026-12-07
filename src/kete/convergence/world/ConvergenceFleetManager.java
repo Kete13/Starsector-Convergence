@@ -137,11 +137,22 @@ public class ConvergenceFleetManager implements EveryFrameScript {
             while (m.hasNext()) {
                 Mist.Cloud c = m.next();
                 if (c == null) { m.remove(); continue; }
+                c.update();
                 if (c.due()) {
                     c.clear();
                     m.remove();
                 }
             }
+        }
+    }
+
+    /** Start dispersal only for the cloud attached to a fleet in this battle. */
+    public void onMistBattleFinished(com.fs.starfarer.api.campaign.BattleAPI battle) {
+        if (battle == null || !battle.isPlayerInvolved() || mists == null) return;
+        List<CampaignFleetAPI> enemies = new ArrayList<>(battle.getNonPlayerSideSnapshot());
+        enemies.addAll(battle.getNonPlayerSide());
+        for (Mist.Cloud cloud : mists) {
+            if (cloud != null && cloud.ambusher != null && enemies.contains(cloud.ambusher)) cloud.endBattle();
         }
     }
 
@@ -189,6 +200,7 @@ public class ConvergenceFleetManager implements EveryFrameScript {
                         SpawnConfig.ambushMistRadius, SpawnConfig.ambushMistDays, rng);
                 if (cloud != null) {
                     if (mists == null) mists = new ArrayList<>();
+                    cloud.ambusher = b.fleet;
                     mists.add(cloud);
                     mist = true;
                 }

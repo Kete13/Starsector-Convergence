@@ -2,6 +2,7 @@ package kete.convergence.world;
 
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.LocationAPI;
+import com.fs.starfarer.api.campaign.CampaignFleetAPI;
 import com.fs.starfarer.api.campaign.SectorEntityToken;
 import com.fs.starfarer.api.impl.campaign.ids.Terrain;
 import com.fs.starfarer.api.impl.campaign.terrain.BaseTiledTerrain;
@@ -23,6 +24,32 @@ public final class Mist {
         final LocationAPI where;
         final long made;
         final float days;
+        SectorEntityToken visual;
+        CampaignFleetAPI ambusher;
+        Long battleEnded;
+        float fadeStartOpacity = 1f;
+
+        float opacity() {
+            float age = Global.getSector().getClock().getElapsedDaysSince(made);
+            if (battleEnded != null) {
+                float elapsed = Global.getSector().getClock().getElapsedDaysSince(battleEnded);
+                return fadeStartOpacity * Math.max(0f, 1f - elapsed); // one campaign day
+            }
+            // Also fade unattended clouds over their final day instead of popping away.
+            return Math.min(Math.min(1f, age / 0.1f), Math.max(0f, days - age));
+        }
+
+        void endBattle() {
+            if (battleEnded != null) return;
+            fadeStartOpacity = opacity();
+            battleEnded = Global.getSector().getClock().getTimestamp();
+        }
+
+        void update() {
+            if (visual != null && visual.getCustomPlugin() instanceof MistStorm) {
+                ((MistStorm) visual.getCustomPlugin()).setOpacity(opacity());
+            }
+        }
 
         Cloud(SectorEntityToken nebula, LocationAPI where, long made, float days) {
             this.nebula = nebula;
@@ -32,11 +59,13 @@ public final class Mist {
         }
 
         boolean due() {
+            if (battleEnded != null) return Global.getSector().getClock().getElapsedDaysSince(battleEnded) >= 1f;
             return Global.getSector().getClock().getElapsedDaysSince(made) >= days;
         }
 
         void clear() {
             if (where != null && nebula != null) where.removeEntity(nebula);
+            if (where != null && visual != null) where.removeEntity(visual);
         }
     }
 
@@ -58,6 +87,10 @@ public final class Mist {
         SectorEntityToken nebula = loc.addTerrain(Terrain.NEBULA,
                 new BaseTiledTerrain.TileParams(tiles.toString(), n, n, "terrain", "nebula", 4, 4, null));
         nebula.getLocation().set(x, y);
-        return new Cloud(nebula, loc, Global.getSector().getClock().getTimestamp(), days);
+        Cloud cloud = new Cloud(nebula, loc, Global.getSector().getClock().getTimestamp(), days);
+        cloud.visual = loc.addCustomEntity(null, null, "conv_mist_storm", "neutral");
+        cloud.visual.getLocation().set(x, y);
+        ((MistStorm) cloud.visual.getCustomPlugin()).setup(radius, rng);
+        return cloud;
     }
 }
