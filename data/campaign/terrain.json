@@ -1,0 +1,7 @@
+{
+  "conv_mist_terrain": {
+    "plugin": "kete.convergence.world.MistTerrain",
+    "musicSuppression": 1,
+    "loopOne": "terrain_nebula"
+  }
+}

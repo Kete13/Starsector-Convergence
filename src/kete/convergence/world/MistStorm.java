@@ -22,6 +22,9 @@ public class MistStorm extends BaseCustomEntityPlugin {
     private final Random rng = new Random();
     private final List<float[]> bolts = new ArrayList<>();
     private transient SpriteAPI sprite;
+    private float sheetWait;
+    private float sheetFlash;
+    private float sheetX, sheetY, sheetRadius;
 
     public void setup(float radius, Random random) {
         diameter = radius * 2.8f;
@@ -37,6 +40,16 @@ public class MistStorm extends BaseCustomEntityPlugin {
     @Override
     public void advance(float amount) {
         if (Global.getSector().isPaused()) return;
+        sheetFlash = Math.max(0f, sheetFlash - amount / 0.9f);
+        sheetWait -= amount;
+        if (sheetWait <= 0f) {
+            sheetWait = 0.7f + rng.nextFloat() * 2.8f;
+            sheetFlash = 1f;
+            // Texture-local coordinates keep the illumination attached to cloud detail.
+            sheetX = 0.25f + rng.nextFloat() * 0.5f;
+            sheetY = 0.25f + rng.nextFloat() * 0.5f;
+            sheetRadius = 0.12f + rng.nextFloat() * 0.12f;
+        }
         flash = Math.max(0f, flash - amount / 0.65f);
         wait -= amount;
         if (wait > 0f) return;
@@ -93,15 +106,8 @@ public class MistStorm extends BaseCustomEntityPlugin {
         sprite.setColor(Color.WHITE);
         sprite.setAlphaMult(alpha);
         sprite.renderAtCenter(x, y);
+        renderInternalFlash(x, y, alpha);
         if (flash <= 0f) return;
-        // The same alpha-masked cloud catches the light; no rectangular flash overlay.
-        sprite.setAdditiveBlend();
-        sprite.setColor(new Color(200, 35, 45));
-        sprite.setAlphaMult(alpha * flash * 0.35f);
-        sprite.renderAtCenter(x, y);
-        sprite.setNormalBlend();
-        sprite.setColor(Color.WHITE);
-        sprite.setAlphaMult(1f);
         GL11.glPushAttrib(GL11.GL_ALL_ATTRIB_BITS);
         try {
             GL11.glDisable(GL11.GL_TEXTURE_2D);
@@ -114,9 +120,46 @@ public class MistStorm extends BaseCustomEntityPlugin {
         } finally { GL11.glPopAttrib(); }
     }
 
+    /** Re-light the actual cloud texture locally; its alpha masks transparent space. */
+    private void renderInternalFlash(float x, float y, float alpha) {
+        if (sheetFlash <= 0f || sheetRadius <= 0f) return;
+        float pulse = sheetFlash * (0.55f + 0.45f * (float) Math.abs(Math.sin(sheetFlash * 18f)));
+        GL11.glPushAttrib(GL11.GL_ALL_ATTRIB_BITS);
+        GL11.glMatrixMode(GL11.GL_MODELVIEW);
+        GL11.glPushMatrix();
+        try {
+            GL11.glTranslatef(x, y, 0f);
+            GL11.glRotatef(angle, 0f, 0f, 1f);
+            GL11.glEnable(GL11.GL_TEXTURE_2D);
+            sprite.bindTexture();
+            GL11.glEnable(GL11.GL_BLEND);
+            GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE);
+            // Subdivide only the lit patch, with a smooth radial falloff at its edge.
+            GL11.glBegin(GL11.GL_QUADS);
+            for (int iy = 0; iy < 20; iy++) for (int ix = 0; ix < 20; ix++) {
+                float u = sheetX - sheetRadius + ix * sheetRadius * 0.1f;
+                float v = sheetY - sheetRadius + iy * sheetRadius * 0.1f;
+                float step = sheetRadius * 0.1f;
+                flashVertex(u, v, alpha * pulse);
+                flashVertex(u + step, v, alpha * pulse);
+                flashVertex(u + step, v + step, alpha * pulse);
+                flashVertex(u, v + step, alpha * pulse);
+            }
+            GL11.glEnd();
+        } finally { GL11.glPopMatrix(); GL11.glPopAttrib(); }
+    }
+
+    private void flashVertex(float u, float v, float brightness) {
+        float dx = (u - sheetX) / sheetRadius, dy = (v - sheetY) / sheetRadius;
+        float falloff = Math.max(0f, 1f - dx * dx - dy * dy);
+        GL11.glColor4f(0.94f, 0.96f, 1f, brightness * falloff * falloff * 1.8f);
+        GL11.glTexCoord2f(u * sprite.getTextureWidth(), v * sprite.getTextureHeight());
+        GL11.glVertex2f((u - 0.5f) * diameter, (v - 0.5f) * diameter);
+    }
+
     /** World-space quads avoid driver-dependent GL line-width limits. */
     private void drawBolts(float x, float y, float width, float alpha, boolean core) {
-        GL11.glColor4f(1f, core ? 0.75f : 0.08f, core ? 0.7f : 0.12f, alpha);
+        GL11.glColor4f(core ? 1f : 0.85f, core ? 0.98f : 0.88f, 1f, alpha);
         GL11.glBegin(GL11.GL_QUADS);
         for (float[] b : bolts) {
             float dx = b[2] - b[0], dy = b[3] - b[1];

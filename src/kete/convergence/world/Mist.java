@@ -4,7 +4,8 @@ import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.LocationAPI;
 import com.fs.starfarer.api.campaign.CampaignFleetAPI;
 import com.fs.starfarer.api.campaign.SectorEntityToken;
-import com.fs.starfarer.api.impl.campaign.ids.Terrain;
+import com.fs.starfarer.api.campaign.CampaignTerrainAPI;
+import com.fs.starfarer.api.impl.campaign.terrain.NebulaTerrainPlugin;
 import com.fs.starfarer.api.impl.campaign.terrain.BaseTiledTerrain;
 
 import java.util.Random;
@@ -20,7 +21,7 @@ public final class Mist {
 
     /** Saved with the fleet manager: the cloud and the day it clears. */
     public static final class Cloud {
-        final SectorEntityToken nebula;
+        SectorEntityToken nebula;
         final LocationAPI where;
         final long made;
         final float days;
@@ -61,6 +62,19 @@ public final class Mist {
 
         void update() {
             tracking(battleEnded == null && !due());
+            // Upgrade only this saved ambush cloud, leaving natural nebulae untouched.
+            if (nebula instanceof CampaignTerrainAPI) {
+                Object plugin = ((CampaignTerrainAPI) nebula).getPlugin();
+                if (!(plugin instanceof MistTerrain) && plugin instanceof NebulaTerrainPlugin && where != null) {
+                    SectorEntityToken replacement = where.addTerrain("conv_mist_terrain",
+                            ((NebulaTerrainPlugin) plugin).getParams());
+                    replacement.getLocation().set(nebula.getLocation());
+                    where.removeEntity(nebula);
+                    nebula = replacement;
+                    plugin = ((CampaignTerrainAPI) nebula).getPlugin();
+                }
+                if (plugin instanceof MistTerrain) ((MistTerrain) plugin).setOpacity(opacity());
+            }
             if (visual != null && visual.getCustomPlugin() instanceof MistStorm) {
                 ((MistStorm) visual.getCustomPlugin()).setOpacity(opacity());
             }
@@ -100,7 +114,7 @@ public final class Mist {
                 tiles.append(d <= r * (0.75f + 0.4f * rng.nextFloat()) ? "x" : " ");
             }
         }
-        SectorEntityToken nebula = loc.addTerrain(Terrain.NEBULA,
+        SectorEntityToken nebula = loc.addTerrain("conv_mist_terrain",
                 new BaseTiledTerrain.TileParams(tiles.toString(), n, n, "terrain", "nebula", 4, 4, null));
         nebula.getLocation().set(x, y);
         Cloud cloud = new Cloud(nebula, loc, Global.getSector().getClock().getTimestamp(), days);
