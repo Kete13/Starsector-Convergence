@@ -181,9 +181,12 @@ public class ConvergenceFleetManager implements EveryFrameScript {
         float chance = home ? SpawnConfig.salvageConvergenceSystemChance : SpawnConfig.salvageChance * (1f + r);
         if (rng.nextFloat() >= SpawnConfig.chance(chance)) return;
 
-        // an ambush is sized against the player: 1.1 times the fleet points of their warships (never below the
-        // usual minimum), with the stage mix of the system's challenge rating if it is a Convergence system
-        float budget = Math.max(SpawnConfig.salvageFP[0], SpawnConfig.ambushRatingMult * FleetBuilder.playerFleetRating());
+        // Roll a fresh budget against the player's warship fleet score for each ambush.
+        float playerScore = FleetBuilder.playerFleetRating();
+        if (playerScore <= 0f) return;
+        float multiplier = SpawnConfig.ambushRatingMin
+                + rng.nextFloat() * (SpawnConfig.ambushRatingMax - SpawnConfig.ambushRatingMin);
+        float budget = multiplier * playerScore;
         int rating = loc instanceof StarSystemAPI ? ratingOf((StarSystemAPI) loc) : 0;
         FleetBuilder.Built b = FleetBuilder.build(FleetKind.AMBUSH, r, false, rng,
                 new FleetBuilder.Spec(rating, budget, SpawnConfig.ambushMaxShips));

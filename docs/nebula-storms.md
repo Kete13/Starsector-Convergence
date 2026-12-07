@@ -30,3 +30,7 @@ Generated individually with the built-in image tool and transparent_background=t
 Lightning uses five levels of midpoint displacement for 32-segment main channels, with three jagged branches per channel and occasional paired channels. Three layers of additive world-space quads replace driver-dependent straight GL lines. Discharges last 0.65 seconds and illuminate the cloud more strongly. Visual tuning still needs an in-game check.
 
 While the associated ambush cloud is active before its battle finishes, only its ambusher receives 20x sensor strength and +10,000 sensor range. This supplements the existing INTERCEPT and always-pursue behaviour so nebula concealment is less likely to break contact. The named modifiers are refreshed for existing clouds and removed after battle or cloud cleanup; they do not affect the player or other fleets and do not provide sector-wide knowledge. In-game pursuit should be verified while the player moves through and out of the mist.
+
+## Ambush fleet budget
+
+Each salvage ambush rolls a fresh uniform multiplier from 0.9 to 1.3 against the player's warship fleet-point score (civilian ships excluded). The previous fixed minimum budget is removed so small fleets do not receive oversized ambushes. Fleets with no warship score do not trigger this ambush. Actual composition depends on available hulls and the existing 30-ship cap. The range is configurable through salvage.fleetRatingMin and salvage.fleetRatingMax in spawning.json.

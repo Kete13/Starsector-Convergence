@@ -18,7 +18,7 @@ Comments in each file explain every key. Changes to stats apply to a ship the ne
 | `systems.remnantMultiplier`, `minCount`, `minSpacingLY` | 1.0, 2, 4 | How many Convergence systems (relative to active Remnant systems) and how far apart |
 | `convergenceSystem.regrowDays` | 90 | Days before a cleared system repopulates |
 | `systemEntry.chance`, `cooldownDays` | 0.03, 30 | Strays |
-| `salvage.*` | 25% / 3%, ×1.1 player rating, 30 ships | Salvage ambushes |
+| `salvage.*` | 25% / 3%, ×0.9–1.3 player rating, 30 ships | Salvage ambushes |
 | `salvage.mist`, `mistRadius`, `mistDays` | true, 840, 10 | The nebula ambushes emerge from |
 | `impostor.detectChance`, `revealRange` | 0.15, 450 | Seeing through disguises |
 | `impostor.disguiseFactions`, `names`, `factionDisguiseNames` | | Who impostors pretend to be, and their fleet names |

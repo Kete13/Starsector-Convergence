@@ -94,8 +94,9 @@ public final class SpawnConfig {
             new Rating(new float[]{80f, 160f}, new float[]{50f, 100f}, new float[]{1f, 2f}, 0.40f, 12, 0.40f, 0.40f, 0.20f),
             new Rating(new float[]{140f, 260f}, new float[]{90f, 160f}, new float[]{2f, 3f}, 0.60f, 16, 0.15f, 0.40f, 0.45f)};
 
-    /** A salvage ambush is this many times the player's fleet rating (fleet points of the warships). */
-    public static float ambushRatingMult = 1.1f;
+    /** Uniform random ambush budget multiplier against the player's warship fleet points. */
+    public static float ambushRatingMin = 0.9f;
+    public static float ambushRatingMax = 1.3f;
     public static int ambushMaxShips = 30;
     /** Salvage ambushes emerge from a nebula that forms around them (not in hyperspace). */
     public static boolean ambushMist = true;
@@ -138,7 +139,8 @@ public final class SpawnConfig {
                 salvageChance = (float) s.optDouble("unclaimedChance", s.optDouble("chance", salvageChance));
                 salvageCooldownDays = (float) s.optDouble("cooldownDays", salvageCooldownDays);
                 salvageFP = range(s, "fleetPoints", salvageFP);
-                ambushRatingMult = (float) s.optDouble("fleetRatingMult", ambushRatingMult);
+                ambushRatingMin = Math.max(0.01f, (float) s.optDouble("fleetRatingMin", ambushRatingMin));
+                ambushRatingMax = Math.max(ambushRatingMin, (float) s.optDouble("fleetRatingMax", ambushRatingMax));
                 ambushMaxShips = s.optInt("maxShips", ambushMaxShips);
                 ambushMist = s.optBoolean("mist", ambushMist);
                 ambushMistRadius = (float) s.optDouble("mistRadius", ambushMistRadius);

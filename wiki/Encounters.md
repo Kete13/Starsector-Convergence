@@ -45,7 +45,7 @@ After you **salvage** a derelict ship, station, probe, survey ship or similar si
 | In a Convergence system | 25% |
 | Any other unclaimed system, or hyperspace | 3%, rising to 6% at full remoteness |
 
-An ambush is sized against you: 1.1 × the fleet points of your warships (civilian ships don't count), up to 30 ships. There's a 30-day cooldown.
+An ambush is sized against you: a random 0.9–1.3 × the fleet points of your warships (civilian ships don't count), up to 30 ships. There's a 30-day cooldown.
 
 ## In battle
 - Every ship has a captain, and none of them retreat.
