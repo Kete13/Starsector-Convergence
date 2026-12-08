@@ -142,6 +142,8 @@ public class ConvergenceFleetManager implements EveryFrameScript {
                 Mist.Cloud c = m.next();
                 if (c == null) { m.remove(); continue; }
                 kete.convergence.Guard.run("the ambush mist", c::update);
+                MistStorm visual = MistStorm.of(c.visual);
+                if (visual != null) visual.ensureMapTerrain();
                 if (c.due()) {
                     c.clear();
                     m.remove();
@@ -168,11 +170,19 @@ public class ConvergenceFleetManager implements EveryFrameScript {
         MistStorm storm = MistStorm.of(cloud);
         if (storm == null) return null;
         Random rng = new Random();
-        float score = FleetBuilder.playerFleetRating();
-        if (score <= 0f) return null;
-        float budget = Math.max(8f, Math.min(60f, score * (0.15f + 0.1f * rng.nextFloat())));
-        int rating = ratingOf((StarSystemAPI) cloud.getContainingLocation());
-        FleetBuilder.Spec request = new FleetBuilder.Spec(rating, budget, 5);
+        StarSystemAPI system = (StarSystemAPI) cloud.getContainingLocation();
+        int rating = ratingOf(system);
+        // anywhere from a small fleet up to the fleets that live in this system at its threat rating
+        float[] resident = rating > 0 ? SpawnConfig.rating(rating).impostorFP : SpawnConfig.impostorFP;
+        int residentShips = rating > 0 ? SpawnConfig.rating(rating).maxShips : SpawnConfig.maxShipsPerFleet;
+        float r = Math.max(0.5f, SettledSpace.remoteness(system.getCenter()));
+        float residentFP = resident[0] + (resident[1] - resident[0]) * r;
+        float t = rng.nextFloat();
+        float budget = Math.max(SpawnConfig.cloudSmallFP,
+                SpawnConfig.cloudSmallFP + (residentFP - SpawnConfig.cloudSmallFP) * t) * (0.9f + 0.2f * rng.nextFloat());
+        int maxShips = Math.max(1, Math.round(SpawnConfig.cloudSmallShips
+                + Math.max(0, residentShips - SpawnConfig.cloudSmallShips) * t));
+        FleetBuilder.Spec request = new FleetBuilder.Spec(rating, budget, maxShips);
         request.skipTestOnslaught = true;
         FleetBuilder.Built b = FleetBuilder.build(FleetKind.AMBUSH, 1f, false, rng, request);
         if (b == null) return null;
@@ -258,6 +268,7 @@ public class ConvergenceFleetManager implements EveryFrameScript {
             MistStorm made = MistStorm.of(c.visual);
             if (made == null) { c.clear(); return "The storm entity could not be created."; }
             made.configure(image, style);
+            made.ensureMapTerrain();
             if (mists == null) mists = new ArrayList<>();
             mists.add(c);
             return "Debug cloud " + image + " spawned, motion=" + style + ". Fade-in: 0.25d.";

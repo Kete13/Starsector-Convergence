@@ -7,7 +7,12 @@
         "triggerRange": 1400,
         "windowDays": 0.5,
         "cooldownDays": 30,
-        "maxFleetsPerWindow": 2
+        "maxFleetsPerWindow": 2,
+        # Each cloud fleet is sized at random between a small fleet ("smallFleetPoints", "smallShips") and the
+        # fleets that live in that system at its threat rating (the rating's resident impostor size and ship cap,
+        # rising with remoteness as theirs do).
+        "smallFleetPoints": 10,
+        "smallShips": 3
     },
 	# Convergence fleets in the campaign. First implementation; all values are starting points to tune.
 

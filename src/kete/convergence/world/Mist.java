@@ -125,6 +125,7 @@ public final class Mist {
         cloud.visual.getLocation().set(x, y);
         MistStorm storm = MistStorm.of(cloud.visual);
         if (storm != null) storm.setup(radius, rng);
+        if (storm != null) storm.ensureMapTerrain();
         return cloud;
     }
 }
