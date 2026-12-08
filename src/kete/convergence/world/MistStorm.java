@@ -34,6 +34,7 @@ public class MistStorm extends BaseCustomEntityPlugin {
     private double waveTime;
     private int motion = 3;
     private boolean motionConfigured;
+    private boolean mirrored;
     private boolean showBolts = true, showInternal = true;
     private boolean debugLighting;
     private float sheetWait;
@@ -57,6 +58,7 @@ public class MistStorm extends BaseCustomEntityPlugin {
         waveTime = random.nextDouble() * 120;
         image = 1 + random.nextInt(6);
         angle = random.nextFloat() * 360f;
+        mirrored = random.nextBoolean();
     }
 
     public void configure(int spriteIndex, int style) {
@@ -213,7 +215,8 @@ public class MistStorm extends BaseCustomEntityPlugin {
     private float localX(float u, float v) {
         float du = CloudMotion.x(u, v, waveTime, motion);
         float dv = CloudMotion.y(u, v, waveTime, motion);
-        return image == 7 ? OrbitalArc.x(u + du * 0.3f, v + dv * 0.3f, arcRadius()) : (u - 0.5f + du) * diameter;
+        float x = image == 7 ? OrbitalArc.x(u + du * 0.3f, v + dv * 0.3f, arcRadius()) : (u - 0.5f + du) * diameter;
+        return mirrored ? -x : x;
     }
     private float localY(float u, float v) {
         float du = CloudMotion.x(u, v, waveTime, motion);
@@ -261,15 +264,18 @@ public class MistStorm extends BaseCustomEntityPlugin {
 
     /** Invert the rendered arc and its subtle waves before testing the sprite's dense gas. */
     public boolean containsGas(float worldX, float worldY) {
-        if (image != 7 || orbitRadius <= 0f || entity == null || opacity < 0.05f) return false;
+        if (entity == null || opacity < 0.05f) return false;
         double radians = Math.toRadians(angle);
         float dx = worldX - entity.getLocation().x, dy = worldY - entity.getLocation().y;
         float x = (float)(dx * Math.cos(radians) + dy * Math.sin(radians));
         float y = (float)(-dx * Math.sin(radians) + dy * Math.cos(radians));
-        float theta = (float)Math.atan2(x, y + orbitRadius);
+        if (mirrored) x = -x;
+        if (image != 7) return Math.hypot(x, y) <= diameter * 0.3f;
+        float radius = arcRadius();
+        float theta = (float)Math.atan2(x, y + radius);
         float rawU = 0.5f + theta / (2f * OrbitalArc.HALF_ANGLE);
-        float radial = (float)Math.hypot(x, y + orbitRadius);
-        float rawV = OrbitalArc.centre(rawU) + (radial - orbitRadius) / (OrbitalArc.width(orbitRadius) * OrbitalArc.ASPECT);
+        float radial = (float)Math.hypot(x, y + radius);
+        float rawV = OrbitalArc.centre(rawU) + (radial - radius) / (OrbitalArc.width(radius) * OrbitalArc.ASPECT);
         float u = rawU, v = rawV;
         for (int i = 0; i < 4; i++) {
             float du = CloudMotion.x(u, v, waveTime, motion) * 0.3f;
@@ -279,12 +285,34 @@ public class MistStorm extends BaseCustomEntityPlugin {
         return OrbitalArc.hasGas(u, v);
     }
 
+    public float gasPhaseNear(float worldX, float worldY) {
+        if (image != 7) return 0.5f;
+        double a = Math.toRadians(angle);
+        float dx = worldX - entity.getLocation().x, dy = worldY - entity.getLocation().y;
+        float x = (float)(dx*Math.cos(a)+dy*Math.sin(a));
+        float y = (float)(-dx*Math.sin(a)+dy*Math.cos(a));
+        if (mirrored) x = -x;
+        float u = 0.5f + (float)Math.atan2(x,y+arcRadius())/(2f*OrbitalArc.HALF_ANGLE);
+        return Math.max(0f,Math.min(1f,(u-0.12f)/0.76f));
+    }
+
+    /** A moving waypoint within the gas; phase stays fixed to this cloud as it orbits. */
+    public org.lwjgl.util.vector.Vector2f gasPoint(float phase) {
+        float u = image == 7 ? 0.12f + Math.max(0f, Math.min(1f, phase)) * 0.76f : 0.4f + phase * 0.2f;
+        float v = image == 7 ? OrbitalArc.centre(u) : 0.5f;
+        double a = Math.toRadians(angle);
+        float x = localX(u, v), y = localY(u, v);
+        return new org.lwjgl.util.vector.Vector2f(entity.getLocation().x + (float)(x * Math.cos(a) - y * Math.sin(a)),
+                entity.getLocation().y + (float)(x * Math.sin(a) + y * Math.cos(a)));
+    }
+
     private void applyOrbitalTerrain() {
         if (image != 7 || orbitRadius <= 0f || entity == null || opacity < 0.05f) return;
         LocationAPI loc = entity.getContainingLocation();
         if (loc == null || loc != Global.getSector().getCurrentLocation()) return;
         for (CampaignFleetAPI fleet : loc.getFleets()) {
             if (!containsGas(fleet.getLocation().x, fleet.getLocation().y)) continue;
+            if (CloudAffinity.isConverged(fleet)) CloudAffinity.ignoreCloudSensors(fleet);
             // Ordinary nebulae (including ambush terrain) already apply these effects; never stack them.
             boolean alreadyInNebula = false;
             for (CampaignTerrainAPI terrain : loc.getTerrainCopy()) {
@@ -293,8 +321,10 @@ public class MistStorm extends BaseCustomEntityPlugin {
                 }
             }
             if (alreadyInNebula) continue;
-            fleet.getStats().addTemporaryModMult(0.1f, "nebula_stat_mod_1", "Inside nebula",
-                    NebulaTerrainPlugin.VISIBLITY_MULT, fleet.getStats().getDetectedRangeMod());
+            if (!CloudAffinity.isConverged(fleet)) {
+                fleet.getStats().addTemporaryModMult(0.1f, "nebula_stat_mod_1", "Inside nebula",
+                        NebulaTerrainPlugin.VISIBLITY_MULT, fleet.getStats().getDetectedRangeMod());
+            }
             fleet.getStats().addTemporaryModMult(0.1f, "nebula_stat_mod_2", "Inside nebula",
                     Misc.getBurnMultForTerrain(fleet), fleet.getStats().getFleetwideMaxBurnMod());
         }

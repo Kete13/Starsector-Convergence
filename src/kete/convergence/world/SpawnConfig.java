@@ -103,7 +103,9 @@ public final class SpawnConfig {
     public static float ambushRatingMin = 0.9f;
     public static float ambushRatingMax = 1.3f;
     public static boolean orbitClouds = true;
-    public static int orbitCloudCount = 2;
+    public static int orbitCloudMinCount = 2;
+    public static int orbitCloudMaxCount = 3;
+    public static boolean scatteredClouds = true;
     public static float orbitTriggerRange = 1400f;
     public static float orbitWindowDays = 0.5f;
     public static float orbitCooldownDays = 30f;
@@ -133,7 +135,9 @@ public final class SpawnConfig {
             JSONObject orbital = j.optJSONObject("orbitalClouds");
             if (orbital != null) {
                 orbitClouds = orbital.optBoolean("enabled", true);
-                orbitCloudCount = Math.max(0, Math.min(4, orbital.optInt("countPerSystem", 2)));
+                orbitCloudMinCount = Math.max(2, Math.min(3, orbital.optInt("minCountPerSystem", 2)));
+                orbitCloudMaxCount = Math.max(orbitCloudMinCount, Math.min(3, orbital.optInt("maxCountPerSystem", 3)));
+                scatteredClouds = orbital.optBoolean("scatteredClouds", true);
                 orbitTriggerRange = Math.max(100f, (float)orbital.optDouble("triggerRange", 1400));
                 orbitWindowDays = Math.max(0.01f, (float)orbital.optDouble("windowDays", 0.5));
                 orbitCooldownDays = Math.max(orbitWindowDays, (float)orbital.optDouble("cooldownDays", 30));

@@ -27,6 +27,7 @@ public final class Mist {
         final float days;
         SectorEntityToken visual;
         boolean debug;
+        boolean habitat;
         CampaignFleetAPI ambusher;
         Long battleEnded;
         float fadeStartOpacity = 1f;

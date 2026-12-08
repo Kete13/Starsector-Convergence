@@ -38,11 +38,26 @@ public final class OrbitClouds {
         LocationAPI loc = player.getContainingLocation();
         if (SpawnConfig.orbitClouds && loc instanceof StarSystemAPI) {
             StarSystemAPI system = (StarSystemAPI)loc;
-            if (system.hasTag(ConvergenceFleetManager.SYSTEM_TAG) && !system.hasTag(SEEDED) && system.getStar() != null) {
-                for (int i = 0; i < SpawnConfig.orbitCloudCount; i++) add(system, false, false);
-                system.addTag(SEEDED);
+            if (system.hasTag(ConvergenceFleetManager.SYSTEM_TAG) && !system.hasTag("conv_orbit_layout_v2") && system.getStar() != null) {
+                List<Node> natural=new ArrayList<>();
+                for(Node n:nodes)if(!n.debug && n.cloud!=null && n.cloud.isAlive() && n.cloud.getContainingLocation()==system)natural.add(n);
+                Random random=new Random();
+                int target=CloudLayout.count(random,SpawnConfig.orbitCloudMinCount,SpawnConfig.orbitCloudMaxCount);
+                while(natural.size()<target) {
+                    int before=nodes.size();add(system,false,false);
+                    if(nodes.size()==before)break;
+                    natural.add(nodes.get(nodes.size()-1));
+                }
+                for(int i=0;i<natural.size();i++) {
+                    Node n=natural.get(i);
+                    float angle=(float)Math.toDegrees(Math.atan2(n.cloud.getLocation().y-n.star.getLocation().y,n.cloud.getLocation().x-n.star.getLocation().x));
+                    n.radius=CloudLayout.radius(system.getStar().getRadius(),i,random);
+                    n.cloud.setCircularOrbit(n.star,angle,n.radius,period(n.radius));n.geometryVersion=1;
+                }
+                system.addTag(SEEDED);system.addTag("conv_orbit_layout_v2");
             }
         }
+
         Iterator<Node> it = nodes.iterator();
         while (it.hasNext()) {
             Node n = it.next();
@@ -63,6 +78,8 @@ public final class OrbitClouds {
             float dx = n.star.getLocation().x - n.cloud.getLocation().x;
             float dy = n.star.getLocation().y - n.cloud.getLocation().y;
             plugin.setAngle((float)Math.toDegrees(Math.atan2(-dy, -dx)) - 90f);
+            for(Child child:n.children)if(child!=null && child.fleet!=null && child.fleet.isAlive())
+                ConvergenceFleetManager.get().bindToCloud(child.fleet,n.cloud,0.5f);
             cleanupChildren(n);
             if (n.cloud.getContainingLocation() != loc) continue;
             if (!SpawnConfig.orbitClouds && !n.debug) continue;
@@ -133,6 +150,12 @@ public final class OrbitClouds {
                 + SpawnConfig.orbitWindowDays + "d, maximum " + SpawnConfig.orbitMaxFleets + " fleets, cooldown " + SpawnConfig.orbitCooldownDays + "d.";
     }
     private static float period(float radius) { return 180f * (float)Math.pow(radius / 12000f, 1.5); }
+
+    public List<SectorEntityToken> clouds(LocationAPI location) {
+        List<SectorEntityToken> result=new ArrayList<>();
+        for(Node n:nodes)if(!n.debug && n.cloud!=null && n.cloud.isAlive() && n.cloud.getContainingLocation()==location)result.add(n.cloud);
+        return result;
+    }
 
     public String status() {
         StringBuilder out = new StringBuilder();

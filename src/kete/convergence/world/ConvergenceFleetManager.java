@@ -117,6 +117,7 @@ public class ConvergenceFleetManager implements EveryFrameScript {
         cleanup();
         // its own guard, so a storm failure can't switch off the whole fleet manager
         kete.convergence.Guard.run("orbital storms", () -> OrbitClouds.get().advance(amount));
+        kete.convergence.Guard.run("cloud habitats", () -> CloudHabitats.get().advance(this));
 
         LocationAPI loc = player.getContainingLocation();
         if (loc != lastLocation) {
@@ -179,15 +180,45 @@ public class ConvergenceFleetManager implements EveryFrameScript {
         SectorEntityToken star = ((StarSystemAPI) loc).getStar();
         float radius = storm.getOrbitRadius();
         if (star == null || radius <= 0f) return null;
-        double mid = Math.atan2(cloud.getLocation().y - star.getLocation().y, cloud.getLocation().x - star.getLocation().x);
-        double spawnAngle = mid + (rng.nextFloat() * 2f - 1f) * OrbitalArc.HALF_ANGLE * 0.8f;
-        float sx = star.getLocation().x + radius * (float)Math.cos(spawnAngle);
-        float sy = star.getLocation().y + radius * (float)Math.sin(spawnAngle);
-        loc.spawnFleet(cloud, sx - cloud.getLocation().x, sy - cloud.getLocation().y, b.fleet);
-        b.fleet.addAssignment(FleetAssignment.INTERCEPT, player, 2f, "emerging from the storm");
-        b.fleet.addAssignment(FleetAssignment.GO_TO_LOCATION_AND_DESPAWN, cloud, 8f, "returning to the storm");
+        float phase = rng.nextFloat();
+        org.lwjgl.util.vector.Vector2f point = storm.gasPoint(phase);
+        loc.spawnFleet(cloud, point.x - cloud.getLocation().x, point.y - cloud.getLocation().y, b.fleet);
         track(b, FleetKind.AMBUSH, false);
+        bindToCloud(b.fleet, cloud, phase);
         return b.fleet;
+    }
+
+    public void bindToCloud(CampaignFleetAPI fleet, SectorEntityToken cloud, float phase) {
+        for (TrackedFleet t : fleets) if (t.fleet == fleet && t.homeCloud == null) {
+            t.homeCloud = cloud; t.cloudPhase = phase;
+            t.cloudBornAt = now();
+            fleet.getMemoryWithoutUpdate().unset(com.fs.starfarer.api.impl.campaign.ids.MemFlags.MEMORY_KEY_MAKE_ALWAYS_PURSUE);
+            fleet.clearAssignments();
+            MistStorm gas = MistStorm.of(cloud);
+            if (gas != null && cloud.getContainingLocation() != null) {
+                t.cloudWaypoint = cloud.getContainingLocation().createToken(gas.gasPoint(phase));
+                fleet.addAssignment(FleetAssignment.GO_TO_LOCATION, t.cloudWaypoint, 2f, "remaining within the cloud");
+            }
+            return;
+        }
+    }
+
+    public SectorEntityToken addHabitat(StarSystemAPI system, float x, float y, float radius, Random rng) {
+        Mist.Cloud cloud = Mist.add(system, x, y, radius, Float.MAX_VALUE, rng);
+        if (cloud == null) return null;
+        cloud.habitat = true;
+        if (mists == null) mists = new ArrayList<>();
+        mists.add(cloud);
+        return cloud.visual;
+    }
+
+    public List<SectorEntityToken> habitatClouds(com.fs.starfarer.api.campaign.LocationAPI loc) {
+        List<SectorEntityToken> result = new ArrayList<>();
+        if (mists != null) for (Mist.Cloud c : mists) {
+            if (c != null && !c.debug && c.visual != null && c.visual.isAlive() && c.where == loc && !c.due()) result.add(c.visual);
+        }
+        result.addAll(OrbitClouds.get().clouds(loc));
+        return result;
     }
 
     public String debugCloud(String action, int image, int style) {
@@ -195,7 +226,11 @@ public class ConvergenceFleetManager implements EveryFrameScript {
         if (player == null) return "No player fleet.";
         LocationAPI loc = player.getContainingLocation();
         if ("orbit".equals(action)) return OrbitClouds.get().add(loc instanceof StarSystemAPI ? (StarSystemAPI)loc : null, true, true);
-        if ("status".equals(action)) return OrbitClouds.get().status();
+        if ("status".equals(action)) {
+            int scattered = 0;
+            if (mists != null) for (Mist.Cloud c : mists) if (c != null && c.habitat && c.where == loc) scattered++;
+            return "Scattered persistent clouds: " + scattered + "\n" + OrbitClouds.get().status();
+        }
         if ("clear".equals(action)) {
             if (mists != null) {
                 Iterator<Mist.Cloud> it = mists.iterator();

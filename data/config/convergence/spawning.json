@@ -1,7 +1,9 @@
 {
     "orbitalClouds": {
         "enabled": true,
-        "countPerSystem": 2,
+        "minCountPerSystem": 2,
+        "maxCountPerSystem": 3,
+        "scatteredClouds": true,
         "triggerRange": 1400,
         "windowDays": 0.5,
         "cooldownDays": 30,
