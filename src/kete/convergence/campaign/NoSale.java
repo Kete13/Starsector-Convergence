@@ -184,7 +184,7 @@ public class NoSale extends BaseCampaignEventListener implements ColonyInteracti
 
     /** Convergence stage hulls and Severed hulls (the Unbroken Vigil included), with their d-modded versions. */
     static boolean covered(String hullId) {
-        return StageHullTable.stageOf(hullId) != AssimilationStage.ORIGINAL || StageHullTable.isHybrid(hullId);
+        return Blueprints.isConvergence(hullId);
     }
 
     public static boolean isUnsellable(FleetMemberAPI m) {
