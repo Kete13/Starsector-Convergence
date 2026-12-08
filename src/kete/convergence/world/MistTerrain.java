@@ -11,6 +11,17 @@ public class MistTerrain extends NebulaTerrainPlugin {
     private float opacity;
     public void setOpacity(float value) { opacity = Math.max(0f, Math.min(1f, value)); }
     @Override public void applyEffect(SectorEntityToken entity, float days) {
+        // called for every fleet in the cloud every frame: on any failure, fall back to the plain vanilla nebula
+        try {
+            if (convergedEffect(entity)) return;
+        } catch (RuntimeException ex) {
+            kete.convergence.Guard.run("cloud sight", () -> { throw ex; }); // logged and counted
+        }
+        super.applyEffect(entity, days);
+    }
+
+    /** Convergence fleets' own cloud effect; false for anyone else, who gets the vanilla nebula. */
+    private boolean convergedEffect(SectorEntityToken entity) {
         if (entity instanceof CampaignFleetAPI && CloudAffinity.isConverged((CampaignFleetAPI)entity)) {
             CampaignFleetAPI fleet = (CampaignFleetAPI)entity;
             CloudAffinity.ignoreCloudSensors(fleet);
@@ -19,9 +30,9 @@ public class MistTerrain extends NebulaTerrainPlugin {
                     Misc.getBurnMultForTerrain(fleet), fleet.getStats().getFleetwideMaxBurnMod());
             fleet.getStats().removeTemporaryMod(getModId() + "_1");
             fleet.getStats().getDetectedRangeMod().unmodify(getModId() + "_1");
-            return;
+            return true;
         }
-        super.applyEffect(entity, days);
+        return false;
     }
     @Override public Color getRenderColor() {
         Color c = super.getRenderColor();

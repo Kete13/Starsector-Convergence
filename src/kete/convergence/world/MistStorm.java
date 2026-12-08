@@ -304,6 +304,7 @@ public class MistStorm extends BaseCustomEntityPlugin {
     }
 
     public float proximityDistance(float worldX, float worldY) {
+        if (entity == null) return Float.MAX_VALUE;
         if (image == 7 && orbitRadius > 0f) {
             double a = Math.toRadians(angle);
             float starX = entity.getLocation().x + orbitRadius * (float)Math.sin(a);
@@ -314,7 +315,7 @@ public class MistStorm extends BaseCustomEntityPlugin {
     }
 
     public float gasPhaseNear(float worldX, float worldY) {
-        if (image != 7) return 0.5f;
+        if (image != 7 || entity == null) return 0.5f;
         double a = Math.toRadians(angle);
         float dx = worldX - entity.getLocation().x, dy = worldY - entity.getLocation().y;
         float x = (float)(dx*Math.cos(a)+dy*Math.sin(a));
@@ -326,6 +327,7 @@ public class MistStorm extends BaseCustomEntityPlugin {
 
     /** A moving waypoint within the gas; phase stays fixed to this cloud as it orbits. */
     public org.lwjgl.util.vector.Vector2f gasPoint(float phase) {
+        if (entity == null) return new org.lwjgl.util.vector.Vector2f();
         float u = image == 7 ? 0.12f + Math.max(0f, Math.min(1f, phase)) * 0.76f : 0.4f + phase * 0.2f;
         float v = image == 7 ? OrbitalArc.centre(u) : 0.5f;
         double a = Math.toRadians(angle);
