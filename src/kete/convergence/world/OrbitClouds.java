@@ -64,6 +64,7 @@ public final class OrbitClouds {
             Node n = it.next();
             if (n.cloud == null || !n.cloud.isAlive() || (!n.scattered && n.star == null) || MistStorm.of(n.cloud) == null) { it.remove(); continue; }
             MistStorm plugin = MistStorm.of(n.cloud);
+            plugin.ensureMapTerrain();
             if (!n.scattered) {
             float days = Global.getSector().getClock().convertToDays(amount);
             n.age += days;
@@ -152,7 +153,8 @@ public final class OrbitClouds {
             system.removeEntity(entity);
             return "The storm entity could not be created (conv_mist_storm missing from custom_entities.json?).";
         }
-        plugin.setup(700f, rng); plugin.configure(7, 3); plugin.setOrbitRadius(radius);
+        plugin.setup(700f, rng);
+        plugin.ensureMapTerrain(); plugin.configure(7, 3); plugin.setOrbitRadius(radius);
         plugin.setAngle(angle - 90f);
         Node node = new Node(); node.cloud = entity; node.star = star; node.debug = debug; node.radius = radius; node.geometryVersion = 1; nodes.add(node);
         return "45-degree orbital storm added: radius " + Math.round(radius) + ", chord " + Math.round(OrbitalArc.width(radius)) + ". Approach within " + Math.round(SpawnConfig.orbitTriggerRange) + " units; window "

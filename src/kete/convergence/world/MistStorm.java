@@ -55,10 +55,15 @@ public class MistStorm extends BaseCustomEntityPlugin {
     private void hideSelection() {
         if (selectionFixed || entity == null) return;
         entity.addTag(Tags.NON_CLICKABLE);
+        entity.addTag(Tags.NO_ENTITY_TOOLTIP);
         selectionFixed = true;
     }
 
-    private void ensureMapTerrain() {
+    /**
+     * Makes sure this storm has the terrain that draws and animates it. Called by the entity's own update and by the
+     * cloud managers, since a hidden entity's update may not run.
+     */
+    public void ensureMapTerrain() {
         if(entity==null || entity.getContainingLocation()==null)return;
         LocationAPI loc=entity.getContainingLocation();
         if(mapTerrain==null || !mapTerrain.isAlive() || mapTerrain.getContainingLocation()!=loc)
@@ -120,12 +125,17 @@ public class MistStorm extends BaseCustomEntityPlugin {
 
     @Override
     public void advance(float amount) {
+        // the storm's terrain (StormMapTerrain) animates it via tick(); here only bookkeeping
+        kete.convergence.Guard.run("the Convergence mist", () -> { hideSelection(); ensureMapTerrain(); });
+    }
+
+    /** One frame of animation, driven by the storm's terrain. */
+    public void tick(float amount) {
         kete.convergence.Guard.run("the Convergence mist", () -> advanceGuarded(amount));
     }
 
     private void advanceGuarded(float amount) {
         hideSelection();
-        ensureMapTerrain();
         if (Global.getSector().isPaused()) return;
         if (!motionConfigured) { motion = 3; motionConfigured = true; }
         if (!debugLighting) { showBolts = true; showInternal = true; }

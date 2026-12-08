@@ -45,7 +45,7 @@ public class CloudMapLightningTest {
         StormMapTerrain map=new StormMapTerrain();map.init("conv_storm_map",terrain,cloud);
         check(tags.contains(Tags.NON_CLICKABLE),"Map helper remains non-clickable");
         check(mapPos.equals(cloudPos),"Initial map position");
-        check(map.getActiveLayers().isEmpty()&&!map.containsEntity(cloud)&&!map.hasTooltip(),"No extra campaign drawing, drag or click tooltip");
+        check(map.getActiveLayers().equals(java.util.EnumSet.of(com.fs.starfarer.api.campaign.CampaignEngineLayers.TERRAIN_8))&&!map.containsEntity(cloud)&&!map.hasTooltip(),"Draws the storm in TERRAIN_8 only (the storm entity itself is hidden); no drag or click tooltip");
         map.renderOnMap(.025f,.6f);check(spy.calls==1&&spy.factor==.025f&&spy.alpha==.6f,"Pass map zoom and alpha to actual cloud renderer");
         cloudPos.set(3456,780);map.advance(1);check(mapPos.equals(cloudPos),"Follow orbital motion");
         alive[0]=false;map.advance(1);check(removed[0],"Remove helper when cloud disappears");

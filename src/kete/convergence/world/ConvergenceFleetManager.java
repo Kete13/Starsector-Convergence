@@ -142,6 +142,8 @@ public class ConvergenceFleetManager implements EveryFrameScript {
                 Mist.Cloud c = m.next();
                 if (c == null) { m.remove(); continue; }
                 kete.convergence.Guard.run("the ambush mist", c::update);
+                MistStorm visual = MistStorm.of(c.visual);
+                if (visual != null) visual.ensureMapTerrain();
                 if (c.due()) {
                     c.clear();
                     m.remove();
@@ -258,6 +260,7 @@ public class ConvergenceFleetManager implements EveryFrameScript {
             MistStorm made = MistStorm.of(c.visual);
             if (made == null) { c.clear(); return "The storm entity could not be created."; }
             made.configure(image, style);
+            made.ensureMapTerrain();
             if (mists == null) mists = new ArrayList<>();
             mists.add(c);
             return "Debug cloud " + image + " spawned, motion=" + style + ". Fade-in: 0.25d.";
