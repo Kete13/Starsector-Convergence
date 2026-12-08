@@ -12,7 +12,7 @@ public final class OrbitClouds {
     private final List<Node> nodes = new ArrayList<>();
     private static final class Node {
         SectorEntityToken cloud, star;
-        boolean debug, armed = true;
+        boolean debug, scattered, armed = true;
         float age;
         float radius;
         int geometryVersion;
@@ -36,11 +36,12 @@ public final class OrbitClouds {
         CampaignFleetAPI player = Global.getSector().getPlayerFleet();
         if (player == null || Global.getSector().isPaused()) return;
         LocationAPI loc = player.getContainingLocation();
+        for (SectorEntityToken cloud : ConvergenceFleetManager.get().scatteredHabitatClouds(loc)) registerScattered(cloud);
         if (SpawnConfig.orbitClouds && loc instanceof StarSystemAPI) {
             StarSystemAPI system = (StarSystemAPI)loc;
             if (system.hasTag(ConvergenceFleetManager.SYSTEM_TAG) && !system.hasTag("conv_orbit_layout_v2") && system.getStar() != null) {
                 List<Node> natural=new ArrayList<>();
-                for(Node n:nodes)if(!n.debug && n.cloud!=null && n.cloud.isAlive() && n.cloud.getContainingLocation()==system)natural.add(n);
+                for(Node n:nodes)if(!n.debug && !n.scattered && n.cloud!=null && n.cloud.isAlive() && n.cloud.getContainingLocation()==system)natural.add(n);
                 Random random=new Random();
                 int target=CloudLayout.count(random,SpawnConfig.orbitCloudMinCount,SpawnConfig.orbitCloudMaxCount);
                 while(natural.size()<target) {
@@ -61,10 +62,11 @@ public final class OrbitClouds {
         Iterator<Node> it = nodes.iterator();
         while (it.hasNext()) {
             Node n = it.next();
-            if (n.cloud == null || !n.cloud.isAlive() || n.star == null || MistStorm.of(n.cloud) == null) { it.remove(); continue; }
+            if (n.cloud == null || !n.cloud.isAlive() || (!n.scattered && n.star == null) || MistStorm.of(n.cloud) == null) { it.remove(); continue; }
+            MistStorm plugin = MistStorm.of(n.cloud);
+            if (!n.scattered) {
             float days = Global.getSector().getClock().convertToDays(amount);
             n.age += days;
-            MistStorm plugin = MistStorm.of(n.cloud);
             if (n.geometryVersion < 1) {
                 float oldAngle = (float)Math.toDegrees(Math.atan2(n.cloud.getLocation().y - n.star.getLocation().y,
                         n.cloud.getLocation().x - n.star.getLocation().x));
@@ -78,14 +80,13 @@ public final class OrbitClouds {
             float dx = n.star.getLocation().x - n.cloud.getLocation().x;
             float dy = n.star.getLocation().y - n.cloud.getLocation().y;
             plugin.setAngle((float)Math.toDegrees(Math.atan2(-dy, -dx)) - 90f);
+            }
             for(Child child:n.children)if(child!=null && child.fleet!=null && child.fleet.isAlive())
                 ConvergenceFleetManager.get().bindToCloud(child.fleet,n.cloud,0.5f);
             cleanupChildren(n);
             if (n.cloud.getContainingLocation() != loc) continue;
-            if (!SpawnConfig.orbitClouds && !n.debug) continue;
-            float midAngle = (float)Math.atan2(-dy, -dx);
-            float distance = OrbitalArc.distance(n.star.getLocation().x, n.star.getLocation().y, midAngle, n.radius,
-                    player.getLocation().x, player.getLocation().y);
+            if (n.scattered ? !SpawnConfig.scatteredClouds : (!SpawnConfig.orbitClouds && !n.debug)) continue;
+            float distance = plugin.proximityDistance(player.getLocation().x,player.getLocation().y);
             if (distance > SpawnConfig.orbitTriggerRange * 1.5f) n.armed = true;
             float elapsed = n.triggered == null ? Float.MAX_VALUE : Global.getSector().getClock().getElapsedDaysSince(n.triggered);
             if (CloudWindow.trigger(distance <= SpawnConfig.orbitTriggerRange, n.armed, elapsed, SpawnConfig.orbitCooldownDays)) {
@@ -94,7 +95,7 @@ public final class OrbitClouds {
             }
             if (!CloudWindow.spawn(n.triggered != null, elapsed, SpawnConfig.orbitWindowDays, n.spawned,
                     SpawnConfig.orbitMaxFleets, distance <= SpawnConfig.orbitTriggerRange * 1.5f, n.nextSpawn)) continue;
-            CampaignFleetAPI f = ConvergenceFleetManager.get().spawnFromOrbit(n.cloud);
+            CampaignFleetAPI f = ConvergenceFleetManager.get().spawnFromCloud(n.cloud);
             n.nextSpawn = elapsed + 0.2f;
             if (f != null) {
                 n.spawned++;
@@ -105,12 +106,20 @@ public final class OrbitClouds {
             }
         }
     }
+    /** Idempotent registration also upgrades scattered clouds already present in saved games. */
+    private void registerScattered(SectorEntityToken cloud) {
+        if (cloud == null || MistStorm.of(cloud) == null) return;
+        for (Node n : nodes) if (n.cloud == cloud) return;
+        Node node = new Node();node.cloud=cloud;node.scattered=true;node.geometryVersion=1;
+        nodes.add(node);
+    }
+
     private void start(Node n) {
         n.triggered = Global.getSector().getClock().getTimestamp();
         n.spawned = 0; n.nextSpawn = 0f; n.armed = false;
         MistStorm plugin = MistStorm.of(n.cloud);
         if (plugin != null) plugin.triggerFlash();
-        Global.getSector().getCampaignUI().addMessage("Drive signatures are forming inside the orbiting cloud.");
+        Global.getSector().getCampaignUI().addMessage(n.scattered ? "Drive signatures are forming inside the cloud." : "Drive signatures are forming inside the orbiting cloud.");
     }
     private void cleanupChildren(Node n) {
         Iterator<Child> it = n.children.iterator();
@@ -153,7 +162,7 @@ public final class OrbitClouds {
 
     public List<SectorEntityToken> clouds(LocationAPI location) {
         List<SectorEntityToken> result=new ArrayList<>();
-        for(Node n:nodes)if(!n.debug && n.cloud!=null && n.cloud.isAlive() && n.cloud.getContainingLocation()==location)result.add(n.cloud);
+        for(Node n:nodes)if(!n.debug && !n.scattered && n.cloud!=null && n.cloud.isAlive() && n.cloud.getContainingLocation()==location)result.add(n.cloud);
         return result;
     }
 
@@ -161,12 +170,12 @@ public final class OrbitClouds {
         StringBuilder out = new StringBuilder();
         for (Node n : nodes) if (n.cloud.getContainingLocation() == Global.getSector().getCurrentLocation()) {
             float elapsed = n.triggered == null ? -1 : Global.getSector().getClock().getElapsedDaysSince(n.triggered);
-            out.append(n.debug ? "Debug" : "Natural").append(" storm R=").append(Math.round(n.radius)).append(", spawned=").append(n.spawned)
+            out.append(n.debug ? "Debug" : "Natural").append(n.scattered ? " scattered cloud R=" : " orbital storm R=").append(Math.round(n.radius)).append(", spawned=").append(n.spawned)
                 .append(", window remaining=").append(elapsed < 0 ? "untriggered" : Math.max(0, SpawnConfig.orbitWindowDays - elapsed))
                 .append(", cooldown remaining=").append(elapsed < 0 ? 0 : Math.max(0, SpawnConfig.orbitCooldownDays - elapsed))
                 .append(", exit latch=").append(!n.armed).append('\n');
         }
-        return out.length() == 0 ? "No orbiting clouds in this location." : out.toString();
+        return out.length() == 0 ? "No spawning clouds in this location." : out.toString();
     }
     public void clearDebug() {
         Iterator<Node> it = nodes.iterator();

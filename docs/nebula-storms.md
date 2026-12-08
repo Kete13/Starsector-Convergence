@@ -103,3 +103,9 @@ Fleets born in clouds receive a saved home cloud and a waypoint within its gas. 
 Convergence fleets, including disguised ones, ignore the custom clouds' sensor/visibility penalty while still receiving movement drag. A temporary counter cancels overlapping natural-nebula visibility penalties while inside Convergence gas; repeated terrain instances are counted only once. Other fleets retain the normal penalties.
 
 `conv_cloud status` now reports the scattered persistent-cloud count as well as orbital encounter timers. Full compilation and standalone tests passed for cloud count/radius separation, home-cloud chase restrictions, gas waypoints under mirroring and all motion styles, faction/disguise detection, sensor-immunity overlap cancellation and cleanup, plus the prior mesh/timing/footprint checks. In-game seeding, fleet behaviour, visual variation and save/reload verification remain pending.
+
+## Shared spawning for scattered and orbital clouds
+
+Permanent scattered clouds now register idempotently with the same saved encounter controller as orbital storms, including clouds from existing saves. They use the identical proximity trigger, 0.5-day window, two-wave cap, 0.2-day spacing, 30-day cooldown and leave/re-enter requirement. Their fleets use the same small-fleet budget and home-cloud retention rules. Static cloud registration does not require an orbital radius or star and does not overwrite its original fade/rotation. Orbital layout counting explicitly excludes scattered spawners. Temporary salvage mist and visual-only preview clouds are excluded.
+
+`conv_cloud status` lists both kinds of spawning cloud. See `docs/spawn-overview.md` for all fleet creation routes, default probabilities, repopulation and test-mode/cap exceptions. Full compilation and scattered registration/proximity/shared-window tests passed, alongside the habitat, sensor and prior timer tests; in-game verification remains pending.

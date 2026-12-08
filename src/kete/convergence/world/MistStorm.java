@@ -285,6 +285,16 @@ public class MistStorm extends BaseCustomEntityPlugin {
         return OrbitalArc.hasGas(u, v);
     }
 
+    public float proximityDistance(float worldX, float worldY) {
+        if (image == 7 && orbitRadius > 0f) {
+            double a = Math.toRadians(angle);
+            float starX = entity.getLocation().x + orbitRadius * (float)Math.sin(a);
+            float starY = entity.getLocation().y - orbitRadius * (float)Math.cos(a);
+            return OrbitalArc.distance(starX,starY,(float)(a+Math.PI/2),orbitRadius,worldX,worldY);
+        }
+        return Math.max(0f,(float)Math.hypot(worldX-entity.getLocation().x,worldY-entity.getLocation().y)-diameter*0.3f);
+    }
+
     public float gasPhaseNear(float worldX, float worldY) {
         if (image != 7) return 0.5f;
         double a = Math.toRadians(angle);

@@ -160,11 +160,11 @@ public class ConvergenceFleetManager implements EveryFrameScript {
         }
     }
 
-    public CampaignFleetAPI spawnFromOrbit(SectorEntityToken cloud) {
+    public CampaignFleetAPI spawnFromCloud(SectorEntityToken cloud) {
         CampaignFleetAPI player = Global.getSector().getPlayerFleet();
         if (player == null || cloud == null || player.getContainingLocation() != cloud.getContainingLocation()
                 || fleets.size() >= SpawnConfig.maxActiveFleets) return null;
-        if (!(cloud.getContainingLocation() instanceof StarSystemAPI)) return null; // storms orbit stars
+        if (!(cloud.getContainingLocation() instanceof StarSystemAPI)) return null; // cloud encounters belong to star systems
         MistStorm storm = MistStorm.of(cloud);
         if (storm == null) return null;
         Random rng = new Random();
@@ -177,9 +177,6 @@ public class ConvergenceFleetManager implements EveryFrameScript {
         FleetBuilder.Built b = FleetBuilder.build(FleetKind.AMBUSH, 1f, false, rng, request);
         if (b == null) return null;
         LocationAPI loc = cloud.getContainingLocation();
-        SectorEntityToken star = ((StarSystemAPI) loc).getStar();
-        float radius = storm.getOrbitRadius();
-        if (star == null || radius <= 0f) return null;
         float phase = rng.nextFloat();
         org.lwjgl.util.vector.Vector2f point = storm.gasPoint(phase);
         loc.spawnFleet(cloud, point.x - cloud.getLocation().x, point.y - cloud.getLocation().y, b.fleet);
@@ -210,6 +207,14 @@ public class ConvergenceFleetManager implements EveryFrameScript {
         if (mists == null) mists = new ArrayList<>();
         mists.add(cloud);
         return cloud.visual;
+    }
+
+    public List<SectorEntityToken> scatteredHabitatClouds(LocationAPI location) {
+        List<SectorEntityToken> result = new ArrayList<>();
+        if (mists != null) for (Mist.Cloud c : mists) {
+            if (c != null && c.habitat && !c.debug && c.visual != null && c.visual.isAlive() && c.where == location) result.add(c.visual);
+        }
+        return result;
     }
 
     public List<SectorEntityToken> habitatClouds(com.fs.starfarer.api.campaign.LocationAPI loc) {
