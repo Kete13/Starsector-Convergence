@@ -162,3 +162,6 @@ A salvage ambush emerges from a nebula: real nebula terrain (`Mist`, built the w
 ## Threat rating by distance
 
 A Convergence system's rating (1-3) follows its distance from the nearest settled system: from `minDistanceLY` to the edge of known space (the furthest reachable, non-hidden system), split at `ratingSplits` (thirds). Systems are rated once and keep it (`$conv_ratedByDistance`); saves rated the old way (spread evenly) are re-rated once on load, and a beacon already raised is replaced at the new level (`WarningBeacons.relevel`).
+## Nobody else builds Convergence ships
+
+Skins inherit their base hull's tags, so every stage and Severed hull carried its original's blueprint tags (`base_bp`, `lowtech_bp`, `pirate_bp`, `rare_bp`, ...) and any faction knowing those knew it: Convergence ships appeared in pirate custom production, faction markets and blueprint drops. `Blueprints.stripTags()` removes every `*_bp` tag from these hull specs at startup, and `Blueprints.forget()` removes the hulls from every faction but the Convergence (known, priority and import lists) on every load and new game, since known ships are saved.
