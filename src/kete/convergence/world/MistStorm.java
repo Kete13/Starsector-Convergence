@@ -62,11 +62,21 @@ public class MistStorm extends BaseCustomEntityPlugin {
 
     public void setOpacity(float value) { opacity = Math.max(0f, Math.min(1f, value)); }
 
+    /** The storm plugin of an entity, or null if it has none (removed, or not a storm). */
+    public static MistStorm of(com.fs.starfarer.api.campaign.SectorEntityToken e) {
+        Object p = e == null ? null : e.getCustomPlugin();
+        return p instanceof MistStorm ? (MistStorm) p : null;
+    }
+
     @Override
     public float getRenderRange() { return diameter; }
 
     @Override
     public void advance(float amount) {
+        kete.convergence.Guard.run("the Convergence mist", () -> advanceGuarded(amount));
+    }
+
+    private void advanceGuarded(float amount) {
         if (Global.getSector().isPaused()) return;
         if (!motionConfigured) { motion = 3; motionConfigured = true; }
         if (!debugLighting) { showBolts = true; showInternal = true; }
@@ -127,8 +137,13 @@ public class MistStorm extends BaseCustomEntityPlugin {
 
     @Override
     public void render(CampaignEngineLayers layer, ViewportAPI viewport) {
-        if (layer != CampaignEngineLayers.TERRAIN_8 || opacity <= 0f) return;
+        kete.convergence.Guard.run("drawing the Convergence mist", () -> renderGuarded(layer, viewport));
+    }
+
+    private void renderGuarded(CampaignEngineLayers layer, ViewportAPI viewport) {
+        if (layer != CampaignEngineLayers.TERRAIN_8 || opacity <= 0f || entity == null || viewport == null) return;
         if (sprite == null) sprite = Global.getSettings().getSprite("conv_mist", "cloud_0" + image);
+        if (sprite == null || sprite.getTextureWidth() <= 0f) return; // art missing: nothing to draw
         float alpha = opacity * viewport.getAlphaMult();
         float x = entity.getLocation().x, y = entity.getLocation().y;
         renderCloud(x, y, alpha);

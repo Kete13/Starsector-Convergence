@@ -9,6 +9,11 @@ public class MistTerrain extends NebulaTerrainPlugin {
     public void setOpacity(float value) { opacity = Math.max(0f, Math.min(1f, value)); }
     @Override public Color getRenderColor() {
         Color c = super.getRenderColor();
-        return new Color(c.getRed(), c.getGreen(), c.getBlue(), Math.round(c.getAlpha() * opacity));
+        if (c == null) return null;
+        try {
+            return new Color(c.getRed(), c.getGreen(), c.getBlue(), Math.max(0, Math.min(255, Math.round(c.getAlpha() * opacity))));
+        } catch (RuntimeException ex) {
+            return c; // never break terrain rendering over the fade
+        }
     }
 }

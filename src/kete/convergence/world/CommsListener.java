@@ -35,7 +35,8 @@ public class CommsListener extends BaseCampaignEventListener {
     }
 
     private void reportBattleFinishedGuarded(CampaignFleetAPI primaryWinner, BattleAPI battle) {
-        ConvergenceFleetManager.get().onMistBattleFinished(battle);
+        // separately guarded: a mist failure mustn't stop the battle report below
+        kete.convergence.Guard.run("the ambush mist", () -> ConvergenceFleetManager.get().onMistBattleFinished(battle));
         if (battle == null || primaryWinner == null || !battle.isPlayerInvolved()) return;
         if (!battle.isPlayerSide(Collections.singletonList(primaryWinner))) return;
         List<CampaignFleetAPI> enemies = new ArrayList<>(battle.getNonPlayerSideSnapshot());

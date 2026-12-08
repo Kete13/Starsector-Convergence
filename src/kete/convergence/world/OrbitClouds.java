@@ -46,10 +46,10 @@ public final class OrbitClouds {
         Iterator<Node> it = nodes.iterator();
         while (it.hasNext()) {
             Node n = it.next();
-            if (n.cloud == null || !n.cloud.isAlive()) { it.remove(); continue; }
+            if (n.cloud == null || !n.cloud.isAlive() || n.star == null || MistStorm.of(n.cloud) == null) { it.remove(); continue; }
             float days = Global.getSector().getClock().convertToDays(amount);
             n.age += days;
-            MistStorm plugin = (MistStorm)n.cloud.getCustomPlugin();
+            MistStorm plugin = MistStorm.of(n.cloud);
             if (n.geometryVersion < 1) {
                 float oldAngle = (float)Math.toDegrees(Math.atan2(n.cloud.getLocation().y - n.star.getLocation().y,
                         n.cloud.getLocation().x - n.star.getLocation().x));
@@ -91,13 +91,15 @@ public final class OrbitClouds {
     private void start(Node n) {
         n.triggered = Global.getSector().getClock().getTimestamp();
         n.spawned = 0; n.nextSpawn = 0f; n.armed = false;
-        ((MistStorm)n.cloud.getCustomPlugin()).triggerFlash();
+        MistStorm plugin = MistStorm.of(n.cloud);
+        if (plugin != null) plugin.triggerFlash();
         Global.getSector().getCampaignUI().addMessage("Drive signatures are forming inside the orbiting cloud.");
     }
     private void cleanupChildren(Node n) {
         Iterator<Child> it = n.children.iterator();
         while (it.hasNext()) {
             Child c = it.next();
+            if (c == null || c.fleet == null) { it.remove(); continue; }
             if (!c.fleet.isAlive() || c.fleet.isEmpty() || Global.getSector().getClock().getElapsedDaysSince(c.born) >= 2f) {
                 c.fleet.getStats().getSensorStrengthMod().unmodify("conv_orbit_tracking");
                 c.fleet.getStats().getSensorRangeMod().unmodify("conv_orbit_tracking");
@@ -113,12 +115,17 @@ public final class OrbitClouds {
         float radius = Math.max(star.getRadius() + 5000f, 10000f + rng.nextFloat() * 6000f);
         if (nearby) {
             CampaignFleetAPI p = Global.getSector().getPlayerFleet();
+            if (p == null) return "No player fleet.";
             radius = Math.max(star.getRadius() + 5000f, Math.max(10000f, Misc.getDistance(star, p)));
             angle = (float)Math.toDegrees(Math.atan2(p.getLocation().y - star.getLocation().y, p.getLocation().x - star.getLocation().x));
         }
         SectorEntityToken entity = system.addCustomEntity(null, "Orbiting Convergence cloud", "conv_mist_storm", "neutral");
         entity.setCircularOrbit(star, angle, radius, period(radius));
-        MistStorm plugin = (MistStorm)entity.getCustomPlugin();
+        MistStorm plugin = MistStorm.of(entity);
+        if (plugin == null) {
+            system.removeEntity(entity);
+            return "The storm entity could not be created (conv_mist_storm missing from custom_entities.json?).";
+        }
         plugin.setup(700f, rng); plugin.configure(7, 3); plugin.setOrbitRadius(radius);
         plugin.setAngle(angle - 90f);
         Node node = new Node(); node.cloud = entity; node.star = star; node.debug = debug; node.radius = radius; node.geometryVersion = 1; nodes.add(node);
@@ -143,6 +150,7 @@ public final class OrbitClouds {
         while (it.hasNext()) {
             Node n = it.next(); if (!n.debug) continue;
             for (Child c : n.children) {
+                if (c == null || c.fleet == null) continue;
                 c.fleet.getStats().getSensorStrengthMod().unmodify("conv_orbit_tracking");
                 c.fleet.getStats().getSensorRangeMod().unmodify("conv_orbit_tracking");
             }

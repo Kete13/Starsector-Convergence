@@ -74,13 +74,12 @@ public final class Mist {
                     nebula = replacement;
                     plugin = ((CampaignTerrainAPI) nebula).getPlugin();
                 }
-                boolean crescentPreview = debug && visual != null && visual.getCustomPlugin() instanceof MistStorm
-                        && ((MistStorm)visual.getCustomPlugin()).getSpriteIndex() == 7;
+                MistStorm preview = MistStorm.of(visual);
+                boolean crescentPreview = debug && preview != null && preview.getSpriteIndex() == 7;
                 if (plugin instanceof MistTerrain) ((MistTerrain) plugin).setOpacity(crescentPreview ? 0f : opacity());
             }
-            if (visual != null && visual.getCustomPlugin() instanceof MistStorm) {
-                ((MistStorm) visual.getCustomPlugin()).setOpacity(opacity());
-            }
+            MistStorm storm = MistStorm.of(visual);
+            if (storm != null) storm.setOpacity(opacity());
         }
 
         Cloud(SectorEntityToken nebula, LocationAPI where, long made, float days) {
@@ -123,7 +122,8 @@ public final class Mist {
         Cloud cloud = new Cloud(nebula, loc, Global.getSector().getClock().getTimestamp(), days);
         cloud.visual = loc.addCustomEntity(null, null, "conv_mist_storm", "neutral");
         cloud.visual.getLocation().set(x, y);
-        ((MistStorm) cloud.visual.getCustomPlugin()).setup(radius, rng);
+        MistStorm storm = MistStorm.of(cloud.visual);
+        if (storm != null) storm.setup(radius, rng);
         return cloud;
     }
 }

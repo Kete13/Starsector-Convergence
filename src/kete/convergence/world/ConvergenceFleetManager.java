@@ -114,7 +114,8 @@ public class ConvergenceFleetManager implements EveryFrameScript {
             testSystems();
         }
         cleanup();
-        OrbitClouds.get().advance(amount);
+        // its own guard, so a storm failure can't switch off the whole fleet manager
+        kete.convergence.Guard.run("orbital storms", () -> OrbitClouds.get().advance(amount));
 
         LocationAPI loc = player.getContainingLocation();
         if (loc != lastLocation) {
@@ -138,7 +139,7 @@ public class ConvergenceFleetManager implements EveryFrameScript {
             while (m.hasNext()) {
                 Mist.Cloud c = m.next();
                 if (c == null) { m.remove(); continue; }
-                c.update();
+                kete.convergence.Guard.run("the ambush mist", c::update);
                 if (c.due()) {
                     c.clear();
                     m.remove();
@@ -159,21 +160,23 @@ public class ConvergenceFleetManager implements EveryFrameScript {
 
     public CampaignFleetAPI spawnFromOrbit(SectorEntityToken cloud) {
         CampaignFleetAPI player = Global.getSector().getPlayerFleet();
-        if (player == null || player.getContainingLocation() != cloud.getContainingLocation()
+        if (player == null || cloud == null || player.getContainingLocation() != cloud.getContainingLocation()
                 || fleets.size() >= SpawnConfig.maxActiveFleets) return null;
+        if (!(cloud.getContainingLocation() instanceof StarSystemAPI)) return null; // storms orbit stars
+        MistStorm storm = MistStorm.of(cloud);
+        if (storm == null) return null;
         Random rng = new Random();
         float score = FleetBuilder.playerFleetRating();
         if (score <= 0f) return null;
         float budget = Math.max(8f, Math.min(60f, score * (0.15f + 0.1f * rng.nextFloat())));
-        int rating = cloud.getContainingLocation() instanceof StarSystemAPI
-                ? ratingOf((StarSystemAPI)cloud.getContainingLocation()) : 0;
+        int rating = ratingOf((StarSystemAPI) cloud.getContainingLocation());
         FleetBuilder.Spec request = new FleetBuilder.Spec(rating, budget, 5);
         request.skipTestOnslaught = true;
         FleetBuilder.Built b = FleetBuilder.build(FleetKind.AMBUSH, 1f, false, rng, request);
         if (b == null) return null;
         LocationAPI loc = cloud.getContainingLocation();
-        SectorEntityToken star = ((StarSystemAPI)loc).getStar();
-        float radius = ((MistStorm)cloud.getCustomPlugin()).getOrbitRadius();
+        SectorEntityToken star = ((StarSystemAPI) loc).getStar();
+        float radius = storm.getOrbitRadius();
         if (star == null || radius <= 0f) return null;
         double mid = Math.atan2(cloud.getLocation().y - star.getLocation().y, cloud.getLocation().x - star.getLocation().x);
         double spawnAngle = mid + (rng.nextFloat() * 2f - 1f) * OrbitalArc.HALF_ANGLE * 0.8f;
@@ -206,11 +209,14 @@ public class ConvergenceFleetManager implements EveryFrameScript {
                 c = new Mist.Cloud(null, loc, Global.getSector().getClock().getTimestamp(), 10f);
                 c.visual = loc.addCustomEntity(null, null, "conv_mist_storm", "neutral");
                 c.visual.getLocation().set(player.getLocation());
-                ((MistStorm)c.visual.getCustomPlugin()).setup(840f, new Random());
+                MistStorm made = MistStorm.of(c.visual);
+                if (made != null) made.setup(840f, new Random());
             } else c = Mist.add(loc, player.getLocation().x, player.getLocation().y, 840f, 10f, new Random());
             if (c == null) return "Debug mist needs a normal star system.";
             c.debug = true;
-            ((MistStorm)c.visual.getCustomPlugin()).configure(image, style);
+            MistStorm made = MistStorm.of(c.visual);
+            if (made == null) { c.clear(); return "The storm entity could not be created."; }
+            made.configure(image, style);
             if (mists == null) mists = new ArrayList<>();
             mists.add(c);
             return "Debug cloud " + image + " spawned, motion=" + style + ". Fade-in: 0.25d.";
@@ -218,7 +224,8 @@ public class ConvergenceFleetManager implements EveryFrameScript {
         Mist.Cloud selected = null;
         if (mists != null) for (Mist.Cloud c : mists) if (c != null && c.debug && c.where == loc) selected = c;
         if (selected == null) return "Spawn a debug cloud first.";
-        MistStorm plugin = (MistStorm)selected.visual.getCustomPlugin();
+        MistStorm plugin = MistStorm.of(selected.visual);
+        if (plugin == null) return "That debug cloud has no storm attached.";
         if ("motion".equals(action) || "sprite".equals(action)) plugin.configure(image, style);
         else if ("flash".equals(action)) plugin.triggerFlash();
         else if ("lighting".equals(action)) plugin.lighting(image);
