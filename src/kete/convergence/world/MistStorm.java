@@ -30,6 +30,7 @@ public class MistStorm extends BaseCustomEntityPlugin {
     private final Random rng = new Random();
     private final List<float[]> bolts = new ArrayList<>();
     private transient SpriteAPI sprite;
+    private SectorEntityToken mapTerrain;
     private transient boolean selectionFixed;
     private double waveTime;
     private int motion = 3;
@@ -51,6 +52,21 @@ public class MistStorm extends BaseCustomEntityPlugin {
         if (selectionFixed || entity == null) return;
         entity.addTag(Tags.NON_CLICKABLE);
         selectionFixed = true;
+    }
+
+    private void ensureMapTerrain() {
+        if(entity==null || entity.getContainingLocation()==null)return;
+        LocationAPI loc=entity.getContainingLocation();
+        if(mapTerrain==null || !mapTerrain.isAlive() || mapTerrain.getContainingLocation()!=loc)
+            mapTerrain=loc.addTerrain("conv_storm_map",entity);
+    }
+
+    public void renderOnSystemMap(float factor,float alpha) {
+        kete.convergence.Guard.run("cloud map",()->{
+            if(entity==null || opacity<=0f || factor<=0f)return;
+            if(sprite==null)sprite=Global.getSettings().getSprite("conv_mist","cloud_0"+image);
+            if(sprite!=null)renderCloud(entity.getLocation().x*factor,entity.getLocation().y*factor,opacity*alpha,factor);
+        });
     }
 
     public void setup(float radius, Random random) {
@@ -100,6 +116,7 @@ public class MistStorm extends BaseCustomEntityPlugin {
 
     private void advanceGuarded(float amount) {
         hideSelection();
+        ensureMapTerrain();
         if (Global.getSector().isPaused()) return;
         if (!motionConfigured) { motion = 3; motionConfigured = true; }
         if (!debugLighting) { showBolts = true; showInternal = true; }
@@ -138,25 +155,24 @@ public class MistStorm extends BaseCustomEntityPlugin {
                 jagged(parent[0], parent[1],
                         parent[0] + (float) Math.cos(branchAngle) * branchLength,
                         parent[1] + (float) Math.sin(branchAngle) * branchLength,
-                        branchLength * 0.2f, 3);
+                        branchLength * 0.2f, 3, 0f, 1f, true);
             }
         }
     }
 
     /** Recursive midpoint displacement makes forks and sharp bends at several scales. */
-    private void jagged(float x, float y, float nx, float ny, float spread, int depth) {
-        if (depth == 0) {
-            bolts.add(new float[]{x, y, nx, ny});
-            return;
-        }
-        float dx = nx - x, dy = ny - y;
-        float length = (float) Math.hypot(dx, dy);
-        if (length < 0.001f) return;
-        float offset = (rng.nextFloat() * 2f - 1f) * spread;
-        float mx = (x + nx) * 0.5f - dy / length * offset;
-        float my = (y + ny) * 0.5f + dx / length * offset;
-        jagged(x, y, mx, my, spread * 0.55f, depth - 1);
-        jagged(mx, my, nx, ny, spread * 0.55f, depth - 1);
+    private void jagged(float x,float y,float nx,float ny,float spread,int depth) {
+        jagged(x,y,nx,ny,spread,depth,0f,1f,false);
+    }
+    private void jagged(float x,float y,float nx,float ny,float spread,int depth,float from,float to,boolean fork) {
+        if(depth==0){bolts.add(new float[]{x,y,nx,ny,LightningShape.width(from,fork),LightningShape.width(to,fork)});return;}
+        float dx=nx-x,dy=ny-y,length=(float)Math.hypot(dx,dy);
+        if(length<0.001f)return;
+        float offset=(rng.nextFloat()*2f-1f)*spread;
+        float mx=(x+nx)*0.5f-dy/length*offset,my=(y+ny)*0.5f+dx/length*offset;
+        float middle=(from+to)*0.5f;
+        jagged(x,y,mx,my,spread*0.55f,depth-1,from,middle,fork);
+        jagged(mx,my,nx,ny,spread*0.55f,depth-1,middle,to,fork);
     }
 
     @Override
@@ -186,12 +202,14 @@ public class MistStorm extends BaseCustomEntityPlugin {
         } finally { GL11.glPopAttrib(); }
     }
 
-    private void renderCloud(float x, float y, float alpha) {
+    private void renderCloud(float x,float y,float alpha){renderCloud(x,y,alpha,1f);}
+    private void renderCloud(float x, float y, float alpha,float scale) {
         GL11.glPushAttrib(GL11.GL_ALL_ATTRIB_BITS);
         GL11.glMatrixMode(GL11.GL_MODELVIEW);
         GL11.glPushMatrix();
         try {
             GL11.glTranslatef(x, y, 0f);
+            GL11.glScalef(scale,scale,1f);
             GL11.glRotatef(angle, 0f, 0f, 1f);
             GL11.glEnable(GL11.GL_TEXTURE_2D);
             sprite.bindTexture();
@@ -362,10 +380,11 @@ public class MistStorm extends BaseCustomEntityPlugin {
             float length = (float) Math.hypot(dx, dy);
             if (length < 0.001f) continue;
             float px = -dy / length * width * 0.5f, py = dx / length * width * 0.5f;
-            GL11.glVertex2f(x + ax + px, y + ay + py);
-            GL11.glVertex2f(x + bx + px, y + by + py);
-            GL11.glVertex2f(x + bx - px, y + by - py);
-            GL11.glVertex2f(x + ax - px, y + ay - py);
+            float start=b.length>=6?b[4]:1f,end=b.length>=6?b[5]:1f;
+            GL11.glVertex2f(x + ax + px*start, y + ay + py*start);
+            GL11.glVertex2f(x + bx + px*end, y + by + py*end);
+            GL11.glVertex2f(x + bx - px*end, y + by - py*end);
+            GL11.glVertex2f(x + ax - px*start, y + ay - py*start);
         }
         GL11.glEnd();
     }

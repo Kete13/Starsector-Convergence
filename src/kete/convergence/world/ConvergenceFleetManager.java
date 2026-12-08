@@ -345,6 +345,7 @@ public class ConvergenceFleetManager implements EveryFrameScript {
 
     private void onEnterSystem(StarSystemAPI system, CampaignFleetAPI player) {
         if (systems.contains(system)) {
+            migrateResidentSleepers(system);
             populate(system);
             return;
         }
@@ -367,7 +368,7 @@ public class ConvergenceFleetManager implements EveryFrameScript {
         if (sleeper) {
             spawnSleeper(system, sites.get(rng.nextInt(sites.size())), r, rng, 0);
         } else {
-            spawnImpostor(system, r, rng, 0);
+            spawnImpostor(system, r, rng, 0, true);
         }
         lastEntrySpawn = now();
     }
@@ -536,6 +537,15 @@ public class ConvergenceFleetManager implements EveryFrameScript {
         return 3;
     }
 
+    private void migrateResidentSleepers(StarSystemAPI system) {
+        Random random=new Random();
+        for(TrackedFleet old:new ArrayList<>(fleets)) {
+            if(old.kind!=FleetKind.SLEEPER || old.fleet.getContainingLocation()!=system || old.fleet.getBattle()!=null)continue;
+            CampaignFleetAPI replacement=spawnImpostor(system,Math.max(0.5f,SettledSpace.remoteness(system.getCenter())),random,ratingOf(system));
+            if(replacement!=null){system.removeEntity(old.fleet);fleets.remove(old);}
+        }
+    }
+
     /** Fills a Convergence system with its residents if none are there and it has had time to regrow. */
     private void populate(StarSystemAPI system) {
         for (TrackedFleet t : fleets) {
@@ -545,25 +555,19 @@ public class ConvergenceFleetManager implements EveryFrameScript {
         if (last != null && !cooledDown(last, SpawnConfig.regrowDays)) return;
         Random rng = new Random();
         float r = Math.max(0.5f, SettledSpace.remoteness(system.getCenter()));
-        List<SectorEntityToken> sites = new ArrayList<>();
-        for (SectorEntityToken e : system.getEntitiesWithTag(Tags.SALVAGEABLE)) {
-            if (!(e instanceof CampaignFleetAPI)) sites.add(e);
-        }
-        if (sites.isEmpty()) sites.addAll(system.getPlanets());
-        if (sites.isEmpty()) sites.add(system.getCenter());
         // the system's challenge rating decides how many, how big and how far along
         int rating = ratingOf(system);
-        float[] sleepers = rating > 0 ? SpawnConfig.rating(rating).sleepers : SpawnConfig.residentSleepers;
+        float[] residentCounts = rating > 0 ? SpawnConfig.rating(rating).sleepers : SpawnConfig.residentSleepers;
         float impostorChance = rating > 0 ? SpawnConfig.rating(rating).impostorChance : SpawnConfig.residentImpostorChance;
-        int lo = Math.round(sleepers[0]);
-        int hi = Math.round(sleepers[1]);
+        int lo = Math.round(residentCounts[0]);
+        int hi = Math.round(residentCounts[1]);
         int n = lo + (hi > lo ? rng.nextInt(hi - lo + 1) : 0);
         for (int i = 0; i < n; i++) {
-            spawnSleeper(system, sites.get(rng.nextInt(sites.size())), r, rng, rating);
+            spawnImpostor(system, r, rng, rating);
         }
         if (rng.nextFloat() < SpawnConfig.chance(impostorChance)) spawnImpostor(system, r, rng, rating);
         lastSeeded.put(system, now());
-        log.info("Convergence: populated Convergence system " + system.getName() + " (rating " + rating + ") with " + n + " sleeper(s)");
+        log.info("Convergence: populated Convergence system " + system.getName() + " (rating " + rating + ") with " + n + " resident impostor(s)");
     }
 
     private void spawnSleeper(StarSystemAPI system, SectorEntityToken site, float r, Random rng, int rating) {
@@ -579,17 +583,27 @@ public class ConvergenceFleetManager implements EveryFrameScript {
         log.info("Convergence: sleeper fleet at " + site.getName() + " in " + system.getName());
     }
 
-    private void spawnImpostor(StarSystemAPI system, float r, Random rng, int rating) {
+    private CampaignFleetAPI spawnImpostor(StarSystemAPI system,float r,Random rng,int rating) {
+        return spawnImpostor(system,r,rng,rating,false);
+    }
+    private CampaignFleetAPI spawnImpostor(StarSystemAPI system, float r, Random rng, int rating,boolean arrivalCloud) {
         FleetBuilder.Built b = FleetBuilder.build(FleetKind.IMPOSTOR, r, true, rng, rating > 0 ? new FleetBuilder.Spec(rating, 0f, 0) : null);
-        if (b == null) return;
+        if (b == null) return null;
         float angle = rng.nextFloat() * 360f;
         float dist = 4000f + rng.nextFloat() * 3000f;
         system.spawnFleet(system.getCenter(), cos(angle) * dist, sin(angle) * dist, b.fleet);
+        if(arrivalCloud) {
+            try {
+                Mist.Cloud cloud=Mist.add(system,b.fleet.getLocation().x,b.fleet.getLocation().y,450f,3f,rng);
+                if(cloud!=null){if(mists==null)mists=new ArrayList<>();mists.add(cloud);}
+            } catch(RuntimeException ex){log.warn("Convergence: remote impostor cloud unavailable",ex);}
+        }
         b.fleet.setTransponderOn(true);
         b.fleet.addAssignment(FleetAssignment.PATROL_SYSTEM, system.getCenter(), SpawnConfig.impostorLifetimeDays, "travelling");
         b.fleet.addAssignment(FleetAssignment.GO_TO_LOCATION_AND_DESPAWN, system.getCenter(), 60f, "travelling");
         track(b, FleetKind.IMPOSTOR, true);
         log.info("Convergence: impostor '" + b.fleet.getName() + "' in " + system.getName());
+        return b.fleet;
     }
 
     // ------------------------------------------------------------- impostors

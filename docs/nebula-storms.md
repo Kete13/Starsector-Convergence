@@ -109,3 +109,15 @@ Convergence fleets, including disguised ones, ignore the custom clouds' sensor/v
 Permanent scattered clouds now register idempotently with the same saved encounter controller as orbital storms, including clouds from existing saves. They use the identical proximity trigger, 0.5-day window, two-wave cap, 0.2-day spacing, 30-day cooldown and leave/re-enter requirement. Their fleets use the same small-fleet budget and home-cloud retention rules. Static cloud registration does not require an orbital radius or star and does not overwrite its original fade/rotation. Orbital layout counting explicitly excludes scattered spawners. Temporary salvage mist and visual-only preview clouds are excluded.
 
 `conv_cloud status` lists both kinds of spawning cloud. See `docs/spawn-overview.md` for all fleet creation routes, default probabilities, repopulation and test-mode/cap exceptions. Full compilation and scattered registration/proximity/shared-window tests passed, alongside the habitat, sensor and prior timer tests; in-game verification remains pending.
+
+## Resident impostors, map visibility and finer lightning tips
+
+Resident population now fills the former sleeper slots with disguised impostors, keeping the same per-rating counts and the existing additional impostor chance. Existing resident sleepers are replaced when their Convergence system is next visited, except fleets currently in battle. Remote-system sleeper strays remain available. Remote-system impostors get a small arrival cloud (450-unit terrain radius, three-day lifetime, final-day fade); this temporary arrival cloud is not an extra permanent wave generator. Legacy `sleepers` count keys are retained for settings compatibility and their resident-facing Luna labels now say impostors.
+
+Every cloud now has a saved map-only terrain helper that renders the actual textured mesh, matching its shape, orientation, location, orbital motion and fade at map zoom. It adds no clickable marker or duplicate terrain effects, automatically attaches to old saved clouds, and cleans itself up when its owner disappears. Map rendering omits lightning for clarity and performance.
+
+Main lightning channels taper smoothly to 1.5% of full width at both tips. Forks start thinner and narrow toward their ends. The generated segment geometry carries continuous endpoint widths; legacy saved four-coordinate segments remain readable until the next discharge.
+
+There is one distinct orbital sprite/design in the repository: approved `nebula_07.png`, the 45-degree arc. Each system has 2–3 instances at different radii/positions with mirroring and animation variation. `nebula_01.png` through `nebula_06.png` are full-cloud designs, not additional orbital variants.
+
+Full compilation and targeted lightning width/geometry and map-helper zoom/position/cleanup tests passed, with scattered-spawn, habitat and sensor tests passing too. In-game map appearance and resident migration remain to be verified.

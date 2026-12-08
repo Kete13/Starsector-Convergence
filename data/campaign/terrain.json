@@ -3,5 +3,8 @@
     "plugin": "kete.convergence.world.MistTerrain",
     "musicSuppression": 1,
     "loopOne": "terrain_nebula"
+  },
+  "conv_storm_map": {
+    "plugin": "kete.convergence.world.StormMapTerrain"
   }
 }
