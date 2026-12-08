@@ -110,6 +110,9 @@ public final class SpawnConfig {
     public static float orbitWindowDays = 0.5f;
     public static float orbitCooldownDays = 30f;
     public static int orbitMaxFleets = 2;
+    /** Cloud fleets range from this small fleet up to the system's resident fleet size. */
+    public static float cloudSmallFP = 10f;
+    public static int cloudSmallShips = 3;
     public static int ambushMaxShips = 30;
     /** Salvage ambushes emerge from a nebula that forms around them (not in hyperspace). */
     public static boolean ambushMist = true;
@@ -142,6 +145,8 @@ public final class SpawnConfig {
                 orbitWindowDays = Math.max(0.01f, (float)orbital.optDouble("windowDays", 0.5));
                 orbitCooldownDays = Math.max(orbitWindowDays, (float)orbital.optDouble("cooldownDays", 30));
                 orbitMaxFleets = Math.max(1, Math.min(4, orbital.optInt("maxFleetsPerWindow", 2)));
+                cloudSmallFP = Math.max(1f, (float) orbital.optDouble("smallFleetPoints", cloudSmallFP));
+                cloudSmallShips = Math.max(1, orbital.optInt("smallShips", cloudSmallShips));
             }
             org.json.JSONArray splits = j.optJSONArray("ratingSplits");
             if (splits != null && splits.length() >= 2) {

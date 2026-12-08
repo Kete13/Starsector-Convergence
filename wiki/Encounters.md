@@ -46,7 +46,7 @@ After you **salvage** a derelict ship, station, probe, survey ship or similar si
 An ambush is sized against you: a random 0.9–1.3 × the fleet points of your warships (civilian ships don't count), up to 30 ships. There's a 30-day cooldown.
 
 ### Cloud fleets
-Getting within about 1,400 units of a Convergence cloud or orbital storm stirs it: drive signatures form inside, and over the next half day up to two small fleets come out, at least a fifth of a day apart. Each is sized at 15–25% of your warships' fleet points (8–60 FP, up to five ships). Cloud fleets stay close to their cloud, chase you only while you're near it, and return to it to vanish after ten days. A stirred cloud then rests for 30 days, and only stirs again after you've left its vicinity. Each cloud is separate, so passing several can wake several.
+Getting within about 1,400 units of a Convergence cloud or orbital storm stirs it: drive signatures form inside, and over the next half day up to two small fleets come out, at least a fifth of a day apart. Each is a random size, from a small fleet (about 10 FP, up to three ships) up to the size of the fleets that live in that system at its threat rating. Cloud fleets stay close to their cloud, chase you only while you're near it, and return to it to vanish after ten days. A stirred cloud then rests for 30 days, and only stirs again after you've left its vicinity. Each cloud is separate, so passing several can wake several.
 
 ## Convergence clouds
 Red-veined clouds of Convergence gas, animated and lit by lightning:
