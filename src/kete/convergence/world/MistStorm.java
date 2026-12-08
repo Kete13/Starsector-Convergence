@@ -30,6 +30,10 @@ public class MistStorm extends BaseCustomEntityPlugin {
     private final Random rng = new Random();
     private final List<float[]> bolts = new ArrayList<>();
     private transient SpriteAPI sprite;
+    /** The darker, blurred system-map version of the sprite (nebula_0N_map.png); falls back to the sprite. */
+    private transient SpriteAPI mapSprite;
+    /** The texture renderCloud is drawing with. */
+    private transient SpriteAPI drawing;
     private SectorEntityToken mapTerrain;
     private transient boolean selectionFixed;
     private double waveTime;
@@ -64,8 +68,12 @@ public class MistStorm extends BaseCustomEntityPlugin {
     public void renderOnSystemMap(float factor,float alpha) {
         kete.convergence.Guard.run("cloud map",()->{
             if(entity==null || opacity<=0f || factor<=0f)return;
-            if(sprite==null)sprite=Global.getSettings().getSprite("conv_mist","cloud_0"+image);
-            if(sprite!=null)renderCloud(entity.getLocation().x*factor,entity.getLocation().y*factor,opacity*alpha,factor);
+            if(mapSprite==null)mapSprite=Global.getSettings().getSprite("conv_mist","map_0"+image);
+            if(mapSprite==null || mapSprite.getTextureWidth()<=0f){
+                if(sprite==null)sprite=Global.getSettings().getSprite("conv_mist","cloud_0"+image);
+                mapSprite=sprite;
+            }
+            if(mapSprite!=null)renderCloud(entity.getLocation().x*factor,entity.getLocation().y*factor,opacity*alpha,factor,mapSprite);
         });
     }
 
@@ -82,6 +90,7 @@ public class MistStorm extends BaseCustomEntityPlugin {
         if (style >= 0) motion = Math.max(0, Math.min(3, style));
         motionConfigured = true;
         sprite = null;
+        mapSprite = null;
     }
     public void setOrbitRadius(float radius) {
         orbitRadius = Math.max(1f, radius);
@@ -202,8 +211,10 @@ public class MistStorm extends BaseCustomEntityPlugin {
         } finally { GL11.glPopAttrib(); }
     }
 
-    private void renderCloud(float x,float y,float alpha){renderCloud(x,y,alpha,1f);}
-    private void renderCloud(float x, float y, float alpha,float scale) {
+    private void renderCloud(float x,float y,float alpha){renderCloud(x,y,alpha,1f,sprite);}
+    private void renderCloud(float x, float y, float alpha,float scale,SpriteAPI tex) {
+        if (tex == null) return;
+        drawing = tex;
         GL11.glPushAttrib(GL11.GL_ALL_ATTRIB_BITS);
         GL11.glMatrixMode(GL11.GL_MODELVIEW);
         GL11.glPushMatrix();
@@ -212,7 +223,7 @@ public class MistStorm extends BaseCustomEntityPlugin {
             GL11.glScalef(scale,scale,1f);
             GL11.glRotatef(angle, 0f, 0f, 1f);
             GL11.glEnable(GL11.GL_TEXTURE_2D);
-            sprite.bindTexture();
+            tex.bindTexture();
             GL11.glEnable(GL11.GL_BLEND);
             GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
             GL11.glColor4f(1f, 1f, 1f, alpha);
@@ -227,7 +238,8 @@ public class MistStorm extends BaseCustomEntityPlugin {
         } finally { GL11.glPopMatrix(); GL11.glPopAttrib(); }
     }
     private void gasVertex(float u, float v) {
-        GL11.glTexCoord2f(u * sprite.getTextureWidth(), v * sprite.getTextureHeight());
+        SpriteAPI t = drawing != null ? drawing : sprite;
+        GL11.glTexCoord2f(u * t.getTextureWidth(), v * t.getTextureHeight());
         cloudVertex(u, v);
     }
     private float localX(float u, float v) {
