@@ -2,6 +2,13 @@ package kete.convergence.world;
 
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.CampaignEngineLayers;
+import com.fs.starfarer.api.campaign.SectorEntityToken;
+import com.fs.starfarer.api.campaign.CampaignFleetAPI;
+import com.fs.starfarer.api.campaign.CampaignTerrainAPI;
+import com.fs.starfarer.api.campaign.LocationAPI;
+import com.fs.starfarer.api.impl.campaign.ids.Tags;
+import com.fs.starfarer.api.impl.campaign.terrain.NebulaTerrainPlugin;
+import com.fs.starfarer.api.util.Misc;
 import com.fs.starfarer.api.combat.ViewportAPI;
 import com.fs.starfarer.api.graphics.SpriteAPI;
 import com.fs.starfarer.api.impl.campaign.BaseCustomEntityPlugin;
@@ -11,7 +18,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-/** Visual-only storm, saved with its campaign entity. No combat damage or EMP. */
+/** Animated storm and orbital nebula effects, saved with its campaign entity. No combat damage or EMP. */
 public class MistStorm extends BaseCustomEntityPlugin {
     private int image = 1;
     private float diameter = 3000f;
@@ -23,6 +30,7 @@ public class MistStorm extends BaseCustomEntityPlugin {
     private final Random rng = new Random();
     private final List<float[]> bolts = new ArrayList<>();
     private transient SpriteAPI sprite;
+    private transient boolean selectionFixed;
     private double waveTime;
     private int motion = 3;
     private boolean motionConfigured;
@@ -31,6 +39,18 @@ public class MistStorm extends BaseCustomEntityPlugin {
     private float sheetWait;
     private float sheetFlash;
     private float sheetX, sheetY, sheetRadius;
+
+    @Override public void init(SectorEntityToken entity, Object params) {
+        super.init(entity, params);
+        hideSelection();
+    }
+
+    /** Also applied on the first render after loading an older save, including while paused. */
+    private void hideSelection() {
+        if (selectionFixed || entity == null) return;
+        entity.addTag(Tags.NON_CLICKABLE);
+        selectionFixed = true;
+    }
 
     public void setup(float radius, Random random) {
         diameter = radius * 2.8f;
@@ -77,10 +97,12 @@ public class MistStorm extends BaseCustomEntityPlugin {
     }
 
     private void advanceGuarded(float amount) {
+        hideSelection();
         if (Global.getSector().isPaused()) return;
         if (!motionConfigured) { motion = 3; motionConfigured = true; }
         if (!debugLighting) { showBolts = true; showInternal = true; }
         waveTime += amount;
+        applyOrbitalTerrain();
         sheetFlash = Math.max(0f, sheetFlash - amount / 0.9f);
         sheetWait -= amount;
         if (sheetWait <= 0f) {
@@ -141,6 +163,7 @@ public class MistStorm extends BaseCustomEntityPlugin {
     }
 
     private void renderGuarded(CampaignEngineLayers layer, ViewportAPI viewport) {
+        hideSelection();
         if (layer != CampaignEngineLayers.TERRAIN_8 || opacity <= 0f || entity == null || viewport == null) return;
         if (sprite == null) sprite = Global.getSettings().getSprite("conv_mist", "cloud_0" + image);
         if (sprite == null || sprite.getTextureWidth() <= 0f) return; // art missing: nothing to draw
@@ -234,6 +257,47 @@ public class MistStorm extends BaseCustomEntityPlugin {
         GL11.glColor4f(0.94f, 0.96f, 1f, brightness * falloff * falloff * 1.8f);
         GL11.glTexCoord2f(u * sprite.getTextureWidth(), v * sprite.getTextureHeight());
         cloudVertex(u, v);
+    }
+
+    /** Invert the rendered arc and its subtle waves before testing the sprite's dense gas. */
+    public boolean containsGas(float worldX, float worldY) {
+        if (image != 7 || orbitRadius <= 0f || entity == null || opacity < 0.05f) return false;
+        double radians = Math.toRadians(angle);
+        float dx = worldX - entity.getLocation().x, dy = worldY - entity.getLocation().y;
+        float x = (float)(dx * Math.cos(radians) + dy * Math.sin(radians));
+        float y = (float)(-dx * Math.sin(radians) + dy * Math.cos(radians));
+        float theta = (float)Math.atan2(x, y + orbitRadius);
+        float rawU = 0.5f + theta / (2f * OrbitalArc.HALF_ANGLE);
+        float radial = (float)Math.hypot(x, y + orbitRadius);
+        float rawV = OrbitalArc.centre(rawU) + (radial - orbitRadius) / (OrbitalArc.width(orbitRadius) * OrbitalArc.ASPECT);
+        float u = rawU, v = rawV;
+        for (int i = 0; i < 4; i++) {
+            float du = CloudMotion.x(u, v, waveTime, motion) * 0.3f;
+            float dv = CloudMotion.y(u, v, waveTime, motion) * 0.3f;
+            u = rawU - du; v = rawV - dv;
+        }
+        return OrbitalArc.hasGas(u, v);
+    }
+
+    private void applyOrbitalTerrain() {
+        if (image != 7 || orbitRadius <= 0f || entity == null || opacity < 0.05f) return;
+        LocationAPI loc = entity.getContainingLocation();
+        if (loc == null || loc != Global.getSector().getCurrentLocation()) return;
+        for (CampaignFleetAPI fleet : loc.getFleets()) {
+            if (!containsGas(fleet.getLocation().x, fleet.getLocation().y)) continue;
+            // Ordinary nebulae (including ambush terrain) already apply these effects; never stack them.
+            boolean alreadyInNebula = false;
+            for (CampaignTerrainAPI terrain : loc.getTerrainCopy()) {
+                if (terrain.getPlugin() instanceof NebulaTerrainPlugin && terrain.getPlugin().containsEntity(fleet)) {
+                    alreadyInNebula = true; break;
+                }
+            }
+            if (alreadyInNebula) continue;
+            fleet.getStats().addTemporaryModMult(0.1f, "nebula_stat_mod_1", "Inside nebula",
+                    NebulaTerrainPlugin.VISIBLITY_MULT, fleet.getStats().getDetectedRangeMod());
+            fleet.getStats().addTemporaryModMult(0.1f, "nebula_stat_mod_2", "Inside nebula",
+                    Misc.getBurnMultForTerrain(fleet), fleet.getStats().getFleetwideMaxBurnMod());
+        }
     }
 
     private float boltX(float x, float y) {
