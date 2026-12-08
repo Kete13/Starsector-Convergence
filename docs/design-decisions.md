@@ -125,7 +125,7 @@ Design record in the Captains, Crews & Consciousness repo (`documentation/Ilyra_
 
 ## Challenge ratings, ambushes and warning beacons
 - **Challenge rating.** Each Convergence system gets a rating of 1 to 3 when the systems are chosen (older saves get theirs on first load), spread as evenly as possible: every new system takes the least-used rating, ties at random. It lives in the system's memory (`$conv_rating`). Under `ratings` in `spawning.json`, a rating sets how many sleeper fleets sit in the system (`sleepers`), the chance of an impostor as well, how big they are (`sleeperFleetPoints`, `impostorFleetPoints`, scaling with remoteness as before, and `maxShips`) and how far along their ships are (`stageMix`). Rating 1 is mostly Taken, rating 3 mostly Bound and Converged.
-- **Ambushes.** A salvage ambush is sized against the player: `fleetRatingMult` (1.1) times the fleet points of the player's warships (civilian ships don't count), never below the old minimum, with up to `maxShips` (30) ships. In a Convergence system its stage mix follows that system's rating; elsewhere it uses the ambush mix.
+- **Ambushes.** A salvage ambush is sized against the player: a fresh uniform random multiplier between `fleetRatingMin` (0.9) and `fleetRatingMax` (1.3) times the fleet points of the player's warships (civilian ships don't count), with no fixed minimum budget, and up to `maxShips` (30) ships. In a Convergence system its stage mix follows that system's rating; elsewhere it uses the ambush mix.
 - **Warning beacons.** Once a Convergence fleet has been identified (an impostor revealed) or met (comms or a battle) in a rated Convergence system, the game's own warning beacon (`warning_beacon`) is placed in hyperspace 550-800 units from the system's star, one per system, and a message says so. Strays and ambushes outside Convergence systems raise none.
 - **Test mode** also sets the Academy's credit and Lattice Node costs for severing ships and rehabilitating captains to 1.
 
@@ -159,6 +159,9 @@ The reserve shows on the ship (`LatticeGlow`, Bound, Converged and Severed only)
 
 A salvage ambush emerges from a nebula: real nebula terrain (`Mist`, built the way vanilla builds nebulae from its PNG maps, 400-unit tiles in a ragged circle) with radius `mistRadius` (840), centred on the player; the ambush fleet intercepts out of it. Fleets inside are hard to see, and battles there get nebula clouds. Each cloud is saved with the fleet manager and removed after `mistDays` (10). None in hyperspace. Settings under `salvage` in spawning.json and in LunaLib.
 
+## Threat rating by distance
+
+A Convergence system's rating (1-3) follows its distance from the nearest settled system: from `minDistanceLY` to the edge of known space (the furthest reachable, non-hidden system), split at `ratingSplits` (thirds). Systems are rated once and keep it (`$conv_ratedByDistance`); saves rated the old way (spread evenly) are re-rated once on load, and a beacon already raised is replaced at the new level (`WarningBeacons.relevel`).
 ## Nobody else builds Convergence ships
 
 Skins inherit their base hull's tags, so every stage and Severed hull carried its original's blueprint tags (`base_bp`, `lowtech_bp`, `pirate_bp`, `rare_bp`, ...) and any faction knowing those knew it: Convergence ships appeared in pirate custom production, faction markets and blueprint drops. `Blueprints.stripTags()` removes every `*_bp` tag from these hull specs at startup, and `Blueprints.forget()` removes the hulls from every faction but the Convergence (known, priority and import lists) on every load and new game, since known ships are saved.

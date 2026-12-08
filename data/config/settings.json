@@ -69,6 +69,22 @@
 			"conv_severed_crew01_08": "graphics/portraits/convergence/severed/crew01_08.png",
 			"conv_severed_crew01_09": "graphics/portraits/convergence/severed/crew01_09.png",
 			"conv_severed_crew01_10": "graphics/portraits/convergence/severed/crew01_10.png"
+		},
+		"conv_mist": {
+			"cloud_01": "graphics/terrain/convergence/nebula_01.png",
+			"cloud_02": "graphics/terrain/convergence/nebula_02.png",
+			"cloud_03": "graphics/terrain/convergence/nebula_03.png",
+			"cloud_04": "graphics/terrain/convergence/nebula_04.png",
+			"cloud_05": "graphics/terrain/convergence/nebula_05.png",
+			"cloud_06": "graphics/terrain/convergence/nebula_06.png",
+			"cloud_07": "graphics/terrain/convergence/nebula_07.png",
+			"map_01": "graphics/terrain/convergence/nebula_01_map.png",
+			"map_02": "graphics/terrain/convergence/nebula_02_map.png",
+			"map_03": "graphics/terrain/convergence/nebula_03_map.png",
+			"map_04": "graphics/terrain/convergence/nebula_04_map.png",
+			"map_05": "graphics/terrain/convergence/nebula_05_map.png",
+			"map_06": "graphics/terrain/convergence/nebula_06_map.png",
+			"map_07": "graphics/terrain/convergence/nebula_07_map.png"
 		}
 	},
 	"ruleCommandPackages": [

@@ -2,8 +2,10 @@ package kete.convergence.world;
 
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.LocationAPI;
+import com.fs.starfarer.api.campaign.CampaignFleetAPI;
 import com.fs.starfarer.api.campaign.SectorEntityToken;
-import com.fs.starfarer.api.impl.campaign.ids.Terrain;
+import com.fs.starfarer.api.campaign.CampaignTerrainAPI;
+import com.fs.starfarer.api.impl.campaign.terrain.NebulaTerrainPlugin;
 import com.fs.starfarer.api.impl.campaign.terrain.BaseTiledTerrain;
 
 import java.util.Random;
@@ -19,10 +21,67 @@ public final class Mist {
 
     /** Saved with the fleet manager: the cloud and the day it clears. */
     public static final class Cloud {
-        final SectorEntityToken nebula;
+        SectorEntityToken nebula;
         final LocationAPI where;
         final long made;
         final float days;
+        SectorEntityToken visual;
+        boolean debug;
+        boolean habitat;
+        CampaignFleetAPI ambusher;
+        Long battleEnded;
+        float fadeStartOpacity = 1f;
+
+        float opacity() {
+            float age = Global.getSector().getClock().getElapsedDaysSince(made);
+            if (battleEnded != null) {
+                float elapsed = Global.getSector().getClock().getElapsedDaysSince(battleEnded);
+                return fadeStartOpacity * Math.max(0f, 1f - elapsed); // one campaign day
+            }
+            // Also fade unattended clouds over their final day instead of popping away.
+            return Math.min(Math.min(1f, age / 0.25f), Math.max(0f, days - age));
+        }
+
+        private static final String TRACKING = "conv_ambush_mist_tracking";
+
+        private void tracking(boolean enabled) {
+            if (ambusher == null) return;
+            if (enabled) {
+                ambusher.getStats().getSensorStrengthMod().modifyMult(TRACKING, 20f);
+                ambusher.getStats().getSensorRangeMod().modifyFlat(TRACKING, 10000f);
+            } else {
+                ambusher.getStats().getSensorStrengthMod().unmodify(TRACKING);
+                ambusher.getStats().getSensorRangeMod().unmodify(TRACKING);
+            }
+        }
+
+        void endBattle() {
+            if (battleEnded != null) return;
+            tracking(false);
+            fadeStartOpacity = opacity();
+            battleEnded = Global.getSector().getClock().getTimestamp();
+        }
+
+        void update() {
+            tracking(battleEnded == null && !due());
+            // Upgrade only this saved ambush cloud, leaving natural nebulae untouched.
+            if (nebula instanceof CampaignTerrainAPI) {
+                Object plugin = ((CampaignTerrainAPI) nebula).getPlugin();
+                if (!(plugin instanceof MistTerrain) && plugin instanceof NebulaTerrainPlugin && where != null) {
+                    SectorEntityToken replacement = where.addTerrain("conv_mist_terrain",
+                            ((NebulaTerrainPlugin) plugin).getParams());
+                    replacement.getLocation().set(nebula.getLocation());
+                    where.removeEntity(nebula);
+                    nebula = replacement;
+                    plugin = ((CampaignTerrainAPI) nebula).getPlugin();
+                }
+                MistStorm preview = MistStorm.of(visual);
+                boolean crescentPreview = debug && preview != null && preview.getSpriteIndex() == 7;
+                if (plugin instanceof MistTerrain) ((MistTerrain) plugin).setOpacity(crescentPreview ? 0f : opacity());
+            }
+            MistStorm storm = MistStorm.of(visual);
+            if (storm != null) storm.setOpacity(opacity());
+        }
 
         Cloud(SectorEntityToken nebula, LocationAPI where, long made, float days) {
             this.nebula = nebula;
@@ -32,11 +91,14 @@ public final class Mist {
         }
 
         boolean due() {
+            if (battleEnded != null) return Global.getSector().getClock().getElapsedDaysSince(battleEnded) >= 1f;
             return Global.getSector().getClock().getElapsedDaysSince(made) >= days;
         }
 
         void clear() {
+            tracking(false);
             if (where != null && nebula != null) where.removeEntity(nebula);
+            if (where != null && visual != null) where.removeEntity(visual);
         }
     }
 
@@ -55,9 +117,14 @@ public final class Mist {
                 tiles.append(d <= r * (0.75f + 0.4f * rng.nextFloat()) ? "x" : " ");
             }
         }
-        SectorEntityToken nebula = loc.addTerrain(Terrain.NEBULA,
+        SectorEntityToken nebula = loc.addTerrain("conv_mist_terrain",
                 new BaseTiledTerrain.TileParams(tiles.toString(), n, n, "terrain", "nebula", 4, 4, null));
         nebula.getLocation().set(x, y);
-        return new Cloud(nebula, loc, Global.getSector().getClock().getTimestamp(), days);
+        Cloud cloud = new Cloud(nebula, loc, Global.getSector().getClock().getTimestamp(), days);
+        cloud.visual = loc.addCustomEntity(null, null, "conv_mist_storm", "neutral");
+        cloud.visual.getLocation().set(x, y);
+        MistStorm storm = MistStorm.of(cloud.visual);
+        if (storm != null) storm.setup(radius, rng);
+        return cloud;
     }
 }

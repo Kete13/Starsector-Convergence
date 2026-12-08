@@ -1,4 +1,14 @@
 {
+    "orbitalClouds": {
+        "enabled": true,
+        "minCountPerSystem": 2,
+        "maxCountPerSystem": 3,
+        "scatteredClouds": true,
+        "triggerRange": 1400,
+        "windowDays": 0.5,
+        "cooldownDays": 30,
+        "maxFleetsPerWindow": 2
+    },
 	# Convergence fleets in the campaign. First implementation; all values are starting points to tune.
 
 	# Set true to test: every chance becomes 100%, cooldowns are skipped, and
@@ -29,7 +39,7 @@
 
 	# Entering a Convergence system: if no Convergence fleet is there, it is (re)populated.
 	"convergenceSystem":{
-		"sleepers":[1, 2],
+		"sleepers":[1, 2], # legacy key: now the number of resident impostor slots
 		# chance of an impostor as well, already in the system when you arrive
 		"impostorChance":0.35,
 		# a cleared system is repopulated on a visit at least this long after it was last seeded
@@ -57,7 +67,8 @@
 		"fleetPoints":[25, 80],
 		# an ambush is this many times the player's fleet rating: the fleet points of the player's warships.
 		# Its stage mix follows the challenge rating of the system, if it is a Convergence system.
-		"fleetRatingMult":1.1,
+		"fleetRatingMin":0.9,
+		"fleetRatingMax":1.3,
 		# an ambush may hold more ships than a resident fleet, so it can match a big player fleet
 		"maxShips":30,
 		# a nebula forms around the player as the ambush appears, and the ambush comes out of it (real nebula terrain:
@@ -117,16 +128,20 @@
 
 	"maxShipsPerFleet":10,
 
-	# Challenge ratings. When the Convergence systems are chosen each gets a rating from 1 to 3, spread as evenly
-	# as possible. The rating decides, for the fleets that live in that system (not strays or ambushes' size):
-	#  - how many sleeper fleets sit there ("sleepers": a range) and the chance of an impostor as well,
+	# Challenge ratings. Each Convergence system gets a rating from 1 to 3 by its distance from the core worlds:
+	# the way from "minDistanceLY" (where the Convergence starts appearing) to the edge of known space (the
+	# furthest reachable system) is split at "ratingSplits" - by default into thirds, so systems just past the
+	# limit are 1 and systems at the edge are 3. A system keeps its rating once given.
+	"ratingSplits":[0.333, 0.667],
+	# The rating decides, for the fleets that live in that system (not strays or ambushes' size):
+	#  - how many resident impostor fleets appear ("sleepers": a range) and the chance of an impostor as well,
 	#  - how big each is ("sleeperFleetPoints", "impostorFleetPoints", rising with distance from settled space,
 	#    and "maxShips"),
 	#  - how far along the ships are ("stageMix": the share of Taken, Bound and Converged hulls).
 	"ratings":{
 		"1":{"sleepers":[1, 1], "sleeperFleetPoints":[40, 80],   "impostorFleetPoints":[25, 50],  "impostorChance":0.25, "maxShips":8,
 			"stageMix":{"taken":0.70, "bound":0.25, "converged":0.05}},
-		"2":{"sleepers":[1, 2], "sleeperFleetPoints":[80, 160],  "impostorFleetPoints":[50, 100], "impostorChance":0.40, "maxShips":12,
+		"2":{"sleepers":[1, 2], # legacy key: now the number of resident impostor slots "sleeperFleetPoints":[80, 160],  "impostorFleetPoints":[50, 100], "impostorChance":0.40, "maxShips":12,
 			"stageMix":{"taken":0.40, "bound":0.40, "converged":0.20}},
 		"3":{"sleepers":[2, 3], "sleeperFleetPoints":[140, 260], "impostorFleetPoints":[90, 160], "impostorChance":0.60, "maxShips":16,
 			"stageMix":{"taken":0.15, "bound":0.40, "converged":0.45}}

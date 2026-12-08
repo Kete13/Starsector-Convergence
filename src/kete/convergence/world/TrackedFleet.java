@@ -21,6 +21,14 @@ public class TrackedFleet {
     public boolean detectionRolled;
     /** Impostor has been told to close on the player. */
     public boolean closing;
+    /** A persistent home only for fleets actually born in a cloud. */
+    public com.fs.starfarer.api.campaign.SectorEntityToken homeCloud;
+    public com.fs.starfarer.api.campaign.SectorEntityToken cloudWaypoint;
+    public float cloudPhase;
+    public Long cloudBornAt;
+    public Long cloudOrderAt;
+    public boolean cloudBirthChecked;
+    public com.fs.starfarer.api.campaign.SectorEntityToken preferredCloud;
     /** Impostors: fleet member id -> the stage variant it becomes when revealed. */
     public final Map<String, String> swaps;
 

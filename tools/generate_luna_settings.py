@@ -53,10 +53,7 @@ def markers(d):
 # ------------------------------------------------------------------ Encounters
 T = "Encounters"
 header("conv_h_general", "General", T)
-field("conv_testMode", "Test mode", "Boolean", SP["testMode"],
-      "For playtesting. Every chance becomes certain, cooldowns are skipped, any unsettled system counts as fully remote, "
-      "every unclaimed system becomes a Convergence system, the captain discovery is certain and every Academy wait is 1 day. "
-      "Takes effect on the next load.", T)
+# Test mode is deliberately not in the menu: set "testMode" in spawning.json to playtest.
 field("conv_minDistanceLY", "Minimum distance from settled space (LY)", "Double", SP["minDistanceLY"],
       "No Convergence encounters closer than this to the nearest system with a market of size 3 or more.", T, 0, 50)
 field("conv_fullDistanceLY", "Full-strength distance (LY)", "Double", SP["fullDistanceLY"],
@@ -76,8 +73,8 @@ field("conv_systems_salvageSiteBonus", "Preference for salvage sites", "Double",
 field("conv_systems_derelictThemeBonus", "Preference for derelict or ruins systems", "Double", s["derelictThemeBonus"],
       "Weight multiplier for systems generated with a derelict or ruins theme.", T, 1, 5)
 c = SP["convergenceSystem"]
-field("conv_cs_sleepersMin", "Dormant fleets per system (min)", "Int", c["sleepers"][0], "", T, 0, 6)
-field("conv_cs_sleepersMax", "Dormant fleets per system (max)", "Int", c["sleepers"][1], "", T, 0, 6)
+field("conv_cs_sleepersMin", "Resident impostors per system (min)", "Int", c["sleepers"][0], "", T, 0, 6)
+field("conv_cs_sleepersMax", "Resident impostors per system (max)", "Int", c["sleepers"][1], "", T, 0, 6)
 field("conv_cs_impostorChance", "Chance of an impostor in the system", "Double", c["impostorChance"],
       "On entering a Convergence system that is being populated.", T, 0, 1)
 field("conv_cs_regrowDays", "Days before a cleared system regrows", "Double", c["regrowDays"], "", T, 0, 720)

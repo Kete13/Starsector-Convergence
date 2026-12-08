@@ -18,10 +18,11 @@ Comments in each file explain every key. Changes to stats apply to a ship the ne
 | `systems.remnantMultiplier`, `minCount`, `minSpacingLY` | 1.0, 2, 4 | How many Convergence systems (relative to active Remnant systems) and how far apart |
 | `convergenceSystem.regrowDays` | 90 | Days before a cleared system repopulates |
 | `systemEntry.chance`, `cooldownDays` | 0.03, 30 | Strays |
-| `salvage.*` | 25% / 3%, ×1.1 player rating, 30 ships | Salvage ambushes |
+| `salvage.*` | 25% / 3%, ×0.9–1.3 player rating, 30 ships | Salvage ambushes |
 | `salvage.mist`, `mistRadius`, `mistDays` | true, 840, 10 | The nebula ambushes emerge from |
 | `impostor.detectChance`, `revealRange` | 0.15, 450 | Seeing through disguises |
 | `impostor.disguiseFactions`, `names`, `factionDisguiseNames` | | Who impostors pretend to be, and their fleet names |
+| `ratingSplits` | 0.333, 0.667 | Where ratings 2 and 3 begin, as a share of the way from `minDistanceLY` to the edge of known space |
 | `ratings."1"`–`"3"` | | Per threat rating: sleepers, fleet points, impostor chance, max ships, stage mix |
 
 ## research.json
@@ -56,10 +57,10 @@ Comments in each file explain every key. Changes to stats apply to a ship the ne
 - **`severedCrew`**: department benefits (CCC).
 
 ## Test mode
-Set `"testMode": true` in `spawning.json`, or turn on *Test mode* in LunaLib's Encounters tab. For playtesting only:
+Set `"testMode": true` in `spawning.json`. It isn't in the LunaLib menu. For playtesting only:
 - **Encounters:** every spawn chance is 100%, cooldowns are skipped and the distance limit is 0, so fleets appear anywhere outside market systems. Every Convergence fleet includes at least one Onslaught.
 - **Convergence systems:** on load, every unclaimed system (no markets; not core, Remnant, hidden or cut off) becomes a rated Convergence system, so beacons and sleepers can be tested anywhere. Turning test mode off hands those systems back on the next load.
 - **The Academy:** the first catatonic captain is certain, every wait is 1 day, and severing and rehabilitation cost 1 credit and 1 node.
 - **Loot:** every Dormant Lattice Node roll succeeds.
 
-Toggling it in LunaLib takes effect on the next load.
+A change takes effect the next time the game starts.
