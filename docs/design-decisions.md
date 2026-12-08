@@ -158,3 +158,7 @@ The reserve shows on the ship (`LatticeGlow`, Bound, Converged and Severed only)
 ## Ambush mist
 
 A salvage ambush emerges from a nebula: real nebula terrain (`Mist`, built the way vanilla builds nebulae from its PNG maps, 400-unit tiles in a ragged circle) with radius `mistRadius` (840), centred on the player; the ambush fleet intercepts out of it. Fleets inside are hard to see, and battles there get nebula clouds. Each cloud is saved with the fleet manager and removed after `mistDays` (10). None in hyperspace. Settings under `salvage` in spawning.json and in LunaLib.
+
+## Nobody else builds Convergence ships
+
+Skins inherit their base hull's tags, so every stage and Severed hull carried its original's blueprint tags (`base_bp`, `lowtech_bp`, `pirate_bp`, `rare_bp`, ...) and any faction knowing those knew it: Convergence ships appeared in pirate custom production, faction markets and blueprint drops. `Blueprints.stripTags()` removes every `*_bp` tag from these hull specs at startup, and `Blueprints.forget()` removes the hulls from every faction but the Convergence (known, priority and import lists) on every load and new game, since known ships are saved.
