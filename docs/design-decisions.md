@@ -158,3 +158,7 @@ The reserve shows on the ship (`LatticeGlow`, Bound, Converged and Severed only)
 ## Ambush mist
 
 A salvage ambush emerges from a nebula: real nebula terrain (`Mist`, built the way vanilla builds nebulae from its PNG maps, 400-unit tiles in a ragged circle) with radius `mistRadius` (840), centred on the player; the ambush fleet intercepts out of it. Fleets inside are hard to see, and battles there get nebula clouds. Each cloud is saved with the fleet manager and removed after `mistDays` (10). None in hyperspace. Settings under `salvage` in spawning.json and in LunaLib.
+
+## Threat rating by distance
+
+A Convergence system's rating (1-3) follows its distance from the nearest settled system: from `minDistanceLY` to the edge of known space (the furthest reachable, non-hidden system), split at `ratingSplits` (thirds). Systems are rated once and keep it (`$conv_ratedByDistance`); saves rated the old way (spread evenly) are re-rated once on load, and a beacon already raised is replaced at the new level (`WarningBeacons.relevel`).

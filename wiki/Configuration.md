@@ -22,6 +22,7 @@ Comments in each file explain every key. Changes to stats apply to a ship the ne
 | `salvage.mist`, `mistRadius`, `mistDays` | true, 840, 10 | The nebula ambushes emerge from |
 | `impostor.detectChance`, `revealRange` | 0.15, 450 | Seeing through disguises |
 | `impostor.disguiseFactions`, `names`, `factionDisguiseNames` | | Who impostors pretend to be, and their fleet names |
+| `ratingSplits` | 0.333, 0.667 | Where ratings 2 and 3 begin, as a share of the way from `minDistanceLY` to the edge of known space |
 | `ratings."1"`–`"3"` | | Per threat rating: sleepers, fleet points, impostor chance, max ships, stage mix |
 
 ## research.json

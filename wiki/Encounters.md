@@ -9,7 +9,7 @@ Like the Remnant, each save has a set of remote systems where the Convergence is
 - **Populated on entry.** Entering one fills it with sleeper fleets (and sometimes an impostor) unless its fleets are already there. A cleared system regrows on a visit at least 90 days after it was last seeded. Sleepers drift off after about a year.
 
 ### Threat ratings
-Each Convergence system gets a rating from 1 to 3, spread evenly across the save. The rating sets what lives there:
+Each Convergence system gets a rating from 1 to 3 by how far it is from the core worlds. Systems just past where the Convergence starts appearing (8 LY out) are **low (1)**, those at the **edge of known space** are **high (3)**, and those in between are medium (2): the distance from 8 LY to the furthest reachable system is split into thirds. A system keeps its rating once given, so a colony founded nearby later doesn't change it. The rating sets what lives there:
 
 | Rating | Sleeper fleets | Sleeper size (FP) | Impostor chance | Max ships | Stage mix (Taken / Bound / Converged) |
 | --- | --- | --- | --- | --- | --- |

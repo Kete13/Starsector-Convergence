@@ -126,8 +126,12 @@
 
 	"maxShipsPerFleet":10,
 
-	# Challenge ratings. When the Convergence systems are chosen each gets a rating from 1 to 3, spread as evenly
-	# as possible. The rating decides, for the fleets that live in that system (not strays or ambushes' size):
+	# Challenge ratings. Each Convergence system gets a rating from 1 to 3 by its distance from the core worlds:
+	# the way from "minDistanceLY" (where the Convergence starts appearing) to the edge of known space (the
+	# furthest reachable system) is split at "ratingSplits" - by default into thirds, so systems just past the
+	# limit are 1 and systems at the edge are 3. A system keeps its rating once given.
+	"ratingSplits":[0.333, 0.667],
+	# The rating decides, for the fleets that live in that system (not strays or ambushes' size):
 	#  - how many sleeper fleets sit there ("sleepers": a range) and the chance of an impostor as well,
 	#  - how big each is ("sleeperFleetPoints", "impostorFleetPoints", rising with distance from settled space,
 	#    and "maxShips"),

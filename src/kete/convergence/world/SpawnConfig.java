@@ -89,6 +89,11 @@ public final class SpawnConfig {
     }
 
     public static final int MAX_RATING = 3;
+    /**
+     * Threat rating by distance: the share of the way from minDistanceLY to the edge of known space where rating 2
+     * and rating 3 begin.
+     */
+    public static float[] ratingSplits = {1f / 3f, 2f / 3f};
     public static final Rating[] ratings = {
             new Rating(new float[]{40f, 80f}, new float[]{25f, 50f}, new float[]{1f, 1f}, 0.25f, 8, 0.70f, 0.25f, 0.05f),
             new Rating(new float[]{80f, 160f}, new float[]{50f, 100f}, new float[]{1f, 2f}, 0.40f, 12, 0.40f, 0.40f, 0.20f),
@@ -133,6 +138,12 @@ public final class SpawnConfig {
                 orbitWindowDays = Math.max(0.01f, (float)orbital.optDouble("windowDays", 0.5));
                 orbitCooldownDays = Math.max(orbitWindowDays, (float)orbital.optDouble("cooldownDays", 30));
                 orbitMaxFleets = Math.max(1, Math.min(4, orbital.optInt("maxFleetsPerWindow", 2)));
+            }
+            org.json.JSONArray splits = j.optJSONArray("ratingSplits");
+            if (splits != null && splits.length() >= 2) {
+                float a = (float) splits.optDouble(0, ratingSplits[0]), b = (float) splits.optDouble(1, ratingSplits[1]);
+                a = Math.max(0f, Math.min(1f, a));
+                ratingSplits = new float[]{a, Math.max(a, Math.min(1f, b))};
             }
             JSONObject sys = j.optJSONObject("systems");
             if (sys != null) {

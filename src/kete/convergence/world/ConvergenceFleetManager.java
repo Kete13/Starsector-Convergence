@@ -111,6 +111,7 @@ public class ConvergenceFleetManager implements EveryFrameScript {
         }
         if (!testChecked) {
             testChecked = true;
+            assignRatings(); // saves rated before ratings followed distance are re-rated once
             testSystems();
         }
         cleanup();
@@ -449,31 +450,50 @@ public class ConvergenceFleetManager implements EveryFrameScript {
      * each new system takes whichever rating is least used so far (ties at random). Older saves are
      * covered too: their systems get theirs the first time this runs.
      */
+    /** Set on a system once its rating comes from its distance (older saves are re-rated once). */
+    private static final String MEM_RATED_BY_DISTANCE = "$conv_ratedByDistance";
+
+    /**
+     * Threat rating by distance from the core worlds: systems just past where the Convergence starts appearing are
+     * low (1), systems at the edge of known space are high (3). Distance is measured from the nearest settled
+     * system, from minDistanceLY up to the furthest reachable system in the Sector, and split into thirds (by
+     * default; "ratingSplits" in spawning.json). Rated once and kept, so a later colony nearby doesn't change it;
+     * saves rated the old way are re-rated once, and any beacon already raised is updated to match.
+     */
     private void assignRatings() {
-        int[] used = new int[SpawnConfig.MAX_RATING + 1];
-        List<StarSystemAPI> unrated = new ArrayList<>();
+        float edge = -1f;
         for (StarSystemAPI sys : systems) {
-            int r = ratingOf(sys);
-            if (r >= 1 && r <= SpawnConfig.MAX_RATING) used[r]++;
-            else unrated.add(sys);
+            if (sys == null || sys.getMemoryWithoutUpdate().getBoolean(MEM_RATED_BY_DISTANCE)) continue;
+            if (edge < 0f) edge = edgeOfKnownSpaceLY();
+            int old = ratingOf(sys);
+            int rating = ratingByDistance(SettledSpace.distanceLY(sys.getCenter()), edge);
+            sys.getMemoryWithoutUpdate().set(MEM_RATING, rating);
+            sys.getMemoryWithoutUpdate().set(MEM_RATED_BY_DISTANCE, true);
+            log.info("Convergence: " + sys.getName() + " has challenge rating " + rating
+                    + (old > 0 && old != rating ? " (was " + old + ")" : ""));
+            if (old > 0 && old != rating) WarningBeacons.relevel(sys, rating);
         }
-        Random rng = new Random();
-        java.util.Collections.shuffle(unrated, rng);
-        for (StarSystemAPI sys : unrated) {
-            int best = 1;
-            int ties = 1;
-            for (int r = 2; r <= SpawnConfig.MAX_RATING; r++) {
-                if (used[r] < used[best]) {
-                    best = r;
-                    ties = 1;
-                } else if (used[r] == used[best] && rng.nextInt(++ties) == 0) {
-                    best = r;
-                }
-            }
-            sys.getMemoryWithoutUpdate().set(MEM_RATING, best);
-            used[best]++;
-            log.info("Convergence: " + sys.getName() + " has challenge rating " + best);
+    }
+
+    /** The distance (LY) from settled space of the furthest system a fleet could reach. */
+    private static float edgeOfKnownSpaceLY() {
+        float edge = 0f;
+        for (StarSystemAPI sys : Global.getSector().getStarSystems()) {
+            if (sys.getHyperspaceAnchor() == null || sys.hasTag(Tags.THEME_HIDDEN)
+                    || sys.hasTag(Tags.SYSTEM_CUT_OFF_FROM_HYPER)) continue;
+            float d = SettledSpace.distanceLY(sys.getCenter());
+            if (d < 1e6f && d > edge) edge = d;
         }
+        return edge;
+    }
+
+    /** 1 near minDistanceLY, 3 near the edge of known space. */
+    static int ratingByDistance(float distanceLY, float edgeLY) {
+        float span = Math.max(0.01f, edgeLY - SpawnConfig.minDistanceLY);
+        float t = Math.max(0f, Math.min(1f, (distanceLY - SpawnConfig.minDistanceLY) / span));
+        if (t < SpawnConfig.ratingSplits[0]) return 1;
+        if (t < SpawnConfig.ratingSplits[1]) return 2;
+        return 3;
     }
 
     /** Fills a Convergence system with its residents if none are there and it has had time to regrow. */
