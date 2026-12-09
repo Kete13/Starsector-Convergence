@@ -16,7 +16,7 @@ She was a damage-control commander aboard an Onslaught. As the Convergence consu
 
 ## What you get
 - **Captain Ilyra Sable** joins as a CCC notable captain, and takes command of her ship.
-- Her ship becomes the **Unbroken Vigil**, *Onslaught (Vigil)*, pictured on [Severed Ships](Severed-Ships#the-unbroken-vigil): the Severed Onslaught in her own ivory and burgundy livery. It has the normal [Severed](Severed-Ships) Symbiotic Lattice, plus CCC's **Sealed Compartments**, her refit, which makes weapons and engines much harder to knock out and EMP arcs weaker, at a small cost in speed.
+- Her ship becomes the **Unbroken Vigil**, *Onslaught (Vigil)*, pictured on [Severed Ships](Severed-Ships#the-unbroken-vigil): a sleek, dark Severed Onslaught with worn ivory markings along both outer arms and a vivid emerald glow beneath its lattice. It has the normal [Severed](Severed-Ships) Symbiotic Lattice, plus CCC's **Sealed Compartments**, her refit, which makes weapons and engines much harder to knock out and EMP arcs weaker, at a small cost in speed.
 - Her own abilities come from CCC, including her signature skill, *Still Occupied*.
 
 ## If something gets in the way
