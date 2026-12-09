@@ -5,7 +5,7 @@ public class OrbitalArcTest {
         if(Math.abs(actual-expected)>tolerance)throw new AssertionError(why+": "+actual+" vs "+expected);
     }
     public static void main(String[] args) {
-        for(int image:new int[]{7,8}) for(float radius:new float[]{10000,12000,16000,25000}) {
+        for(int image:new int[]{7,8,9,10}) for(float radius:new float[]{10000,12000,16000,25000}) {
             for(int i=0;i<=100;i++) {
                 float u=i/100f,v=OrbitalArc.centre(u,image);
                 float x=OrbitalArc.x(u,v,radius,image),y=OrbitalArc.y(u,v,radius,image);
@@ -21,6 +21,6 @@ public class OrbitalArcTest {
             near(OrbitalArc.distance(0,0,(float)Math.PI,radius,-radius,0,image),0,.01f,"Angle wrap");
             if(OrbitalArc.distance(0,0,0,radius,-radius,0,image)<radius)throw new AssertionError("Opposite side incorrectly triggers");
         }
-        System.out.println("45/65-degree radius/chord and midpoint/end/wrap proximity checks passed.");
+        System.out.println("45/65/60/22-degree radius/chord and midpoint/end/wrap proximity checks passed.");
     }
 }

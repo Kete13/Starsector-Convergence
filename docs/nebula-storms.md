@@ -132,3 +132,14 @@ New orbital clouds choose between sprites 7 (45 degrees) and 8 (65 degrees). Exi
 Console preview: `conv_cloud orbit 8` places the new orbiting storm near the player; `conv_cloud orbit 7` selects the original, and `conv_cloud orbit` chooses randomly. `conv_cloud clear` removes debug clouds. Sprite 8 retains the existing 0.25-day fade-in, cloud movement penalty, Converged sensor exemption and bounded fleet-spawning window/cooldown. Map art is generated with `tools/make_cloud_map_sprites.py`.
 
 Validation: full Java 8-targeted build against the game API (optional Console Commands/LunaLib compile stubs); geometry and rotated-footprint tests cover both arcs, and habitat tests cover mirrored animated waypoints for all eight sprites. In-game visual/playtest approval remains pending.
+
+### Further approved sketch variants (sprites 9 and 10)
+
+- Sprite 9: 60-degree main arc with large asymmetric sweeping branches.
+- Sprite 10: shallow 22-degree main arc with three detached lanes, representing the approved larger-radius revision.
+
+`conv_cloud orbit 9` and `conv_cloud orbit 10` preview these directly. The random orbital pool now contains sprites 7–10. Existing natural clouds receive sprites 9/10 once per system without resetting their orbits or encounters. There are four implemented orbital textures in total. The earlier unrevised four-lane preview is not used.
+
+Both new textures are rotated losslessly into the horizontal renderer convention. `OrbitalProfiles` records their main-spine tracks and two-dimensional alpha masks, retaining separate gas lanes and empty gaps instead of filling a single radial envelope. Main spines project onto exact circular arcs at the assigned orbital radius. The source haze and side details remain part of each texture; in-game visual validation remains pending. The supplied map-generation script supports two-digit sprite indices.
+
+Validation includes all eight cloud test suites, including new detached-lane/gap round trips through the compiled footprint lookup and animated mirrored habitat waypoints for all ten sprites. Full jar rebuilt against the game API with optional compile stubs.

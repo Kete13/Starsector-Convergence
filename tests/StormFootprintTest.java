@@ -26,7 +26,7 @@ public class StormFootprintTest {
         MistStorm plugin=new MistStorm();plugin.init(token,null);
         check(tags.contains(Tags.NON_CLICKABLE),"Runtime non-clickable tag");
         plugin.setOpacity(1);
-        for(int image:new int[]{7,8}) {
+        for(int image:new int[]{7,8,9,10}) {
         plugin.configure(image,0);
         for(float r:new float[]{10000,16000}) for(float angle:new float[]{0,45,90,179,-90}) {
             plugin.setOrbitRadius(r);plugin.setAngle(angle);

@@ -73,9 +73,9 @@ public class MistStorm extends BaseCustomEntityPlugin {
     public void renderOnSystemMap(float factor,float alpha) {
         kete.convergence.Guard.run("cloud map",()->{
             if(entity==null || opacity<=0f || factor<=0f)return;
-            if(mapSprite==null)mapSprite=Global.getSettings().getSprite("conv_mist","map_0"+image);
+            if(mapSprite==null)mapSprite=Global.getSettings().getSprite("conv_mist",String.format(java.util.Locale.ROOT,"map_%02d",image));
             if(mapSprite==null || mapSprite.getTextureWidth()<=0f){
-                if(sprite==null)sprite=Global.getSettings().getSprite("conv_mist","cloud_0"+image);
+                if(sprite==null)sprite=Global.getSettings().getSprite("conv_mist",String.format(java.util.Locale.ROOT,"cloud_%02d",image));
                 mapSprite=sprite;
             }
             if(mapSprite!=null)renderCloud(entity.getLocation().x*factor,entity.getLocation().y*factor,opacity*alpha,factor,mapSprite);
@@ -91,7 +91,7 @@ public class MistStorm extends BaseCustomEntityPlugin {
     }
 
     public void configure(int spriteIndex, int style) {
-        if (spriteIndex > 0) image = Math.max(1, Math.min(8, spriteIndex));
+        if (spriteIndex > 0) image = Math.max(1, Math.min(10, spriteIndex));
         if (style >= 0) motion = Math.max(0, Math.min(3, style));
         motionConfigured = true;
         if (orbitRadius > 0f) diameter = OrbitalArc.width(orbitRadius, image);
@@ -203,7 +203,7 @@ public class MistStorm extends BaseCustomEntityPlugin {
     private void renderGuarded(CampaignEngineLayers layer, ViewportAPI viewport) {
         hideSelection();
         if (layer != CampaignEngineLayers.TERRAIN_8 || opacity <= 0f || entity == null || viewport == null) return;
-        if (sprite == null) sprite = Global.getSettings().getSprite("conv_mist", "cloud_0" + image);
+        if (sprite == null) sprite = Global.getSettings().getSprite("conv_mist", String.format(java.util.Locale.ROOT,"cloud_%02d",image));
         if (sprite == null || sprite.getTextureWidth() <= 0f) return; // art missing: nothing to draw
         float alpha = opacity * viewport.getAlphaMult();
         float x = entity.getLocation().x, y = entity.getLocation().y;
