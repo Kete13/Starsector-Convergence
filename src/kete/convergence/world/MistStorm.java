@@ -91,18 +91,19 @@ public class MistStorm extends BaseCustomEntityPlugin {
     }
 
     public void configure(int spriteIndex, int style) {
-        if (spriteIndex > 0) image = Math.max(1, Math.min(7, spriteIndex));
+        if (spriteIndex > 0) image = Math.max(1, Math.min(8, spriteIndex));
         if (style >= 0) motion = Math.max(0, Math.min(3, style));
         motionConfigured = true;
+        if (orbitRadius > 0f) diameter = OrbitalArc.width(orbitRadius, image);
         sprite = null;
         mapSprite = null;
     }
     public void setOrbitRadius(float radius) {
         orbitRadius = Math.max(1f, radius);
-        diameter = OrbitalArc.width(orbitRadius);
+        diameter = OrbitalArc.width(orbitRadius, image);
     }
     public float getOrbitRadius() { return orbitRadius; }
-    private float arcRadius() { return orbitRadius > 0f ? orbitRadius : diameter / (2f * (float)Math.sin(OrbitalArc.HALF_ANGLE)); }
+    private float arcRadius() { return orbitRadius > 0f ? orbitRadius : diameter / (2f * (float)Math.sin(OrbitalArc.halfAngle(image))); }
     public int getSpriteIndex() { return image; }
     public void setAngle(float value) { angle = value; }
     public void lighting(int type) {
@@ -148,7 +149,7 @@ public class MistStorm extends BaseCustomEntityPlugin {
             sheetFlash = 1f;
             // Texture-local coordinates keep the illumination attached to cloud detail.
             sheetX = 0.2f + rng.nextFloat() * 0.6f;
-            sheetY = image == 7 ? OrbitalArc.centre(sheetX) : 0.25f + rng.nextFloat() * 0.5f;
+            sheetY = image >= 7 ? OrbitalArc.centre(sheetX, image) : 0.25f + rng.nextFloat() * 0.5f;
             sheetRadius = 0.12f + rng.nextFloat() * 0.12f;
         }
         flash = Math.max(0f, flash - amount / 0.65f);
@@ -159,10 +160,10 @@ public class MistStorm extends BaseCustomEntityPlugin {
         bolts.clear();
         int channels = rng.nextFloat() < 0.3f ? 2 : 1;
         for (int channel = 0; channel < channels; channel++) {
-            float cx = (rng.nextFloat() - 0.5f) * diameter * (image == 7 ? 0.65f : 0.2f);
-            float cy = image == 7 ? (OrbitalArc.centre(cx / diameter + 0.5f) - 0.5f) * diameter : (rng.nextFloat() - 0.5f) * diameter * 0.2f;
-            float direction = image == 7 ? (rng.nextBoolean() ? 0f : (float)Math.PI) : rng.nextFloat() * (float) (Math.PI * 2);
-            float length = diameter * (image == 7 ? 0.18f : (0.25f + rng.nextFloat() * 0.15f));
+            float cx = (rng.nextFloat() - 0.5f) * diameter * (image >= 7 ? 0.65f : 0.2f);
+            float cy = image >= 7 ? (OrbitalArc.centre(cx / diameter + 0.5f, image) - 0.5f) * diameter : (rng.nextFloat() - 0.5f) * diameter * 0.2f;
+            float direction = image >= 7 ? (rng.nextBoolean() ? 0f : (float)Math.PI) : rng.nextFloat() * (float) (Math.PI * 2);
+            float length = diameter * (image >= 7 ? 0.18f : (0.25f + rng.nextFloat() * 0.15f));
             float dx = (float) Math.cos(direction) * length;
             float dy = (float) Math.sin(direction) * length;
             float x = cx - dx * 0.5f, y = cy - dy * 0.5f;
@@ -255,13 +256,13 @@ public class MistStorm extends BaseCustomEntityPlugin {
     private float localX(float u, float v) {
         float du = CloudMotion.x(u, v, waveTime, motion);
         float dv = CloudMotion.y(u, v, waveTime, motion);
-        float x = image == 7 ? OrbitalArc.x(u + du * 0.3f, v + dv * 0.3f, arcRadius()) : (u - 0.5f + du) * diameter;
+        float x = image >= 7 ? OrbitalArc.x(u + du * 0.3f, v + dv * 0.3f, arcRadius(), image) : (u - 0.5f + du) * diameter;
         return mirrored ? -x : x;
     }
     private float localY(float u, float v) {
         float du = CloudMotion.x(u, v, waveTime, motion);
         float dv = CloudMotion.y(u, v, waveTime, motion);
-        return image == 7 ? OrbitalArc.y(u + du * 0.3f, v + dv * 0.3f, arcRadius()) : (v - 0.5f + dv) * diameter;
+        return image >= 7 ? OrbitalArc.y(u + du * 0.3f, v + dv * 0.3f, arcRadius(), image) : (v - 0.5f + dv) * diameter;
     }
     private void cloudVertex(float u, float v) { GL11.glVertex2f(localX(u, v), localY(u, v)); }
 
@@ -310,48 +311,48 @@ public class MistStorm extends BaseCustomEntityPlugin {
         float x = (float)(dx * Math.cos(radians) + dy * Math.sin(radians));
         float y = (float)(-dx * Math.sin(radians) + dy * Math.cos(radians));
         if (mirrored) x = -x;
-        if (image != 7) return Math.hypot(x, y) <= diameter * 0.3f;
+        if (image < 7) return Math.hypot(x, y) <= diameter * 0.3f;
         float radius = arcRadius();
         float theta = (float)Math.atan2(x, y + radius);
-        float rawU = 0.5f + theta / (2f * OrbitalArc.HALF_ANGLE);
+        float rawU = 0.5f + theta / (2f * OrbitalArc.halfAngle(image));
         float radial = (float)Math.hypot(x, y + radius);
-        float rawV = OrbitalArc.centre(rawU) + (radial - radius) / (OrbitalArc.width(radius) * OrbitalArc.ASPECT);
+        float rawV = OrbitalArc.centre(rawU, image) + (radial - radius) / (OrbitalArc.width(radius, image) * OrbitalArc.aspect(image));
         float u = rawU, v = rawV;
         for (int i = 0; i < 4; i++) {
             float du = CloudMotion.x(u, v, waveTime, motion) * 0.3f;
             float dv = CloudMotion.y(u, v, waveTime, motion) * 0.3f;
             u = rawU - du; v = rawV - dv;
         }
-        return OrbitalArc.hasGas(u, v);
+        return OrbitalArc.hasGas(u, v, image);
     }
 
     public float proximityDistance(float worldX, float worldY) {
         if (entity == null) return Float.MAX_VALUE;
-        if (image == 7 && orbitRadius > 0f) {
+        if (image >= 7 && orbitRadius > 0f) {
             double a = Math.toRadians(angle);
             float starX = entity.getLocation().x + orbitRadius * (float)Math.sin(a);
             float starY = entity.getLocation().y - orbitRadius * (float)Math.cos(a);
-            return OrbitalArc.distance(starX,starY,(float)(a+Math.PI/2),orbitRadius,worldX,worldY);
+            return OrbitalArc.distance(starX,starY,(float)(a+Math.PI/2),orbitRadius,worldX,worldY,image);
         }
         return Math.max(0f,(float)Math.hypot(worldX-entity.getLocation().x,worldY-entity.getLocation().y)-diameter*0.3f);
     }
 
     public float gasPhaseNear(float worldX, float worldY) {
-        if (image != 7 || entity == null) return 0.5f;
+        if (image < 7 || entity == null) return 0.5f;
         double a = Math.toRadians(angle);
         float dx = worldX - entity.getLocation().x, dy = worldY - entity.getLocation().y;
         float x = (float)(dx*Math.cos(a)+dy*Math.sin(a));
         float y = (float)(-dx*Math.sin(a)+dy*Math.cos(a));
         if (mirrored) x = -x;
-        float u = 0.5f + (float)Math.atan2(x,y+arcRadius())/(2f*OrbitalArc.HALF_ANGLE);
+        float u = 0.5f + (float)Math.atan2(x,y+arcRadius())/(2f*OrbitalArc.halfAngle(image));
         return Math.max(0f,Math.min(1f,(u-0.12f)/0.76f));
     }
 
     /** A moving waypoint within the gas; phase stays fixed to this cloud as it orbits. */
     public org.lwjgl.util.vector.Vector2f gasPoint(float phase) {
         if (entity == null) return new org.lwjgl.util.vector.Vector2f();
-        float u = image == 7 ? 0.12f + Math.max(0f, Math.min(1f, phase)) * 0.76f : 0.4f + phase * 0.2f;
-        float v = image == 7 ? OrbitalArc.centre(u) : 0.5f;
+        float u = image >= 7 ? 0.12f + Math.max(0f, Math.min(1f, phase)) * 0.76f : 0.4f + phase * 0.2f;
+        float v = image >= 7 ? OrbitalArc.centre(u, image) : 0.5f;
         double a = Math.toRadians(angle);
         float x = localX(u, v), y = localY(u, v);
         return new org.lwjgl.util.vector.Vector2f(entity.getLocation().x + (float)(x * Math.cos(a) - y * Math.sin(a)),
@@ -359,7 +360,7 @@ public class MistStorm extends BaseCustomEntityPlugin {
     }
 
     private void applyOrbitalTerrain() {
-        if (image != 7 || orbitRadius <= 0f || entity == null || opacity < 0.05f) return;
+        if (image < 7 || orbitRadius <= 0f || entity == null || opacity < 0.05f) return;
         LocationAPI loc = entity.getContainingLocation();
         if (loc == null || loc != Global.getSector().getCurrentLocation()) return;
         for (CampaignFleetAPI fleet : loc.getFleets()) {

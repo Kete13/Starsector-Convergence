@@ -121,3 +121,14 @@ Main lightning channels taper smoothly to 1.5% of full width at both tips. Forks
 There is one distinct orbital sprite/design in the repository: approved `nebula_07.png`, the 45-degree arc. Each system has 2–3 instances at different radii/positions with mirroring and animation variation. `nebula_01.png` through `nebula_06.png` are full-cloud designs, not additional orbital variants.
 
 Full compilation and targeted lightning width/geometry and map-helper zoom/position/cleanup tests passed, with scattered-spawn, habitat and sensor tests passing too. In-game map appearance and resident migration remain to be verified.
+
+
+### Bowed orbital cloud (sprite 8)
+
+The approved sketch-derived cloud is a second orbital variant alongside sprite 7. Its dense backbone is projected onto an exact 65-degree circular arc; radial wisps retain their uneven shape. Its source texture is rotated losslessly into the renderer's horizontal convention. Alpha-derived centre/footprint samples live in `OrbitalArc`; the same variant geometry drives the campaign and map mesh, lightning, slowdown, proximity and fleet waypoints. Radius follows the existing separated orbital bands (at least 10,000 units and 5,000 above the stellar surface).
+
+New orbital clouds choose between sprites 7 (45 degrees) and 8 (65 degrees). Existing natural clouds receive alternating variants once per system without changing their radii, encounter timers or fleets. Existing non-orbital clouds are unaffected.
+
+Console preview: `conv_cloud orbit 8` places the new orbiting storm near the player; `conv_cloud orbit 7` selects the original, and `conv_cloud orbit` chooses randomly. `conv_cloud clear` removes debug clouds. Sprite 8 retains the existing 0.25-day fade-in, cloud movement penalty, Converged sensor exemption and bounded fleet-spawning window/cooldown. Map art is generated with `tools/make_cloud_map_sprites.py`.
+
+Validation: full Java 8-targeted build against the game API (optional Console Commands/LunaLib compile stubs); geometry and rotated-footprint tests cover both arcs, and habitat tests cover mirrored animated waypoints for all eight sprites. In-game visual/playtest approval remains pending.

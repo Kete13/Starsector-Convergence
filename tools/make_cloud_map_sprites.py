@@ -50,10 +50,10 @@ def make(src, dst, blur=BLUR):
 
 
 def main():
-    for i in range(1, 8):
+    for i in range(1, 9):
         src = os.path.join(DIR, "nebula_0%d.png" % i)
         if os.path.exists(src):
-            make(src, os.path.join(DIR, "nebula_0%d_map.png" % i), 3 if i == 7 else BLUR)
+            make(src, os.path.join(DIR, "nebula_0%d_map.png" % i), 3 if i >= 7 else BLUR)
             print("built", os.path.basename(src)[:-4] + "_map.png")
 
 
