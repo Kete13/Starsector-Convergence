@@ -23,7 +23,7 @@ public class PredatoryOnFire implements OnFireEffectPlugin {
 
     @Override
     public void onFire(DamagingProjectileAPI projectile, WeaponAPI weapon, CombatEngineAPI engine) {
-        if (ExperimentalShots.spawning) return;
+        if (ExperimentalShots.ignore(projectile)) return;
         Guard.run("Predatory Munitions", () -> {
             if (projectile == null || weapon == null || engine == null) return;
             ExperimentalShots.track(engine, new Hunt(projectile, weapon, 0));

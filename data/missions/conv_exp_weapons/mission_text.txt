@@ -1,0 +1,18 @@
+EXPERIMENTAL WEAPONS LAB: every experimental weapon built so far, fighting together.
+
+Each Medusa carries two of one test weapon on weapon group 1 (manual fire). You start in the Recursion; switch ships to try the others. The rest fight on AI. Each weapon has its own colour.
+
+Recursion (crimson) - Recursion Cannon (700 range, 240 damage, 0.8 shots/s, 12 OP). On a hit, four fragments swing out and curve back into the impact point, two each way, for 15% damage each.
+
+Forking Path (magenta) - Bifurcation Lance (800 range, 400 damage, 0.67 shots/s, 12 OP). The shot splits in two at 25%, 45% and 65% of its range, 7 degrees apart, and arrives as eight shots of 50 damage each.
+
+Second Voice (violet) - Echo Cannon (700 range, 200 damage, 1 shot/s, 10 OP). 0.3 and 0.6 seconds after each shot, a fainter echo fires from the same point in the same direction, for 50 damage each.
+
+Patient Hunger (amber) - Predatory Munitions (600 range, 150 damage, 2 shots/s, 10 OP). A shot that misses turns at the end of its range toward the nearest hostile ship within 900, up to three times.
+
+Things to check:
+- Recursion: fragments return to where the shot landed, even when the target turns.
+- Bifurcation: split shots stop at 800 from where the shot was fired; a close hit lands as one full shot.
+- Echo: the echoes stay where the shot was fired while the ship moves on, and stop if the ship dies.
+- Predatory: missed shots turn toward real enemies, never allies, fighters or wrecks, and give up after three passes.
+- Damage and flux feel right for each weapon, and frame rate stays steady with all four firing.

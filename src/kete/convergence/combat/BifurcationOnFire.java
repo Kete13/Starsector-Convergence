@@ -23,7 +23,7 @@ public class BifurcationOnFire implements OnFireEffectPlugin {
 
     @Override
     public void onFire(DamagingProjectileAPI projectile, WeaponAPI weapon, CombatEngineAPI engine) {
-        if (ExperimentalShots.spawning) return;
+        if (ExperimentalShots.ignore(projectile)) return;
         Guard.run("Bifurcation Lance", () -> {
             if (projectile == null || weapon == null || engine == null) return;
             ExperimentalShots.track(engine, new Split(projectile, weapon, 0,

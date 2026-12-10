@@ -24,7 +24,7 @@ public class EchoOnFire implements OnFireEffectPlugin {
 
     @Override
     public void onFire(DamagingProjectileAPI projectile, WeaponAPI weapon, CombatEngineAPI engine) {
-        if (ExperimentalShots.spawning) return;
+        if (ExperimentalShots.ignore(projectile)) return;
         Guard.run("Echo Cannon", () -> {
             if (projectile == null || weapon == null || engine == null || weapon.getShip() == null) return;
             ShipAPI ship = weapon.getShip();

@@ -8,9 +8,10 @@
 	"width":18.0,
 	"hitGlowRadius":30,
 	"fadeTime":0.1,
-	"fringeColor":[255,60,80,255],
+	"fringeColor":[255,80,220,255],
 	"coreColor":[255,255,255,255],
 	"textureScrollSpeed":0.0,
 	"pixelsPerTexel":1.0,
+	"onFireEffect":"kete.convergence.combat.BifurcationOnFire",  # onFire hooks live on the projectile spec
 	"bulletSprite":"graphics/weapons/convergence/experimental/spine.png",
 }

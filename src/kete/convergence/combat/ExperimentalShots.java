@@ -13,15 +13,19 @@ import org.lwjgl.util.vector.Vector2f;
 
 import java.awt.Color;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Set;
+import java.util.WeakHashMap;
 
 /**
  * EXPERIMENTAL weapons, test missions only: one engine plugin that follows projectiles fired by the
  * experimental weapons and runs their in-flight behaviour (splitting, echoes, re-targeting).
  *
  * Projectiles this class spawns never start a new behaviour of their own: {@link #spawning} is set while they
- * are created, and the weapons' onFire effects ignore anything fired while it is set. Only children that a
+ * are created and each is remembered as a child afterwards, and the weapons' onFire effects ignore both
+ * (see {@link #ignore}), whether the game calls onFire during the spawn or later. Only children that a
  * behaviour tracks itself (a split's next generation, a hunter's next pass) keep going, and each of those
  * counts down to a fixed limit. At most MAX_TRACKED behaviours run at once; past that, new shots just fly
  * as ordinary projectiles.
@@ -33,6 +37,14 @@ public final class ExperimentalShots extends BaseEveryFrameCombatPlugin {
 
     /** True while this class is spawning a projectile, so onFire effects don't treat it as a new shot. */
     static boolean spawning;
+    /** Projectiles spawned here; weak, so they're forgotten once the game drops them. */
+    private static final Set<DamagingProjectileAPI> children =
+            Collections.newSetFromMap(new WeakHashMap<DamagingProjectileAPI, Boolean>());
+
+    /** True if an onFire call is for a projectile this class spawned, which must not start a behaviour. */
+    static boolean ignore(DamagingProjectileAPI p) {
+        return spawning || (p != null && children.contains(p));
+    }
 
     /** One projectile's behaviour; advance returns true when it is finished. */
     interface Behaviour {
@@ -96,6 +108,7 @@ public final class ExperimentalShots extends BaseEveryFrameCombatPlugin {
         }
         if (!(e instanceof DamagingProjectileAPI)) return null;
         DamagingProjectileAPI p = (DamagingProjectileAPI) e;
+        children.add(p);
         p.setDamageAmount(damage);
         return p;
     }
