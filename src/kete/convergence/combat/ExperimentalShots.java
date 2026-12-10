@@ -119,7 +119,8 @@ public final class ExperimentalShots extends BaseEveryFrameCombatPlugin {
     }
 
     /**
-     * Spawns a projectile for a weapon, with the given damage. specId null: the weapon's own projectile.
+     * Spawns another of the weapon's own projectiles, with the given damage. specId must be null (kept for the
+     * callers' signature).
      * Returns null if nothing was spawned.
      */
     static DamagingProjectileAPI spawn(CombatEngineAPI engine, ShipAPI ship, WeaponAPI weapon, String specId,
@@ -128,9 +129,10 @@ public final class ExperimentalShots extends BaseEveryFrameCombatPlugin {
         CombatEntityAPI e;
         spawning = true;
         try {
-            e = specId == null
-                    ? engine.spawnProjectile(ship, weapon, weapon.getId(), new Vector2f(at), angle, shipVel)
-                    : engine.spawnProjectile(ship, weapon, weapon.getId(), specId, new Vector2f(at), angle, shipVel);
+            // never the overload taking a projectile spec id: a shot spawned that way has no weapon to take its
+            // speed and range from, and vanishes at once (the first Echo Cannon echoes). Use spawnAs with a hidden
+            // weapon instead.
+            e = engine.spawnProjectile(ship, weapon, weapon.getId(), new Vector2f(at), angle, shipVel);
         } finally {
             spawning = false;
         }

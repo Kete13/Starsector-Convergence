@@ -8,6 +8,8 @@ import com.fs.starfarer.api.combat.WeaponAPI;
 import kete.convergence.Guard;
 import org.lwjgl.util.vector.Vector2f;
 
+import java.awt.Color;
+
 /**
  * EXPERIMENTAL Echo Cannon (conv_exp_echo), test missions only.
  *
@@ -20,7 +22,9 @@ import org.lwjgl.util.vector.Vector2f;
 public class EchoOnFire implements OnFireEffectPlugin {
     static final float[] DELAYS = {0.3f, 0.6f};
     static final float SHARE = 0.25f;
-    static final String ECHO_SPEC = "conv_exp_echo_ghost";
+    /** Hidden weapon that fires the echoes, so they fly with their own speed, range and sprite. */
+    static final String ECHO_WEAPON = "conv_exp_echo_ghost";
+    static final Color ECHO = new Color(170, 110, 255, 255);
 
     @Override
     public void onFire(DamagingProjectileAPI projectile, WeaponAPI weapon, CombatEngineAPI engine) {
@@ -56,8 +60,8 @@ public class EchoOnFire implements OnFireEffectPlugin {
             if (!engine.isEntityInPlay(ship) || !ship.isAlive()) return true;
             age += amount;
             while (fired < DELAYS.length && age >= DELAYS[fired]) {
-                ExperimentalShots.spawn(engine, ship, weapon, ECHO_SPEC, at, angle, shipVel, damage);
-                ExperimentalShots.flash(engine, at, 22f);
+                ExperimentalShots.spawnAs(engine, ship, weapon, ECHO_WEAPON, at, angle, shipVel, damage);
+                engine.addHitParticle(new Vector2f(at), new Vector2f(), 45f, 1f, 0.25f, ECHO);  // the echo's ripple
                 fired++;
             }
             return fired >= DELAYS.length;
