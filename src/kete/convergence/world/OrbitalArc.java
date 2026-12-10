@@ -10,10 +10,61 @@ public final class OrbitalArc {
     private static final float[] BOWED_CENTRE = {0.405665f, 0.307192f, 0.329593f, 0.357092f, 0.378788f, 0.397267f, 0.415715f, 0.431758f, 0.442089f, 0.461806f, 0.487165f, 0.490288f, 0.506923f, 0.517706f, 0.548278f, 0.593634f, 0.579580f, 0.524666f, 0.565764f, 0.570688f, 0.560045f, 0.597922f, 0.614596f, 0.624170f, 0.607052f, 0.637450f, 0.633069f, 0.588312f, 0.613925f, 0.667773f, 0.686031f, 0.690534f, 0.699512f, 0.726420f, 0.748033f, 0.712783f, 0.651630f, 0.648385f, 0.577108f, 0.572728f, 0.585702f, 0.598074f, 0.638002f, 0.625472f, 0.626890f, 0.623218f, 0.609996f, 0.638629f, 0.639545f, 0.668757f, 0.645212f, 0.602933f, 0.505308f, 0.492100f, 0.487037f, 0.467446f, 0.450796f, 0.438573f, 0.406727f, 0.397625f, 0.380851f, 0.353693f, 0.325681f, 0.295466f, 0.388395f};
     private static final float[] BOWED_LOW = {1.000000f, 1.000000f, 1.000000f, 0.352884f, 0.372434f, 0.386119f, 0.404692f, 0.418377f, 0.414467f, 0.434995f, 0.453568f, 0.449658f, 0.468231f, 0.459433f, 0.493646f, 0.511241f, 0.471163f, 0.402737f, 0.467253f, 0.492669f, 0.435973f, 0.465298f, 0.529814f, 0.533724f, 0.491691f, 0.565005f, 0.468231f, 0.344086f, 0.404692f, 0.434995f, 0.525904f, 0.558162f, 0.521994f, 0.543500f, 0.570870f, 0.547410f, 0.594330f, 0.373412f, 0.400782f, 0.405670f, 0.475073f, 0.495601f, 0.529814f, 0.536657f, 0.545455f, 0.509286f, 0.369501f, 0.455523f, 0.444770f, 0.506354f, 0.461388f, 0.484848f, 0.434995f, 0.426197f, 0.428152f, 0.416422f, 0.419355f, 0.395894f, 0.395894f, 0.389052f, 0.372434f, 0.347019f, 0.324536f, 1.000000f, 1.000000f};
     private static final float[] BOWED_HIGH = {0.000000f, 0.000000f, 0.000000f, 0.361681f, 0.385142f, 0.406647f, 0.429130f, 0.443793f, 0.459433f, 0.488759f, 0.534702f, 0.529814f, 0.545455f, 0.568915f, 0.635386f, 0.684262f, 0.712610f, 0.637341f, 0.652981f, 0.635386f, 0.653959f, 0.701857f, 0.731183f, 0.715543f, 0.699902f, 0.765396f, 0.735093f, 0.792766f, 0.845552f, 0.867058f, 0.888563f, 0.816227f, 0.842620f, 0.884653f, 0.924731f, 0.915934f, 0.707722f, 0.746823f, 0.716520f, 0.709677f, 0.693060f, 0.728250f, 0.753666f, 0.715543f, 0.714565f, 0.719453f, 0.791789f, 0.822092f, 0.838710f, 0.868035f, 0.901271f, 0.916911f, 0.823069f, 0.537634f, 0.547410f, 0.521017f, 0.478983f, 0.487781f, 0.417400f, 0.406647f, 0.389052f, 0.359726f, 0.325513f, 0.000000f, 0.000000f};
+    /**
+     * The measured centrelines are noisy (one sample per sprite column) and their end samples fall in the sprites'
+     * transparent margins, so bending the arc to them raw makes the cloud kink and jitter as it animates. Each is
+     * smoothed once: margin samples (no gas in that column) take the nearest measured value, a 5-sample median
+     * removes spikes, and a gaussian of SMOOTH_SIGMA samples evens the rest. Rendering, the gas footprint and
+     * effect placement all read these, so they stay in step.
+     */
+    static final float SMOOTH_SIGMA = 2f;
+    private static final float[] S_CENTRE = smooth(CENTRE, measured(GAS_LOW, GAS_HIGH), SMOOTH_SIGMA);
+    private static final float[] S_BOWED = smooth(BOWED_CENTRE, measured(BOWED_LOW, BOWED_HIGH), SMOOTH_SIGMA);
+
+    /** Columns that had gas to measure (low <= high); the rest are margin. */
+    static boolean[] measured(float[] low, float[] high) {
+        boolean[] ok = new boolean[low.length];
+        for (int i = 0; i < low.length; i++) ok[i] = low[i] <= high[i];
+        return ok;
+    }
+
+    /** Margin fill, 5-sample median, then a gaussian of sigma samples (edges clamped). */
+    static float[] smooth(float[] raw, boolean[] measured, float sigma) {
+        int n = raw.length;
+        float[] v = new float[n];
+        for (int i = 0; i < n; i++) {
+            int best = -1;
+            for (int j = 0; j < n; j++) {
+                if ((measured == null || measured[j]) && (best < 0 || Math.abs(j - i) < Math.abs(best - i))) best = j;
+            }
+            v[i] = best < 0 ? raw[i] : raw[best];
+        }
+        float[] med = new float[n];
+        for (int i = 0; i < n; i++) {
+            int a = Math.max(0, i - 2), b = Math.min(n - 1, i + 2);
+            float[] w = java.util.Arrays.copyOfRange(v, a, b + 1);
+            java.util.Arrays.sort(w);
+            med[i] = w.length % 2 == 1 ? w[w.length / 2] : (w[w.length / 2 - 1] + w[w.length / 2]) / 2f;
+        }
+        float[] out = new float[n];
+        int r = (int) Math.ceil(3 * sigma);
+        for (int i = 0; i < n; i++) {
+            float sum = 0f, wsum = 0f;
+            for (int k = -r; k <= r; k++) {
+                int j = Math.min(n - 1, Math.max(0, i + k));
+                float g = (float) Math.exp(-k * k / (2f * sigma * sigma));
+                sum += g * med[j];
+                wsum += g;
+            }
+            out[i] = sum / wsum;
+        }
+        return out;
+    }
+
     public static float halfAngle(int image) { return image == 10 ? (float)Math.toRadians(11) : image >= 8 ? (float)Math.toRadians(image == 9 ? 30 : 32.5) : HALF_ANGLE; }
     public static float aspect(int image) { return image >= 8 ? 1024f / 1536f : ASPECT; }
     public static float width(float radius, int image) { return 2f * radius * (float)Math.sin(halfAngle(image)); }
-    public static float centre(float u, int image) { return image >= 9 ? OrbitalProfiles.centre(u,image) : sample(image == 8 ? BOWED_CENTRE : CENTRE, u); }
+    public static float centre(float u, int image) { return image >= 9 ? OrbitalProfiles.centre(u,image) : sample(image == 8 ? S_BOWED : S_CENTRE, u); }
     private static float sample(float[] values, float u) {
         float index = Math.max(0f, Math.min(1f, u)) * (values.length - 1);
         int a = (int)index, b = Math.min(values.length - 1, a + 1);
@@ -36,9 +87,7 @@ public final class OrbitalArc {
     private OrbitalArc() {}
     public static float width(float radius) { return 2f * radius * (float)Math.sin(HALF_ANGLE); }
     public static float centre(float u) {
-        float index = Math.max(0f, Math.min(1f, u)) * (CENTRE.length - 1);
-        int a = (int)index, b = Math.min(CENTRE.length - 1, a + 1);
-        return CENTRE[a] + (CENTRE[b] - CENTRE[a]) * (index - a);
+        return sample(S_CENTRE, u);
     }
     /** Dense gas footprint; transparent margins and space inside the orbit have no effects. */
     public static boolean hasGas(float u, float v) {

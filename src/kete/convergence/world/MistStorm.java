@@ -222,6 +222,9 @@ public class MistStorm extends BaseCustomEntityPlugin {
         } finally { GL11.glPopAttrib(); }
     }
 
+    /** Mesh for the orbital (arc) clouds: columns along the arc, rows across it. */
+    static final int ORBIT_COLS = 128, ORBIT_ROWS = 24;
+
     private void renderCloud(float x,float y,float alpha){renderCloud(x,y,alpha,1f,sprite);}
     private void renderCloud(float x, float y, float alpha,float scale,SpriteAPI tex) {
         if (tex == null) return;
@@ -238,12 +241,17 @@ public class MistStorm extends BaseCustomEntityPlugin {
             GL11.glEnable(GL11.GL_BLEND);
             GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
             GL11.glColor4f(1f, 1f, 1f, alpha);
+            // Orbital clouds are long, thin arcs: many more columns along the arc than across it, so the bend and
+            // the wave motion stay smooth; round clouds keep an even grid.
+            int cols = image >= 7 ? ORBIT_COLS : 32, rows = image >= 7 ? ORBIT_ROWS : 32;
             GL11.glBegin(GL11.GL_QUADS);
-            for (int iy = 0; iy < 32; iy++) for (int ix = 0; ix < 32; ix++) {
-                gasVertex(ix / 32f, iy / 32f);
-                gasVertex((ix + 1) / 32f, iy / 32f);
-                gasVertex((ix + 1) / 32f, (iy + 1) / 32f);
-                gasVertex(ix / 32f, (iy + 1) / 32f);
+            for (int iy = 0; iy < rows; iy++) for (int ix = 0; ix < cols; ix++) {
+                float u0 = ix / (float) cols, u1 = (ix + 1) / (float) cols;
+                float v0 = iy / (float) rows, v1 = (iy + 1) / (float) rows;
+                gasVertex(u0, v0);
+                gasVertex(u1, v0);
+                gasVertex(u1, v1);
+                gasVertex(u0, v1);
             }
             GL11.glEnd();
         } finally { GL11.glPopMatrix(); GL11.glPopAttrib(); }
