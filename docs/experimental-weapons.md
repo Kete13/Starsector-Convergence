@@ -1,5 +1,5 @@
 # Experimental weapons
-Test-only; no campaign distribution until approved.
+All ten are in the campaign, built into Bound and Converged hulls (see *In the campaign*); nine are approved, the Implosion Mortar awaits review. The nine strikecraft wings are approved but still only in the test missions.
 
 | Weapon | Mechanic | Initial tuning |
 |---|---|---|
@@ -108,5 +108,12 @@ Shared conventions, set by the Recursion Cannon:
 ## Mission plan
 Recursion; Lattice Infection; Collective Intelligence; Predation; Anomalous Warfare; Combined Arms. Each should allow player control of the experimental weapons and include shielded and unshielded targets, fighters and moving ships as appropriate.
 
+## In the campaign
+Bound and Converged hulls carry the experimental weapons as built-ins. `tools/convergence_loadout.py` (`with_experimental`) swaps whole groups of matching slots (every slot that got the same Convergence weapon) for experimental ones until at least half of each hull's built-in weapons are experimental: medium groups first, then large, then small, larger groups first, so the fewest and biggest mounts change and small point-defence mounts are kept where they can be. Different groups of one size get different weapons where there are enough. Across the 226 Bound and Converged hulls the share runs from 50% to 100% (median 75%), and every experimental weapon appears. Taken hulls keep vanilla weapons; Severed hulls have ordinary mounts.
+
+Because the medium weapons don't fit every slot, four have **small** versions (Echo, Predatory, Seeder, Synaptic: about 40% of the medium's damage, 600 range, 6 OP; the small Seeder's nodes are half strength) and four have **large** ones (Recursion, Bifurcation, Implosion, Consumption: about 2.3× the damage, 900–1200 range, 25–26 OP; the large Implosion's fold is 1.4× the radius). Ids end `_s` and `_l`.
+
+`generate_stage_hulls.py` and `generate_test_variants.py` apply the rule when regenerating; `tools/apply_experimental_builtins.py <vanilla data/hulls>` applies it in place to the existing skins and their variants (keeping hand edits) and changes nothing when run again. Experimental weapons don't get the Convergence weapons' +25% armour and hull damage or burn.
+
 ## Validation
-Compile against 0.98.5a-RC8, rebuild committed jar, check mission loading, verify damage and flux balance, test AI and frame rate. No campaign changes before approval.
+Compile against 0.98.5a-RC8, rebuild committed jar, check mission loading, verify damage and flux balance, test AI and frame rate.

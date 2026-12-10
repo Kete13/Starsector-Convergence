@@ -13,7 +13,7 @@ import kete.convergence.Guard;
 import java.awt.Color;
 
 /**
- * EXPERIMENTAL Consumption Ray (conv_exp_consumption), test missions only.
+ * EXPERIMENTAL Consumption Ray (conv_exp_consumption); built into Bound and Converged hulls (tools/convergence_loadout.py), never sold or dropped.
  *
  * Hull damage the ray deals is fed back to the firing ship: it regains HEAL_SHARE of that damage as hull, up to
  * its maximum. Shield and armour damage feed nothing, so the ray has to break through first. The share follows the
@@ -45,7 +45,7 @@ public class ConsumptionBeamEffect implements BeamEffectPlugin {
         public void reportDamageApplied(Object source, CombatEntityAPI target, ApplyDamageResultAPI result) {
             if (!(source instanceof BeamAPI) || result == null || result.getDamageToHull() <= 0f) return;
             WeaponAPI w = ((BeamAPI) source).getWeapon();
-            if (w == null || !WEAPON_ID.equals(w.getId())) return;
+            if (w == null || w.getId() == null || !w.getId().startsWith(WEAPON_ID)) return;  // any size
             ShipAPI ship = w.getShip();
             if (ship == null || !ship.isAlive() || ship.isHulk() || ship.isFighter()) return;
             Guard.run("Consumption Ray", () -> {

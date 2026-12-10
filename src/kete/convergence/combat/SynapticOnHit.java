@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * EXPERIMENTAL Synaptic Discharge (conv_exp_synaptic), test missions only.
+ * EXPERIMENTAL Synaptic Discharge (conv_exp_synaptic); built into Bound and Converged hulls (tools/convergence_loadout.py), never sold or dropped.
  *
  * A hit on a ship (shield or hull) jumps on as lightning to up to three more hostiles, each within CHAIN_RANGE of
  * the last, nearest first; each jump deals ARC_SHARE of the shot's damage as energy plus the same share of its

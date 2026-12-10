@@ -23,9 +23,9 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 003": "conv_amblaster",
-				"WS 004": "conv_amblaster",
-				"WS 005": "conv_amblaster"
+				"WS 003": "conv_exp_predatory_s",
+				"WS 004": "conv_exp_predatory_s",
+				"WS 005": "conv_exp_predatory_s"
 			}
 		}
 	],

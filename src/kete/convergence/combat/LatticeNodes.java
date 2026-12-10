@@ -20,7 +20,7 @@ import java.util.List;
 
 /**
  * EXPERIMENTAL lattice nodes, shared by the Lattice Seeder, the Ganglion wing and the Inoculator's parasite
- * torpedo. Test missions only.
+ * torpedo.
  *
  * A node clings to a point on a ship's hull for LIFETIME seconds, pulsing energy damage at that point every
  * TICK seconds (a shield raised over the point takes it). A ship holds at most PER_SHIP nodes: seeding the

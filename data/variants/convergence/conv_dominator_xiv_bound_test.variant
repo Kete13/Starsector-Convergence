@@ -16,40 +16,40 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 012": "conv_hellbore",
-				"WS 013": "conv_hellbore"
+				"WS 012": "conv_exp_bifurcation_l",
+				"WS 013": "conv_exp_bifurcation_l"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 010": "conv_heavymortar",
-				"WS 011": "conv_heavymortar"
+				"WS 010": "conv_exp_synaptic",
+				"WS 011": "conv_exp_synaptic"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "ALTERNATING",
 			"weapons": {
-				"WS 014": "conv_pilum",
-				"WS 015": "conv_pilum",
-				"WS 016": "conv_pilum"
+				"WS 014": "conv_exp_predatory",
+				"WS 015": "conv_exp_predatory",
+				"WS 016": "conv_exp_predatory"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "conv_railgun",
-				"WS 002": "conv_railgun",
-				"WS 003": "conv_railgun",
-				"WS 004": "conv_railgun",
-				"WS 005": "conv_railgun",
-				"WS 006": "conv_railgun",
-				"WS 007": "conv_railgun",
-				"WS 008": "conv_railgun",
-				"WS 009": "conv_railgun"
+				"WS 001": "conv_exp_predatory_s",
+				"WS 002": "conv_exp_predatory_s",
+				"WS 003": "conv_exp_predatory_s",
+				"WS 004": "conv_exp_predatory_s",
+				"WS 005": "conv_exp_predatory_s",
+				"WS 006": "conv_exp_predatory_s",
+				"WS 007": "conv_exp_predatory_s",
+				"WS 008": "conv_exp_predatory_s",
+				"WS 009": "conv_exp_predatory_s"
 			}
 		}
 	],

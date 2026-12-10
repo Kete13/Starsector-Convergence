@@ -2,7 +2,8 @@
 Shared Convergence loadout rules for the generators.
 
 Bound and Converged hulls have every weapon built in: one Convergence weapon
-(conv_<id>) per weapon slot, chosen per vanilla hull, the same for both stages.
+(conv_<id>) per weapon slot, chosen per vanilla hull, the same for both stages,
+with at least half of them swapped for experimental weapons (with_experimental).
 generate_stage_hulls.py writes these into the stage skins ("builtInWeapons") and
 generate_test_variants.py lists them in the variants' weapon groups.
 """
@@ -30,6 +31,53 @@ WEAPONS = {
     ("MISSILE", "LARGE"): ["hurricane", "squall", "cyclone"],
 }
 MISSILES = {"annihilator", "pilum", "typhoon", "hurricane", "squall", "cyclone"}
+
+
+# Experimental weapons (docs/experimental-weapons.md) by slot size. Bound and Converged hulls swap whole groups of
+# matching slots (all the slots that got the same Convergence weapon) for one of these until at least
+# EXPERIMENTAL_SHARE of their built-in weapons are experimental: medium groups first, then large, then small, larger
+# groups first within a size, so the fewest, biggest mounts change and point-defence smalls are kept where possible.
+EXPERIMENTAL = {
+    "SMALL": ["conv_exp_echo_s", "conv_exp_predatory_s", "conv_exp_seeder_s", "conv_exp_synaptic_s"],
+    "MEDIUM": ["conv_exp_recursion", "conv_exp_bifurcation", "conv_exp_echo", "conv_exp_predatory",
+               "conv_exp_synaptic", "conv_exp_entanglement", "conv_exp_consumption", "conv_exp_seeder",
+               "conv_exp_implosion", "conv_exp_swarm"],
+    "LARGE": ["conv_exp_recursion_l", "conv_exp_bifurcation_l", "conv_exp_implosion_l", "conv_exp_consumption_l"],
+}
+EXPERIMENTAL_SHARE = 0.5
+
+
+def with_experimental(hull_key, assigned, sizes):
+    """assigned: slot id -> Convergence weapon; sizes: slot id -> SMALL/MEDIUM/LARGE. Returns a copy with whole
+    groups of slots swapped for experimental weapons until at least EXPERIMENTAL_SHARE are experimental. Stable per
+    hull; different groups of one size get different experimental weapons where there are enough to go round."""
+    out = dict(assigned)
+    total = len(out)
+    if not total:
+        return out
+    groups = {}
+    for sid, w in out.items():
+        if w.startswith("conv_exp_"):
+            continue
+        groups.setdefault((sizes.get(sid, "SMALL"), w), []).append(sid)
+    have = sum(1 for w in out.values() if w.startswith("conv_exp_"))
+    rank = {"MEDIUM": 0, "LARGE": 1, "SMALL": 2}
+    used = {}
+    for (size, w), sids in sorted(groups.items(), key=lambda kv: (rank.get(kv[0][0], 3), -len(kv[1]), kv[0][1])):
+        if have >= total * EXPERIMENTAL_SHARE:
+            break
+        opts = EXPERIMENTAL.get(size)
+        if not opts:
+            continue
+        start = zlib.crc32(f"{hull_key}/exp/{size}/{w}".encode()) % len(opts)
+        taken = used.setdefault(size, set())
+        choice = next((opts[(start + i) % len(opts)] for i in range(len(opts))
+                       if opts[(start + i) % len(opts)] not in taken), opts[start])
+        taken.add(choice)
+        for sid in sids:
+            out[sid] = choice
+        have += len(sids)
+    return out
 
 
 # forced picks, so weapons the rotation misses still appear: (vanilla hull, family, size) -> weapon
@@ -111,4 +159,4 @@ def convergence_weapons(vanilla_id, spec):
         if not opts:
             continue
         out[sid] = "conv_" + pick(opts, f"{vanilla_id}/{fam}/{s.get('size')}")
-    return out
+    return with_experimental(vanilla_id, out, {sid: s.get("size") for sid, s in spec["slots"].items()})

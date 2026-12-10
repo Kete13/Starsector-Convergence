@@ -16,8 +16,8 @@
 		"conv_lattice_3"
 	],
 	"builtInWeapons": {
-		"WS 003": "conv_railgun",
-		"WS 004": "conv_railgun"
+		"WS 003": "conv_exp_synaptic_s",
+		"WS 004": "conv_exp_synaptic_s"
 	},
 	"weaponSlotChanges": {
 		"WS 003": {

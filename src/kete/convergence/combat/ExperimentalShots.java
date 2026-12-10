@@ -21,7 +21,7 @@ import java.util.Set;
 import java.util.WeakHashMap;
 
 /**
- * EXPERIMENTAL weapons, test missions only: one engine plugin that follows projectiles fired by the
+ * EXPERIMENTAL weapons (built into Bound and Converged hulls): one engine plugin that follows projectiles fired by the
  * experimental weapons and runs their in-flight behaviour (splitting, echoes, re-targeting).
  *
  * Projectiles this class spawns never start a new behaviour of their own: {@link #spawning} is set while they

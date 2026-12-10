@@ -1,5 +1,5 @@
 {
-	"id":"conv_exp_swarm",  # EXPERIMENTAL: test missions only (tag conv_experimental); see docs/experimental-weapons.md
+	"id":"conv_exp_swarm",  # EXPERIMENTAL weapon, built into Bound and Converged hulls (tools/convergence_loadout.py), never sold or dropped (tag conv_experimental); see docs/experimental-weapons.md
 	"specClass":"projectile",
 	"type":"ENERGY",
 	"size":"MEDIUM",

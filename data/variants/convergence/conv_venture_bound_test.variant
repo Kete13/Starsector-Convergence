@@ -16,8 +16,8 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "conv_chaingun",
-				"WS 003": "conv_chaingun"
+				"WS 001": "conv_exp_echo",
+				"WS 003": "conv_exp_echo"
 			}
 		},
 		{
@@ -31,8 +31,8 @@
 			"autofire": true,
 			"mode": "ALTERNATING",
 			"weapons": {
-				"WS 005": "conv_typhoon",
-				"WS 006": "conv_typhoon"
+				"WS 005": "conv_exp_recursion",
+				"WS 006": "conv_exp_recursion"
 			}
 		},
 		{

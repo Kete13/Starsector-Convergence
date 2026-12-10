@@ -1,0 +1,24 @@
+{
+	"specClass":"beam",
+	"id":"conv_exp_consumption_l",  # EXPERIMENTAL weapon, built into Bound and Converged hulls (tools/convergence_loadout.py), never sold or dropped (tag conv_experimental); see docs/experimental-weapons.md
+	"beamEffect":"kete.convergence.combat.ConsumptionBeamEffect",
+	"type":"ENERGY",
+	"size":"LARGE",
+	"displayArcRadius":700,
+	"turretSprite":"graphics/weapons/convergence/tachyonlance/turret.png",
+	"turretGlowSprite":"graphics/weapons/convergence/tachyonlance/turret_glow.png",
+	"hardpointSprite":"graphics/weapons/convergence/tachyonlance/hardpoint.png",
+	"hardpointGlowSprite":"graphics/weapons/convergence/tachyonlance/hardpoint_glow.png",
+	"turretOffsets":[-3, 0],
+	"turretAngleOffsets":[0],
+	"hardpointOffsets":[5, 0],
+	"hardpointAngleOffsets":[0],
+	"fringeColor":[255,60,80,255],
+	"coreColor":[255,215,220,255],
+	"glowColor":[255,60,80,255],
+	"width":32.0,
+	"textureType":["graphics/weapons/convergence/experimental/beam_consumption_fringe.png","graphics/weapons/convergence/experimental/beam_consumption_core.png"],  # B2: flows back toward the firing ship, feeding it
+	"textureScrollSpeed":-520.0,
+	"pixelsPerTexel":2.0,
+	"fireSoundTwo":"graviton_beam_loop",
+}

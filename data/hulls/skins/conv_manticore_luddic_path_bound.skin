@@ -46,9 +46,9 @@
 		"conv_lattice_2"
 	],
 	"builtInWeapons": {
-		"WS 000": "conv_hurricane",
-		"WS 004": "conv_dualflak",
-		"WS 005": "conv_dualflak",
+		"WS 000": "conv_exp_implosion_l",
+		"WS 004": "conv_exp_seeder",
+		"WS 005": "conv_exp_seeder",
 		"WS 001": "conv_railgun",
 		"WS 002": "conv_railgun",
 		"WS 003": "conv_railgun"

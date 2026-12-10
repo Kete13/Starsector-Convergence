@@ -16,11 +16,11 @@
 		"conv_lattice_2"
 	],
 	"builtInWeapons": {
-		"WS 001": "conv_chaingun",
+		"WS 001": "conv_exp_echo",
 		"WS 002": "conv_heavyblaster",
-		"WS 003": "conv_chaingun",
-		"WS 005": "conv_typhoon",
-		"WS 006": "conv_typhoon",
+		"WS 003": "conv_exp_echo",
+		"WS 005": "conv_exp_recursion",
+		"WS 006": "conv_exp_recursion",
 		"WS 004": "conv_annihilator",
 		"WS 007": "conv_annihilator"
 	},

@@ -10,7 +10,7 @@ import kete.convergence.Guard;
 import org.lwjgl.util.vector.Vector2f;
 
 /**
- * EXPERIMENTAL Lattice Seeder (conv_exp_seeder), test missions only.
+ * EXPERIMENTAL Lattice Seeder (conv_exp_seeder); built into Bound and Converged hulls (tools/convergence_loadout.py), never sold or dropped.
  *
  * A shot that reaches armour or hull seeds a lattice node at the impact point (see {@link LatticeNodes}): it
  * pulses energy damage for eight seconds, and the fifth node on a ship sets them all off. Shield hits seed

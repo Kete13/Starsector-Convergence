@@ -23,10 +23,10 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "conv_heavyac",
-				"WS 003": "conv_heavyac",
-				"WS 005": "conv_heavyac",
-				"WS 006": "conv_heavyac"
+				"WS 001": "conv_exp_recursion",
+				"WS 003": "conv_exp_recursion",
+				"WS 005": "conv_exp_recursion",
+				"WS 006": "conv_exp_recursion"
 			}
 		},
 		{

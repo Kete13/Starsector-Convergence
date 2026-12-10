@@ -21,7 +21,7 @@ import java.util.Iterator;
 import java.util.List;
 
 /**
- * EXPERIMENTAL Dormant Swarm (conv_exp_swarm), test missions only.
+ * EXPERIMENTAL Dormant Swarm (conv_exp_swarm); built into Bound and Converged hulls (tools/convergence_loadout.py), never sold or dropped.
  *
  * Each shot flies for DEPLOY seconds, unless it hits something first, then goes dormant: it becomes a drifting
  * spore that coasts to a stop and waits up to LIFETIME seconds. When a hostile ship or fighter comes within WAKE,

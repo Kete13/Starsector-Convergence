@@ -16,8 +16,8 @@
 		"conv_lattice_3"
 	],
 	"builtInWeapons": {
-		"WS 001": "conv_amblaster",
-		"WS 002": "conv_amblaster",
+		"WS 001": "conv_exp_predatory_s",
+		"WS 002": "conv_exp_predatory_s",
 		"WS 003": "conv_annihilator"
 	},
 	"weaponSlotChanges": {

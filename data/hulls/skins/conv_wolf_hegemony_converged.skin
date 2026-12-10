@@ -17,10 +17,10 @@
 	"removeBuiltInMods": [],
 	"removeBuiltInWeapons": [],
 	"builtInWeapons": {
-		"WS 004": "conv_gravitonbeam",
-		"WS 001": "conv_amblaster",
-		"WS 002": "conv_amblaster",
-		"WS 003": "conv_amblaster",
+		"WS 004": "conv_exp_entanglement",
+		"WS 001": "conv_exp_predatory_s",
+		"WS 002": "conv_exp_predatory_s",
+		"WS 003": "conv_exp_predatory_s",
 		"WS 005": "conv_annihilator",
 		"WS 006": "conv_annihilator"
 	},

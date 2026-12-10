@@ -16,19 +16,19 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 000": "conv_gauss",
-				"WS 001": "conv_gauss",
-				"WS 002": "conv_gauss"
+				"WS 000": "conv_exp_recursion_l",
+				"WS 001": "conv_exp_recursion_l",
+				"WS 002": "conv_exp_recursion_l"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 003": "conv_flak",
-				"WS 004": "conv_flak",
-				"WS 005": "conv_flak",
-				"WS 006": "conv_flak"
+				"WS 003": "conv_exp_echo",
+				"WS 004": "conv_exp_echo",
+				"WS 005": "conv_exp_echo",
+				"WS 006": "conv_exp_echo"
 			}
 		},
 		{
@@ -47,13 +47,13 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 011": "conv_railgun",
-				"WS 012": "conv_railgun",
-				"WS 013": "conv_railgun",
-				"WS 014": "conv_railgun",
-				"WS 015": "conv_railgun",
-				"WS 016": "conv_railgun",
-				"WS 017": "conv_railgun"
+				"WS 011": "conv_exp_synaptic_s",
+				"WS 012": "conv_exp_synaptic_s",
+				"WS 013": "conv_exp_synaptic_s",
+				"WS 014": "conv_exp_synaptic_s",
+				"WS 015": "conv_exp_synaptic_s",
+				"WS 016": "conv_exp_synaptic_s",
+				"WS 017": "conv_exp_synaptic_s"
 			}
 		}
 	],

@@ -21,11 +21,11 @@
 	"removeEngineSlots": [],
 	"builtInWeapons": {
 		"WS 009": "conv_hurricane",
-		"WS 001": "conv_heavyac",
+		"WS 001": "conv_exp_recursion",
 		"WS 002": "conv_gravitonbeam",
-		"WS 003": "conv_heavyac",
-		"WS 005": "conv_heavyac",
-		"WS 006": "conv_heavyac",
+		"WS 003": "conv_exp_recursion",
+		"WS 005": "conv_exp_recursion",
+		"WS 006": "conv_exp_recursion",
 		"WS 004": "conv_annihilator",
 		"WS 007": "conv_annihilator"
 	},

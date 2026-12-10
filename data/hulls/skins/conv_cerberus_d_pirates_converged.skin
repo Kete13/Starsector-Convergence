@@ -17,10 +17,10 @@
 	"removeBuiltInMods": [],
 	"removeBuiltInWeapons": [],
 	"builtInWeapons": {
-		"WS 004": "conv_heavyac",
-		"WS 001": "conv_railgun",
-		"WS 002": "conv_railgun",
-		"WS 003": "conv_railgun"
+		"WS 004": "conv_exp_bifurcation",
+		"WS 001": "conv_exp_synaptic_s",
+		"WS 002": "conv_exp_synaptic_s",
+		"WS 003": "conv_exp_synaptic_s"
 	},
 	"builtInMods": [
 		"shielded_holds",

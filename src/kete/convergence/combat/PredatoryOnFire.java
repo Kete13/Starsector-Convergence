@@ -10,7 +10,7 @@ import kete.convergence.Guard;
 import org.lwjgl.util.vector.Vector2f;
 
 /**
- * EXPERIMENTAL Predatory Munitions (conv_exp_predatory), test missions only.
+ * EXPERIMENTAL Predatory Munitions (conv_exp_predatory); built into Bound and Converged hulls (tools/convergence_loadout.py), never sold or dropped.
  *
  * A shot that is running out of range without having hit anything starts to hunt: from HUNT_FROM of its flight
  * it curves toward the nearest hostile ship within REACQUIRE of it, turning at most TURN_RATE degrees a second,

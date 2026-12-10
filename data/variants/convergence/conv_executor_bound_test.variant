@@ -32,22 +32,22 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 002": "conv_gravitonbeam",
-				"WS 003": "conv_gravitonbeam",
-				"WS 006": "conv_gravitonbeam",
-				"WS 007": "conv_gravitonbeam"
+				"WS 002": "conv_exp_entanglement",
+				"WS 003": "conv_exp_entanglement",
+				"WS 006": "conv_exp_entanglement",
+				"WS 007": "conv_exp_entanglement"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 004": "conv_chaingun",
-				"WS 005": "conv_chaingun",
-				"WS 008": "conv_chaingun",
-				"WS 009": "conv_chaingun",
-				"WS 010": "conv_chaingun",
-				"WS 011": "conv_chaingun"
+				"WS 004": "conv_exp_synaptic",
+				"WS 005": "conv_exp_synaptic",
+				"WS 008": "conv_exp_synaptic",
+				"WS 009": "conv_exp_synaptic",
+				"WS 010": "conv_exp_synaptic",
+				"WS 011": "conv_exp_synaptic"
 			}
 		},
 		{

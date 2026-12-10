@@ -19,13 +19,13 @@
 	"removeBuiltInMods": [],
 	"removeBuiltInWeapons": [],
 	"builtInWeapons": {
-		"WS 003": "conv_pulselaser",
-		"WS 005": "conv_typhoon",
-		"WS 000": "conv_amblaster",
+		"WS 003": "conv_exp_swarm",
+		"WS 005": "conv_exp_echo",
+		"WS 000": "conv_exp_synaptic_s",
 		"WS 001": "conv_railgun",
-		"WS 002": "conv_amblaster",
-		"WS 006": "conv_amblaster",
-		"WS 007": "conv_amblaster"
+		"WS 002": "conv_exp_synaptic_s",
+		"WS 006": "conv_exp_synaptic_s",
+		"WS 007": "conv_exp_synaptic_s"
 	},
 	"weaponSlotChanges": {
 		"WS 001": {

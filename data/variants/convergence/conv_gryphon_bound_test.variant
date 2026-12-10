@@ -16,33 +16,33 @@
 			"autofire": true,
 			"mode": "ALTERNATING",
 			"weapons": {
-				"WS 001": "conv_cyclone"
+				"WS 001": "conv_exp_consumption_l"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 002": "conv_dualflak"
+				"WS 002": "conv_exp_recursion"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "ALTERNATING",
 			"weapons": {
-				"WS 008": "conv_typhoon",
-				"WS 009": "conv_typhoon"
+				"WS 008": "conv_exp_predatory",
+				"WS 009": "conv_exp_predatory"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 003": "conv_railgun",
-				"WS 004": "conv_railgun",
-				"WS 005": "conv_railgun",
-				"WS 006": "conv_railgun",
-				"WS 007": "conv_railgun"
+				"WS 003": "conv_exp_synaptic_s",
+				"WS 004": "conv_exp_synaptic_s",
+				"WS 005": "conv_exp_synaptic_s",
+				"WS 006": "conv_exp_synaptic_s",
+				"WS 007": "conv_exp_synaptic_s"
 			}
 		},
 		{

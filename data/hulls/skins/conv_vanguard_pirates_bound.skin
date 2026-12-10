@@ -17,14 +17,14 @@
 	"removeBuiltInMods": [],
 	"removeBuiltInWeapons": [],
 	"builtInWeapons": {
-		"WS 000": "conv_railgun",
-		"WS 001": "conv_railgun",
-		"WS 002": "conv_railgun",
-		"WS 003": "conv_railgun",
-		"WS 004": "conv_railgun",
-		"WS 005": "conv_railgun",
-		"WS 006": "conv_railgun",
-		"WS 007": "conv_railgun"
+		"WS 000": "conv_exp_synaptic_s",
+		"WS 001": "conv_exp_synaptic_s",
+		"WS 002": "conv_exp_synaptic_s",
+		"WS 003": "conv_exp_synaptic_s",
+		"WS 004": "conv_exp_synaptic_s",
+		"WS 005": "conv_exp_synaptic_s",
+		"WS 006": "conv_exp_synaptic_s",
+		"WS 007": "conv_exp_synaptic_s"
 	},
 	"builtInMods": [
 		"conv_lattice_2"

@@ -1,6 +1,6 @@
 {
 	"specClass":"beam",
-	"id":"conv_exp_entanglement",  # EXPERIMENTAL: test missions only (tag conv_experimental); see docs/experimental-weapons.md
+	"id":"conv_exp_entanglement",  # EXPERIMENTAL weapon, built into Bound and Converged hulls (tools/convergence_loadout.py), never sold or dropped (tag conv_experimental); see docs/experimental-weapons.md
 	"beamEffect":"kete.convergence.combat.EntanglementBeamEffect",
 	"type":"ENERGY",
 	"size":"MEDIUM",

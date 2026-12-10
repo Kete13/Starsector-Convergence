@@ -15,15 +15,15 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 003": "conv_autopulse"
+				"WS 003": "conv_exp_recursion_l"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 002": "conv_pulselaser",
-				"WS 004": "conv_pulselaser"
+				"WS 002": "conv_exp_synaptic",
+				"WS 004": "conv_exp_synaptic"
 			}
 		},
 		{
@@ -38,9 +38,9 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 006": "conv_railgun",
-				"WS 007": "conv_railgun",
-				"WS 008": "conv_railgun"
+				"WS 006": "conv_exp_predatory_s",
+				"WS 007": "conv_exp_predatory_s",
+				"WS 008": "conv_exp_predatory_s"
 			}
 		}
 	],

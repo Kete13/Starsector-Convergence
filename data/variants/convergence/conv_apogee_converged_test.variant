@@ -16,23 +16,23 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 008": "conv_tachyonlance"
+				"WS 008": "conv_exp_consumption_l"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "ALTERNATING",
 			"weapons": {
-				"WS 009": "conv_hurricane"
+				"WS 009": "conv_exp_recursion_l"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "conv_pulselaser",
-				"WS 002": "conv_pulselaser",
-				"WS 006": "conv_pulselaser"
+				"WS 001": "conv_exp_recursion",
+				"WS 002": "conv_exp_recursion",
+				"WS 006": "conv_exp_recursion"
 			}
 		},
 		{

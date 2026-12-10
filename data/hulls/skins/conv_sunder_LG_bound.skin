@@ -19,14 +19,14 @@
 	"removeBuiltInMods": [],
 	"removeBuiltInWeapons": [],
 	"builtInWeapons": {
-		"WS 003": "conv_autopulse",
-		"WS 002": "conv_heavyblaster",
-		"WS 004": "conv_heavyblaster",
+		"WS 003": "conv_exp_consumption_l",
+		"WS 002": "conv_exp_recursion",
+		"WS 004": "conv_exp_recursion",
 		"WS 001": "conv_annihilator",
 		"WS 005": "conv_annihilator",
-		"WS 006": "conv_railgun",
-		"WS 007": "conv_railgun",
-		"WS 008": "conv_railgun"
+		"WS 006": "conv_exp_predatory_s",
+		"WS 007": "conv_exp_predatory_s",
+		"WS 008": "conv_exp_predatory_s"
 	},
 	"weaponSlotChanges": {
 		"WS 006": {

@@ -16,11 +16,11 @@
 		"conv_lattice_2"
 	],
 	"builtInWeapons": {
-		"WS 001": "conv_heavyac",
-		"WS 002": "conv_heavyac",
-		"WS 003": "conv_heavyac",
-		"WS 004": "conv_heavyac",
-		"WS 005": "conv_heavyac",
+		"WS 001": "conv_exp_consumption",
+		"WS 002": "conv_exp_consumption",
+		"WS 003": "conv_exp_consumption",
+		"WS 004": "conv_exp_consumption",
+		"WS 005": "conv_exp_consumption",
 		"WS 006": "conv_annihilator",
 		"WS 007": "conv_annihilator",
 		"WS 008": "conv_annihilator",

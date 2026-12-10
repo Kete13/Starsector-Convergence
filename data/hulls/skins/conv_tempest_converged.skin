@@ -16,8 +16,8 @@
 		"conv_lattice_3"
 	],
 	"builtInWeapons": {
-		"WS 001": "conv_heavyblaster",
-		"WS 002": "conv_heavyblaster",
+		"WS 001": "conv_exp_recursion",
+		"WS 002": "conv_exp_recursion",
 		"WS 003": "conv_annihilator"
 	},
 	"weaponSlotChanges": {

@@ -20,7 +20,7 @@
 	"removeBuiltInMods": [],
 	"removeBuiltInWeapons": [],
 	"builtInWeapons": {
-		"WS 001": "conv_flak",
+		"WS 001": "conv_exp_swarm",
 		"WS 002": "conv_railgun"
 	},
 	"builtInMods": [

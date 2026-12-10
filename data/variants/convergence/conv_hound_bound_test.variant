@@ -15,7 +15,7 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "conv_heavyac"
+				"WS 001": "conv_exp_swarm"
 			}
 		},
 		{

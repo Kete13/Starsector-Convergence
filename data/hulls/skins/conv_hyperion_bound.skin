@@ -16,8 +16,8 @@
 		"conv_lattice_2"
 	],
 	"builtInWeapons": {
-		"WS 001": "conv_pulselaser",
-		"WS 002": "conv_pulselaser",
+		"WS 001": "conv_exp_seeder",
+		"WS 002": "conv_exp_seeder",
 		"WS 003": "conv_heavyac"
 	},
 	"weaponSlotChanges": {

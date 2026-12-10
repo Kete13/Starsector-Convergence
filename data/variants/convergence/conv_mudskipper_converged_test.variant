@@ -15,7 +15,7 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 003": "conv_railgun"
+				"WS 003": "conv_exp_predatory_s"
 			}
 		}
 	],

@@ -15,25 +15,25 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 003": "conv_gravitonbeam"
+				"WS 003": "conv_exp_entanglement"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "ALTERNATING",
 			"weapons": {
-				"WS 005": "conv_typhoon"
+				"WS 005": "conv_exp_recursion"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 000": "conv_ioncannon",
-				"WS 001": "conv_ioncannon",
-				"WS 002": "conv_ioncannon",
-				"WS 006": "conv_ioncannon",
-				"WS 007": "conv_ioncannon"
+				"WS 000": "conv_exp_predatory_s",
+				"WS 001": "conv_exp_predatory_s",
+				"WS 002": "conv_exp_predatory_s",
+				"WS 006": "conv_exp_predatory_s",
+				"WS 007": "conv_exp_predatory_s"
 			}
 		}
 	],

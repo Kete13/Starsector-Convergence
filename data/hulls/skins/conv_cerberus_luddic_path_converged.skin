@@ -19,10 +19,10 @@
 	"removeBuiltInMods": [],
 	"removeBuiltInWeapons": [],
 	"builtInWeapons": {
-		"WS 004": "conv_flak",
-		"WS 001": "conv_railgun",
-		"WS 002": "conv_railgun",
-		"WS 003": "conv_railgun"
+		"WS 004": "conv_exp_swarm",
+		"WS 001": "conv_exp_predatory_s",
+		"WS 002": "conv_exp_predatory_s",
+		"WS 003": "conv_exp_predatory_s"
 	},
 	"addHints": [],
 	"builtInMods": [

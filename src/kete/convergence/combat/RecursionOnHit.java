@@ -19,7 +19,7 @@ import java.awt.Color;
 import java.util.EnumSet;
 
 /**
- * EXPERIMENTAL Recursion Cannon (conv_exp_recursion), test missions only.
+ * EXPERIMENTAL Recursion Cannon (conv_exp_recursion); built into Bound and Converged hulls (tools/convergence_loadout.py), never sold or dropped.
  *
  * When a shot hits a ship, four fragments break away from the impact, fly outward and curve back into the same
  * point on the target, each dealing 15% of the shot's damage. They move with the target, so they come back to

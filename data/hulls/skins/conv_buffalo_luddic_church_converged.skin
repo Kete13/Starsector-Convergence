@@ -17,7 +17,7 @@
 	"removeBuiltInMods": [],
 	"removeBuiltInWeapons": [],
 	"builtInWeapons": {
-		"WS 001": "conv_amblaster"
+		"WS 001": "conv_exp_synaptic_s"
 	},
 	"builtInMods": [
 		"conv_lattice_3"

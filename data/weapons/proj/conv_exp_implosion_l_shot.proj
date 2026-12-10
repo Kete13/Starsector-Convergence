@@ -1,0 +1,17 @@
+{
+	"id":"conv_exp_implosion_l_shot",
+	"specClass":"projectile",
+	"spawnType":"BALLISTIC",
+	"collisionClass":"PROJECTILE_FF",
+	"collisionClassByFighter":"PROJECTILE_FIGHTER",
+	"length":36.0,
+	"width":17.0,
+	"hitGlowRadius":42,
+	"fadeTime":0.1,
+	"fringeColor":[255,60,80,255],
+	"coreColor":[255,255,255,255],
+	"textureScrollSpeed":0.0,
+	"pixelsPerTexel":1.0,
+	"onFireEffect":"kete.convergence.combat.ImplosionLargeOnFire",  # onFire hooks live on the projectile spec
+	"bulletSprite":"graphics/weapons/convergence/experimental/implosion_shell.png",
+}

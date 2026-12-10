@@ -16,16 +16,16 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 005": "conv_flak",
-				"WS 006": "conv_flak"
+				"WS 005": "conv_exp_synaptic",
+				"WS 006": "conv_exp_synaptic"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "ALTERNATING",
 			"weapons": {
-				"WS 007": "conv_typhoon",
-				"WS 008": "conv_typhoon"
+				"WS 007": "conv_exp_bifurcation",
+				"WS 008": "conv_exp_bifurcation"
 			}
 		},
 		{

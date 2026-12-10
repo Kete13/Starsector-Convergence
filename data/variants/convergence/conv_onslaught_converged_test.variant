@@ -25,25 +25,25 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "conv_chaingun",
-				"WS 003": "conv_chaingun",
-				"WS 007": "conv_chaingun",
-				"WS 010": "conv_chaingun",
-				"WS 011": "conv_chaingun",
-				"WS 012": "conv_chaingun",
-				"WS 013": "conv_chaingun",
-				"WS 014": "conv_chaingun",
-				"WS 015": "conv_chaingun"
+				"WS 001": "conv_exp_synaptic",
+				"WS 003": "conv_exp_synaptic",
+				"WS 007": "conv_exp_synaptic",
+				"WS 010": "conv_exp_synaptic",
+				"WS 011": "conv_exp_synaptic",
+				"WS 012": "conv_exp_synaptic",
+				"WS 013": "conv_exp_synaptic",
+				"WS 014": "conv_exp_synaptic",
+				"WS 015": "conv_exp_synaptic"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "ALTERNATING",
 			"weapons": {
-				"WS 021": "conv_pilum",
-				"WS 022": "conv_pilum",
-				"WS 023": "conv_pilum",
-				"WS 024": "conv_pilum"
+				"WS 021": "conv_exp_consumption",
+				"WS 022": "conv_exp_consumption",
+				"WS 023": "conv_exp_consumption",
+				"WS 024": "conv_exp_consumption"
 			}
 		},
 		{

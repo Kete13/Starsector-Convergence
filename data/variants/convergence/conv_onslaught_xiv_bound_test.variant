@@ -25,19 +25,19 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "conv_flak",
-				"WS 003": "conv_flak",
-				"WS 007": "conv_flak",
-				"WS 010": "conv_flak",
-				"WS 011": "conv_flak",
-				"WS 012": "conv_flak",
-				"WS 013": "conv_flak",
-				"WS 014": "conv_flak",
-				"WS 015": "conv_flak",
-				"WS 021": "conv_flak",
-				"WS 022": "conv_flak",
-				"WS 023": "conv_flak",
-				"WS 024": "conv_flak"
+				"WS 001": "conv_exp_echo",
+				"WS 003": "conv_exp_echo",
+				"WS 007": "conv_exp_echo",
+				"WS 010": "conv_exp_echo",
+				"WS 011": "conv_exp_echo",
+				"WS 012": "conv_exp_echo",
+				"WS 013": "conv_exp_echo",
+				"WS 014": "conv_exp_echo",
+				"WS 015": "conv_exp_echo",
+				"WS 021": "conv_exp_echo",
+				"WS 022": "conv_exp_echo",
+				"WS 023": "conv_exp_echo",
+				"WS 024": "conv_exp_echo"
 			}
 		},
 		{

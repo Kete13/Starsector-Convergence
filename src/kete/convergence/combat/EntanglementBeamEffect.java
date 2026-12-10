@@ -11,7 +11,7 @@ import kete.convergence.Guard;
 import java.awt.Color;
 
 /**
- * EXPERIMENTAL Entanglement Beam (conv_exp_entanglement), test missions only.
+ * EXPERIMENTAL Entanglement Beam (conv_exp_entanglement); built into Bound and Converged hulls (tools/convergence_loadout.py), never sold or dropped.
  *
  * Holding the beam on a ship (shield or hull) entangles it over RAMP seconds of contact: its top speed,
  * acceleration and turn rate fall by up to MAX_SLOW, and it shimmers crimson while held. Once

@@ -1,5 +1,5 @@
 {
-	"id":"conv_exp_swarm_wake",  # EXPERIMENTAL fighter weapon: test missions only (tag conv_experimental); see docs/experimental-weapons.md
+	"id":"conv_exp_swarm_wake",  # EXPERIMENTAL fighter weapon: fired by the experimental weapons, never fitted (tag conv_experimental); see docs/experimental-weapons.md
 	"specClass":"projectile",
 	"type":"ENERGY",
 	"size":"SMALL",

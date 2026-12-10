@@ -11,7 +11,7 @@ import org.lwjgl.util.vector.Vector2f;
 import java.awt.Color;
 
 /**
- * EXPERIMENTAL Echo Cannon (conv_exp_echo), test missions only.
+ * EXPERIMENTAL Echo Cannon (conv_exp_echo); built into Bound and Converged hulls (tools/convergence_loadout.py), never sold or dropped.
  *
  * A light shot, then its echoes: 0.75 seconds after each shot an echo fires from the point where the shot
  * was fired, in the same direction and with the ship's velocity at that moment, and 0.2 seconds later a second.

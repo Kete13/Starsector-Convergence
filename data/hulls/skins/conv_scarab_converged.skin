@@ -16,13 +16,13 @@
 		"conv_lattice_3"
 	],
 	"builtInWeapons": {
-		"WS 001": "conv_ioncannon",
-		"WS 002": "conv_ioncannon",
-		"WS 003": "conv_ioncannon",
-		"WS 005": "conv_ioncannon",
-		"WS 008": "conv_ioncannon",
-		"WS 009": "conv_ioncannon",
-		"WS 010": "conv_ioncannon"
+		"WS 001": "conv_exp_echo_s",
+		"WS 002": "conv_exp_echo_s",
+		"WS 003": "conv_exp_echo_s",
+		"WS 005": "conv_exp_echo_s",
+		"WS 008": "conv_exp_echo_s",
+		"WS 009": "conv_exp_echo_s",
+		"WS 010": "conv_exp_echo_s"
 	},
 	"weaponSlotChanges": {
 		"WS 001": {

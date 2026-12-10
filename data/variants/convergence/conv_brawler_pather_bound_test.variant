@@ -15,8 +15,8 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "conv_dualflak",
-				"WS 002": "conv_dualflak"
+				"WS 001": "conv_exp_predatory",
+				"WS 002": "conv_exp_predatory"
 			}
 		},
 		{

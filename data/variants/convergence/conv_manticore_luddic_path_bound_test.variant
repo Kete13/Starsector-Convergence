@@ -15,15 +15,15 @@
 			"autofire": true,
 			"mode": "ALTERNATING",
 			"weapons": {
-				"WS 000": "conv_hurricane"
+				"WS 000": "conv_exp_implosion_l"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 004": "conv_dualflak",
-				"WS 005": "conv_dualflak"
+				"WS 004": "conv_exp_seeder",
+				"WS 005": "conv_exp_seeder"
 			}
 		},
 		{

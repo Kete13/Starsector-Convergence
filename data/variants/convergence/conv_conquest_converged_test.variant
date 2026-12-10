@@ -24,36 +24,36 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 011": "conv_gauss",
-				"WS 012": "conv_gauss",
-				"WS 013": "conv_gauss",
-				"WS 014": "conv_gauss"
+				"WS 011": "conv_exp_bifurcation_l",
+				"WS 012": "conv_exp_bifurcation_l",
+				"WS 013": "conv_exp_bifurcation_l",
+				"WS 014": "conv_exp_bifurcation_l"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 015": "conv_heavymortar",
-				"WS 016": "conv_heavymortar",
-				"WS 017": "conv_heavymortar",
-				"WS 018": "conv_heavymortar"
+				"WS 015": "conv_exp_echo",
+				"WS 016": "conv_exp_echo",
+				"WS 017": "conv_exp_echo",
+				"WS 018": "conv_exp_echo"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "ALTERNATING",
 			"weapons": {
-				"WS 019": "conv_pilum",
-				"WS 020": "conv_pilum"
+				"WS 019": "conv_exp_predatory",
+				"WS 020": "conv_exp_predatory"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 022": "conv_gravitonbeam",
-				"WS 023": "conv_gravitonbeam"
+				"WS 022": "conv_exp_synaptic",
+				"WS 023": "conv_exp_synaptic"
 			}
 		},
 		{

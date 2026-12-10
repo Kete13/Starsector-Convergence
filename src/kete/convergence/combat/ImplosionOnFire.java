@@ -24,7 +24,7 @@ import java.util.Iterator;
 import java.util.List;
 
 /**
- * EXPERIMENTAL Implosion Mortar (conv_exp_implosion) and the Collapse wing's torpedo, test missions only.
+ * EXPERIMENTAL Implosion Mortar (conv_exp_implosion) and the Collapse wing's torpedo; built into Bound and Converged hulls (tools/convergence_loadout.py), never sold or dropped.
  *
  * Where the shot ends, on a hit or at the end of its flight, space folds in: for PULL seconds every hostile
  * fighter and missile within RADIUS is dragged toward the centre, harder the closer it is, and then the fold

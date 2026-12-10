@@ -23,8 +23,8 @@
 			"autofire": true,
 			"mode": "ALTERNATING",
 			"weapons": {
-				"WS 002": "conv_annihilator",
-				"WS 003": "conv_annihilator"
+				"WS 002": "conv_exp_seeder_s",
+				"WS 003": "conv_exp_seeder_s"
 			}
 		}
 	],

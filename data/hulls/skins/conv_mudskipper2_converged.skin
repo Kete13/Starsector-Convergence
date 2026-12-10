@@ -21,7 +21,7 @@
 	"removeEngineSlots": [],
 	"removeBuiltInWeapons": [],
 	"builtInWeapons": {
-		"WS 002": "conv_hellbore"
+		"WS 002": "conv_exp_implosion_l"
 	},
 	"weaponSlotChanges": {
 		"WS 002": {

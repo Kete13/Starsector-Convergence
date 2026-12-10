@@ -15,16 +15,16 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 004": "conv_gravitonbeam"
+				"WS 004": "conv_exp_entanglement"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "conv_amblaster",
-				"WS 002": "conv_amblaster",
-				"WS 003": "conv_amblaster"
+				"WS 001": "conv_exp_predatory_s",
+				"WS 002": "conv_exp_predatory_s",
+				"WS 003": "conv_exp_predatory_s"
 			}
 		},
 		{

@@ -20,18 +20,18 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 005": "conv_dualflak"
+				"WS 005": "conv_exp_implosion"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "conv_ioncannon",
-				"WS 002": "conv_ioncannon",
-				"WS 003": "conv_ioncannon",
-				"WS 004": "conv_ioncannon",
-				"WS 009": "conv_ioncannon"
+				"WS 001": "conv_exp_seeder_s",
+				"WS 002": "conv_exp_seeder_s",
+				"WS 003": "conv_exp_seeder_s",
+				"WS 004": "conv_exp_seeder_s",
+				"WS 009": "conv_exp_seeder_s"
 			}
 		}
 	],

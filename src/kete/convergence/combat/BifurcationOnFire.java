@@ -10,7 +10,7 @@ import kete.convergence.Guard;
 import org.lwjgl.util.vector.Vector2f;
 
 /**
- * EXPERIMENTAL Bifurcation Lance (conv_exp_bifurcation), test missions only.
+ * EXPERIMENTAL Bifurcation Lance (conv_exp_bifurcation); built into Bound and Converged hulls (tools/convergence_loadout.py), never sold or dropped.
  *
  * The shot splits in two at 25%, 45% and 65% of the weapon's range, so it reaches the end of its range as
  * eight shots. Each split halves the damage, so the total is conserved. The shot forks smoothly: it carries on
