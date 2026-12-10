@@ -24,7 +24,7 @@ import java.util.Set;
 public class PhageEffect implements EveryFrameWeaponEffectPlugin {
     static final String KEY = "conv_exp_phage";
     static final int ARCS = 3;
-    static final float REACH = 300f, DAMAGE = 80f, EMP_DAMAGE = 400f;
+    static final float REACH = 320f, DAMAGE = 150f, EMP_DAMAGE = 600f;
     static final Color FRINGE = new Color(255, 70, 90, 255);
     static final Color CORE = new Color(255, 220, 225, 255);
 

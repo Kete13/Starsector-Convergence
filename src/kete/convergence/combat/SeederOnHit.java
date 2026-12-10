@@ -19,8 +19,8 @@ import org.lwjgl.util.vector.Vector2f;
  */
 public class SeederOnHit implements OnHitEffectPlugin {
     /** Full-potency damage per second of one node, and its burst on resonance. */
-    protected float perSecond() { return 20f; }
-    protected float burst() { return 90f; }
+    protected float perSecond() { return 30f; }
+    protected float burst() { return 120f; }
     /** Nodes seeded per hit, spread around the impact. */
     protected int nodes() { return 1; }
     protected String feature() { return "Lattice Seeder"; }

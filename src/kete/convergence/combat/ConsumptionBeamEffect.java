@@ -17,7 +17,7 @@ import java.awt.Color;
  *
  * Hull damage the ray deals is fed back to the firing ship: it regains HEAL_SHARE of that damage as hull, up to
  * its maximum. Shield and armour damage feed nothing, so the ray has to break through first. The share follows the
- * firing ship's lattice reserve (HEAL_SHARE at full). Healing works on any stage, Taken included, but not on
+ * firing ship's lattice reserve (HEAL_SHARE, 10%, at full). Healing works on any stage, Taken included, but not on
  * fighters, and never on a ship that is already destroyed.
  *
  * The beam effect only makes sure the target carries a {@link Feeder} listener, which sees the real hull damage
@@ -25,7 +25,7 @@ import java.awt.Color;
  */
 public class ConsumptionBeamEffect implements BeamEffectPlugin {
     static final String WEAPON_ID = "conv_exp_consumption";
-    static final float HEAL_SHARE = 0.05f;
+    static final float HEAL_SHARE = 0.10f;
     static final Color HEAL = new Color(255, 90, 110, 255);
 
     @Override

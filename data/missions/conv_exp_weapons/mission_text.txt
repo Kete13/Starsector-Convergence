@@ -11,7 +11,7 @@ Echo Cannon: a light shot, then two faster echoes from the same point 0.75 and 0
 Predatory Munitions: late in its flight a shot curves toward the nearest hostile, and keeps hunting past its range, up to three passes.
 Synaptic Discharge: a hit jumps as lightning to up to three more hostiles, 40% damage and EMP each.
 Entanglement Beam: holding the beam slows the target's speed and turning by up to 50% over 4 seconds.
-Consumption Ray: the ship regains 5% of the hull damage the ray deals.
+Consumption Ray: the ship regains 10% of the hull damage the ray deals.
 Lattice Seeder: hull hits seed nodes that pulse damage for 8 seconds; the fifth node on a ship sets them all off.
 Implosion Mortar: where the shell ends, hostile fighters and missiles within 350 are pulled in, then crushed.
 Dormant Swarm: shots go dormant and wait up to 12 seconds, waking to strike the first hostile nearby.

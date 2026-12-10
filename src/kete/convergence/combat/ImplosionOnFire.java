@@ -34,7 +34,7 @@ import java.util.List;
  * shockwave ring (see {@link Rings}).
  */
 public class ImplosionOnFire implements OnFireEffectPlugin {
-    static final float RADIUS = 350f, CORE = 140f, PULL = 1.5f, PULL_ACCEL = 1100f, CRUSH = 200f;
+    static final float RADIUS = 350f, CORE = 140f, PULL = 1.5f, PULL_ACCEL = 1100f, CRUSH = 300f;
     static final int MAX_ACTIVE = 20;
     static final Color FLASH = new Color(255, 90, 110, 255);
     /** Seconds the shockwave ring takes to burst outward after the fold snaps shut. */

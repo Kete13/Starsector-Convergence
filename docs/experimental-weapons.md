@@ -17,7 +17,7 @@ Test-only; no campaign distribution until approved.
 Use separate weapon IDs and test variants; stage hulls have built-in weapons, so use vanilla test hulls initially or dedicated test skins. Never let child projectiles trigger recursive effects. Respect shields, ownership, phase state and target death. Cap active fragments and nodes. Preserve baseline mission and generators.
 
 ## Status
-All ten weapons and all nine strikecraft wings are built. **Approved in game:** Recursion Cannon, Bifurcation Lance, Echo Cannon, Predatory Munitions, Dormant Swarm, Lattice Seeder, Entanglement Beam, Consumption Ray, Synaptic Discharge. **Awaiting review:** Implosion Mortar (slower spiral; after the snap, four clean, evenly spaced wavefronts run outward at a steady speed, like a sound wave). **Not yet reviewed:** all nine wings.
+All ten weapons and all nine strikecraft wings are built. **Approved in game:** Recursion Cannon, Bifurcation Lance, Echo Cannon, Predatory Munitions, Dormant Swarm, Lattice Seeder, Entanglement Beam, Consumption Ray, Synaptic Discharge. **Awaiting review:** Implosion Mortar (slower spiral; after the snap, four clean, evenly spaced wavefronts run outward at a steady speed, like a sound wave). All nine wings approved. **Balance:** rebalanced to be top tier against vanilla (see the comparison below), awaiting testing.
 - *Convergence Experimental: Target Range* (`data/missions/conv_exp_range`): one unarmed Onslaught that can't move, turn, fire or die (`TargetRange`: 1,000,000 hull, armour restored every 5 seconds). Every 5 seconds each test ship shows the damage per second it dealt to it, and the target shows the total.
 - *Convergence Experimental: Fleet Battle* (`data/missions/conv_exp_weapons`): against a mixed fleet with shielded, unshielded, fast and carrier ships.
 
@@ -34,47 +34,67 @@ Every experimental effect is powered by the firing ship's lattice reserve (`Expe
 | Predatory Munitions | from 60% of its flight a shot curves (110°/s at most) toward the nearest hostile within 900; at the end of its range it renews seamlessly and keeps curving | passes (3 → 1) |
 | Synaptic Discharge | lightning to more hostiles within 450 of each other, 40% damage and EMP each | jumps (3 → 1) |
 | Entanglement Beam | 4 s of contact slows speed, acceleration and turning | strongest slow (50% at full) |
-| Consumption Ray | heals the firing ship from hull damage dealt | heal share (5% at full) |
-| Lattice Seeder | hull hits seed nodes (20 dps for 8 s); the 5th node on a ship bursts all (90 each) | node damage and burst |
-| Implosion Mortar | where the shell ends, pulls hostile fighters and missiles within 350 for 1.5 s, then crushes those within 140 (200 damage) | pull and crush |
+| Consumption Ray | heals the firing ship from hull damage dealt | heal share (10% at full) |
+| Lattice Seeder | hull hits seed nodes (30 dps for 8 s); the 5th node on a ship bursts all (120 each) | node damage and burst |
+| Implosion Mortar | where the shell ends, pulls hostile fighters and missiles within 350 for 1.5 s, then crushes those within 140 (300 damage) | pull and crush |
 | Dormant Swarm | shots go dormant after 0.45 s, wait 12 s, wake at a hostile within 450 | woken damage |
 
 Experimental weapons don't get the Convergence weapons' hull and armour bonus or burn (`ConvergenceWeapons` skips `conv_exp_`), so their numbers compare cleanly.
 
 | Weapon | Id | Stats (all medium energy) | Colour |
 |---|---|---|---|
-| Recursion Cannon | `conv_exp_recursion` | 700 range, 240 damage, 0.8 shots/s, 12 OP | crimson |
-| Bifurcation Lance | `conv_exp_bifurcation` | 800 range, 400 damage split into 8 × 50, 0.67 shots/s, 12 OP | crimson |
-| Echo Cannon | `conv_exp_echo` | 700 range, 80 damage + 2 echoes × 160 (speed 900, echoes 1600), one shot per 1.5 s, 10 OP | crimson |
-| Predatory Munitions | `conv_exp_predatory` | 600 range, 150 damage, 2 shots/s, 10 OP | crimson |
-| Synaptic Discharge | `conv_exp_synaptic` | 600 range, 200 damage + 200 EMP, 1 shot/s, 11 OP | crimson |
-| Entanglement Beam | `conv_exp_entanglement` | beam, 700 range, 120 dps, 10 OP | crimson |
-| Consumption Ray | `conv_exp_consumption` | beam, 600 range, 250 dps, 12 OP | crimson |
-| Lattice Seeder | `conv_exp_seeder` | 650 range, 120 damage, 1.67 shots/s, 10 OP | crimson |
-| Implosion Mortar | `conv_exp_implosion` | 900 range, 300 damage, 0.5 shots/s, 12 OP | crimson |
-| Dormant Swarm | `conv_exp_swarm` | 700 range, bursts of 4 × 90, one burst per 2.45 s, 11 OP | crimson |
+| Recursion Cannon | `conv_exp_recursion` | 750 range, 350 damage, 1 shot/s, 13 OP | crimson |
+| Bifurcation Lance | `conv_exp_bifurcation` | 900 range, 600 damage split into 8 × 75, 0.8 shots/s, 13 OP | crimson |
+| Echo Cannon | `conv_exp_echo` | 750 range, 150 damage + 2 echoes × 300 (speed 900, echoes 1600), one shot per 1.5 s, 12 OP | crimson |
+| Predatory Munitions | `conv_exp_predatory` | 700 range, 220 damage, 2.2 shots/s, 12 OP | crimson |
+| Synaptic Discharge | `conv_exp_synaptic` | 700 range, 300 damage + 300 EMP, 1 shot/s, 13 OP | crimson |
+| Entanglement Beam | `conv_exp_entanglement` | beam, 900 range, 250 dps, 12 OP | crimson |
+| Consumption Ray | `conv_exp_consumption` | beam, 700 range, 400 dps, 14 OP | crimson |
+| Lattice Seeder | `conv_exp_seeder` | 750 range, 180 damage, 1.67 shots/s, 12 OP | crimson |
+| Implosion Mortar | `conv_exp_implosion` | 1000 range, 600 damage, one shot per 1.6 s, 13 OP | crimson |
+| Dormant Swarm | `conv_exp_swarm` | 800 range, bursts of 4 × 160, one burst per 2.05 s, 12 OP | crimson |
 
 Projectile behaviours run in `ExperimentalShots`, one engine plugin. `onFireEffect` is declared in the **.proj** file: Starsector reads onFire hooks from the projectile spec, and ignores them in a .wpn. Projectiles it spawns never start a behaviour of their own (a `spawning` flag plus a weak set of spawned children); at most 300 behaviours run at once. Nodes (`LatticeNodes`, max 150, 5 per ship) and spores (`SwarmOnFire.Field`, max 60) are drawn effects, not entities. Children that need their own speed, sprite or guidance spawn from hidden weapons (`conv_exp_echo_ghost`, `conv_exp_swarm_wake`, `conv_exp_f_brood_seeker`); never spawn by projectile spec id alone, as such a shot has no speed or range and vanishes at once.
 
 ### Against base-game medium energy weapons
-Sustained figures at full reserve, assuming every part lands (fragments, all splits, echoes, every arc jump); vanilla stats from 0.98 `weapon_data.csv`.
+Balanced to be top tier: every one out-damages the Pulse Laser, and most match or beat the Heavy Blaster at around half its flux per damage, while staying below the restricted Omega weapons (Cryoblaster, Cryoflamer). Sustained figures at full reserve; "with effect" assumes every part lands (fragments, all splits, echoes, every arc jump, nodes). Vanilla from 0.98 `weapon_data.csv`, burst beams and ammo weapons averaged over their cycle.
 
-| Weapon | OP | Range | Damage per hit | DPS | Flux/s | Flux per damage |
+| Weapon | OP | Range | Damage per hit | DPS | With effect | Flux/s | Flux per damage |
+|---|---|---|---|---|---|---|---|
+| Heavy Blaster | 12 | 600 | 500 | 500 | | 720 | 1.44 |
+| Pulse Laser | 10 | 600 | 100 | 300 | | 240 | 0.80 |
+| Phase Lance | 10 | 600 | beam, bursts | about 175 | | 157 | 0.90 |
+| Heavy Burst Laser | 9 | 600 | beam, bursts | about 120 | | 80 | 0.67 |
+| Ion Pulser | 11 | 500 | 90 (+600 EMP) | 180 | | 200 | 1.11 |
+| Graviton Beam | 9 | 1000 | beam, kinetic | 100 | | 75 | 0.75 |
+| *Cryoblaster (Omega)* | 16 | 600 | 1400 | 1400 | | 500 | 0.36 |
+| Recursion Cannon | 13 | 750 | 350 + 4 × 53 | 350 | 560 | 420 | 0.75 |
+| Bifurcation Lance | 13 | 900 | 600 → 8 × 75 | 480 | 480 | 360 | 0.75 |
+| Echo Cannon | 12 | 750 | 150 + 2 × 300 | 100 | 500 | 300 | 0.60 |
+| Predatory Munitions | 12 | 700 | 220 | 489 | 489 | 400 | 0.82 |
+| Synaptic Discharge | 13 | 700 | 300 (+300 EMP) + 3 × 120 | 300 | 660 | 330 | 0.50 |
+| Lattice Seeder | 12 | 750 | 180 + nodes | 300 | about 590 on hull | 300 | 0.51 |
+| Implosion Mortar | 13 | 1000 | 600, crush 300 | 375 | 375 + crush | 300 | 0.80 |
+| Dormant Swarm | 12 | 800 | 4 × 160 | 312 | 312 | 273 | 0.87 |
+| Entanglement Beam | 12 | 900 | beam, 50% slow | 250 | 250 | 200 | 0.80 |
+| Consumption Ray | 14 | 700 | beam, 10% heal | 400 | 400 | 360 | 0.90 |
+
+### Wings against vanilla
+Each beats its nearest vanilla equivalent on cost, durability or both, before its effect:
+
+| Wing | Role | Fighters | OP | Refit | Hull / armour / speed | Vanilla equivalent |
 |---|---|---|---|---|---|---|
-| Heavy Blaster | 12 | 600 | 500 | 500 | 720 | 1.44 |
-| Pulse Laser | 10 | 600 | 100 | 300 | 240 | 0.80 |
-| Ion Pulser | 11 | 500 | 90 (+600 EMP) | 180 | 200 | 1.11 |
-| Graviton Beam | 9 | 1000 | beam, kinetic | 100 | 75 | 0.75 |
-| Recursion Cannon | 12 | 700 | 240, then 4 × 36 | 307 (192 without fragments) | 192 | 0.63 |
-| Bifurcation Lance | 12 | 800 | 400 → 8 × 50 | 267 | 253 | 0.95 |
-| Echo Cannon | 10 | 700 | 80, then 2 × 160 | 267 (53 without echoes) | 160 | 0.60 |
-| Predatory Munitions | 10 | 600 | 150 | 300 | 300 | 1.00 |
-| Synaptic Discharge | 11 | 600 | 200 (+200 EMP), then 3 × 80 | 440 with three jumps (200 alone) | 240 | 0.55 |
-| Entanglement Beam | 10 | 700 | beam | 120 | 130 | 1.08 |
-| Consumption Ray | 12 | 600 | beam | 250 | 275 | 1.10 |
-| Lattice Seeder | 10 | 650 | 120, then nodes | about 400 on hull (200 on shields) | 217 | 0.54 on hull |
-| Implosion Mortar | 12 | 900 | 300 | 150 | 165 | 1.10 |
-| Dormant Swarm | 11 | 700 | 90 | 147 | 147 | 1.00 |
+| Synapse | Heavy fighter | 3 | 12 | 10 | 800 / 150 / 240 | Warthog 12 OP, 750 / 200 / 130; Broadsword 8 OP, 750 / 100 / 200 |
+| Mandible | Assault | 4 | 9 | 8 | 500 / 75 / 300 | Lux 10 OP, 4 × 400 / 60 / 220 |
+| Ganglion | Support | 3 | 12 | 12 | 500 / 75 / 220 | Sarissa 12 OP, 3 × 750 / 200 / 140 |
+| Brood | Bomber | 2 | 16 | 15 | 550 / 75 / 200 | Dagger 18 OP, 3 × 300 / 10 / 175 |
+| Inoculator | Bomber | 2 | 14 | 15 | 500 / 75 / 210 | Perdition 18 OP, 3 × 400 / 50 / 140 |
+| Collapse | Siege bomber | 1 | 18 | 20 | 1200 / 200 / 170 | Trident 20 OP, 2 × 500 / 25 / 130 |
+| Reflex | Interceptor | 6 | 5 | 4 | 180 / 15 / 360 | Wasp 5 OP, 6 × 100 / 10 / 325 |
+| Antibody | Defensive interceptor | 4 | 8 | 8 | 300 / 30 / 330 | Spark 8 OP, 5 × 300 / 20 / 335 |
+| Phage | Expendable | 5 | 6 | 4 | 150 / 10 / 380 | Talon 2 OP, 4 × 200 / 25 / 325 |
+
+Their weapons: Synapse 100-damage Recursion gun; Mandible 60 per bite (+60% on hull); Ganglion 50 + nodes (15 dps, 70 burst); Brood 1200 torpedo into six seekers; Inoculator 700 torpedo planting three nodes (40 dps, 160 burst); Collapse 2500 implosion torpedo; Reflex 35 pulse; Antibody 30 point-defence pulse and 100 + 500 EMP missiles; Phage 35 pulse and a 150 + 600 EMP death discharge.
 
 ### Strikecraft
 See docs/strikecraft.md. Built by `tools/make_experimental_wings.py` (hulls, `ship_data.csv`, `wing_data.csv`, variants) from the approved sprites; their weapons are hidden (`SYSTEM`) `conv_exp_f_*` rows. The shared mechanics in strikecraft.md (distributed consciousness, cannibalisation and so on) are not built yet.
