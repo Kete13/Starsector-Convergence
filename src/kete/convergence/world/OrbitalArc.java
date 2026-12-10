@@ -80,6 +80,13 @@ public final class OrbitalArc {
         float r = radius + (v - centre(u,image)) * width(radius,image) * aspect(image);
         return r * (float)Math.sin((u - 0.5f) * 2f * halfAngle(image));
     }
+    /** x and y together into out[0], out[1]: one centreline sample and one sine and cosine. */
+    public static void xy(float u, float v, float radius, int image, float[] out) {
+        float r = radius + (v - centre(u,image)) * width(radius,image) * aspect(image);
+        double a = (u - 0.5f) * 2f * halfAngle(image);
+        out[0] = r * (float)Math.sin(a);
+        out[1] = r * (float)Math.cos(a) - radius;
+    }
     public static float y(float u, float v, float radius, int image) {
         float r = radius + (v - centre(u,image)) * width(radius,image) * aspect(image);
         return r * (float)Math.cos((u - 0.5f) * 2f * halfAngle(image)) - radius;

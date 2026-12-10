@@ -78,6 +78,9 @@ public class MistStorm extends BaseCustomEntityPlugin {
                 if(sprite==null)sprite=Global.getSettings().getSprite("conv_mist",String.format(java.util.Locale.ROOT,"cloud_%02d",image));
                 mapSprite=sprite;
             }
+            meshCols = image >= 7 ? ORBIT_COLS : ROUND;  // the map draws clouds small: the base grid is plenty
+            meshRows = image >= 7 ? ORBIT_ROWS : ROUND;
+            view = null;
             if(mapSprite!=null)renderCloud(entity.getLocation().x*factor,entity.getLocation().y*factor,opacity*alpha,factor,mapSprite);
         });
     }
@@ -207,7 +210,9 @@ public class MistStorm extends BaseCustomEntityPlugin {
         if (sprite == null || sprite.getTextureWidth() <= 0f) return; // art missing: nothing to draw
         float alpha = opacity * viewport.getAlphaMult();
         float x = entity.getLocation().x, y = entity.getLocation().y;
+        meshFor(viewport, x, y);
         renderCloud(x, y, alpha);
+        view = null;
         renderInternalFlash(x, y, alpha);
         if (flash <= 0f || !showBolts) return;
         GL11.glPushAttrib(GL11.GL_ALL_ATTRIB_BITS);
@@ -222,8 +227,54 @@ public class MistStorm extends BaseCustomEntityPlugin {
         } finally { GL11.glPopAttrib(); }
     }
 
-    /** Mesh for the orbital (arc) clouds: columns along the arc, rows across it. */
-    static final int ORBIT_COLS = 128, ORBIT_ROWS = 24;
+    /**
+     * The cloud is drawn as a grid bent by the arc and the wave motion, so the texture between grid points is bent in
+     * straight pieces. Cells are kept about MESH_PX pixels across on screen however far the camera zooms in: a coarse
+     * pass (the base grid: ORBIT_COLS x ORBIT_ROWS for arcs, ROUND x ROUND for round clouds) finds the part of the
+     * cloud on screen, and only that part is drawn at the fine size, so the work follows the screen, not the zoom
+     * (at most MAX_CELLS cells). Off-screen cells are skipped. The system map uses the base grid.
+     */
+    static final int ORBIT_COLS = 128, ORBIT_ROWS = 24, ROUND = 32;
+    static final float MESH_PX = 14f;
+    static final int MAX_CELLS = 16000;
+    private transient int meshCols = ROUND, meshRows = ROUND;
+    /** Screen pixels per world unit while drawing in the world. */
+    private transient float meshPx;
+    /** The visible area in the cloud's own frame (minX, minY, maxX, maxY) while drawing in the world, else null. */
+    private transient float[] view;
+
+    /** Notes this frame's zoom and works out the visible area in the cloud's frame. */
+    private void meshFor(ViewportAPI viewport, float cx, float cy) {
+        meshCols = image >= 7 ? ORBIT_COLS : ROUND;
+        meshRows = image >= 7 ? ORBIT_ROWS : ROUND;
+        meshPx = 1f / Math.max(0.05f, viewport.getViewMult());
+        // the view's corners, taken into the cloud's frame (undo translate and rotate); a margin for the wave motion
+        float a = (float) Math.toRadians(-angle), cos = (float) Math.cos(a), sin = (float) Math.sin(a);
+        float[] xs = {viewport.getLLX(), viewport.getLLX() + viewport.getVisibleWidth()};
+        float[] ys = {viewport.getLLY(), viewport.getLLY() + viewport.getVisibleHeight()};
+        float minX = Float.MAX_VALUE, minY = Float.MAX_VALUE, maxX = -Float.MAX_VALUE, maxY = -Float.MAX_VALUE;
+        for (float wx : xs) for (float wy : ys) {
+            float dx = wx - cx, dy = wy - cy;
+            float lx = dx * cos - dy * sin, ly = dx * sin + dy * cos;
+            minX = Math.min(minX, lx); maxX = Math.max(maxX, lx);
+            minY = Math.min(minY, ly); maxY = Math.max(maxY, ly);
+        }
+        float margin = 0.05f * Math.max(maxX - minX, maxY - minY);
+        view = new float[]{minX - margin, minY - margin, maxX + margin, maxY + margin};
+    }
+
+    /** The cloud's length along u and across v, in world units. */
+    private float extentU() {
+        return image >= 7 ? arcRadius() * 2f * OrbitalArc.halfAngle(image) : diameter;
+    }
+
+    private float extentV() {
+        return image >= 7 ? OrbitalArc.width(arcRadius(), image) * OrbitalArc.aspect(image) : diameter;
+    }
+
+    private static int clamp(int v, int lo, int hi) {
+        return Math.max(lo, Math.min(hi, v));
+    }
 
     private void renderCloud(float x,float y,float alpha){renderCloud(x,y,alpha,1f,sprite);}
     private void renderCloud(float x, float y, float alpha,float scale,SpriteAPI tex) {
@@ -241,21 +292,78 @@ public class MistStorm extends BaseCustomEntityPlugin {
             GL11.glEnable(GL11.GL_BLEND);
             GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
             GL11.glColor4f(1f, 1f, 1f, alpha);
-            // Orbital clouds are long, thin arcs: many more columns along the arc than across it, so the bend and
-            // the wave motion stay smooth; round clouds keep an even grid.
-            int cols = image >= 7 ? ORBIT_COLS : 32, rows = image >= 7 ? ORBIT_ROWS : 32;
+            // 1. the base grid; in the world, also the window of it that is on screen
+            float u0 = 0f, u1 = 1f, v0 = 0f, v1 = 1f;
+            int cols = meshCols, rows = meshRows;
+            if (view != null) {
+                Grid base = grid(0f, 1f, 0f, 1f, cols, rows);
+                int lo = cols, hi = -1, top = rows, bottom = -1;
+                for (int iy = 0; iy < rows; iy++) for (int ix = 0; ix < cols; ix++) {
+                    if (base.off(ix, iy)) continue;
+                    lo = Math.min(lo, ix); hi = Math.max(hi, ix); top = Math.min(top, iy); bottom = Math.max(bottom, iy);
+                }
+                if (hi < 0) return;  // nothing of this cloud on screen
+                u0 = Math.max(0, lo - 1) / (float) cols; u1 = Math.min(cols, hi + 2) / (float) cols;
+                v0 = Math.max(0, top - 1) / (float) rows; v1 = Math.min(rows, bottom + 2) / (float) rows;
+                // 2. that window at the fine size: about MESH_PX pixels a cell
+                cols = Math.max(1, (int) Math.ceil((u1 - u0) * extentU() * meshPx / MESH_PX));
+                rows = Math.max(1, (int) Math.ceil((v1 - v0) * extentV() * meshPx / MESH_PX));
+                cols = Math.max(cols, Math.round(meshCols * (u1 - u0)));
+                rows = Math.max(rows, Math.round(meshRows * (v1 - v0)));
+                if ((long) cols * rows > MAX_CELLS) {
+                    float k = (float) Math.sqrt(MAX_CELLS / (double) ((long) cols * rows));
+                    cols = Math.max(1, (int) (cols * k)); rows = Math.max(1, (int) (rows * k));
+                }
+            }
+            Grid g = grid(u0, u1, v0, v1, cols, rows);
+            float tw = tex.getTextureWidth(), th = tex.getTextureHeight();
             GL11.glBegin(GL11.GL_QUADS);
             for (int iy = 0; iy < rows; iy++) for (int ix = 0; ix < cols; ix++) {
-                float u0 = ix / (float) cols, u1 = (ix + 1) / (float) cols;
-                float v0 = iy / (float) rows, v1 = (iy + 1) / (float) rows;
-                gasVertex(u0, v0);
-                gasVertex(u1, v0);
-                gasVertex(u1, v1);
-                gasVertex(u0, v1);
+                if (view != null && g.off(ix, iy)) continue;
+                int a = iy * (cols + 1) + ix, b = a + 1, c = a + cols + 2, d = a + cols + 1;
+                float ua = u0 + (u1 - u0) * ix / cols, ub = u0 + (u1 - u0) * (ix + 1) / cols;
+                float va = v0 + (v1 - v0) * iy / rows, vb = v0 + (v1 - v0) * (iy + 1) / rows;
+                GL11.glTexCoord2f(ua * tw, va * th); GL11.glVertex2f(g.x[a], g.y[a]);
+                GL11.glTexCoord2f(ub * tw, va * th); GL11.glVertex2f(g.x[b], g.y[b]);
+                GL11.glTexCoord2f(ub * tw, vb * th); GL11.glVertex2f(g.x[c], g.y[c]);
+                GL11.glTexCoord2f(ua * tw, vb * th); GL11.glVertex2f(g.x[d], g.y[d]);
             }
             GL11.glEnd();
         } finally { GL11.glPopMatrix(); GL11.glPopAttrib(); }
     }
+    /** A patch of the mesh: vertex positions over u0..u1 x v0..v1, each worked out once. */
+    private final class Grid {
+        final int cols;
+        final float[] x, y;
+
+        Grid(int cols, int rows) {
+            this.cols = cols;
+            x = new float[(cols + 1) * (rows + 1)];
+            y = new float[x.length];
+        }
+
+        /** True if cell (ix, iy) lies wholly outside the visible area (in the cloud's frame). */
+        boolean off(int ix, int iy) {
+            int a = iy * (cols + 1) + ix, b = a + 1, c = a + cols + 2, d = a + cols + 1;
+            float minX = Math.min(Math.min(x[a], x[b]), Math.min(x[c], x[d]));
+            float maxX = Math.max(Math.max(x[a], x[b]), Math.max(x[c], x[d]));
+            float minY = Math.min(Math.min(y[a], y[b]), Math.min(y[c], y[d]));
+            float maxY = Math.max(Math.max(y[a], y[b]), Math.max(y[c], y[d]));
+            return maxX < view[0] || minX > view[2] || maxY < view[1] || minY > view[3];
+        }
+    }
+
+    private Grid grid(float u0, float u1, float v0, float v1, int cols, int rows) {
+        Grid g = new Grid(cols, rows);
+        float[] p = new float[2];
+        for (int iy = 0; iy <= rows; iy++) for (int ix = 0; ix <= cols; ix++) {
+            local(u0 + (u1 - u0) * ix / cols, v0 + (v1 - v0) * iy / rows, p);
+            g.x[iy * (cols + 1) + ix] = p[0];
+            g.y[iy * (cols + 1) + ix] = p[1];
+        }
+        return g;
+    }
+
     private void gasVertex(float u, float v) {
         SpriteAPI t = drawing != null ? drawing : sprite;
         GL11.glTexCoord2f(u * t.getTextureWidth(), v * t.getTextureHeight());
@@ -271,6 +379,18 @@ public class MistStorm extends BaseCustomEntityPlugin {
         float du = CloudMotion.x(u, v, waveTime, motion);
         float dv = CloudMotion.y(u, v, waveTime, motion);
         return image >= 7 ? OrbitalArc.y(u + du * 0.3f, v + dv * 0.3f, arcRadius(), image) : (v - 0.5f + dv) * diameter;
+    }
+    /** localX and localY together (the motion and the arc worked out once): the mesh's hot path. */
+    private void local(float u, float v, float[] out) {
+        float du = CloudMotion.x(u, v, waveTime, motion);
+        float dv = CloudMotion.y(u, v, waveTime, motion);
+        if (image >= 7) {
+            OrbitalArc.xy(u + du * 0.3f, v + dv * 0.3f, arcRadius(), image, out);
+        } else {
+            out[0] = (u - 0.5f + du) * diameter;
+            out[1] = (v - 0.5f + dv) * diameter;
+        }
+        if (mirrored) out[0] = -out[0];
     }
     private void cloudVertex(float u, float v) { GL11.glVertex2f(localX(u, v), localY(u, v)); }
 
