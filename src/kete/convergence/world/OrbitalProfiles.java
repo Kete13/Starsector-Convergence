@@ -266,8 +266,19 @@ final class OrbitalProfiles {
         "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
         "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
     };
+    /** Smoothed spines (OrbitalArc.smooth: their end samples are margin noise); twice the samples, twice the sigma. */
+    private static final float[] S_9 = OrbitalArc.smooth(CENTRE_9, null, OrbitalArc.SMOOTH_SIGMA * 2f);
+    private static final float[] S_10 = OrbitalArc.smooth(CENTRE_10, ends(CENTRE_10.length, 2), OrbitalArc.SMOOTH_SIGMA * 2f);
+
+    /** All samples but the given number at each end, which fall in the sprite's margin. */
+    private static boolean[] ends(int n, int margin) {
+        boolean[] ok = new boolean[n];
+        for (int i = margin; i < n - margin; i++) ok[i] = true;
+        return ok;
+    }
+
     static float centre(float u, int image) {
-        float[] values = image == 10 ? CENTRE_10 : CENTRE_9;
+        float[] values = image == 10 ? S_10 : S_9;
         float p = Math.max(0f, Math.min(1f,u)) * (values.length-1);
         int a = (int)p, b = Math.min(values.length-1,a+1);
         return values[a] + (values[b]-values[a])*(p-a);
