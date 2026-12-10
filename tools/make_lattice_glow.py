@@ -55,7 +55,7 @@ def strength(r, g, b, severed):
     return min(1.0, (s - 0.4) * 1.6) * min(1.0, v * 1.3)
 
 
-def mask(sprite_path, severed):
+def mask(sprite_path, severed, dense=False):
     im = Image.open(sprite_path).convert("RGBA")
     w, h = im.size
     px = im.load()
@@ -72,9 +72,11 @@ def mask(sprite_path, severed):
     small = m.resize((max(1, int(w * SCALE)), max(1, int(h * SCALE))), Image.LANCZOS)
     # a bright core, plus a bloom that spills onto the hull around the lattice (light added onto red lattice
     # barely shows; on the grey hull beside it, it does). Severed nodes are small, so their bloom is wider.
-    core = small.filter(ImageFilter.GaussianBlur(0.6)).point(lambda v: min(255, int(v * 1.6)))
-    near = small.filter(ImageFilter.GaussianBlur(3.5 if severed else 2.5)).point(lambda v: min(255, int(v * (6.0 if severed else 3.0))))
-    far = small.filter(ImageFilter.GaussianBlur(8.0 if severed else 6.0)).point(lambda v: min(255, int(v * (5.0 if severed else 2.2))))
+    # dense: art with lots of lattice (the Unbroken Vigil) gets a tight, weak halo, or the whole hull washes out
+    wide = severed and not dense
+    core = small.filter(ImageFilter.GaussianBlur(0.6)).point(lambda v: min(255, int(v * (0.9 if dense else 1.6))))
+    near = small.filter(ImageFilter.GaussianBlur(3.5 if wide else 2.0)).point(lambda v: min(255, int(v * (6.0 if wide else 1.2 if dense else 3.0))))
+    far = small.filter(ImageFilter.GaussianBlur(8.0 if wide else 6.0)).point(lambda v: min(255, int(v * (5.0 if wide else 0.5 if dense else 2.2))))
     alpha = ImageChops.lighter(ImageChops.lighter(core, near), far)
     # keep the light on the ship: nothing outside the hull's own silhouette (slightly grown)
     sil = im.getchannel("A").resize(small.size, Image.LANCZOS).filter(ImageFilter.MaxFilter(3))
