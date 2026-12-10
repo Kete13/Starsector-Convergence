@@ -224,6 +224,24 @@ def cut_nodes(sheet):
         print(name, im.size)
 
 
+def ripple_ring(size=256):
+    """A clean wavefront for the Implosion Mortar's ripple: a sharp bright crest at the edge with a soft band
+    trailing inside it, like a pressure wave. White, tinted in game; perfectly round."""
+    import math
+    im = Image.new("RGBA", (size, size))
+    px = im.load()
+    c = (size - 1) / 2
+    for y in range(size):
+        for x in range(size):
+            r = math.hypot(x - c, y - c) / c
+            crest = math.exp(-((r - 0.93) / 0.018) ** 2)
+            trail = 0.35 * math.exp(-((r - 0.84) / 0.06) ** 2) if r < 0.93 else 0.0
+            a = min(1.0, crest + trail)
+            if a > 0.004:
+                px[x, y] = (255, 255, 255, int(255 * a))
+    return im
+
+
 def node_glow(size=32):
     """A soft round glow for lattice nodes and dormant spores, tinted in game."""
     im = Image.new("RGBA", (size, size))
@@ -294,6 +312,7 @@ def main():
         im.save(os.path.join(OUT, name + ".png"))
         print(name, im.size)
     node_glow().save(os.path.join(OUT, "node.png"))
+    ripple_ring().save(os.path.join(OUT, "ripple_ring.png"))
     cut_nodes(Image.open(SHEET).convert("RGB"))
     cut_rings(Image.open(SHEET).convert("RGB"))
     cut_swarm(Image.open(SHEET).convert("RGB"))

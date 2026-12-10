@@ -8,7 +8,8 @@
 			"node_3": "graphics/weapons/convergence/experimental/node_3.png",
 			"implosion_ring": "graphics/weapons/convergence/experimental/implosion_ring.png",
 			"shockwave_ring": "graphics/weapons/convergence/experimental/shockwave_ring.png",
-			"swarm_dormant": "graphics/weapons/convergence/experimental/swarm_dormant.png"
+			"swarm_dormant": "graphics/weapons/convergence/experimental/swarm_dormant.png",
+			"ripple_ring": "graphics/weapons/convergence/experimental/ripple_ring.png"
 		},
 		"characters": {
 			"conv_captain_bearded_man_taken": "graphics/portraits/convergence/complete/captain_bearded_man/taken.png",

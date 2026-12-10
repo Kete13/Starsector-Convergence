@@ -37,13 +37,14 @@ public class ImplosionOnFire implements OnFireEffectPlugin {
     static final float RADIUS = 350f, CORE = 140f, PULL = 1.5f, PULL_ACCEL = 1100f, CRUSH = 200f;
     static final int MAX_ACTIVE = 20;
     static final Color FLASH = new Color(255, 90, 110, 255);
-    static final Color RIPPLE_TINT = new Color(255, 60, 80, 110);
     /** Seconds the shockwave ring takes to burst outward after the fold snaps shut. */
     static final float SHOCK = 0.45f;
-    /** The ripple after the snap: RIPPLES rings, RIPPLE_GAP apart, each running out to RIPPLE_REACH × the fold's
-     *  radius over RIPPLE_TIME, wavering as they go; ships the waves cross shimmer. */
-    static final int RIPPLES = 3;
-    static final float RIPPLE_GAP = 0.09f, RIPPLE_TIME = 0.7f, RIPPLE_REACH = 1.5f;
+    /** The ripple after the snap, like a sound wave: RIPPLES clean, round wavefronts (ripple_ring.png), evenly
+     *  RIPPLE_GAP apart, each running out at a steady speed to RIPPLE_REACH × the fold's radius over RIPPLE_TIME and
+     *  fading as it goes. */
+    static final int RIPPLES = 4;
+    static final float RIPPLE_GAP = 0.12f, RIPPLE_TIME = 0.9f, RIPPLE_REACH = 1.6f;
+    static final Color WAVE = new Color(255, 120, 135, 255);
     static final float AFTER = Math.max(SHOCK, (RIPPLES - 1) * RIPPLE_GAP + RIPPLE_TIME);
     private static int active;
     private static CombatEngineAPI activeIn;  // the battle `active` counts for; a new battle starts from zero
@@ -159,7 +160,7 @@ public class ImplosionOnFire implements OnFireEffectPlugin {
         static final String KEY = "conv_exp_implosion_rings";
         final List<Fold> folds = new ArrayList<>();
         CombatEngineAPI engine;
-        SpriteAPI spiral, shock;
+        SpriteAPI spiral, shock, wave;
 
         static Rings get(CombatEngineAPI e) {
             Object o = e.getCustomData().get(KEY);
@@ -182,33 +183,14 @@ public class ImplosionOnFire implements OnFireEffectPlugin {
             for (Iterator<Fold> it = folds.iterator(); it.hasNext(); ) {
                 Fold f = it.next();
                 if (f.age >= PULL) f.age += amount;
-                if (f.age >= PULL + AFTER) {
-                    it.remove();
-                } else if (f.age >= PULL) {
-                    shimmer(f);
-                }
+                if (f.age >= PULL + AFTER) it.remove();
             }
         }
 
-        /** Ships a ripple front is passing over shimmer, so the wave reads as passing through them. */
-        void shimmer(Fold f) {
-            for (int i = 0; i < RIPPLES; i++) {
-                float t = (f.age - PULL - i * RIPPLE_GAP) / RIPPLE_TIME;
-                if (t < 0f || t > 1f) continue;
-                float front = ripple(f, t) / 2f;
-                for (ShipAPI s : engine.getShips()) {
-                    if (s.isHulk()) continue;
-                    float d = Math.abs(Misc.getDistance(f.centre, s.getLocation()) - front);
-                    if (d < s.getCollisionRadius() * 0.6f + 20f) {
-                        s.setJitter(KEY, RIPPLE_TINT, (1f - t) * 0.6f, 2, 3f, 9f * (1f - t));
-                    }
-                }
-            }
-        }
-
+        /** Diameter of a wavefront t (0..1) through its run: steady speed, from the core outward. */
         static float ripple(Fold f, float t) {
-            float e = 1f - (1f - t) * (1f - t) * (1f - t);   // fast out, easing to a stop
-            return f.core * 1.2f + (f.radius * 2f * RIPPLE_REACH - f.core * 1.2f) * e;
+            float from = f.core * 1.2f, to = f.radius * 2f * RIPPLE_REACH;
+            return from + (to - from) * t;
         }
 
         @Override
@@ -225,10 +207,11 @@ public class ImplosionOnFire implements OnFireEffectPlugin {
         public void render(CombatEngineLayers layer, ViewportAPI viewport) {
             Guard.run("Implosion Mortar", () -> {
                 if (folds.isEmpty()) return;
-                if (spiral == null || shock == null) {
+                if (spiral == null || shock == null || wave == null) {
                     spiral = Global.getSettings().getSprite("conv_exp", "implosion_ring");
                     shock = Global.getSettings().getSprite("conv_exp", "shockwave_ring");
-                    if (spiral == null || shock == null) return;
+                    wave = Global.getSettings().getSprite("conv_exp", "ripple_ring");
+                    if (spiral == null || shock == null || wave == null) return;
                 }
                 for (Fold f : folds) {
                     if (!viewport.isNearViewport(f.centre, f.radius * RIPPLE_REACH * 1.1f)) continue;
@@ -252,15 +235,16 @@ public class ImplosionOnFire implements OnFireEffectPlugin {
                             shock.setAlphaMult(1f - t);
                             shock.renderAtCenter(f.centre.x, f.centre.y);
                         }
-                        for (int i = 0; i < RIPPLES; i++) {  // the ripple: waves running out behind it, wavering
+                        wave.setAdditiveBlend();
+                        wave.setColor(WAVE);
+                        wave.setAngle(0f);
+                        for (int i = 0; i < RIPPLES; i++) {  // the ripple: even, round wavefronts running outward
                             float t = (after - i * RIPPLE_GAP) / RIPPLE_TIME;
                             if (t < 0f || t > 1f) continue;
                             float size = ripple(f, t);
-                            float waver = 1f + 0.04f * (float) Math.sin(t * 40f + i * 2f);
-                            shock.setSize(size * waver, size / waver);
-                            shock.setAngle(i * 37f);
-                            shock.setAlphaMult((1f - t) * (1f - t) * (0.9f - 0.2f * i));
-                            shock.renderAtCenter(f.centre.x, f.centre.y);
+                            wave.setSize(size, size);
+                            wave.setAlphaMult((1f - t) * (1f - 0.15f * i));
+                            wave.renderAtCenter(f.centre.x, f.centre.y);
                         }
                     }
                 }
