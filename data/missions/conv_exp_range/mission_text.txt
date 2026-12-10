@@ -6,17 +6,17 @@ Every test ship is named after the weapon or wings it carries. The Medusas carry
 
 LATTICE RESERVE: every experimental effect is powered by the firing ship's lattice reserve. All test ships are Converged and start with a full reserve, so effects start at 100%; as the reserve drains (it pays for the lattice's repairs) they weaken, down to 35% when empty. Fighters use their carrier's reserve.
 
-WEAPONS (projectile colour in brackets)
-Recursion Cannon (crimson): on a hit, four fragments arc out and back into the impact point for 15% damage each.
-Bifurcation Lance (magenta): splits in two at three points in flight, arriving as eight shots. Fewer splits as the reserve drains.
-Echo Cannon (violet): two echoes fire from the same point 0.3 and 0.6 seconds later, for 25% damage each.
-Predatory Munitions (amber): late in its flight a shot curves toward the nearest hostile, and keeps hunting past its range, up to three passes.
-Synaptic Discharge (electric blue): a hit jumps as lightning to up to three more hostiles, 40% damage and EMP each.
-Entanglement Beam (teal): holding the beam slows the target's speed and turning by up to 50% over 4 seconds.
-Consumption Ray (gold): the ship regains 5% of the hull damage the ray deals.
-Lattice Seeder (rose): hull hits seed nodes that pulse damage for 8 seconds; the fifth node on a ship sets them all off.
-Implosion Mortar (indigo): where the shell ends, hostile fighters and missiles within 350 are pulled in, then crushed.
-Dormant Swarm (crimson spores): shots go dormant and wait up to 12 seconds, waking to strike the first hostile nearby.
+WEAPONS
+Recursion Cannon: on a hit, four fragments arc out and back into the impact point for 15% damage each.
+Bifurcation Lance: splits in two at three points in flight, arriving as eight shots. Fewer splits as the reserve drains.
+Echo Cannon: two translucent echoes fire from the same point 0.3 and 0.6 seconds later, for 25% damage each.
+Predatory Munitions: late in its flight a shot curves toward the nearest hostile, and keeps hunting past its range, up to three passes.
+Synaptic Discharge: a hit jumps as lightning to up to three more hostiles, 40% damage and EMP each.
+Entanglement Beam: holding the beam slows the target's speed and turning by up to 50% over 4 seconds.
+Consumption Ray: the ship regains 5% of the hull damage the ray deals.
+Lattice Seeder: hull hits seed nodes that pulse damage for 8 seconds; the fifth node on a ship sets them all off.
+Implosion Mortar: where the shell ends, hostile fighters and missiles within 350 are pulled in, then crushed.
+Dormant Swarm: shots go dormant and wait up to 12 seconds, waking to strike the first hostile nearby.
 
 WINGS
 Reflex, Antibody and Phage: fast pulse interceptors; Antibodies add EMP missiles and point defence; a Phage releases EMP arcs when it dies.

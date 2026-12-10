@@ -7,7 +7,7 @@
 	"turretGlowSprite":"graphics/weapons/convergence/pulselaser/turret_glow.png",
 	"hardpointSprite":"graphics/weapons/convergence/pulselaser/hardpoint.png",
 	"hardpointGlowSprite":"graphics/weapons/convergence/pulselaser/hardpoint_glow.png",
-	"glowColor":[150,90,255,255],
+	"glowColor":[255,60,80,255],
 	"turretOffsets":[15, 0],
 	"turretAngleOffsets":[0],
 	"hardpointOffsets":[15, 0],
@@ -20,7 +20,7 @@
 					   "particleSizeRange":10.0,
 					   "particleDuration":0.12,
 					   "particleCount":10,
-					   "particleColor":[150,90,255,255]},
+					   "particleColor":[255,60,80,255]},
 	"projectileSpecId":"conv_exp_echo_shot",
 	"fireSoundTwo":"heavy_blaster_fire",
 }

@@ -16,23 +16,22 @@ OUT = os.path.join(ROOT, "graphics/weapons/convergence/experimental")
 
 # name: (crop box on the sheet, rotation in degrees to point the tip up, final height in px, hue shift in degrees
 #        [, opacity 0..1, default 1])
-# Each weapon gets its own hue so they read apart in combat: Recursion crimson, Bifurcation magenta,
-# Echo violet, Predatory amber.
+# Every sprite keeps the sheet's crimson (hue shift 0); the column is kept for Severed (green) versions.
 CUTS = {
     "shard": ((38, 158, 132, 238), 45, 40, 0),       # P1, Recursion Cannon fragments
     "bolt": ((158, 154, 262, 242), 45, 64, 0),       # P2, Recursion Cannon shot
-    "spine": ((283, 140, 407, 245), 45, 60, -45),    # P3, Bifurcation Lance (magenta)
-    "spore": ((435, 138, 545, 237), -135, 30, 32),   # P4, Predatory Munitions, ball leads (amber)
-    "echo_bolt": ((158, 154, 262, 242), 45, 56, -85),  # P2 again, Echo Cannon shot (violet)
-    "echo": ((568, 138, 692, 242), 45, 44, -95, 0.4),  # P5, Echo Cannon's echoes: paler violet, 40% opacity
-    "synaptic_bolt": ((158, 154, 262, 242), 45, 48, -160),  # Synaptic Discharge (electric blue)
-    "seed": ((435, 138, 545, 237), -135, 24, -15),   # Lattice Seeder and Ganglion (rose)
-    "implosion_shell": ((435, 138, 545, 237), -135, 34, -130),  # Implosion Mortar (indigo)
+    "spine": ((283, 140, 407, 245), 45, 60, 0),    # P3, Bifurcation Lance
+    "spore": ((435, 138, 545, 237), -135, 30, 0),   # P4, Predatory Munitions, ball leads
+    "echo_bolt": ((158, 154, 262, 242), 45, 56, 0),  # P2 again, Echo Cannon shot
+    "echo": ((568, 138, 692, 242), 45, 44, 0, 0.4),  # P5, Echo Cannon's echoes: paler, 40% opacity
+    "synaptic_bolt": ((158, 154, 262, 242), 45, 48, 0),  # Synaptic Discharge
+    "seed": ((435, 138, 545, 237), -135, 24, 0),   # Lattice Seeder and Ganglion
+    "implosion_shell": ((435, 138, 545, 237), -135, 34, 0),  # Implosion Mortar
     "brood_torp": ((283, 140, 407, 245), 45, 34, 0),  # Brood torpedo (crimson)
     "brood_seeker": ((38, 158, 132, 238), 45, 18, 0),  # Brood seekers
-    "inoculator_torp": ((435, 138, 545, 237), -135, 28, -30),  # Inoculator parasite torpedo
-    "collapse_torp": ((283, 140, 407, 245), 45, 40, -130),  # Collapse implosion torpedo (indigo)
-    "antibody_missile": ((38, 158, 132, 238), 45, 20, -160),  # Antibody EMP missile (blue)
+    "inoculator_torp": ((435, 138, 545, 237), -135, 28, 0),  # Inoculator parasite torpedo
+    "collapse_torp": ((283, 140, 407, 245), 45, 40, 0),  # Collapse implosion torpedo
+    "antibody_missile": ((38, 158, 132, 238), 45, 20, 0),  # Antibody EMP missile
 }
 
 

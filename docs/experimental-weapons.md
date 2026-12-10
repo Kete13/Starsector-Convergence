@@ -44,15 +44,15 @@ Experimental weapons don't get the Convergence weapons' hull and armour bonus or
 | Weapon | Id | Stats (all medium energy) | Colour |
 |---|---|---|---|
 | Recursion Cannon | `conv_exp_recursion` | 700 range, 240 damage, 0.8 shots/s, 12 OP | crimson |
-| Bifurcation Lance | `conv_exp_bifurcation` | 800 range, 400 damage split into 8 × 50, 0.67 shots/s, 12 OP | magenta |
-| Echo Cannon | `conv_exp_echo` | 700 range, 200 damage + 2 echoes × 50, 1 shot/s, 10 OP | violet |
-| Predatory Munitions | `conv_exp_predatory` | 600 range, 150 damage, 2 shots/s, 10 OP | amber |
-| Synaptic Discharge | `conv_exp_synaptic` | 600 range, 200 damage + 200 EMP, 1 shot/s, 11 OP | electric blue |
-| Entanglement Beam | `conv_exp_entanglement` | beam, 700 range, 120 dps, 10 OP | teal |
-| Consumption Ray | `conv_exp_consumption` | beam, 600 range, 250 dps, 12 OP | gold |
-| Lattice Seeder | `conv_exp_seeder` | 650 range, 120 damage, 1.67 shots/s, 10 OP | rose |
-| Implosion Mortar | `conv_exp_implosion` | 900 range, 300 damage, 0.5 shots/s, 12 OP | indigo |
-| Dormant Swarm | `conv_exp_swarm` | 700 range, bursts of 4 × 90, one burst per 2.45 s, 11 OP | crimson (sheet sprites S1, S2) |
+| Bifurcation Lance | `conv_exp_bifurcation` | 800 range, 400 damage split into 8 × 50, 0.67 shots/s, 12 OP | crimson |
+| Echo Cannon | `conv_exp_echo` | 700 range, 200 damage + 2 echoes × 50, 1 shot/s, 10 OP | crimson |
+| Predatory Munitions | `conv_exp_predatory` | 600 range, 150 damage, 2 shots/s, 10 OP | crimson |
+| Synaptic Discharge | `conv_exp_synaptic` | 600 range, 200 damage + 200 EMP, 1 shot/s, 11 OP | crimson |
+| Entanglement Beam | `conv_exp_entanglement` | beam, 700 range, 120 dps, 10 OP | crimson |
+| Consumption Ray | `conv_exp_consumption` | beam, 600 range, 250 dps, 12 OP | crimson |
+| Lattice Seeder | `conv_exp_seeder` | 650 range, 120 damage, 1.67 shots/s, 10 OP | crimson |
+| Implosion Mortar | `conv_exp_implosion` | 900 range, 300 damage, 0.5 shots/s, 12 OP | crimson |
+| Dormant Swarm | `conv_exp_swarm` | 700 range, bursts of 4 × 90, one burst per 2.45 s, 11 OP | crimson |
 
 Projectile behaviours run in `ExperimentalShots`, one engine plugin. `onFireEffect` is declared in the **.proj** file: Starsector reads onFire hooks from the projectile spec, and ignores them in a .wpn. Projectiles it spawns never start a behaviour of their own (a `spawning` flag plus a weak set of spawned children); at most 300 behaviours run at once. Nodes (`LatticeNodes`, max 150, 5 per ship) and spores (`SwarmOnFire.Field`, max 60) are drawn effects, not entities. Children that need their own speed, sprite or guidance spawn from hidden weapons (`conv_exp_echo_ghost`, `conv_exp_swarm_wake`, `conv_exp_f_brood_seeker`); never spawn by projectile spec id alone, as such a shot has no speed or range and vanishes at once.
 
@@ -83,7 +83,7 @@ Shared conventions, set by the Recursion Cannon:
 - Ids start `conv_exp_`; tag `conv_experimental` (not `conv_weapon`, so the campaign weapon lock leaves them alone; the Convergence damage bonus skips the `conv_exp_` prefix), plus `no_sell, no_dealer, no_drop, no_drop_salvage`.
 - Art is cut from the weapon effects sheet by `tools/cut_weapon_effects.py` into `graphics/weapons/convergence/experimental/`, registered in `settings.json` under `conv_exp`. Mount sprites reuse the existing Convergence weapon art for now.
 - Effects live in `src/kete/convergence/combat/`, run through `Guard`, and cap how many run at once.
-- Each weapon gets a test variant (`conv_exp_<weapon>_<hull>`), named after the weapon, in both test missions (`conv_exp_range`, `conv_exp_weapons`), on a Converged hull. Give each weapon its own colour (projectile hue, glow and muzzle flash) and turret art so they read apart. Test missions aren't in release packages.
+- Each weapon gets a test variant (`conv_exp_<weapon>_<hull>`), named after the weapon, in both test missions (`conv_exp_range`, `conv_exp_weapons`), on a Converged hull. Keep the sheet's crimson for every projectile, glow and effect (Severed versions would be green); weapons read apart by shape and behaviour. Test missions aren't in release packages.
 
 ## Mission plan
 Recursion; Lattice Infection; Collective Intelligence; Predation; Anomalous Warfare; Combined Arms. Each should allow player control of the experimental weapons and include shielded and unshielded targets, fighters and moving ships as appropriate.

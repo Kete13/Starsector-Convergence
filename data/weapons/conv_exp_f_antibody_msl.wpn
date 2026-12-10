@@ -20,7 +20,7 @@
 				 "blowbackDuration":1.0,
 				 "blowbackLength":12.0,
 				 "blowbackSpread":10.0,
-				 "particleColor":[55,95,127,90]},
+				 "particleColor":[127,30,40,90]},
 	"projectileSpecId":"conv_exp_f_antibody_msl_msl",
 	"fireSoundTwo":"atropos_fire",
 }

@@ -26,7 +26,7 @@ import java.awt.Color;
 public class ConsumptionBeamEffect implements BeamEffectPlugin {
     static final String WEAPON_ID = "conv_exp_consumption";
     static final float HEAL_SHARE = 0.05f;
-    static final Color HEAL = new Color(255, 215, 80, 255);
+    static final Color HEAL = new Color(255, 90, 110, 255);
 
     @Override
     public void advance(float amount, CombatEngineAPI engine, BeamAPI beam) {
@@ -51,7 +51,7 @@ public class ConsumptionBeamEffect implements BeamEffectPlugin {
             Guard.run("Consumption Ray", () -> {
                 float heal = result.getDamageToHull() * HEAL_SHARE * ExperimentalShots.potency(ship);
                 ship.setHitpoints(Math.min(ship.getMaxHitpoints(), ship.getHitpoints() + heal));
-                ship.setJitterUnder(WEAPON_ID, HEAL, 0.5f, 2, 0f, 5f);  // a gold shimmer while it feeds
+                ship.setJitterUnder(WEAPON_ID, HEAL, 0.5f, 2, 0f, 5f);  // a crimson shimmer while it feeds
             });
         }
     }

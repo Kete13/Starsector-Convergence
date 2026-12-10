@@ -24,7 +24,7 @@ public class EchoOnFire implements OnFireEffectPlugin {
     static final float SHARE = 0.25f;
     /** Hidden weapon that fires the echoes, so they fly with their own speed, range and sprite. */
     static final String ECHO_WEAPON = "conv_exp_echo_ghost";
-    static final Color ECHO = new Color(170, 110, 255, 255);
+    static final Color ECHO = new Color(255, 90, 110, 255);
 
     @Override
     public void onFire(DamagingProjectileAPI projectile, WeaponAPI weapon, CombatEngineAPI engine) {

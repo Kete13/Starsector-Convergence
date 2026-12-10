@@ -29,8 +29,8 @@ public class SynapticOnHit implements OnHitEffectPlugin {
     static final int JUMPS = 3;
     static final float CHAIN_RANGE = 450f;
     static final float ARC_SHARE = 0.4f;
-    static final Color FRINGE = new Color(110, 190, 255, 255);
-    static final Color CORE = new Color(235, 245, 255, 255);
+    static final Color FRINGE = new Color(255, 60, 80, 255);
+    static final Color CORE = new Color(255, 220, 225, 255);
 
     @Override
     public void onHit(DamagingProjectileAPI projectile, CombatEntityAPI target, Vector2f point, boolean shieldHit,

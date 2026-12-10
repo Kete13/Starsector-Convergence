@@ -7,7 +7,7 @@
 	"center":[6.0,17.0],
 	"collisionRadius":17,
 	"collisionClass":"MISSILE_NO_FF",
-	"explosionColor":[255,70,90,255],
+	"explosionColor":[255,60,80,255],
 	"explosionRadius":130,
 	"onFireEffect":"kete.convergence.combat.BroodOnFire",
 	"armingTime":0.2,
@@ -20,7 +20,7 @@
 					"style":"CUSTOM",
 					"styleSpec":{
 						"mode":"QUAD_STRIP",
-						"engineColor":[255,70,90,255],
+						"engineColor":[255,60,80,255],
 						"glowSizeMult":1.5,
 						"contrailDuration":1,
 						"contrailWidthMult":1,
@@ -29,7 +29,7 @@
 						"contrailMaxSpeedMult":0.0,
 						"contrailAngularVelocityMult":0.5,
 						"contrailSpawnDistMult":0.5,
-						"contrailColor":[127,35,45,70],
+						"contrailColor":[127,30,40,70],
 						"type":"GLOW"
 					},
 					"width":6.0,

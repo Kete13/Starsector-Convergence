@@ -14,7 +14,7 @@ import java.awt.Color;
  * EXPERIMENTAL Entanglement Beam (conv_exp_entanglement), test missions only.
  *
  * Holding the beam on a ship (shield or hull) entangles it over RAMP seconds of contact: its top speed,
- * acceleration and turn rate fall by up to MAX_SLOW, and it shimmers teal while held. Once
+ * acceleration and turn rate fall by up to MAX_SLOW, and it shimmers crimson while held. Once
  * contact is lost the entanglement unwinds at half the rate it built. The strongest slow follows the firing
  * ship's lattice reserve (MAX_SLOW at full). One entanglement per target; several beams don't stack beyond it,
  * they just hold it longer.
@@ -23,7 +23,7 @@ public class EntanglementBeamEffect implements BeamEffectPlugin {
     static final float RAMP = 4f;
     static final float MAX_SLOW = 0.5f;
     static final String KEY = "conv_exp_entangled";
-    static final Color TINT = new Color(60, 255, 200, 255);
+    static final Color TINT = new Color(255, 60, 80, 255);
 
     @Override
     public void advance(float amount, CombatEngineAPI engine, BeamAPI beam) {

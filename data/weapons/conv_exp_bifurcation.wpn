@@ -7,7 +7,7 @@
 	"turretGlowSprite":"graphics/weapons/convergence/gravitonbeam/turret_glow.png",
 	"hardpointSprite":"graphics/weapons/convergence/gravitonbeam/hardpoint.png",
 	"hardpointGlowSprite":"graphics/weapons/convergence/gravitonbeam/hardpoint_glow.png",
-	"glowColor":[255,80,220,255],
+	"glowColor":[255,60,80,255],
 	"turretOffsets":[15, 0],
 	"turretAngleOffsets":[0],
 	"hardpointOffsets":[23, 0],
@@ -20,7 +20,7 @@
 					   "particleSizeRange":10.0,
 					   "particleDuration":0.12,
 					   "particleCount":10,
-					   "particleColor":[255,80,220,255]},
+					   "particleColor":[255,60,80,255]},
 	"projectileSpecId":"conv_exp_bifurcation_shot",
 	"fireSoundTwo":"heavy_blaster_fire",
 }
