@@ -170,6 +170,51 @@ def cut_swarm(sheet):
         print(name, (w, height))
 
 
+# Beam textures (B1 Entanglement, B2 Consumption), tileable along their length, as a fringe/core pair for a beam's
+# "textureType":[fringe, core]. Starsector tints them with the beam's fringeColor and coreColor, so they're white
+# with the strip's brightness as alpha; the core keeps only the brightest parts. Ends are crossfaded so it tiles.
+# name: (box on the sheet, output width along the beam, output height across it, core threshold 0..255)
+BEAMS = {
+    "beam_entanglement": ((700, 428, 980, 490), 256, 64, 170),  # B1: braided, filamented
+    "beam_consumption": ((700, 494, 980, 558), 256, 64, 200),   # B2: flowing, directional
+}
+BEAM_OVERLAP = 0.25   # fraction of the strip crossfaded to make it tile
+
+
+def tileable(im, overlap):
+    """Crossfades the strip's right end into its left so it repeats seamlessly; returns the shorter strip."""
+    w, h = im.size
+    o = int(w * overlap)
+    out = im.crop((0, 0, w - o, h)).convert("RGBA")
+    left, right = im.load(), im.load()
+    px = out.load()
+    for x in range(o):
+        k = x / o
+        for y in range(h):
+            a, b = left[x, y], right[w - o + x, y]
+            px[x, y] = tuple(round(a[i] * k + b[i] * (1 - k)) for i in range(4))
+    return out
+
+
+def cut_beams(sheet):
+    for name, (box, width, height, threshold) in BEAMS.items():
+        strip = sheet.crop(box)
+        lum = strip.convert("L")
+        fringe = Image.new("RGBA", strip.size)
+        core = Image.new("RGBA", strip.size)
+        lp, fp, cp = lum.load(), fringe.load(), core.load()
+        for y in range(strip.height):
+            for x in range(strip.width):
+                v = lp[x, y]
+                fp[x, y] = (255, 255, 255, max(0, min(255, (v - 8) * 255 // 200)))
+                c = max(0, (v - threshold) * 255 // max(1, 255 - threshold))
+                cp[x, y] = (255, 255, 255, c)
+        for part, im in (("fringe", fringe), ("core", core)):
+            im = tileable(im, BEAM_OVERLAP).resize((width, height), Image.LANCZOS)
+            im.save(os.path.join(OUT, f"{name}_{part}.png"))
+        print(name, (width, height))
+
+
 def cut_nodes(sheet):
     for name, box in NODES.items():
         im = centred_on_core(matte(sheet.crop(box)))
@@ -252,6 +297,7 @@ def main():
     cut_nodes(Image.open(SHEET).convert("RGB"))
     cut_rings(Image.open(SHEET).convert("RGB"))
     cut_swarm(Image.open(SHEET).convert("RGB"))
+    cut_beams(Image.open(SHEET).convert("RGB"))
 
 
 if __name__ == "__main__":

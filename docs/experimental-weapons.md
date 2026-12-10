@@ -17,7 +17,7 @@ Test-only; no campaign distribution until approved.
 Use separate weapon IDs and test variants; stage hulls have built-in weapons, so use vanilla test hulls initially or dedicated test skins. Never let child projectiles trigger recursive effects. Respect shields, ownership, phase state and target death. Cap active fragments and nodes. Preserve baseline mission and generators.
 
 ## Status
-All ten weapons and all nine strikecraft wings are built. **Approved in game:** Recursion Cannon, Bifurcation Lance, Predatory Munitions, Dormant Swarm. **Awaiting review:** Echo Cannon (translucent echoes), Lattice Seeder (node sprites), Implosion Mortar (sheet rings, made round); not yet reviewed: Synaptic Discharge, Entanglement Beam, Consumption Ray, and all nine wings.
+All ten weapons and all nine strikecraft wings are built. **Approved in game:** Recursion Cannon, Bifurcation Lance, Predatory Munitions, Dormant Swarm, Lattice Seeder. **Awaiting review:** Echo Cannon (translucent echoes), Implosion Mortar (sheet rings, made round), Entanglement Beam and Consumption Ray (the sheet's B1 and B2 beam textures: braided and slow; a flowing line that scrolls back toward the firing ship); not yet reviewed: Synaptic Discharge and all nine wings.
 - *Convergence Experimental: Target Range* (`data/missions/conv_exp_range`): one unarmed Onslaught that can't move, turn, fire or die (`TargetRange`: 1,000,000 hull, armour restored every 5 seconds). Every 5 seconds each test ship shows the damage per second it dealt to it, and the target shows the total.
 - *Convergence Experimental: Fleet Battle* (`data/missions/conv_exp_weapons`): against a mixed fleet with shielded, unshielded, fast and carrier ships.
 

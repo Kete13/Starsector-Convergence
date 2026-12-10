@@ -16,9 +16,9 @@
 	"fringeColor":[255,60,80,255],
 	"coreColor":[255,215,220,255],
 	"glowColor":[255,60,80,255],
-	"width":16.0,
-	"textureType":ROUGH,
-	"textureScrollSpeed":260.0,
-	"pixelsPerTexel":5.0,
+	"width":20.0,
+	"textureType":["graphics/weapons/convergence/experimental/beam_consumption_fringe.png","graphics/weapons/convergence/experimental/beam_consumption_core.png"],  # B2: flows back toward the firing ship, feeding it
+	"textureScrollSpeed":-520.0,
+	"pixelsPerTexel":2.0,
 	"fireSoundTwo":"graviton_beam_loop",
 }
