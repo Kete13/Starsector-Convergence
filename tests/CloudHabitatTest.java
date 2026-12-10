@@ -27,9 +27,9 @@ public class CloudHabitatTest {
         Vector2f pos=new Vector2f(1234,-567);
         SectorEntityToken token=(SectorEntityToken)Proxy.newProxyInstance(SectorEntityToken.class.getClassLoader(),
             new Class<?>[]{SectorEntityToken.class},(p,m,a)->m.getName().equals("getLocation")?pos:null);
-        for(int image=1;image<=7;image++) for(boolean flip:new boolean[]{false,true}) for(int style=0;style<4;style++) {
+        for(int image=1;image<=10;image++) for(boolean flip:new boolean[]{false,true}) for(int style=0;style<4;style++) {
             MistStorm gas=new MistStorm();gas.init(token,null);gas.setup(1200,new Random(62));gas.configure(image,style);
-            gas.setOpacity(1);gas.setAngle(127);if(image==7)gas.setOrbitRadius(18000);
+            gas.setOpacity(1);gas.setAngle(127);if(image>=7)gas.setOrbitRadius(18000);
             Field mirror=MistStorm.class.getDeclaredField("mirrored");mirror.setAccessible(true);mirror.setBoolean(gas,flip);
             for(int i=0;i<=10;i++) {
                 Vector2f point=gas.gasPoint(i/10f);

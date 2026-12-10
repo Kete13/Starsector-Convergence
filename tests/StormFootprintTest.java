@@ -25,21 +25,24 @@ public class StormFootprintTest {
         });
         MistStorm plugin=new MistStorm();plugin.init(token,null);
         check(tags.contains(Tags.NON_CLICKABLE),"Runtime non-clickable tag");
-        plugin.configure(7,0);plugin.setOpacity(1);
+        plugin.setOpacity(1);
+        for(int image:new int[]{7,8,9,10}) {
+        plugin.configure(image,0);
         for(float r:new float[]{10000,16000}) for(float angle:new float[]{0,45,90,179,-90}) {
             plugin.setOrbitRadius(r);plugin.setAngle(angle);
             double a=Math.toRadians(angle);
             for(int i=10;i<=90;i+=5) {
-                float u=i/100f,v=OrbitalArc.centre(u);
-                float x=OrbitalArc.x(u,v,r),y=OrbitalArc.y(u,v,r);
+                float u=i/100f,v=OrbitalArc.centre(u,image);
+                float x=OrbitalArc.x(u,v,r,image),y=OrbitalArc.y(u,v,r,image);
                 float wx=position.x+(float)(x*Math.cos(a)-y*Math.sin(a));
                 float wy=position.y+(float)(x*Math.sin(a)+y*Math.cos(a));
                 check(plugin.containsGas(wx,wy),"Gas on rotated orbit must slow fleets: u="+u);
-                float ox=x*(r+3000)/r,oy=(y+r)*(r+3000)/r-r;
+                float ox=x*(r+r*.8f)/r,oy=(y+r)*(r+r*.8f)/r-r;
                 check(!plugin.containsGas(position.x+(float)(ox*Math.cos(a)-oy*Math.sin(a)),
                         position.y+(float)(ox*Math.sin(a)+oy*Math.cos(a))),"Empty outer space unaffected");
             }
             check(!plugin.containsGas(position.x+(float)(r*Math.sin(a)),position.y-(float)(r*Math.cos(a))),"Star/hollow unaffected");
+        }
         }
         plugin.setOpacity(0);check(!plugin.containsGas(position.x,position.y),"Invisible cloud has no drag");
         // A pre-fix saved entity must also be repaired on first render/advance.

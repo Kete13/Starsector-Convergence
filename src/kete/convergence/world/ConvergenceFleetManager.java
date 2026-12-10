@@ -240,7 +240,7 @@ public class ConvergenceFleetManager implements EveryFrameScript {
         CampaignFleetAPI player = Global.getSector().getPlayerFleet();
         if (player == null) return "No player fleet.";
         LocationAPI loc = player.getContainingLocation();
-        if ("orbit".equals(action)) return OrbitClouds.get().add(loc instanceof StarSystemAPI ? (StarSystemAPI)loc : null, true, true);
+        if ("orbit".equals(action)) return OrbitClouds.get().add(loc instanceof StarSystemAPI ? (StarSystemAPI)loc : null, true, true, image);
         if ("status".equals(action)) {
             int scattered = 0;
             if (mists != null) for (Mist.Cloud c : mists) if (c != null && c.habitat && c.where == loc) scattered++;
@@ -256,7 +256,7 @@ public class ConvergenceFleetManager implements EveryFrameScript {
         }
         if ("spawn".equals(action)) {
             Mist.Cloud c;
-            if (image == 7 && loc != null && !loc.isHyperspace()) {
+            if (image >= 7 && loc != null && !loc.isHyperspace()) {
                 c = new Mist.Cloud(null, loc, Global.getSector().getClock().getTimestamp(), 10f);
                 c.visual = loc.addCustomEntity(null, null, "conv_mist_storm", "neutral");
                 c.visual.getLocation().set(player.getLocation());

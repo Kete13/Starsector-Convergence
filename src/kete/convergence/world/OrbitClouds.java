@@ -59,6 +59,18 @@ public final class OrbitClouds {
             }
         }
 
+        // Existing systems receive the new art without recreating clouds or resetting encounters.
+        if (SpawnConfig.orbitClouds && loc instanceof StarSystemAPI && loc.hasTag(ConvergenceFleetManager.SYSTEM_TAG)
+                && !loc.hasTag("conv_orbit_art_v4")) {
+            int index = 0;
+            for (Node n : nodes) if (!n.debug && !n.scattered && n.cloud != null && n.cloud.isAlive()
+                    && n.cloud.getContainingLocation() == loc) {
+                MistStorm plugin = MistStorm.of(n.cloud);
+                if (plugin != null) { plugin.configure(9 + index++ % 2, -1); plugin.setOrbitRadius(n.radius); }
+            }
+            if (index > 0) loc.addTag("conv_orbit_art_v4");
+        }
+
         Iterator<Node> it = nodes.iterator();
         while (it.hasNext()) {
             Node n = it.next();
@@ -135,6 +147,9 @@ public final class OrbitClouds {
         }
     }
     public String add(StarSystemAPI system, boolean debug, boolean nearby) {
+        return add(system,debug,nearby,0);
+    }
+    public String add(StarSystemAPI system, boolean debug, boolean nearby, int image) {
         if (system == null || system.getStar() == null) return "An orbiting cloud requires a system with a star.";
         SectorEntityToken star = system.getStar();
         Random rng = new Random();
@@ -154,10 +169,11 @@ public final class OrbitClouds {
             return "The storm entity could not be created (conv_mist_storm missing from custom_entities.json?).";
         }
         plugin.setup(700f, rng);
-        plugin.ensureMapTerrain(); plugin.configure(7, 3); plugin.setOrbitRadius(radius);
+        int variant = image >= 7 && image <= 10 ? image : 7 + rng.nextInt(4);
+        plugin.ensureMapTerrain(); plugin.configure(variant, 3); plugin.setOrbitRadius(radius);
         plugin.setAngle(angle - 90f);
         Node node = new Node(); node.cloud = entity; node.star = star; node.debug = debug; node.radius = radius; node.geometryVersion = 1; nodes.add(node);
-        return "45-degree orbital storm added: radius " + Math.round(radius) + ", chord " + Math.round(OrbitalArc.width(radius)) + ". Approach within " + Math.round(SpawnConfig.orbitTriggerRange) + " units; window "
+        return Math.round(Math.toDegrees(OrbitalArc.halfAngle(variant))*2) + "-degree orbital storm added: radius " + Math.round(radius) + ", chord " + Math.round(OrbitalArc.width(radius, variant)) + ". Approach within " + Math.round(SpawnConfig.orbitTriggerRange) + " units; window "
                 + SpawnConfig.orbitWindowDays + "d, maximum " + SpawnConfig.orbitMaxFleets + " fleets, cooldown " + SpawnConfig.orbitCooldownDays + "d.";
     }
     private static float period(float radius) { return 180f * (float)Math.pow(radius / 12000f, 1.5); }
