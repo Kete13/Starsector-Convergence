@@ -33,6 +33,8 @@ public class RecursionOnHit implements OnHitEffectPlugin {
     static final float FLIGHT = 0.75f;      // seconds out and back
     static final float REACH = 110f;        // how far the fragments swing out
     static final int MAX_ACTIVE = 24;
+    static final float SHARD_SCALE = 0.6f;  // shards are drawn at 60% of the sprite's size
+    static final float SHARD_W = 18f, SHARD_H = 40f;
     private static final Color RED = new Color(255, 65, 85, 220);
     private static int active;
 
@@ -77,9 +79,13 @@ public class RecursionOnHit implements OnHitEffectPlugin {
                     target.getLocation().y + offset.x * s + offset.y * c);
         }
 
-        /** Fragment i at time t (0..1): out along a petal and back to the centre. */
+        /**
+         * Fragment i at time t (0..1): out along a petal and back to the centre. Alternate fragments curve the
+         * opposite way, so two sweep clockwise and two anticlockwise.
+         */
         Vector2f fragment(int i, float t, Vector2f centre) {
-            double a = Math.toRadians(heading + 180f) + (i - (FRAGMENTS - 1) / 2f) * 0.9 + t * Math.PI * 0.8;
+            float spin = i % 2 == 0 ? 1f : -1f;
+            double a = Math.toRadians(heading + 180f) + (i - (FRAGMENTS - 1) / 2f) * 0.9 + spin * t * Math.PI * 0.8;
             float r = REACH * (float) Math.sin(Math.PI * t);
             return new Vector2f(centre.x + r * (float) Math.cos(a), centre.y + r * (float) Math.sin(a));
         }
@@ -131,8 +137,12 @@ public class RecursionOnHit implements OnHitEffectPlugin {
         public void render(CombatEngineLayers layer, ViewportAPI viewport) {
             Guard.run("drawing the Recursion Cannon", () -> {
                 if (done || target == null) return;
-                if (shard == null) shard = Global.getSettings().getSprite("conv_exp", "shard");
-                if (shard == null) return;
+                if (shard == null) {
+                    shard = Global.getSettings().getSprite("conv_exp", "shard");
+                    if (shard == null) return;
+                    // from the image's fixed pixel size (shard.png is 18 x 40), so the scale can't compound
+                    shard.setSize(SHARD_W * SHARD_SCALE, SHARD_H * SHARD_SCALE);
+                }
                 float t = Math.min(1f, age / FLIGHT);
                 Vector2f centre = impact();
                 float fade = viewport.getAlphaMult() * (t < 0.1f ? t / 0.1f : 1f);
