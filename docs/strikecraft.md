@@ -1,5 +1,6 @@
 # Approved Converged strikecraft
 Original biomechanical craft, silver skeletal armour and crimson lattice. Test-only until approved in combat.
+Sprites for all nine wings are in `graphics/ships/convergence/fighters/` (`conv_<wing>.png`).
 
 | Wing | Role | Count | OP | Effect |
 |---|---|---:|---:|---|
