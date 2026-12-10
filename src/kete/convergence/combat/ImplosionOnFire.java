@@ -1,19 +1,26 @@
 package kete.convergence.combat;
 
+import com.fs.starfarer.api.Global;
+import com.fs.starfarer.api.combat.BaseCombatLayeredRenderingPlugin;
 import com.fs.starfarer.api.combat.CombatEngineAPI;
+import com.fs.starfarer.api.combat.CombatEngineLayers;
 import com.fs.starfarer.api.combat.CombatEntityAPI;
 import com.fs.starfarer.api.combat.DamageType;
 import com.fs.starfarer.api.combat.DamagingProjectileAPI;
 import com.fs.starfarer.api.combat.MissileAPI;
 import com.fs.starfarer.api.combat.OnFireEffectPlugin;
 import com.fs.starfarer.api.combat.ShipAPI;
+import com.fs.starfarer.api.combat.ViewportAPI;
 import com.fs.starfarer.api.combat.WeaponAPI;
+import com.fs.starfarer.api.graphics.SpriteAPI;
 import com.fs.starfarer.api.util.Misc;
 import kete.convergence.Guard;
 import org.lwjgl.util.vector.Vector2f;
 
 import java.awt.Color;
 import java.util.ArrayList;
+import java.util.EnumSet;
+import java.util.Iterator;
 import java.util.List;
 
 /**
@@ -23,12 +30,15 @@ import java.util.List;
  * fighter and missile within RADIUS is dragged toward the centre, harder the closer it is, and then the fold
  * snaps shut, dealing CRUSH energy damage to every hostile fighter and missile within CORE. Ships are not pulled;
  * the shot's own hit is the damage they take. Pull strength and crush damage follow the firing ship's lattice
- * reserve. At most MAX_ACTIVE implosions run at once.
+ * reserve. At most MAX_ACTIVE implosions run at once. Drawn with the effects sheet's implosion spiral and
+ * shockwave ring (see {@link Rings}).
  */
 public class ImplosionOnFire implements OnFireEffectPlugin {
     static final float RADIUS = 350f, CORE = 140f, PULL = 1.5f, PULL_ACCEL = 1100f, CRUSH = 200f;
     static final int MAX_ACTIVE = 20;
-    static final Color COLOUR = new Color(90, 110, 255, 255);
+    static final Color FLASH = new Color(255, 90, 110, 255);
+    /** Seconds the shockwave ring takes to burst outward after the fold snaps shut. */
+    static final float SHOCK = 0.45f;
     private static int active;
     private static CombatEngineAPI activeIn;  // the battle `active` counts for; a new battle starts from zero
 
@@ -85,7 +95,8 @@ public class ImplosionOnFire implements OnFireEffectPlugin {
         final ShipAPI source;
         final float potency, radius, core;
         final int owner;
-        float age, puff;
+        float age;
+        boolean drawn;
 
         Fold(Vector2f centre, ShipAPI source, float potency, float scale) {
             this.centre = centre;
@@ -106,24 +117,16 @@ public class ImplosionOnFire implements OnFireEffectPlugin {
                 to.scale(PULL_ACCEL * potency * (1f - d / radius) * amount / d);
                 Vector2f.add(e.getVelocity(), to, e.getVelocity());
             }
-            puff -= amount;
-            if (puff <= 0f) {  // a ring of glow drawn inward, the visible fold
-                puff = 0.08f;
-                for (int i = 0; i < 6; i++) {
-                    double a = Math.random() * Math.PI * 2;
-                    Vector2f at = new Vector2f(centre.x + (float) Math.cos(a) * radius * 0.9f,
-                            centre.y + (float) Math.sin(a) * radius * 0.9f);
-                    Vector2f v = Vector2f.sub(centre, at, null);
-                    v.scale(1f / PULL);
-                    engine.addSmoothParticle(at, v, 18f, 0.8f, PULL * 0.9f, COLOUR);
-                }
+            if (!drawn) {
+                drawn = true;
+                Rings.get(engine).add(this);
             }
             if (age < PULL) return false;
             for (CombatEntityAPI e : smallCraft(engine)) {
                 if (Misc.getDistance(centre, e.getLocation()) > core) continue;
                 engine.applyDamage(e, e.getLocation(), CRUSH * potency, DamageType.ENERGY, 0f, true, false, source);
             }
-            engine.spawnExplosion(centre, new Vector2f(), COLOUR, core * 1.6f, 0.5f);
+            engine.addHitParticle(new Vector2f(centre), new Vector2f(), core * 1.4f, 1f, 0.2f, FLASH);
             active = Math.max(0, active - 1);
             return true;
         }
@@ -138,6 +141,86 @@ public class ImplosionOnFire implements OnFireEffectPlugin {
                 if (m.getOwner() != owner && !m.isFading()) out.add(m);
             }
             return out;
+        }
+    }
+
+    /**
+     * Draws the folds with the effects sheet's rings (both additive): during the pull the implosion spiral
+     * (implosion_ring, R2) fades in at the fold's full radius, turning ever faster as it tightens to a third of
+     * that; when it snaps shut the shockwave ring (shockwave_ring, R1) bursts from the core outward and fades.
+     */
+    static final class Rings extends BaseCombatLayeredRenderingPlugin {
+        static final String KEY = "conv_exp_implosion_rings";
+        final List<Fold> folds = new ArrayList<>();
+        CombatEngineAPI engine;
+        SpriteAPI spiral, shock;
+
+        static Rings get(CombatEngineAPI e) {
+            Object o = e.getCustomData().get(KEY);
+            if (o instanceof Rings && ((Rings) o).engine == e) return (Rings) o;
+            Rings r = new Rings();
+            r.engine = e;
+            e.getCustomData().put(KEY, r);
+            e.addLayeredRenderingPlugin(r);
+            return r;
+        }
+
+        void add(Fold f) {
+            if (folds.size() < MAX_ACTIVE * 2) folds.add(f);
+        }
+
+        @Override
+        public void advance(float amount) {
+            if (engine == null || engine.isPaused()) return;
+            // a fold stops advancing when it snaps; the shockwave runs on here
+            for (Iterator<Fold> it = folds.iterator(); it.hasNext(); ) {
+                Fold f = it.next();
+                if (f.age >= PULL) f.age += amount;
+                if (f.age >= PULL + SHOCK) it.remove();
+            }
+        }
+
+        @Override
+        public float getRenderRadius() {
+            return Float.MAX_VALUE;
+        }
+
+        @Override
+        public EnumSet<CombatEngineLayers> getActiveLayers() {
+            return EnumSet.of(CombatEngineLayers.ABOVE_SHIPS_AND_MISSILES_LAYER);
+        }
+
+        @Override
+        public void render(CombatEngineLayers layer, ViewportAPI viewport) {
+            Guard.run("Implosion Mortar", () -> {
+                if (folds.isEmpty()) return;
+                if (spiral == null || shock == null) {
+                    spiral = Global.getSettings().getSprite("conv_exp", "implosion_ring");
+                    shock = Global.getSettings().getSprite("conv_exp", "shockwave_ring");
+                    if (spiral == null || shock == null) return;
+                }
+                for (Fold f : folds) {
+                    if (!viewport.isNearViewport(f.centre, f.radius * 1.2f)) continue;
+                    if (f.age < PULL) {
+                        float t = f.age / PULL;
+                        float size = f.radius * 2.2f * (1f - 0.65f * t * t);
+                        spiral.setAdditiveBlend();
+                        spiral.setSize(size, size);
+                        // turning ever faster as it tightens (the spiral's arms sweep inward when turned this way)
+                        spiral.setAngle(-(120f * f.age + 260f * f.age * f.age));
+                        spiral.setAlphaMult(Math.min(1f, t / 0.15f) * (0.75f + 0.25f * t));
+                        spiral.renderAtCenter(f.centre.x, f.centre.y);
+                    } else {
+                        float t = (f.age - PULL) / SHOCK;
+                        float size = f.core * (0.6f + 2.4f * (1f - (1f - t) * (1f - t)));
+                        shock.setAdditiveBlend();
+                        shock.setSize(size, size);
+                        shock.setAngle(0f);
+                        shock.setAlphaMult(1f - t);
+                        shock.renderAtCenter(f.centre.x, f.centre.y);
+                    }
+                }
+            });
         }
     }
 }

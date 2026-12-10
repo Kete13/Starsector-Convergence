@@ -84,6 +84,30 @@ def centred_on_core(im):
     return out
 
 
+# Implosion Mortar / Collapse rings, drawn additively (glow on black, so unblack): R2 the collapsing spiral of the
+# fold, R1 the shockwave as it snaps shut. Padded square around their centre.
+# name: (box centred on the ring, output size, rows of sheet y to keep: the title and label sit just outside)
+RINGS = {
+    "implosion_ring": ((400, 687, 660, 947), 160, (722, 912)),   # R2, centre (530, 817)
+    "shockwave_ring": ((66, 687, 326, 947), 160, (722, 912)),    # R1, centre (196, 817)
+}
+
+
+def cut_rings(sheet):
+    for name, (box, size, (keep0, keep1)) in RINGS.items():
+        im = unblack(sheet.crop(box))
+        px = im.load()
+        for y in range(im.height):
+            if not keep0 <= box[1] + y <= keep1:
+                for x in range(im.width):
+                    px[x, y] = (0, 0, 0, 0)
+        side = max(im.size)
+        sq = Image.new("RGBA", (side, side))
+        sq.alpha_composite(im, ((side - im.width) // 2, (side - im.height) // 2))
+        sq.resize((size, size), Image.LANCZOS).save(os.path.join(OUT, name + ".png"))
+        print(name, (size, size))
+
+
 def cut_nodes(sheet):
     for name, box in NODES.items():
         im = centred_on_core(matte(sheet.crop(box)))
@@ -164,6 +188,7 @@ def main():
         print(name, im.size)
     node_glow().save(os.path.join(OUT, "node.png"))
     cut_nodes(Image.open(SHEET).convert("RGB"))
+    cut_rings(Image.open(SHEET).convert("RGB"))
 
 
 if __name__ == "__main__":
