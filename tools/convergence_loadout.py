@@ -80,15 +80,21 @@ def with_experimental(hull_key, assigned, sizes):
     return out
 
 
-# Experimental strikecraft (docs/strikecraft.md) by role. Bound and Converged carriers have every free bay built in
-# with one (builtInWings: no OP, no refit choice), cycling fighter, bomber, interceptor from a per-hull start, so a
-# two-bay carrier gets two roles and a three-bay one all three.
+# Experimental strikecraft (docs/strikecraft.md) by role. Bound and Converged carriers have every bay built in with one
+# (builtInWings: no OP, no refit choice), cycling fighter, bomber, interceptor from a per-hull start, so a two-bay
+# carrier gets two roles and a three-bay one all three. Wings the vanilla hull builds in (the Tempest's Terminator,
+# the Venture's mining drone) are removed (removeBuiltInWings): no vanilla fighters on Bound or Converged ships.
 EXPERIMENTAL_WINGS = {
     "fighter": ["conv_exp_synapse_wing", "conv_exp_mandible_wing", "conv_exp_ganglion_wing"],
     "bomber": ["conv_exp_brood_wing", "conv_exp_inoculator_wing", "conv_exp_collapse_wing"],
     "interceptor": ["conv_exp_reflex_wing", "conv_exp_antibody_wing", "conv_exp_phage_wing"],
 }
 WING_ROLES = ["fighter", "bomber", "interceptor"]
+
+
+def vanilla_wings(spec):
+    """The vanilla wings a hull builds in, which its Bound and Converged stages remove."""
+    return [w for w in spec["wings_builtin"] if not w.startswith("conv_exp_")]
 
 
 def experimental_wings(hull_key, bays):

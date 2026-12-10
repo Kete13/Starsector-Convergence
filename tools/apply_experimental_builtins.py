@@ -18,7 +18,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 import loosejson  # noqa: E402
-from convergence_loadout import effective, experimental_wings, load_vanilla, with_experimental  # noqa: E402
+from convergence_loadout import effective, experimental_wings, load_vanilla, vanilla_wings, with_experimental  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -51,16 +51,19 @@ def main():
         built = skin.get("builtInWeapons", {})
         conv = {k: w for k, w in built.items() if w.startswith("conv_")}
         new = with_experimental(hid, conv, sizes)
-        # wings: every bay not already built in by the vanilla hull or skin gets an experimental wing
-        have = [w for w in skin.get("builtInWings", []) if not w.startswith("conv_exp_")]
-        wings = have + experimental_wings(hid, spec["bays"] - len(spec["wings_builtin"]))
-        if new == conv and wings == skin.get("builtInWings", []):
+        # wings: every bay gets an experimental wing; vanilla built-in wings (drones) are removed
+        wings = experimental_wings(hid, spec["bays"])
+        removed = sorted(set(skin.get("removeBuiltInWings", [])) | set(vanilla_wings(spec))) if wings else \
+            skin.get("removeBuiltInWings", [])
+        if new == conv and wings == skin.get("builtInWings", []) and removed == skin.get("removeBuiltInWings", []):
             continue
         built.update(new)
         if built:
             skin["builtInWeapons"] = built
         if wings:
             skin["builtInWings"] = wings
+        if removed:
+            skin["removeBuiltInWings"] = removed
         save(path, skin)
         changed_skins[sid] = {"weapons": {k: w for k, w in new.items() if conv[k] != w}, "wings": bool(wings)}
     for path in sorted(glob.glob(os.path.join(ROOT, "data/variants/**/*.variant"), recursive=True)):

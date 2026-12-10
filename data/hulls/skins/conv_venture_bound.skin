@@ -46,5 +46,11 @@
 		"WS 007": {
 			"type": "BUILT_IN"
 		}
-	}
+	},
+	"builtInWings": [
+		"conv_exp_ganglion_wing"
+	],
+	"removeBuiltInWings": [
+		"mining_drone_wing"
+	]
 }

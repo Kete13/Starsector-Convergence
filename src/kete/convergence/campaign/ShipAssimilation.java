@@ -67,6 +67,13 @@ public final class ShipAssimilation {
             variant.removePermaMod(mod);
             variant.removeMod(mod);
         }
+        // Bound and Converged hulls build every bay in with experimental wings: no other fighters stay aboard
+        if (target.level >= AssimilationStage.BOUND.level) {
+            for (int i = 0; i < variant.getWings().size(); i++) {
+                if (!variant.getHullSpec().isBuiltInWing(i)) variant.setWingId(i, null);
+            }
+            variant.refreshBuiltInWings();
+        }
         variant.setSource(VariantSource.REFIT);
         member.setVariant(variant, false, true);
         member.updateStats();
