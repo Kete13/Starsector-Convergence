@@ -1,0 +1,42 @@
+{
+	"variantId": "conv_exp_recursion_medusa",
+	"hullId": "medusa",
+	"displayName": "Recursion Test",
+	"fluxCapacitors": 0,
+	"fluxVents": 15,
+	"hullMods": [],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 006": "conv_exp_recursion",
+				"WS 007": "conv_exp_recursion"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "amblaster",
+				"WS 002": "amblaster",
+				"WS 003": "amblaster",
+				"WS 004": "amblaster",
+				"WS 005": "amblaster"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 008": "railgun",
+				"WS 009": "railgun"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

@@ -1,0 +1,12 @@
+EXPERIMENTAL WEAPON TEST: Recursion Cannon.
+
+Your Medusa carries two Recursion Cannons on weapon group 1 (manual fire). When a shot hits a ship, four crimson fragments break away, swing out and curve back into the same point on the hull, each dealing 15% of the shot's damage.
+
+The second Medusa carries the same weapons on AI control.
+
+Things to check:
+- Fragments return to where the shot landed, even when the target turns or moves.
+- Against a raised shield, the fragments hit the shield. Against the unshielded Cerberus and Hound, they hit the hull.
+- Hits on fighters from the Condor do nothing extra.
+- Damage and flux feel right at 240 damage per shot, 0.8 shots per second.
+- Frame rate stays steady with both Medusas firing.
