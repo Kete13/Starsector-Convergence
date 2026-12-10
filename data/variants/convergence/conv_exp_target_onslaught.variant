@@ -1,0 +1,14 @@
+{
+	"variantId": "conv_exp_target_onslaught",
+	"hullId": "onslaught",
+	"displayName": "Target",
+	"fluxCapacitors": 0,
+	"fluxVents": 0,
+	"hullMods": [],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [],
+	"goalVariant": false,
+	"quality": 0
+}

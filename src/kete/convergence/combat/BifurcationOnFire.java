@@ -14,7 +14,8 @@ import org.lwjgl.util.vector.Vector2f;
  *
  * The shot splits in two at 25%, 45% and 65% of the weapon's range, so it reaches the end of its range as
  * eight shots. Each split halves the damage, so the total is conserved; the halves spread 7 degrees either
- * side. A shot that has already hit doesn't split, and children stop at the weapon's range measured from
+ * side. The number of splits follows the lattice reserve: three at full potency, fewer as it drains (one at
+ * the least), so a drained ship fires fewer, heavier shots. A shot that has already hit doesn't split, and children stop at the weapon's range measured from
  * where the original shot was fired, not from where they were spawned.
  */
 public class BifurcationOnFire implements OnFireEffectPlugin {
@@ -26,7 +27,8 @@ public class BifurcationOnFire implements OnFireEffectPlugin {
         if (ExperimentalShots.ignore(projectile)) return;
         Guard.run("Bifurcation Lance", () -> {
             if (projectile == null || weapon == null || engine == null) return;
-            ExperimentalShots.track(engine, new Split(projectile, weapon, 0,
+            int generations = ExperimentalShots.count(SPLIT_AT.length, ExperimentalShots.potency(weapon.getShip()));
+            ExperimentalShots.track(engine, new Split(projectile, weapon, 0, generations,
                     new Vector2f(projectile.getLocation()), weapon.getRange()));
         });
     }
@@ -34,14 +36,15 @@ public class BifurcationOnFire implements OnFireEffectPlugin {
     private static final class Split implements ExperimentalShots.Behaviour {
         final DamagingProjectileAPI shot;
         final WeaponAPI weapon;
-        final int generation;
+        final int generation, generations;
         final Vector2f origin;
         final float range;
 
-        Split(DamagingProjectileAPI shot, WeaponAPI weapon, int generation, Vector2f origin, float range) {
+        Split(DamagingProjectileAPI shot, WeaponAPI weapon, int generation, int generations, Vector2f origin, float range) {
             this.shot = shot;
             this.weapon = weapon;
             this.generation = generation;
+            this.generations = generations;
             this.origin = origin;
             this.range = range;
         }
@@ -54,7 +57,7 @@ public class BifurcationOnFire implements OnFireEffectPlugin {
                 engine.removeEntity(shot);
                 return true;
             }
-            if (generation >= SPLIT_AT.length || travelled < SPLIT_AT[generation] * range) return false;
+            if (generation >= generations || travelled < SPLIT_AT[generation] * range) return false;
 
             ShipAPI ship = shot.getSource();
             float damage = shot.getDamageAmount() / 2f;
@@ -63,7 +66,7 @@ public class BifurcationOnFire implements OnFireEffectPlugin {
                 DamagingProjectileAPI child = ExperimentalShots.spawn(engine, ship, weapon, null, at,
                         shot.getFacing() + side * SPREAD, new Vector2f(), damage);
                 if (child != null) {
-                    ExperimentalShots.track(engine, new Split(child, weapon, generation + 1, origin, range));
+                    ExperimentalShots.track(engine, new Split(child, weapon, generation + 1, generations, origin, range));
                 }
             }
             ExperimentalShots.flash(engine, at, 30f - generation * 6f);

@@ -1,7 +1,8 @@
 {
 	"graphics": {
 		"conv_exp": {
-			"shard": "graphics/weapons/convergence/experimental/shard.png"
+			"shard": "graphics/weapons/convergence/experimental/shard.png",
+			"node": "graphics/weapons/convergence/experimental/node.png"
 		},
 		"characters": {
 			"conv_captain_bearded_man_taken": "graphics/portraits/convergence/complete/captain_bearded_man/taken.png",

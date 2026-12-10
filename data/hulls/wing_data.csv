@@ -1,0 +1,10 @@
+id,variant,tags,tier,rarity,fleet pts,op cost,formation,range,attackRunRange,attackPositionOffset,num,role,role desc,refit,base value,,,,,,,,,,,,,number
+conv_exp_synapse_wing,conv_exp_synapse_Fighter,"fighter, auto_fighter, conv_experimental, no_sell, no_dealer, no_drop, no_drop_salvage",3,,4,14,V,4000,500,,3,FIGHTER,Heavy Fighter,12,0,,,,,,,,,,,,,900
+conv_exp_mandible_wing,conv_exp_mandible_Fighter,"fighter, auto_fighter, conv_experimental, no_sell, no_dealer, no_drop, no_drop_salvage",3,,3,10,CLAW,4000,300,400,4,FIGHTER,Assault,10,0,,,,,,,,,,,,,901
+conv_exp_ganglion_wing,conv_exp_ganglion_Fighter,"fighter, auto_fighter, conv_experimental, no_sell, no_dealer, no_drop, no_drop_salvage",3,,4,12,V,4000,500,,2,FIGHTER,Support,12,0,,,,,,,,,,,,,902
+conv_exp_brood_wing,conv_exp_brood_Fighter,"bomber, auto_fighter, conv_experimental, no_sell, no_dealer, no_drop, no_drop_salvage",3,,6,18,V,4000,2000,600,2,BOMBER,Bomber,18,0,,,,,,,,,,,,,903
+conv_exp_inoculator_wing,conv_exp_inoculator_Fighter,"bomber, auto_fighter, conv_experimental, no_sell, no_dealer, no_drop, no_drop_salvage",3,,5,16,V,4000,2000,600,2,BOMBER,Bomber,16,0,,,,,,,,,,,,,904
+conv_exp_collapse_wing,conv_exp_collapse_Fighter,"bomber, auto_fighter, conv_experimental, no_sell, no_dealer, no_drop, no_drop_salvage",3,,7,22,V,4000,2000,600,1,BOMBER,Siege Bomber,25,0,,,,,,,,,,,,,905
+conv_exp_reflex_wing,conv_exp_reflex_Fighter,"interceptor, auto_fighter, conv_experimental, no_sell, no_dealer, no_drop, no_drop_salvage",3,,3,6,CLAW,4000,200,700,6,INTERCEPTOR,Interceptor,6,0,,,,,,,,,,,,,906
+conv_exp_antibody_wing,conv_exp_antibody_Fighter,"interceptor, auto_fighter, conv_experimental, no_sell, no_dealer, no_drop, no_drop_salvage",3,,3,9,CLAW,4000,200,700,4,INTERCEPTOR,Defensive Interceptor,9,0,,,,,,,,,,,,,907
+conv_exp_phage_wing,conv_exp_phage_Fighter,"interceptor, auto_fighter, conv_experimental, no_sell, no_dealer, no_drop, no_drop_salvage",3,,3,8,CLAW,4000,200,700,5,INTERCEPTOR,Expendable Interceptor,5,0,,,,,,,,,,,,,908

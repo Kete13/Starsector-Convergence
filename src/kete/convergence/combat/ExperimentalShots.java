@@ -9,6 +9,7 @@ import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.combat.WeaponAPI;
 import com.fs.starfarer.api.input.InputEventAPI;
 import kete.convergence.Guard;
+import kete.convergence.hullmods.LatticeReserve;
 import org.lwjgl.util.vector.Vector2f;
 
 import java.awt.Color;
@@ -29,6 +30,8 @@ import java.util.WeakHashMap;
  * behaviour tracks itself (a split's next generation, a hunter's next pass) keep going, and each of those
  * counts down to a fixed limit. At most MAX_TRACKED behaviours run at once; past that, new shots just fly
  * as ordinary projectiles.
+ *
+ * Every experimental effect is powered by the firing ship's lattice reserve: see {@link #potency}.
  */
 public final class ExperimentalShots extends BaseEveryFrameCombatPlugin {
     static final String KEY = "conv_exp_shots";
@@ -85,6 +88,31 @@ public final class ExperimentalShots extends BaseEveryFrameCombatPlugin {
         });
     }
 
+    /** Potency of a ship with no lattice reserve (Taken hulls, unconverted ships). */
+    static final float NO_RESERVE = 0.5f;
+    /** Potency at an empty reserve; it rises linearly to 1 at a full one. */
+    static final float EMPTY_RESERVE = 0.35f;
+
+    /**
+     * How strongly a ship's experimental effects work, 0..1, from its lattice reserve: 1 at a full reserve,
+     * falling linearly to EMPTY_RESERVE as it drains. Ships without a reserve (Taken, unconverted) work at
+     * NO_RESERVE. A fighter uses its carrier's reserve. Each weapon decides what potency scales (fragment
+     * damage, number of splits, heal, pull...).
+     */
+    public static float potency(ShipAPI ship) {
+        if (ship != null && ship.isFighter() && ship.getWing() != null && ship.getWing().getSourceShip() != null) {
+            ship = ship.getWing().getSourceShip();
+        }
+        LatticeReserve.Live r = LatticeReserve.peek(ship);
+        if (r == null || r.capacity <= 0f) return NO_RESERVE;
+        return EMPTY_RESERVE + (1f - EMPTY_RESERVE) * r.level();
+    }
+
+    /** n scaled by potency, rounded, at least 1. */
+    static int count(int n, float potency) {
+        return Math.max(1, Math.min(n, Math.round(n * potency)));
+    }
+
     /** True if the projectile is still flying and hasn't hit anything. */
     static boolean flying(CombatEngineAPI engine, DamagingProjectileAPI p) {
         return p != null && engine.isEntityInPlay(p) && !p.didDamage();
@@ -96,13 +124,34 @@ public final class ExperimentalShots extends BaseEveryFrameCombatPlugin {
      */
     static DamagingProjectileAPI spawn(CombatEngineAPI engine, ShipAPI ship, WeaponAPI weapon, String specId,
                                        Vector2f at, float angle, Vector2f shipVel, float damage) {
-        if (ship == null || weapon == null || !engine.isEntityInPlay(ship)) return null;
+        if (ship == null || weapon == null) return null;
         CombatEntityAPI e;
         spawning = true;
         try {
             e = specId == null
                     ? engine.spawnProjectile(ship, weapon, weapon.getId(), new Vector2f(at), angle, shipVel)
                     : engine.spawnProjectile(ship, weapon, weapon.getId(), specId, new Vector2f(at), angle, shipVel);
+        } finally {
+            spawning = false;
+        }
+        if (!(e instanceof DamagingProjectileAPI)) return null;
+        DamagingProjectileAPI p = (DamagingProjectileAPI) e;
+        children.add(p);
+        p.setDamageAmount(damage);
+        return p;
+    }
+
+    /**
+     * Spawns the projectile of another (hidden) weapon, weaponId, credited to the given weapon's ship; used when
+     * a child needs its own speed or guidance, like the Brood's seekers. Returns null if nothing was spawned.
+     */
+    static DamagingProjectileAPI spawnAs(CombatEngineAPI engine, ShipAPI ship, WeaponAPI weapon, String weaponId,
+                                         Vector2f at, float angle, Vector2f shipVel, float damage) {
+        if (ship == null || weapon == null || weaponId == null) return null;
+        CombatEntityAPI e;
+        spawning = true;
+        try {
+            e = engine.spawnProjectile(ship, weapon, weaponId, new Vector2f(at), angle, shipVel);
         } finally {
             spawning = false;
         }

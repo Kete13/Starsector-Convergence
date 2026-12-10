@@ -14,7 +14,7 @@ import org.lwjgl.util.vector.Vector2f;
  *
  * A shot that reaches the end of its range without hitting anything turns toward the nearest hostile ship
  * within REACQUIRE of where it is, and flies a new pass at it with the same damage. It does this up to three
- * times. Fighters, hulks, allies and phased ships are never chosen. With no target in reach, the shot fades
+ * times at full lattice reserve, fewer as it drains (at least once). Fighters, hulks, allies and phased ships are never chosen. With no target in reach, the shot fades
  * as normal.
  */
 public class PredatoryOnFire implements OnFireEffectPlugin {
@@ -26,26 +26,28 @@ public class PredatoryOnFire implements OnFireEffectPlugin {
         if (ExperimentalShots.ignore(projectile)) return;
         Guard.run("Predatory Munitions", () -> {
             if (projectile == null || weapon == null || engine == null) return;
-            ExperimentalShots.track(engine, new Hunt(projectile, weapon, 0));
+            ExperimentalShots.track(engine, new Hunt(projectile, weapon, 0,
+                    ExperimentalShots.count(PASSES, ExperimentalShots.potency(weapon.getShip()))));
         });
     }
 
     private static final class Hunt implements ExperimentalShots.Behaviour {
         final DamagingProjectileAPI shot;
         final WeaponAPI weapon;
-        final int pass;
+        final int pass, passes;
 
-        Hunt(DamagingProjectileAPI shot, WeaponAPI weapon, int pass) {
+        Hunt(DamagingProjectileAPI shot, WeaponAPI weapon, int pass, int passes) {
             this.shot = shot;
             this.weapon = weapon;
             this.pass = pass;
+            this.passes = passes;
         }
 
         @Override
         public boolean advance(float amount, CombatEngineAPI engine) {
             if (!ExperimentalShots.flying(engine, shot)) return true;
             if (!shot.isFading()) return false;
-            if (pass >= PASSES) return true;
+            if (pass >= passes) return true;
 
             ShipAPI source = shot.getSource();
             ShipAPI prey = nearestHostile(engine, source, shot.getLocation());
@@ -56,7 +58,7 @@ public class PredatoryOnFire implements OnFireEffectPlugin {
             if (next == null) return true;
             ExperimentalShots.flash(engine, at, 20f);
             engine.removeEntity(shot);
-            ExperimentalShots.track(engine, new Hunt(next, weapon, pass + 1));
+            ExperimentalShots.track(engine, new Hunt(next, weapon, pass + 1, passes));
             return true;
         }
     }

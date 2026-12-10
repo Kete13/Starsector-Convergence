@@ -1,7 +1,7 @@
 {
 	"variantId": "conv_exp_echo_medusa",
-	"hullId": "medusa",
-	"displayName": "Echo Test",
+	"hullId": "conv_medusa_hybrid",
+	"displayName": "Echo Cannon Test",
 	"fluxCapacitors": 0,
 	"fluxVents": 15,
 	"hullMods": [],

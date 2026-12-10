@@ -17,19 +17,47 @@ Test-only; no campaign distribution until approved.
 Use separate weapon IDs and test variants; stage hulls have built-in weapons, so use vanilla test hulls initially or dedicated test skins. Never let child projectiles trigger recursive effects. Respect shields, ownership, phase state and target death. Cap active fragments and nodes. Preserve baseline mission and generators.
 
 ## Status
-All experimental weapons are tested together in one mission, *Convergence Experimental: Weapons Lab* (`data/missions/conv_exp_weapons`), one Medusa per weapon, each in its own colour.
+All ten weapons and all nine strikecraft wings are built, untested in game. They are tested in two missions, with the same player fleet in both:
+- *Convergence Experimental: Target Range* (`data/missions/conv_exp_range`): one unarmed Onslaught that can't move, turn, fire or die (`TargetRange`: 1,000,000 hull, armour restored every 5 seconds). Every 5 seconds each test ship shows the damage per second it dealt to it, and the target shows the total.
+- *Convergence Experimental: Fleet Battle* (`data/missions/conv_exp_weapons`): against a mixed fleet with shielded, unshielded, fast and carrier ships.
 
-| Weapon | State | Id | Colour |
+Each test ship is named after its weapon or wings. The ten Medusas carry two of their weapon in WS 006/007 and run across the stages (Taken, Bound, Converged, Severed); Bound and Converged use test skins (`conv_exp_medusa_bound`, `conv_exp_medusa_converged`) that leave those two slots free. Three Herons carry the wings: Taken (Reflex, Antibody, Phage), Bound (Synapse, Mandible, Ganglion), Converged (Brood, Inoculator, Collapse). Add every new experimental weapon to both missions.
+
+### Lattice reserve
+Every experimental effect is powered by the firing ship's lattice reserve (`ExperimentalShots.potency`): 1 at a full reserve, falling linearly to 0.35 at empty. Ships without a reserve (Taken, unconverted) work at 0.5; fighters use their carrier's. The base shot is unaffected; what scales is the effect:
+
+| Weapon | Effect | Scales with the reserve |
+|---|---|---|
+| Recursion Cannon | 4 fragments back into the impact, 15% damage each | fragment damage |
+| Bifurcation Lance | splits at 25/45/65% of range, total damage conserved | number of splits (3 → 1) |
+| Echo Cannon | 2 echoes from the firing point, 25% each | echo damage |
+| Predatory Munitions | a miss re-targets the nearest hostile within 900 | passes (3 → 1) |
+| Synaptic Discharge | lightning to more hostiles within 450 of each other, 40% damage and EMP each | jumps (3 → 1) |
+| Entanglement Beam | 4 s of contact slows speed, acceleration and turning | strongest slow (50% at full) |
+| Consumption Ray | heals the firing ship from hull damage dealt | heal share (5% at full) |
+| Lattice Seeder | hull hits seed nodes (20 dps for 8 s); the 5th node on a ship bursts all (90 each) | node damage and burst |
+| Implosion Mortar | where the shell ends, pulls hostile fighters and missiles within 350 for 1.5 s, then crushes those within 140 (200 damage) | pull and crush |
+| Dormant Swarm | shots go dormant after 0.45 s, wait 12 s, wake at a hostile within 450 | woken damage |
+
+Experimental weapons don't get the Convergence weapons' hull and armour bonus or burn (`ConvergenceWeapons` skips `conv_exp_`), so their numbers compare cleanly.
+
+| Weapon | Id | Stats (all medium energy) | Colour |
 |---|---|---|---|
-| Recursion Cannon | Built, untested in game | `conv_exp_recursion` (medium energy, 700 range, 240 damage, 0.8 shots/s, 12 OP) | crimson |
-| Bifurcation Lance | Built, untested in game | `conv_exp_bifurcation` (medium energy, 800 range, 400 damage split into 8 × 50, 0.67 shots/s, 12 OP) | magenta |
-| Echo Cannon | Built, untested in game | `conv_exp_echo` (medium energy, 700 range, 200 damage + 2 echoes × 50, 1 shot/s, 10 OP) | violet |
-| Predatory Munitions | Built, untested in game | `conv_exp_predatory` (medium energy, 600 range, 150 damage, 2 shots/s, up to 3 re-targeted passes, 10 OP) | amber |
+| Recursion Cannon | `conv_exp_recursion` | 700 range, 240 damage, 0.8 shots/s, 12 OP | crimson |
+| Bifurcation Lance | `conv_exp_bifurcation` | 800 range, 400 damage split into 8 × 50, 0.67 shots/s, 12 OP | magenta |
+| Echo Cannon | `conv_exp_echo` | 700 range, 200 damage + 2 echoes × 50, 1 shot/s, 10 OP | violet |
+| Predatory Munitions | `conv_exp_predatory` | 600 range, 150 damage, 2 shots/s, 10 OP | amber |
+| Synaptic Discharge | `conv_exp_synaptic` | 600 range, 200 damage + 200 EMP, 1 shot/s, 11 OP | electric blue |
+| Entanglement Beam | `conv_exp_entanglement` | beam, 700 range, 120 dps, 10 OP | teal |
+| Consumption Ray | `conv_exp_consumption` | beam, 600 range, 250 dps, 12 OP | gold |
+| Lattice Seeder | `conv_exp_seeder` | 650 range, 120 damage, 1.67 shots/s, 10 OP | rose |
+| Implosion Mortar | `conv_exp_implosion` | 900 range, 300 damage, 0.5 shots/s, 12 OP | indigo |
+| Dormant Swarm | `conv_exp_swarm` | 700 range, bursts of 4 × 90, one burst per 2.45 s, 11 OP | pale yellow |
 
-Bifurcation, Echo and Predatory share `ExperimentalShots`, one engine plugin that follows their projectiles. Their `onFireEffect` is declared in the **.proj** file: Starsector reads onFire hooks from the projectile spec, and ignores them in a .wpn. Projectiles the plugin spawns never start a behaviour of their own (a `spawning` flag plus a weak set of spawned children); at most 300 behaviours run at once. Remaining batches: 2 (Synaptic Discharge, Entanglement Beam, Consumption Ray) and 3 (Lattice Seeder, Implosion Mortar, Dormant Swarm), each added to the Weapons Lab.
+Projectile behaviours run in `ExperimentalShots`, one engine plugin. `onFireEffect` is declared in the **.proj** file: Starsector reads onFire hooks from the projectile spec, and ignores them in a .wpn. Projectiles it spawns never start a behaviour of their own (a `spawning` flag plus a weak set of spawned children); at most 300 behaviours run at once. Nodes (`LatticeNodes`, max 150, 5 per ship) and spores (`SwarmOnFire.Field`, max 60) are drawn effects, not entities. Children that need their own speed or guidance spawn from hidden weapons (`conv_exp_swarm_wake`, `conv_exp_f_brood_seeker`).
 
 ### Against base-game medium energy weapons
-Sustained figures, assuming every part of the shot lands (fragments, all eight splits, both echoes); vanilla stats from 0.98 `weapon_data.csv`.
+Sustained figures at full reserve, assuming every part lands (fragments, all splits, echoes, every arc jump); vanilla stats from 0.98 `weapon_data.csv`.
 
 | Weapon | OP | Range | Damage per hit | DPS | Flux/s | Flux per damage |
 |---|---|---|---|---|---|---|
@@ -41,12 +69,21 @@ Sustained figures, assuming every part of the shot lands (fragments, all eight s
 | Bifurcation Lance | 12 | 800 | 400 → 8 × 50 | 267 | 253 | 0.95 |
 | Echo Cannon | 10 | 700 | 200, then 2 × 50 | 300 (200 without echoes) | 200 | 0.67 |
 | Predatory Munitions | 10 | 600 | 150 | 300 | 300 | 1.00 |
+| Synaptic Discharge | 11 | 600 | 200 (+200 EMP), then 3 × 80 | 440 with three jumps (200 alone) | 240 | 0.55 |
+| Entanglement Beam | 10 | 700 | beam | 120 | 130 | 1.08 |
+| Consumption Ray | 12 | 600 | beam | 250 | 275 | 1.10 |
+| Lattice Seeder | 10 | 650 | 120, then nodes | about 400 on hull (200 on shields) | 217 | 0.54 on hull |
+| Implosion Mortar | 12 | 900 | 300 | 150 | 165 | 1.10 |
+| Dormant Swarm | 11 | 700 | 90 | 147 | 147 | 1.00 |
+
+### Strikecraft
+See docs/strikecraft.md. Built by `tools/make_experimental_wings.py` (hulls, `ship_data.csv`, `wing_data.csv`, variants) from the approved sprites; their weapons are hidden (`SYSTEM`) `conv_exp_f_*` rows. The shared mechanics in strikecraft.md (distributed consciousness, cannibalisation and so on) are not built yet.
 
 Shared conventions, set by the Recursion Cannon:
-- Ids start `conv_exp_`; tag `conv_experimental` (not `conv_weapon`, so the campaign weapon lock and Convergence damage bonus leave them alone), plus `no_sell, no_dealer, no_drop, no_drop_salvage`.
+- Ids start `conv_exp_`; tag `conv_experimental` (not `conv_weapon`, so the campaign weapon lock leaves them alone; the Convergence damage bonus skips the `conv_exp_` prefix), plus `no_sell, no_dealer, no_drop, no_drop_salvage`.
 - Art is cut from the weapon effects sheet by `tools/cut_weapon_effects.py` into `graphics/weapons/convergence/experimental/`, registered in `settings.json` under `conv_exp`. Mount sprites reuse the existing Convergence weapon art for now.
 - Effects live in `src/kete/convergence/combat/`, run through `Guard`, and cap how many run at once.
-- Each weapon gets a test variant (`conv_exp_<weapon>_<hull>`) and a Medusa in the shared Weapons Lab mission (`conv_exp_weapons`), against shielded, unshielded, fast and carrier targets. Give each weapon its own colour (projectile hue, glow and muzzle flash) and turret art so they read apart. Test missions aren't in release packages.
+- Each weapon gets a test variant (`conv_exp_<weapon>_<hull>`), named after the weapon, in both test missions (`conv_exp_range`, `conv_exp_weapons`), on a Convergence stage hull. Give each weapon its own colour (projectile hue, glow and muzzle flash) and turret art so they read apart. Test missions aren't in release packages.
 
 ## Mission plan
 Recursion; Lattice Infection; Collective Intelligence; Predation; Anomalous Warfare; Combined Arms. Each should allow player control of the experimental weapons and include shielded and unshielded targets, fighters and moving ships as appropriate.

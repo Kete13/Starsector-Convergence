@@ -15,7 +15,7 @@ import org.lwjgl.util.vector.Vector2f;
  * point, in the same direction and with the ship's velocity at the moment of firing, each dealing 25% of the
  * shot's damage. The echoes stay where the shot was fired even if the ship moves on, so a ship that keeps
  * still lines them up behind the original and a ship that manoeuvres spreads them. If the ship is destroyed
- * before an echo fires, the echo is lost.
+ * before an echo fires, the echo is lost. Echo damage scales with the ship's lattice reserve.
  */
 public class EchoOnFire implements OnFireEffectPlugin {
     static final float[] DELAYS = {0.3f, 0.6f};
@@ -30,7 +30,7 @@ public class EchoOnFire implements OnFireEffectPlugin {
             ShipAPI ship = weapon.getShip();
             ExperimentalShots.track(engine, new Echoes(ship, weapon, new Vector2f(projectile.getLocation()),
                     projectile.getFacing(), new Vector2f(ship.getVelocity()),
-                    projectile.getDamageAmount() * SHARE));
+                    projectile.getDamageAmount() * SHARE * ExperimentalShots.potency(ship)));
         });
     }
 

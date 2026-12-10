@@ -1,0 +1,19 @@
+{
+    "variantId": "conv_exp_synapse_Fighter",
+    "hullId": "conv_exp_synapse",
+    "displayName": "Synapse",
+    "fluxCapacitors": 0,
+    "fluxVents": 0,
+    "hullMods": [],
+    "goalVariant": false,
+    "quality": 1,
+    "weaponGroups": [
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 001": "conv_exp_f_synapse"
+            }
+        }
+    ]
+}

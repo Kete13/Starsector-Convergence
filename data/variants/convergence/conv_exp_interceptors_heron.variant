@@ -1,0 +1,18 @@
+{
+	"variantId": "conv_exp_interceptors_heron",
+	"hullId": "conv_heron_taken",
+	"displayName": "Interceptor Wings Test",
+	"fluxCapacitors": 0,
+	"fluxVents": 30,
+	"hullMods": [],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [
+		"conv_exp_reflex_wing",
+		"conv_exp_antibody_wing",
+		"conv_exp_phage_wing"
+	],
+	"weaponGroups": [],
+	"goalVariant": false,
+	"quality": 0
+}

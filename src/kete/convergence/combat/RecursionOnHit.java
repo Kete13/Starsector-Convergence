@@ -26,6 +26,7 @@ import java.util.EnumSet;
  * where the shot landed even if it turns. Fragments are drawn effects, not projectiles: they can't be shot down
  * and can never trigger another recursion. Their damage respects shields (a raised shield over the point takes
  * it), skips a phased target, and stops if the target dies. At most MAX_ACTIVE recursions run at once.
+ * Fragment damage scales with the firing ship's lattice reserve (ExperimentalShots.potency).
  */
 public class RecursionOnHit implements OnHitEffectPlugin {
     static final int FRAGMENTS = 4;
@@ -48,7 +49,8 @@ public class RecursionOnHit implements OnHitEffectPlugin {
             if (active >= MAX_ACTIVE) return;
             active++;
             engine.addLayeredRenderingPlugin(new Recursion(ship, projectile.getSource(), point,
-                    projectile.getDamageAmount() * FRAGMENT_SHARE, projectile.getFacing()));
+                    projectile.getDamageAmount() * FRAGMENT_SHARE * ExperimentalShots.potency(projectile.getSource()),
+                    projectile.getFacing()));
         });
     }
 

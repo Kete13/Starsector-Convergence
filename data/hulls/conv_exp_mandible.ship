@@ -1,0 +1,78 @@
+{
+    "bounds": [
+        -3.0,
+        26.0,
+        1.0,
+        25.0,
+        7.0,
+        22.0,
+        11.0,
+        19.0,
+        23.0,
+        8.0,
+        23.0,
+        -7.0,
+        12.0,
+        -17.0,
+        4.0,
+        -23.0,
+        -2.0,
+        -25.0,
+        -14.0,
+        -25.0,
+        -19.0,
+        -23.0,
+        -21.0,
+        1.0,
+        -19.0,
+        24.0,
+        -14.0,
+        26.0
+    ],
+    "center": [
+        28.0,
+        28.0
+    ],
+    "collisionRadius": 33,
+    "coversColor": "",
+    "engineSlots": [
+        {
+            "angle": 180,
+            "contrailSize": 48,
+            "length": 18,
+            "location": [
+                -18.0,
+                0
+            ],
+            "style": "HIGH_TECH",
+            "width": 9
+        }
+    ],
+    "height": 56,
+    "hullId": "conv_exp_mandible",
+    "hullName": "Mandible",
+    "hullSize": "FIGHTER",
+    "shieldCenter": [
+        0,
+        0
+    ],
+    "shieldRadius": 33,
+    "spriteName": "graphics/ships/convergence/fighters/conv_mandible.png",
+    "style": "HIGH_TECH",
+    "viewOffset": 0,
+    "weaponSlots": [
+        {
+            "angle": 0,
+            "arc": 20,
+            "id": "WS 001",
+            "locations": [
+                9.2,
+                0
+            ],
+            "mount": "HIDDEN",
+            "size": "SMALL",
+            "type": "ENERGY"
+        }
+    ],
+    "width": 56
+}

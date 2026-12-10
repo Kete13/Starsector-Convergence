@@ -1,7 +1,7 @@
 {
 	"variantId": "conv_exp_predatory_medusa",
-	"hullId": "medusa",
-	"displayName": "Predatory Test",
+	"hullId": "conv_medusa_taken",
+	"displayName": "Predatory Munitions Test",
 	"fluxCapacitors": 0,
 	"fluxVents": 15,
 	"hullMods": [],

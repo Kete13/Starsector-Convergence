@@ -24,7 +24,33 @@ CUTS = {
     "spore": ((435, 138, 545, 237), -135, 30, 32),   # P4, Predatory Munitions, ball leads (amber)
     "echo_bolt": ((158, 154, 262, 242), 45, 56, -85),  # P2 again, Echo Cannon shot (violet)
     "echo": ((568, 138, 692, 242), 45, 44, -85),     # P5, Echo Cannon's delayed echoes (violet)
+    "synaptic_bolt": ((158, 154, 262, 242), 45, 48, -160),  # Synaptic Discharge (electric blue)
+    "seed": ((435, 138, 545, 237), -135, 24, -15),   # Lattice Seeder and Ganglion (rose)
+    "implosion_shell": ((435, 138, 545, 237), -135, 34, -130),  # Implosion Mortar (indigo)
+    "swarm_spore": ((435, 138, 545, 237), -135, 18, 55),  # Dormant Swarm shot (pale yellow)
+    "swarm_wake": ((38, 158, 132, 238), 45, 26, 55),  # Dormant Swarm, woken spore
+    "brood_torp": ((283, 140, 407, 245), 45, 34, 0),  # Brood torpedo (crimson)
+    "brood_seeker": ((38, 158, 132, 238), 45, 18, 0),  # Brood seekers
+    "inoculator_torp": ((435, 138, 545, 237), -135, 28, -30),  # Inoculator parasite torpedo
+    "collapse_torp": ((283, 140, 407, 245), 45, 40, -130),  # Collapse implosion torpedo (indigo)
+    "antibody_missile": ((38, 158, 132, 238), 45, 20, -160),  # Antibody EMP missile (blue)
 }
+
+
+def node_glow(size=32):
+    """A soft round glow for lattice nodes and dormant spores, tinted in game."""
+    im = Image.new("RGBA", (size, size))
+    px = im.load()
+    c = (size - 1) / 2
+    for y in range(size):
+        for x in range(size):
+            d = ((x - c) ** 2 + (y - c) ** 2) ** 0.5 / c
+            if d < 1:
+                a = (1 - d) ** 1.8
+                core = max(0.0, 1 - d * 3)
+                v = int(255 * min(1.0, 0.7 + core))
+                px[x, y] = (v, v, v, int(255 * a))
+    return im
 
 
 def shift_hue(im, degrees):
@@ -70,6 +96,7 @@ def main():
         im = shift_hue(im.resize((w, height), Image.LANCZOS), hue)
         im.save(os.path.join(OUT, name + ".png"))
         print(name, im.size)
+    node_glow().save(os.path.join(OUT, "node.png"))
 
 
 if __name__ == "__main__":
