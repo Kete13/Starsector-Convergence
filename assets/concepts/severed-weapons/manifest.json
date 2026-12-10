@@ -1,0 +1,54 @@
+{
+  "batch_01": [
+    {
+      "name": "arbalest-autocannon",
+      "file": "batch-01/arbalest-autocannon.png",
+      "size": [
+        1147,
+        1372
+      ],
+      "sha256": "6e9890657c707e15e4921c14fc70b0009089388e380a0d2a83e28c46ff3a9083",
+      "status": "approved-concept"
+    },
+    {
+      "name": "heavy-autocannon",
+      "file": "batch-01/heavy-autocannon.png",
+      "size": [
+        1261,
+        1247
+      ],
+      "sha256": "acdb6ffc2c512475e7a22530040cb13ba981b87416cde0bf3521f1fa5a0571e9",
+      "status": "approved-concept"
+    },
+    {
+      "name": "hellbore-cannon",
+      "file": "batch-01/hellbore-cannon.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "sha256": "431dd7b860854147249a777bef077eea11b2dd3e98df0d91faf7de23e05aebc0",
+      "status": "approved-concept"
+    },
+    {
+      "name": "heavy-blaster",
+      "file": "batch-01/heavy-blaster.png",
+      "size": [
+        1263,
+        1246
+      ],
+      "sha256": "52d258c0b206acf5b7fb0547d8d2e6cec223ec664d07f3d2d1208c787b0fd531",
+      "status": "approved-concept"
+    },
+    {
+      "name": "pilum-lrm-launcher",
+      "file": "batch-01/pilum-lrm-launcher.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "sha256": "f8164a5c10816789f3cb54fbb2b6f583d73ce67b194f88daf4eb865bb954320d",
+      "status": "approved-concept"
+    }
+  ]
+}
