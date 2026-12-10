@@ -17,7 +17,7 @@ Test-only; no campaign distribution until approved.
 Use separate weapon IDs and test variants; stage hulls have built-in weapons, so use vanilla test hulls initially or dedicated test skins. Never let child projectiles trigger recursive effects. Respect shields, ownership, phase state and target death. Cap active fragments and nodes. Preserve baseline mission and generators.
 
 ## Status
-All ten weapons and all nine strikecraft wings are built, untested in game. They are tested in two missions, with the same player fleet in both:
+All ten weapons and all nine strikecraft wings are built. **Approved in game: Recursion Cannon.** The rest are untested or in revision (Bifurcation Lance: splits reworked to fork smoothly). They are tested in two missions, with the same player fleet in both:
 - *Convergence Experimental: Target Range* (`data/missions/conv_exp_range`): one unarmed Onslaught that can't move, turn, fire or die (`TargetRange`: 1,000,000 hull, armour restored every 5 seconds). Every 5 seconds each test ship shows the damage per second it dealt to it, and the target shows the total.
 - *Convergence Experimental: Fleet Battle* (`data/missions/conv_exp_weapons`): against a mixed fleet with shielded, unshielded, fast and carrier ships.
 
@@ -29,7 +29,7 @@ Every experimental effect is powered by the firing ship's lattice reserve (`Expe
 | Weapon | Effect | Scales with the reserve |
 |---|---|---|
 | Recursion Cannon | 4 fragments back into the impact, 15% damage each | fragment damage |
-| Bifurcation Lance | splits at 25/45/65% of range, total damage conserved | number of splits (3 → 1) |
+| Bifurcation Lance | forks at 25/45/65% of range (the shot carries on as one half, the halves bend apart over 0.3 s), total damage conserved | number of splits (3 → 1) |
 | Echo Cannon | 2 echoes from the firing point, 25% each | echo damage |
 | Predatory Munitions | a miss re-targets the nearest hostile within 900 | passes (3 → 1) |
 | Synaptic Discharge | lightning to more hostiles within 450 of each other, 40% damage and EMP each | jumps (3 → 1) |
