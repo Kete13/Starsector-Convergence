@@ -30,5 +30,8 @@
 		"WS 003": {
 			"type": "BUILT_IN"
 		}
-	}
+	},
+	"builtInWings": [
+		"conv_exp_inoculator_wing"
+	]
 }

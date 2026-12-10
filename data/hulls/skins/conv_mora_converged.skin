@@ -58,5 +58,10 @@
 		"WS 014": {
 			"type": "BUILT_IN"
 		}
-	}
+	},
+	"builtInWings": [
+		"conv_exp_brood_wing",
+		"conv_exp_reflex_wing",
+		"conv_exp_ganglion_wing"
+	]
 }

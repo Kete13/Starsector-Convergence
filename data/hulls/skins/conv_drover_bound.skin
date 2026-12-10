@@ -42,5 +42,9 @@
 		"WS 005": {
 			"type": "BUILT_IN"
 		}
-	}
+	},
+	"builtInWings": [
+		"conv_exp_phage_wing",
+		"conv_exp_synapse_wing"
+	]
 }

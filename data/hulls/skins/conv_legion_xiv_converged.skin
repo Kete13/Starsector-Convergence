@@ -92,5 +92,11 @@
 	"builtInMods": [
 		"fourteenth",
 		"conv_lattice_3"
+	],
+	"builtInWings": [
+		"conv_exp_ganglion_wing",
+		"conv_exp_collapse_wing",
+		"conv_exp_antibody_wing",
+		"conv_exp_synapse_wing"
 	]
 }

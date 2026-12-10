@@ -70,5 +70,9 @@
 		"WS 016": {
 			"type": "BUILT_IN"
 		}
-	}
+	},
+	"builtInWings": [
+		"conv_exp_synapse_wing",
+		"conv_exp_inoculator_wing"
+	]
 }

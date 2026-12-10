@@ -80,6 +80,28 @@ def with_experimental(hull_key, assigned, sizes):
     return out
 
 
+# Experimental strikecraft (docs/strikecraft.md) by role. Bound and Converged carriers have every free bay built in
+# with one (builtInWings: no OP, no refit choice), cycling fighter, bomber, interceptor from a per-hull start, so a
+# two-bay carrier gets two roles and a three-bay one all three.
+EXPERIMENTAL_WINGS = {
+    "fighter": ["conv_exp_synapse_wing", "conv_exp_mandible_wing", "conv_exp_ganglion_wing"],
+    "bomber": ["conv_exp_brood_wing", "conv_exp_inoculator_wing", "conv_exp_collapse_wing"],
+    "interceptor": ["conv_exp_reflex_wing", "conv_exp_antibody_wing", "conv_exp_phage_wing"],
+}
+WING_ROLES = ["fighter", "bomber", "interceptor"]
+
+
+def experimental_wings(hull_key, bays):
+    """Wings for a Bound or Converged carrier's free bays: roles in turn, a stable pick within each role."""
+    out = []
+    start = zlib.crc32(f"{hull_key}/wings".encode()) % len(WING_ROLES)
+    for i in range(max(0, bays)):
+        role = WING_ROLES[(start + i) % len(WING_ROLES)]
+        opts = EXPERIMENTAL_WINGS[role]
+        out.append(opts[(zlib.crc32(f"{hull_key}/wings/{role}".encode()) + i // len(WING_ROLES)) % len(opts)])
+    return out
+
+
 # forced picks, so weapons the rotation misses still appear: (vanilla hull, family, size) -> weapon
 OVERRIDES = {("paragon", "ENERGY", "LARGE"): "plasma"}
 

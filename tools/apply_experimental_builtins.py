@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Applies the experimental-weapon rule (convergence_loadout.with_experimental) to the Bound and Converged stage
-skins and their variants in place, without regenerating them, so hand edits made after generation are kept.
+Applies the experimental-weapon rule (convergence_loadout.with_experimental) and the experimental wings
+(experimental_wings: every free bay) to the Bound and Converged stage skins and their variants in place, without regenerating them, so hand edits made after generation are kept.
 
     python3 tools/apply_experimental_builtins.py <path to vanilla data/hulls>
 
@@ -18,7 +18,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 import loosejson  # noqa: E402
-from convergence_loadout import effective, load_vanilla, with_experimental  # noqa: E402
+from convergence_loadout import effective, experimental_wings, load_vanilla, with_experimental  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -51,24 +51,35 @@ def main():
         built = skin.get("builtInWeapons", {})
         conv = {k: w for k, w in built.items() if w.startswith("conv_")}
         new = with_experimental(hid, conv, sizes)
-        if new == conv:
+        # wings: every bay not already built in by the vanilla hull or skin gets an experimental wing
+        have = [w for w in skin.get("builtInWings", []) if not w.startswith("conv_exp_")]
+        wings = have + experimental_wings(hid, spec["bays"] - len(spec["wings_builtin"]))
+        if new == conv and wings == skin.get("builtInWings", []):
             continue
         built.update(new)
-        skin["builtInWeapons"] = built
+        if built:
+            skin["builtInWeapons"] = built
+        if wings:
+            skin["builtInWings"] = wings
         save(path, skin)
-        changed_skins[sid] = {k: w for k, w in new.items() if conv[k] != w}
+        changed_skins[sid] = {"weapons": {k: w for k, w in new.items() if conv[k] != w}, "wings": bool(wings)}
     for path in sorted(glob.glob(os.path.join(ROOT, "data/variants/**/*.variant"), recursive=True)):
         v = loosejson.load(path)
-        swaps = changed_skins.get(v.get("hullId"))
-        if not swaps:
+        if v.get("variantId", "").startswith("conv_exp_"):
+            continue  # the experimental test missions' ships are fitted by hand
+        change = changed_skins.get(v.get("hullId"))
+        if not change:
             continue
+        swaps = change["weapons"]
         for g in v.get("weaponGroups", []):
             for slot in list(g.get("weapons", {})):
                 if slot in swaps:
                     g["weapons"][slot] = swaps[slot]
+        if change["wings"]:
+            v["wings"] = []  # the bays are built in now
         save(path, v)
         changed_variants += 1
-    print(f"{len(changed_skins)} stage skins and {changed_variants} variants given experimental weapons")
+    print(f"{len(changed_skins)} stage skins and {changed_variants} variants given experimental weapons and wings")
 
 
 if __name__ == "__main__":

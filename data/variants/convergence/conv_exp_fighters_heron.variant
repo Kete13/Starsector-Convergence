@@ -1,6 +1,6 @@
 {
 	"variantId": "conv_exp_fighters_heron",
-	"hullId": "conv_heron_converged",
+	"hullId": "conv_exp_heron_converged",
 	"displayName": "Fighter Wings Test",
 	"fluxCapacitors": 0,
 	"fluxVents": 30,

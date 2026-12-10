@@ -78,5 +78,13 @@
 		"WS 008": {
 			"type": "BUILT_IN"
 		}
-	}
+	},
+	"builtInWings": [
+		"conv_exp_antibody_wing",
+		"conv_exp_ganglion_wing",
+		"conv_exp_inoculator_wing",
+		"conv_exp_phage_wing",
+		"conv_exp_synapse_wing",
+		"conv_exp_collapse_wing"
+	]
 }

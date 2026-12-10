@@ -1,5 +1,5 @@
 # Experimental weapons
-All ten are in the campaign, built into Bound and Converged hulls (see *In the campaign*); nine are approved, the Implosion Mortar awaits review. The nine strikecraft wings are approved but still only in the test missions.
+All ten weapons and all nine strikecraft wings are in the campaign, built into Bound and Converged hulls (see *In the campaign*); everything is approved except the Implosion Mortar's latest ripple, which awaits review.
 
 | Weapon | Mechanic | Initial tuning |
 |---|---|---|
@@ -113,7 +113,9 @@ Bound and Converged hulls carry the experimental weapons as built-ins. `tools/co
 
 Because the medium weapons don't fit every slot, four have **small** versions (Echo, Predatory, Seeder, Synaptic: about 40% of the medium's damage, 600 range, 6 OP; the small Seeder's nodes are half strength) and four have **large** ones (Recursion, Bifurcation, Implosion, Consumption: about 2.3× the damage, 900–1200 range, 25–26 OP; the large Implosion's fold is 1.4× the radius). Ids end `_s` and `_l`.
 
-`generate_stage_hulls.py` and `generate_test_variants.py` apply the rule when regenerating; `tools/apply_experimental_builtins.py <vanilla data/hulls>` applies it in place to the existing skins and their variants (keeping hand edits) and changes nothing when run again. Experimental weapons don't get the Convergence weapons' +25% armour and hull damage or burn.
+Bound and Converged **carriers** have every free bay built in with an experimental wing (`builtInWings`, `experimental_wings`: no OP, no refit choice), cycling fighter, bomber and interceptor from a per-hull start, so a two-bay carrier fields two roles and a three-bay one all three. Bays a vanilla hull already builds in (the Venture's and Tempest's drones) are kept. Their variants list no wings. 24 carriers, every wing used; Taken carriers keep ordinary wings. The test missions' Herons use a test skin (`conv_exp_heron_converged`) with free bays, so they keep their hand-picked wings.
+
+`generate_stage_hulls.py` and `generate_test_variants.py` apply these rules when regenerating; `tools/apply_experimental_builtins.py <vanilla data/hulls>` applies them in place to the existing skins and their variants (keeping hand edits; the test missions' ships are skipped) and changes nothing when run again. Experimental weapons don't get the Convergence weapons' +25% armour and hull damage or burn.
 
 ## Validation
 Compile against 0.98.5a-RC8, rebuild committed jar, check mission loading, verify damage and flux balance, test AI and frame rate.

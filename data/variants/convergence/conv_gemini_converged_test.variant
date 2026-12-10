@@ -9,9 +9,7 @@
 	],
 	"permaMods": [],
 	"sMods": [],
-	"wings": [
-		"talon_wing"
-	],
+	"wings": [],
 	"weaponGroups": [
 		{
 			"autofire": true,

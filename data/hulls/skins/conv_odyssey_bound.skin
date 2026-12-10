@@ -90,5 +90,9 @@
 		"WS 018": {
 			"type": "BUILT_IN"
 		}
-	}
+	},
+	"builtInWings": [
+		"conv_exp_collapse_wing",
+		"conv_exp_reflex_wing"
+	]
 }
