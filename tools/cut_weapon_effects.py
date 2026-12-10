@@ -90,6 +90,50 @@ RINGS = {
 }
 
 
+def ring_radii(im):
+    """Radius of the ring's brightest band across (left/right) and up-down (top/bottom), as medians over the rays
+    near each axis, from the glow's centroid. Spikes and spiral arms barely move these, unlike the glow's spread."""
+    import math
+    import statistics
+    a = im.getchannel("A").load()
+    w, h = im.size
+    tot = sx = sy = 0.0
+    for y in range(h):
+        for x in range(w):
+            v = a[x, y]
+            tot += v
+            sx += v * x
+            sy += v * y
+    cx, cy = sx / tot, sy / tot
+    across, updown = [], []
+    for deg in range(0, 360, 2):
+        t = math.radians(deg)
+        best, best_r = 0, 0
+        for r in range(4, int(max(w, h) / 2)):
+            x, y = int(cx + r * math.cos(t)), int(cy + r * math.sin(t))
+            if 0 <= x < w and 0 <= y < h and a[x, y] > best:
+                best, best_r = a[x, y], r
+        if abs(math.cos(t)) > 0.85:
+            across.append(best_r)
+        elif abs(math.sin(t)) > 0.85:
+            updown.append(best_r)
+    return statistics.median(across), statistics.median(updown)
+
+
+def roundify(im):
+    """The sheet's rings are drawn a little wider than tall: stretch the short axis until the ring is a circle
+    (to within 1%). A few passes, since one stretch moves the measured band less than the ratio suggests."""
+    for _ in range(6):
+        rx, ry = ring_radii(im)
+        if abs(rx - ry) <= 0.01 * max(rx, ry):
+            break
+        if rx > ry:
+            im = im.resize((im.width, round(im.height * rx / ry)), Image.LANCZOS)
+        else:
+            im = im.resize((round(im.width * ry / rx), im.height), Image.LANCZOS)
+    return im
+
+
 def cut_rings(sheet):
     for name, (box, size, (keep0, keep1)) in RINGS.items():
         im = unblack(sheet.crop(box))
@@ -98,6 +142,7 @@ def cut_rings(sheet):
             if not keep0 <= box[1] + y <= keep1:
                 for x in range(im.width):
                     px[x, y] = (0, 0, 0, 0)
+        im = roundify(im)
         side = max(im.size)
         sq = Image.new("RGBA", (side, side))
         sq.alpha_composite(im, ((side - im.width) // 2, (side - im.height) // 2))
