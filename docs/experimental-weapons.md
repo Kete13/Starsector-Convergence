@@ -17,7 +17,7 @@ Test-only; no campaign distribution until approved.
 Use separate weapon IDs and test variants; stage hulls have built-in weapons, so use vanilla test hulls initially or dedicated test skins. Never let child projectiles trigger recursive effects. Respect shields, ownership, phase state and target death. Cap active fragments and nodes. Preserve baseline mission and generators.
 
 ## Status
-All ten weapons and all nine strikecraft wings are built. **Approved in game:** Recursion Cannon, Bifurcation Lance, Predatory Munitions, Dormant Swarm, Lattice Seeder. **Awaiting review:** Echo Cannon (new rhythm: light shot, then two strong, fast echoes at 1 s and 1.2 s), Implosion Mortar (sheet rings, made round), Entanglement Beam and Consumption Ray (the sheet's B1 and B2 beam textures: braided and slow; a flowing line that scrolls back toward the firing ship); not yet reviewed: Synaptic Discharge and all nine wings.
+All ten weapons and all nine strikecraft wings are built. **Approved in game:** Recursion Cannon, Bifurcation Lance, Predatory Munitions, Dormant Swarm, Lattice Seeder, Entanglement Beam, Consumption Ray, Synaptic Discharge. **Awaiting review:** Echo Cannon (echoes now opaque, at 0.75 s and 0.95 s), Implosion Mortar (slower spiral; snap followed by a three-wave ripple that makes ships shimmer as it crosses them). **Not yet reviewed:** all nine wings.
 - *Convergence Experimental: Target Range* (`data/missions/conv_exp_range`): one unarmed Onslaught that can't move, turn, fire or die (`TargetRange`: 1,000,000 hull, armour restored every 5 seconds). Every 5 seconds each test ship shows the damage per second it dealt to it, and the target shows the total.
 - *Convergence Experimental: Fleet Battle* (`data/missions/conv_exp_weapons`): against a mixed fleet with shielded, unshielded, fast and carrier ships.
 
@@ -30,7 +30,7 @@ Every experimental effect is powered by the firing ship's lattice reserve (`Expe
 |---|---|---|
 | Recursion Cannon | 4 fragments back into the impact, 15% damage each | fragment damage |
 | Bifurcation Lance | forks at 25/45/65% of range (the shot carries on as one half, the halves bend apart over 0.3 s), total damage conserved | number of splits (3 → 1) |
-| Echo Cannon | a light shot, then 2 faster echoes from the firing point 1 s and 1.2 s later, 200% each | echo damage |
+| Echo Cannon | a light shot, then 2 faster echoes from the firing point 0.75 s and 0.95 s later, 200% each | echo damage |
 | Predatory Munitions | from 60% of its flight a shot curves (110°/s at most) toward the nearest hostile within 900; at the end of its range it renews seamlessly and keeps curving | passes (3 → 1) |
 | Synaptic Discharge | lightning to more hostiles within 450 of each other, 40% damage and EMP each | jumps (3 → 1) |
 | Entanglement Beam | 4 s of contact slows speed, acceleration and turning | strongest slow (50% at full) |

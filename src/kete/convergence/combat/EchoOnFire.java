@@ -13,7 +13,7 @@ import java.awt.Color;
 /**
  * EXPERIMENTAL Echo Cannon (conv_exp_echo), test missions only.
  *
- * A light shot, then its echoes: 1 second after each shot a translucent echo fires from the point where the shot
+ * A light shot, then its echoes: 0.75 seconds after each shot an echo fires from the point where the shot
  * was fired, in the same direction and with the ship's velocity at that moment, and 0.2 seconds later a second.
  * Each echo deals SHARE (twice) the shot's damage and flies faster (1600 against the shot's 900; the speed comes
  * from the hidden conv_exp_echo_ghost weapon). The echoes stay where the shot was fired even if the ship moves on,
@@ -21,7 +21,7 @@ import java.awt.Color;
  * is destroyed before an echo fires, the echo is lost. Echo damage scales with the ship's lattice reserve.
  */
 public class EchoOnFire implements OnFireEffectPlugin {
-    static final float[] DELAYS = {1.0f, 1.2f};
+    static final float[] DELAYS = {0.75f, 0.95f};
     static final float SHARE = 2.0f;
     /** Hidden weapon that fires the echoes, so they fly with their own speed, range and sprite. */
     static final String ECHO_WEAPON = "conv_exp_echo_ghost";

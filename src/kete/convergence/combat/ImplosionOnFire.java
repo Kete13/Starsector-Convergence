@@ -37,8 +37,14 @@ public class ImplosionOnFire implements OnFireEffectPlugin {
     static final float RADIUS = 350f, CORE = 140f, PULL = 1.5f, PULL_ACCEL = 1100f, CRUSH = 200f;
     static final int MAX_ACTIVE = 20;
     static final Color FLASH = new Color(255, 90, 110, 255);
+    static final Color RIPPLE_TINT = new Color(255, 60, 80, 110);
     /** Seconds the shockwave ring takes to burst outward after the fold snaps shut. */
     static final float SHOCK = 0.45f;
+    /** The ripple after the snap: RIPPLES rings, RIPPLE_GAP apart, each running out to RIPPLE_REACH × the fold's
+     *  radius over RIPPLE_TIME, wavering as they go; ships the waves cross shimmer. */
+    static final int RIPPLES = 3;
+    static final float RIPPLE_GAP = 0.09f, RIPPLE_TIME = 0.7f, RIPPLE_REACH = 1.5f;
+    static final float AFTER = Math.max(SHOCK, (RIPPLES - 1) * RIPPLE_GAP + RIPPLE_TIME);
     private static int active;
     private static CombatEngineAPI activeIn;  // the battle `active` counts for; a new battle starts from zero
 
@@ -176,8 +182,33 @@ public class ImplosionOnFire implements OnFireEffectPlugin {
             for (Iterator<Fold> it = folds.iterator(); it.hasNext(); ) {
                 Fold f = it.next();
                 if (f.age >= PULL) f.age += amount;
-                if (f.age >= PULL + SHOCK) it.remove();
+                if (f.age >= PULL + AFTER) {
+                    it.remove();
+                } else if (f.age >= PULL) {
+                    shimmer(f);
+                }
             }
+        }
+
+        /** Ships a ripple front is passing over shimmer, so the wave reads as passing through them. */
+        void shimmer(Fold f) {
+            for (int i = 0; i < RIPPLES; i++) {
+                float t = (f.age - PULL - i * RIPPLE_GAP) / RIPPLE_TIME;
+                if (t < 0f || t > 1f) continue;
+                float front = ripple(f, t) / 2f;
+                for (ShipAPI s : engine.getShips()) {
+                    if (s.isHulk()) continue;
+                    float d = Math.abs(Misc.getDistance(f.centre, s.getLocation()) - front);
+                    if (d < s.getCollisionRadius() * 0.6f + 20f) {
+                        s.setJitter(KEY, RIPPLE_TINT, (1f - t) * 0.6f, 2, 3f, 9f * (1f - t));
+                    }
+                }
+            }
+        }
+
+        static float ripple(Fold f, float t) {
+            float e = 1f - (1f - t) * (1f - t) * (1f - t);   // fast out, easing to a stop
+            return f.core * 1.2f + (f.radius * 2f * RIPPLE_REACH - f.core * 1.2f) * e;
         }
 
         @Override
@@ -200,24 +231,37 @@ public class ImplosionOnFire implements OnFireEffectPlugin {
                     if (spiral == null || shock == null) return;
                 }
                 for (Fold f : folds) {
-                    if (!viewport.isNearViewport(f.centre, f.radius * 1.2f)) continue;
+                    if (!viewport.isNearViewport(f.centre, f.radius * RIPPLE_REACH * 1.1f)) continue;
                     if (f.age < PULL) {
                         float t = f.age / PULL;
                         float size = f.radius * 2.2f * (1f - 0.65f * t * t);
                         spiral.setAdditiveBlend();
                         spiral.setSize(size, size);
-                        // turning ever faster as it tightens (the spiral's arms sweep inward when turned this way)
-                        spiral.setAngle(-(120f * f.age + 260f * f.age * f.age));
+                        // turning, a little faster as it tightens (the spiral's arms sweep inward when turned this way)
+                        spiral.setAngle(-(40f * f.age + 50f * f.age * f.age));
                         spiral.setAlphaMult(Math.min(1f, t / 0.15f) * (0.75f + 0.25f * t));
                         spiral.renderAtCenter(f.centre.x, f.centre.y);
                     } else {
-                        float t = (f.age - PULL) / SHOCK;
-                        float size = f.core * (0.6f + 2.4f * (1f - (1f - t) * (1f - t)));
+                        float after = f.age - PULL;
                         shock.setAdditiveBlend();
-                        shock.setSize(size, size);
-                        shock.setAngle(0f);
-                        shock.setAlphaMult(1f - t);
-                        shock.renderAtCenter(f.centre.x, f.centre.y);
+                        if (after < SHOCK) {  // the snap: a bright ring bursting from the core
+                            float t = after / SHOCK;
+                            float size = f.core * (0.6f + 2.4f * (1f - (1f - t) * (1f - t)));
+                            shock.setSize(size, size);
+                            shock.setAngle(0f);
+                            shock.setAlphaMult(1f - t);
+                            shock.renderAtCenter(f.centre.x, f.centre.y);
+                        }
+                        for (int i = 0; i < RIPPLES; i++) {  // the ripple: waves running out behind it, wavering
+                            float t = (after - i * RIPPLE_GAP) / RIPPLE_TIME;
+                            if (t < 0f || t > 1f) continue;
+                            float size = ripple(f, t);
+                            float waver = 1f + 0.04f * (float) Math.sin(t * 40f + i * 2f);
+                            shock.setSize(size * waver, size / waver);
+                            shock.setAngle(i * 37f);
+                            shock.setAlphaMult((1f - t) * (1f - t) * (0.9f - 0.2f * i));
+                            shock.renderAtCenter(f.centre.x, f.centre.y);
+                        }
                     }
                 }
             });

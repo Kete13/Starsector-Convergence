@@ -23,7 +23,7 @@ CUTS = {
     "spine": ((283, 140, 407, 245), 45, 60, 0),    # P3, Bifurcation Lance
     "spore": ((435, 138, 545, 237), -135, 30, 0),   # P4, Predatory Munitions, ball leads
     "echo_bolt": ((158, 154, 262, 242), 45, 56, 0),  # P2 again, Echo Cannon shot
-    "echo": ((568, 138, 692, 242), 45, 44, 0, 0.4),  # P5, Echo Cannon's echoes: paler, 40% opacity
+    "echo": ((568, 138, 692, 242), 45, 44, 0),       # P5, Echo Cannon's echoes
     "synaptic_bolt": ((158, 154, 262, 242), 45, 48, 0),  # Synaptic Discharge
     "seed": ((435, 138, 545, 237), -135, 24, 0),   # Lattice Seeder and Ganglion
     "implosion_shell": ((435, 138, 545, 237), -135, 34, 0),  # Implosion Mortar
