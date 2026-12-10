@@ -16,7 +16,7 @@ native.alpha_composite(art, (bounds[0]+(bounds[2]-bounds[0]-art.width)//2, bound
 sprite = DIR / 'unbroken_vigil.png'
 native.save(sprite, optimize=True)
 # _dead is the existing lattice-reserve-drained overlay, not an unrelated wreck sprite.
-mask(str(sprite), True).save(DIR / 'unbroken_vigil_glow.png', optimize=True)
+mask(str(sprite), True, dense=True).save(DIR / 'unbroken_vigil_glow.png', optimize=True)
 drained(str(sprite)).save(DIR / 'unbroken_vigil_dead.png', optimize=True)
 preview = Image.new('RGB', (624,450), (15,16,22))
 for image,x in [(reference,12),(native,324)]: preview.paste(image,(x,12),image)
