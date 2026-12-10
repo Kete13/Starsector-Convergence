@@ -38,6 +38,61 @@ CUTS = {
 }
 
 
+# Lattice node growth stages (L1 attached, L2 growing, L3 mature). These have a dark metal body that must stay
+# visible on a hull, so they get an alpha matte (not unblack) and are drawn with normal blending, centred on the
+# glowing core so they turn about it. All three share one scale, so the node visibly grows.
+NODES = {
+    "node_1": (925, 140, 1053, 252),
+    "node_2": (1100, 128, 1270, 252),
+    "node_3": (1300, 116, 1500, 252),
+}
+NODE_SCALE = 0.36
+
+
+def matte(im):
+    """Black background to transparency, keeping the dark body opaque and the colours as drawn."""
+    im = im.convert("RGBA")
+    px = im.load()
+    for y in range(im.height):
+        for x in range(im.width):
+            r, g, b, _ = px[x, y]
+            m = max(r, g, b)
+            a = max(0, min(255, (m - 12) * 255 // 40))
+            px[x, y] = (r, g, b, a)
+    return im
+
+
+def centred_on_core(im):
+    """Pads the image square around its brightest red point (the node's core)."""
+    px = im.load()
+    best, sx, sy, n = 0, 0, 0, 0
+    for y in range(im.height):
+        for x in range(im.width):
+            r, g, b, a = px[x, y]
+            v = r + g // 2
+            if v > best:
+                best = v
+    for y in range(im.height):
+        for x in range(im.width):
+            r, g, b, a = px[x, y]
+            if r + g // 2 >= best * 0.9:
+                sx, sy, n = sx + x, sy + y, n + 1
+    cx, cy = sx / n, sy / n
+    half = int(max(cx, im.width - cx, cy, im.height - cy)) + 1
+    out = Image.new("RGBA", (half * 2, half * 2))
+    out.alpha_composite(im, (int(half - cx), int(half - cy)))
+    return out
+
+
+def cut_nodes(sheet):
+    for name, box in NODES.items():
+        im = centred_on_core(matte(sheet.crop(box)))
+        size = max(8, round(im.width * NODE_SCALE))
+        im = im.resize((size, size), Image.LANCZOS)
+        im.save(os.path.join(OUT, name + ".png"))
+        print(name, im.size)
+
+
 def node_glow(size=32):
     """A soft round glow for lattice nodes and dormant spores, tinted in game."""
     im = Image.new("RGBA", (size, size))
@@ -108,6 +163,7 @@ def main():
         im.save(os.path.join(OUT, name + ".png"))
         print(name, im.size)
     node_glow().save(os.path.join(OUT, "node.png"))
+    cut_nodes(Image.open(SHEET).convert("RGB"))
 
 
 if __name__ == "__main__":

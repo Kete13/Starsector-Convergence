@@ -26,6 +26,10 @@ import java.util.List;
  * TICK seconds (a shield raised over the point takes it). A ship holds at most PER_SHIP nodes: seeding the
  * last one sets them all off at once ("resonance"), each node bursting for BURST damage, and clears them.
  * Node damage is fixed when seeded, from the seeding ship's lattice reserve. At most MAX_NODES exist in a battle.
+ *
+ * Drawn from the effects sheet's three node sprites (node_1..3: attached, growing, mature): a node grows from one
+ * to the next at GROW_2 and GROW_3 seconds, crossfading, sits at its own angle and turns with the hull, with its
+ * core pulsing.
  */
 public final class LatticeNodes extends BaseCombatLayeredRenderingPlugin {
     static final String KEY = "conv_exp_nodes";
@@ -33,12 +37,13 @@ public final class LatticeNodes extends BaseCombatLayeredRenderingPlugin {
     static final int MAX_NODES = 150;
     static final float LIFETIME = 8f;
     static final float TICK = 0.5f;
-    static final Color GLOW = new Color(255, 120, 150, 255);
+    static final Color GLOW = new Color(255, 80, 100, 255);
 
     private static final class Node {
         final ShipAPI target, source;
         final Vector2f offset;      // relative to the target, unrotated
         final float facingAtSeed, perSecond, burst;
+        final float spin = (float) Math.random() * 360f;  // each node sits at its own angle on the hull
         float age, tick;
 
         Node(ShipAPI target, ShipAPI source, Vector2f point, float perSecond, float burst) {
@@ -60,6 +65,12 @@ public final class LatticeNodes extends BaseCombatLayeredRenderingPlugin {
     private final List<Node> nodes = new ArrayList<>();
     private CombatEngineAPI engine;
     private SpriteAPI glow;
+    private final SpriteAPI[] stages = new SpriteAPI[3];
+    /** Ages (seconds) at which a node grows into stage 2 and stage 3, and the crossfade between stages. */
+    static final float GROW_2 = 2.5f, GROW_3 = 5.5f, BLEND = 0.5f;
+    /** Pixel size of each stage sprite (node_1..3.png, square) and the on-screen fraction they're drawn at. */
+    static final float[] STAGE_PX = {48f, 63f, 73f};
+    static final float STAGE_SCALE = 0.5f;
 
     static LatticeNodes get(CombatEngineAPI e) {
         Object o = e.getCustomData().get(KEY);
@@ -152,21 +163,47 @@ public final class LatticeNodes extends BaseCombatLayeredRenderingPlugin {
             if (nodes.isEmpty()) return;
             if (glow == null) {
                 glow = Global.getSettings().getSprite("conv_exp", "node");
-                if (glow == null) return;
+                for (int i = 0; i < stages.length; i++) {
+                    stages[i] = Global.getSettings().getSprite("conv_exp", "node_" + (i + 1));
+                }
+                if (glow == null || stages[0] == null || stages[1] == null || stages[2] == null) {
+                    glow = null;
+                    return;
+                }
             }
-            glow.setAdditiveBlend();
             float t = engine.getTotalElapsedTime(false);
             for (Node node : nodes) {
                 if (node.target.isPhased()) continue;
                 Vector2f at = node.point();
-                if (!viewport.isNearViewport(at, 40f)) continue;
+                if (!viewport.isNearViewport(at, 60f)) continue;
+                float fade = Math.min(1f, Math.min(node.age / 0.25f, (LIFETIME - node.age) / 1f));
                 float pulse = 0.65f + 0.35f * (float) Math.sin(t * 6f + node.age * 3f);
-                float fade = Math.min(1f, (LIFETIME - node.age) / 1f);
-                glow.setSize(22f * pulse, 22f * pulse);
+                float angle = node.spin + node.target.getFacing() - node.facingAtSeed;
+
+                // the node itself: grows through its three stages, crossfading, turning with the hull
+                int stage = node.age < GROW_2 ? 0 : node.age < GROW_3 ? 1 : 2;
+                float into = node.age - (stage == 0 ? 0f : stage == 1 ? GROW_2 : GROW_3);
+                float blend = stage == 0 ? 1f : Math.min(1f, into / BLEND);
+                if (blend < 1f) draw(stages[stage - 1], STAGE_PX[stage - 1], at, angle, fade * (1f - blend));
+                draw(stages[stage], STAGE_PX[stage], at, angle, fade * blend);
+
+                // its core's pulse, added over the top
+                float g = (14f + 6f * stage) * pulse;
+                glow.setAdditiveBlend();
+                glow.setSize(g, g);
                 glow.setColor(GLOW);
-                glow.setAlphaMult(fade * pulse);
+                glow.setAlphaMult(fade * pulse * 0.8f);
                 glow.renderAtCenter(at.x, at.y);
             }
         });
+    }
+
+    private static void draw(SpriteAPI sprite, float px, Vector2f at, float angle, float alpha) {
+        if (alpha <= 0.01f) return;
+        sprite.setNormalBlend();
+        sprite.setSize(px * STAGE_SCALE, px * STAGE_SCALE);
+        sprite.setAngle(angle);
+        sprite.setAlphaMult(alpha);
+        sprite.renderAtCenter(at.x, at.y);
     }
 }
