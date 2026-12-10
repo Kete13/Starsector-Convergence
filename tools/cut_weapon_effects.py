@@ -260,6 +260,31 @@ def severed_copies():
     print("severed copies", n)
 
 
+def broken_icon(size=128):
+    """Cargo icon for a broken experimental weapon (conv_broken_weapon): the sheet's bolt snapped into three offset
+    pieces over a dark plate with a dim crimson glow. The game draws the actual weapon's turret over it."""
+    import math
+    bolt = Image.open(os.path.join(OUT, "bolt.png")).convert("RGBA")
+    bolt = bolt.resize((round(bolt.width * size * 0.62 / bolt.height), round(size * 0.62)), Image.LANCZOS)
+    bolt = bolt.rotate(-35, resample=Image.BICUBIC, expand=True)
+    out = Image.new("RGBA", (size, size))
+    px = out.load()
+    c = (size - 1) / 2
+    for y in range(size):          # a dark plate, faintly lit from the centre
+        for x in range(size):
+            d = math.hypot(x - c, y - c) / c
+            if d < 0.92:
+                glow = max(0.0, 1 - d) ** 2
+                px[x, y] = (int(28 + 60 * glow), int(16 + 6 * glow), int(20 + 8 * glow), int(235 * min(1.0, (0.92 - d) * 12)))
+    w, h = bolt.size
+    cuts = [0, int(h * 0.38), int(h * 0.64), h]
+    shifts = [(-5, -4), (2, 1), (7, 6)]
+    for (top, bottom), (dx, dy) in zip(zip(cuts, cuts[1:]), shifts):
+        piece = bolt.crop((0, top, w, bottom))
+        out.alpha_composite(piece, ((size - w) // 2 + dx, (size - h) // 2 + top + dy))
+    return out
+
+
 def node_glow(size=32):
     """A soft round glow for lattice nodes and dormant spores, tinted in game."""
     im = Image.new("RGBA", (size, size))
@@ -336,6 +361,7 @@ def main():
     cut_swarm(Image.open(SHEET).convert("RGB"))
     cut_beams(Image.open(SHEET).convert("RGB"))
     severed_copies()
+    broken_icon().save(os.path.join(ROOT, "graphics/icons/cargo/conv_broken_weapon.png"))
 
 
 if __name__ == "__main__":

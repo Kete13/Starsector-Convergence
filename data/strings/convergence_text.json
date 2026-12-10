@@ -126,32 +126,37 @@
 	# {ship}, {hull}
 	"academy_hybrid_back":"!h The {ship} rejoins your fleet as a {hull}.",
 
-	# --- recovering weaponry (WeaponRecovery): Bound and Converged ships cut apart for Severed weapons and wings
-	# {nodes}: Dormant Lattice Nodes in cargo
-	"academy_opt_recover":"Leave Bound or Converged ships to have their weaponry recovered ({nodes} Dormant Lattice Nodes in cargo)",
-	"academy_recover_need_nodes":"Cutting a ship's weapons free needs Dormant Lattice Nodes to hold the lattice still while it dies. You have none.",
-	# {conv} {bound}: odds per weapon from a Converged / Bound hull, as text; {frigate} {destroyer} {cruiser} {capital}: base nodes; {per}: mounts per extra node; {have}
-	"academy_recover_prices":[
-		"The yard chief doesn't soften it. The weapons grew out of the lattice; to take them, the lattice has to die, and the ship goes with it. Nothing of the hull comes back.",
-		"What survives the cutting comes out Severed: calmed, green, and fit for any mount you own. But it still draws on a lattice. On a ship without one it's a shadow of itself.",
-		"Converged ships give up more than Bound ones: {conv} of each weapon or wing from a Converged hull, {bound} from a Bound one.",
-		"A frigate or destroyer takes {frigate} Dormant Lattice Node, a cruiser {cruiser}, a capital ship {capital}, and one more for every {per} mounts to cut out. You have {have}."
+	# --- broken experimental weapons (BrokenWeapons): dropped by Bound and Converged ships, restored as Severed
+	# {count}: broken weapons in cargo, {nodes}: Dormant Lattice Nodes in cargo
+	"academy_opt_restore":"Have broken experimental weapons restored ({count} in cargo, {nodes} Dormant Lattice Nodes)",
+	"academy_restore_need_nodes":"Restoring a broken weapon needs Dormant Lattice Nodes to grow a calmed lattice through it. You have none.",
+	# {base}: nodes per size step, {have}: nodes in cargo
+	"academy_restore_intro":[
+		"The yard chief turns one of the broken pieces over in gloved hands. The weapon is dead, but the lattice in it isn't quite. Seed it with a node and it can be coaxed back: calmed, green, Severed, and fit for any mount you own. Though it will still draw on a lattice, and on a ship without one it's a shadow of itself.",
+		"A small weapon takes {base} Dormant Lattice Node, a medium weapon or a wing twice that, a large weapon three times. You have {have}."
 	],
-	# one line per ship: {ship} {hull} {nodes} {items}: experimental weapons and wings aboard, {expect}: about how many come back
-	"academy_recover_quote":"The {ship} ({hull}): {nodes} nodes; {items} experimental weapons and wings, about {expect} likely to survive",
-	"academy_pick_recover_title":"Choose ships to strip for their weaponry",
-	# {need}, {have}
-	"academy_recover_not_enough_nodes":"!bad Those ships need {need} Dormant Lattice Nodes. You have {have}.",
+	# one option per kind in cargo: {weapon}, {size}, {nodes}, {s}, {count}
+	"academy_opt_restore_one":"{weapon} ({size}): {nodes} node{s}, {count} in cargo",
+	# {count}: picked so far, {s}, {nodes}: nodes they took, {days}
+	"academy_opt_restore_start":"Leave the {count} piece{s} with the yard ({nodes} nodes, {days})",
+	"academy_opt_restore_cancel":"Take them back",
+	"academy_restore_picked":"!h {weapon} added to the yard's bench.",
+	"academy_restore_more":"There are more kinds in your cargo than fit here; restore these first.",
 	# {count}, {s}, {days}, {nodes}
-	"academy_recover_left":[
-		"The yard crews tow {count} ship{s} into the breaking dock. Come back in {days}.",
+	"academy_restore_left":[
+		"The yard crews carry {count} broken piece{s} into the workshop. Come back in {days}.",
 		"!bad Lost {nodes} Dormant Lattice Nodes"
 	],
-	"academy_opt_collect_recovery":"Collect the recovered weaponry",
-	# {ship}, {items}
-	"academy_recover_got":"!h From the {ship}: {items}.",
-	"academy_recover_nothing":"The {ship} gave up nothing that survived the cutting.",
-	"academy_recover_done":"The breaking dock is empty again. What came out is in your cargo.",
+	"academy_opt_collect_restore":"Collect the restored weapons",
+	"academy_restore_got":"!h Restored: {items}.",
+	"academy_restore_done":"The workshop bench is clear again. The restored weapons are in your cargo.",
+	# ships left under an earlier test build, when the Academy stripped whole ships
+	"academy_opt_collect_legacy":"Take back the ships left in the breaking dock",
+	"academy_legacy_back":"!h The {ship} rejoins your fleet. The Academy no longer strips whole ships; bring it broken weapons instead.",
+	# the item: {weapon}; {size} {nodes} {s}
+	"broken_item_name":"Broken {weapon}",
+	"broken_item_desc":"What's left of a {weapon}, cut from a Bound or Converged ship. The weapon is dead, but the lattice grown through it still twitches. The Galatia Academy can restore it as a Severed weapon.",
+	"broken_item_cost":"Restoring it ({size}) takes {nodes} Dormant Lattice Node{s}.",
 
 	# Collecting the Onslaught from the lead (draft; edit freely). Shown only when she can join.
 	"academy_vigil_found":[
@@ -196,7 +201,7 @@
 	# {count}, {when}
 	"intel_in_rehab":"Captains in rehabilitation at the Academy: {count}, {when}",
 	"intel_in_hybrid":"Ships being severed at the Academy: {count}, {when}",
-	"intel_in_recovery":"Ships being stripped for their weaponry at the Academy: {count}, {when}",
+	"intel_in_workshop":"Broken weapons being restored at the Academy: {count}, {when}",
 	# {days}
 	"intel_ready_in":"ready in {days}",
 	"intel_ready":"ready to collect"

@@ -25,8 +25,21 @@ import java.util.TreeSet;
  * All text is in data/strings/convergence_text.json.
  */
 public class AcademyDialog implements InteractionDialogPlugin {
-    private enum Opt { HAND_OVER, ASK, LEARN, REHAB, REHAB_CANCEL, HYBRID, COLLECT_REHAB, COLLECT_HYBRID, RECOVER,
-        COLLECT_RECOVERY, BACK }
+    private enum Opt { HAND_OVER, ASK, LEARN, REHAB, REHAB_CANCEL, HYBRID, COLLECT_REHAB, COLLECT_HYBRID, RESTORE,
+        RESTORE_START, RESTORE_CANCEL, COLLECT_RESTORE, COLLECT_LEGACY, BACK }
+
+    /** Option data: put one broken weapon of this kind on the bench. */
+    private static final class RestorePick {
+        final String expId;
+
+        RestorePick(String expId) {
+            this.expId = expId;
+        }
+    }
+
+    /** Broken weapons picked in this visit but not yet left with the yard (their items and nodes already taken). */
+    private final List<String> bench = new ArrayList<>();
+    private int benchNodes;
 
     /** Option data for "leave N captains". */
     private static final class RehabCount {
@@ -104,7 +117,8 @@ public class AcademyDialog implements InteractionDialogPlugin {
     private void unlockedOptions(ResearchState s) {
         if (s.rehabReady()) opts().addOption(Text.get("academy_opt_collect_rehab"), Opt.COLLECT_REHAB);
         if (s.hybridReady()) opts().addOption(Text.get("academy_opt_collect_hybrid"), Opt.COLLECT_HYBRID);
-        if (s.recoveryReady()) opts().addOption(Text.get("academy_opt_collect_recovery"), Opt.COLLECT_RECOVERY);
+        if (s.workshopReady()) opts().addOption(Text.get("academy_opt_collect_restore"), Opt.COLLECT_RESTORE);
+        if (!s.recovering().isEmpty()) opts().addOption(Text.get("academy_opt_collect_legacy"), Opt.COLLECT_LEGACY);
         if (!s.held.isEmpty()) {
             opts().addOption(Text.get("academy_opt_rehab", "count", "" + s.held.size()), Opt.REHAB);
         }
@@ -116,12 +130,15 @@ public class AcademyDialog implements InteractionDialogPlugin {
                 opts().setTooltip(Opt.HYBRID, Text.get("academy_hybrid_need_nodes"));
             }
         }
-        if (s.recovering().isEmpty() && !recoveryCandidates().isEmpty()) {
+        Map<String, Integer> broken = BrokenWeapons.inCargo();
+        if (s.workshop().isEmpty() && !broken.isEmpty()) {
+            int count = 0;
+            for (int n : broken.values()) count += n;
             int nodes = LatticeNodes.count();
-            opts().addOption(Text.get("academy_opt_recover", "nodes", "" + nodes), Opt.RECOVER);
+            opts().addOption(Text.get("academy_opt_restore", "count", "" + count, "nodes", "" + nodes), Opt.RESTORE);
             if (nodes <= 0) {
-                opts().setEnabled(Opt.RECOVER, false);
-                opts().setTooltip(Opt.RECOVER, Text.get("academy_recover_need_nodes"));
+                opts().setEnabled(Opt.RESTORE, false);
+                opts().setTooltip(Opt.RESTORE, Text.get("academy_restore_need_nodes"));
             }
         }
     }
@@ -184,19 +201,16 @@ public class AcademyDialog implements InteractionDialogPlugin {
         return out;
     }
 
-    /** Bound and Converged ships in the player's fleet with experimental weaponry to recover, except the flagship. */
-    private static List<FleetMemberAPI> recoveryCandidates() {
-        List<FleetMemberAPI> out = new ArrayList<>();
-        for (FleetMemberAPI m : Global.getSector().getPlayerFleet().getFleetData().getMembersListCopy()) {
-            if (!m.isFlagship() && WeaponRecovery.canRecover(m)) out.add(m);
-        }
-        return out;
-    }
-
     @Override
     public void optionSelected(String optionText, Object data) {
         ResearchState s = ResearchState.get();
         if (data == Opt.BACK) {
+            for (String id : bench) BrokenWeapons.give(id);
+            if (benchNodes > 0) {
+                Global.getSector().getPlayerFleet().getCargo().addSpecial(new com.fs.starfarer.api.campaign.SpecialItemData(LatticeNodes.ID, null), benchNodes);
+            }
+            bench.clear();
+            benchNodes = 0;
             dialog.setPlugin(original);
             FireAll.fire(null, dialog, memoryMap, "PopulateOptions");
             return;
@@ -261,17 +275,53 @@ public class AcademyDialog implements InteractionDialogPlugin {
         } else if (data == Opt.HYBRID) {
             pickShips();
             return;
-        } else if (data == Opt.RECOVER) {
-            pickRecovery();
+        } else if (data == Opt.RESTORE) {
+            Text.add(text(), "academy_restore_intro",
+                    "base", "" + ResearchConfig.nodesPerShip(ResearchConfig.brokenNodeCost), "have", "" + LatticeNodes.count());
+            restoreOptions();
             return;
-        } else if (data == Opt.COLLECT_RECOVERY) {
-            java.util.Random rng = new java.util.Random();
-            for (FleetMemberAPI m : s.recovering()) {
-                Map<String, Integer> got = WeaponRecovery.recover(m, rng);
-                if (got.isEmpty()) Text.add(text(), "academy_recover_nothing", "ship", m.getShipName());
-                else Text.add(text(), "academy_recover_got", "ship", m.getShipName(), "items", WeaponRecovery.describe(got));
+        } else if (data instanceof RestorePick) {
+            String id = ((RestorePick) data).expId;
+            int cost = BrokenWeapons.nodes(id);
+            BrokenWeapons.take(id);
+            LatticeNodes.remove(cost);
+            bench.add(id);
+            benchNodes += cost;
+            Text.add(text(), "academy_restore_picked", "weapon", BrokenWeapons.name(id));
+            restoreOptions();
+            return;
+        } else if (data == Opt.RESTORE_CANCEL) {
+            for (String id : bench) BrokenWeapons.give(id);
+            Global.getSector().getPlayerFleet().getCargo().addSpecial(new com.fs.starfarer.api.campaign.SpecialItemData(LatticeNodes.ID, null), benchNodes);
+            bench.clear();
+            benchNodes = 0;
+        } else if (data == Opt.RESTORE_START) {
+            s.workshop().addAll(bench);
+            s.workshopSince = Global.getSector().getClock().getTimestamp();
+            Text.add(text(), "academy_restore_left", "count", "" + bench.size(), "s", Text.plural(bench.size()),
+                    "days", Text.days(ResearchConfig.days(ResearchConfig.recoverDays)), "nodes", "" + benchNodes);
+            bench.clear();
+            benchNodes = 0;
+        } else if (data == Opt.COLLECT_RESTORE) {
+            Map<String, Integer> got = new java.util.LinkedHashMap<>();
+            for (String id : s.workshop()) {
+                String name = BrokenWeapons.restore(id);
+                if (name != null) got.merge(name, 1, Integer::sum);
             }
-            Text.add(text(), "academy_recover_done");
+            StringBuilder items = new StringBuilder();
+            for (Map.Entry<String, Integer> e : got.entrySet()) {
+                if (items.length() > 0) items.append(", ");
+                if (e.getValue() > 1) items.append(e.getValue()).append(" × ");
+                items.append(e.getKey());
+            }
+            if (items.length() > 0) Text.add(text(), "academy_restore_got", "items", items.toString());
+            Text.add(text(), "academy_restore_done");
+            s.workshop().clear();
+        } else if (data == Opt.COLLECT_LEGACY) {
+            for (FleetMemberAPI m : s.recovering()) {
+                Global.getSector().getPlayerFleet().getFleetData().addFleetMember(m);
+                Text.add(text(), "academy_legacy_back", "ship", m.getShipName());
+            }
             s.recovering().clear();
         } else if (data == Opt.COLLECT_HYBRID) {
             FleetMemberAPI vigilShip = s.vigilSceneDone || !SeveredHero.available() ? null : vigilTarget(s.inHybrid, s);
@@ -385,55 +435,33 @@ public class AcademyDialog implements InteractionDialogPlugin {
                 });
     }
 
-    /** Recovering weaponry: pick Bound and Converged ships to cut apart; they stay at the Academy until collected. */
-    private void pickRecovery() {
-        final List<FleetMemberAPI> pool = recoveryCandidates();
-        Text.add(text(), "academy_recover_prices",
-                "conv", odds(WeaponRecovery.chanceFor(kete.convergence.AssimilationStage.CONVERGED)),
-                "bound", odds(WeaponRecovery.chanceFor(kete.convergence.AssimilationStage.BOUND)),
-                "frigate", "" + ResearchConfig.nodesPerShip(ResearchConfig.recoverNodesFrigate),
-                "destroyer", "" + ResearchConfig.nodesPerShip(ResearchConfig.recoverNodesDestroyer),
-                "cruiser", "" + ResearchConfig.nodesPerShip(ResearchConfig.recoverNodesCruiser),
-                "capital", "" + ResearchConfig.nodesPerShip(ResearchConfig.recoverNodesCapital),
-                "per", "" + Math.max(1, ResearchConfig.recoverMountsPerNode), "have", "" + LatticeNodes.count());
-        for (FleetMemberAPI m : pool) {
-            Text.add(text(), "academy_recover_quote", "ship", m.getShipName(), "hull", m.getHullSpec().getHullName(),
-                    "nodes", "" + WeaponRecovery.nodes(m), "items", "" + WeaponRecovery.items(m).size(),
-                    "expect", "" + Math.round(WeaponRecovery.expected(m)));
-        }
-        dialog.showFleetMemberPickerDialog(Text.get("academy_pick_recover_title"), "Confirm", "Cancel",
-                3, 7, 58f, true, true, pool, new FleetMemberPickerListener() {
-                    @Override
-                    public void pickedFleetMembers(List<FleetMemberAPI> members) {
-                        if (members == null || members.isEmpty()) {
-                            options();
-                            return;
-                        }
-                        int need = WeaponRecovery.nodes(members), have = LatticeNodes.count();
-                        if (have < need) {
-                            Text.add(text(), "academy_recover_not_enough_nodes", "need", "" + need, "have", "" + have);
-                            options();
-                            return;
-                        }
-                        ResearchState s = ResearchState.get();
-                        LatticeNodes.remove(need);
-                        for (FleetMemberAPI m : members) {
-                            // the ship won't come back: its officer stays with the fleet, unassigned
-                            if (m.getCaptain() != null && !m.getCaptain().isDefault()) m.setCaptain(null);
-                            Global.getSector().getPlayerFleet().getFleetData().removeFleetMember(m);
-                            s.recovering().add(m);
-                        }
-                        s.recoverySince = Global.getSector().getClock().getTimestamp();
-                        Text.add(text(), "academy_recover_left", "count", "" + members.size(), "s", Text.plural(members.size()),
-                                "days", Text.days(ResearchConfig.days(ResearchConfig.recoverDays)), "nodes", "" + need);
-                        options();
-                    }
+    /** The restore bench: one option per kind of broken weapon in cargo, each putting one on the bench. */
+    private static final int MAX_KINDS = 8;
 
-                    @Override
-                    public void cancelledFleetMemberPicking() {
-                        options();
-                    }
-                });
+    private void restoreOptions() {
+        opts().clearOptions();
+        int nodes = LatticeNodes.count(), shown = 0;
+        Map<String, Integer> broken = BrokenWeapons.inCargo();
+        for (Map.Entry<String, Integer> e : broken.entrySet()) {
+            if (shown++ >= MAX_KINDS) {
+                Text.add(text(), "academy_restore_more");
+                break;
+            }
+            String id = e.getKey();
+            int cost = BrokenWeapons.nodes(id);
+            RestorePick pick = new RestorePick(id);
+            opts().addOption(Text.get("academy_opt_restore_one", "weapon", BrokenWeapons.name(id), "size", BrokenWeapons.sizeName(id),
+                    "nodes", "" + cost, "s", cost == 1 ? "" : "s", "count", "" + e.getValue()), pick);
+            if (cost > nodes) {
+                opts().setEnabled(pick, false);
+                opts().setTooltip(pick, Text.get("academy_not_enough_nodes"));
+            }
+        }
+        if (!bench.isEmpty()) {
+            opts().addOption(Text.get("academy_opt_restore_start", "count", "" + bench.size(), "s", Text.plural(bench.size()),
+                    "nodes", "" + benchNodes, "days", Text.days(ResearchConfig.days(ResearchConfig.recoverDays))), Opt.RESTORE_START);
+        }
+        opts().addOption(Text.get("academy_opt_restore_cancel"), Opt.RESTORE_CANCEL);
     }
 
     @Override

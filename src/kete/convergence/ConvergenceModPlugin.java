@@ -61,6 +61,7 @@ public class ConvergenceModPlugin extends BaseModPlugin {
         Guard.run("setting up the campaign", () -> sector.addTransientListener(new CommsListener()));
         Guard.run("setting up the campaign", () -> sector.addTransientScript(new kete.convergence.campaign.WeaponLock()));
         Guard.run("setting up the campaign", () -> sector.addTransientListener(new kete.convergence.research.LatticeNodes.Loot()));
+        Guard.run("setting up the campaign", () -> sector.addTransientListener(new kete.convergence.research.BrokenWeapons.Loot()));
         Guard.run("setting up the campaign", () -> sector.addTransientScript(new kete.convergence.research.CaptainCargo()));
         // Severed crew (only with Captains, Crews & Consciousness)
         Guard.run("Severed crew", () -> {

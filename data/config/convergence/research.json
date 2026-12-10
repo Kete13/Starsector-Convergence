@@ -53,18 +53,11 @@
 	"nodeDropBound":0.14,
 	"nodeDropTaken":0.0,
 
-	# Recovering weaponry: Bound and Converged ships cut apart for their experimental weapons and wings, which come
-	# back Severed (any ship can mount them, but without a lattice reserve they work at 10% and deal half damage).
-	# The ship is destroyed. Days until the yard is done:
+	# Broken experimental weapons: once the research is done, the experimental weapons and wings on Bound and
+	# Converged ships you defeat drop as broken items, at vanilla's weapon and wing salvage odds (salvageWeaponProb,
+	# salvageWingProb). The Academy restores each into its Severed version (any ship can mount it, but without a
+	# lattice reserve it works at 10% and deals half damage). Days until the yard is done:
 	"recoverDays":20,
-	# Dormant Lattice Nodes per ship: a base by hull size, plus one for every recoverMountsPerNode built-in weapons
-	# and fighter bays (cheaper than severing: the ship is lost)
-	"recoverNodesFrigate":1,
-	"recoverNodesDestroyer":1,
-	"recoverNodesCruiser":2,
-	"recoverNodesCapital":3,
-	"recoverMountsPerNode":8,
-	# chance each experimental weapon or wing comes out whole, by the ship's stage
-	"recoverChanceConverged":0.6,
-	"recoverChanceBound":0.35
+	# Dormant Lattice Nodes per broken weapon, times 1 for small, 2 for medium (and every wing), 3 for large
+	"brokenNodeCost":1
 }
