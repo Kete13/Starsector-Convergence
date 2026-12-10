@@ -6,7 +6,7 @@ Writes:
   data/hulls/conv_exp_<wing>.ship        bounds traced from the sprite's alpha, centre, engine, weapon slots
   data/hulls/ship_data.csv               one row per fighter hull (created if missing; rows replaced by id)
   data/hulls/wing_data.csv               one row per wing (likewise)
-  data/variants/convergence/fighters/conv_exp_<wing>_wing.variant
+  data/variants/fighters/conv_exp_<wing>_wing.variant  (fighter variants only load from this folder)
 
 Sprites point up. In .ship coordinates +x is forward (up the sprite) and +y is to the left.
 Run: python3 tools/make_experimental_wings.py
@@ -147,7 +147,7 @@ def main():
     wh = {h: i for i, h in enumerate(wing_header) if h}
 
     ship_rows, wing_rows = [], []
-    os.makedirs(os.path.join(ROOT, "data/variants/convergence/fighters"), exist_ok=True)
+    os.makedirs(os.path.join(ROOT, "data/variants/fighters"), exist_ok=True)
     for n, (wing, s) in enumerate(WINGS.items()):
         ship_file(wing, s)
         r = [""] * len(ship_header)
@@ -175,7 +175,7 @@ def main():
                    "goalVariant": False, "quality": 1,
                    "weaponGroups": [{"autofire": True, "mode": "LINKED", "weapons": {f"WS {i + 1:03d}": wid}}
                                     for i, (_, wid, _) in enumerate(s["weapons"])]}
-        with open(os.path.join(ROOT, f"data/variants/convergence/fighters/conv_exp_{wing}_wing.variant"), "w") as f:
+        with open(os.path.join(ROOT, f"data/variants/fighters/conv_exp_{wing}_wing.variant"), "w") as f:
             json.dump(variant, f, indent=4)
     upsert_csv("data/hulls/ship_data.csv", ship_header, ship_rows)
     upsert_csv("data/hulls/wing_data.csv", wing_header, wing_rows)
