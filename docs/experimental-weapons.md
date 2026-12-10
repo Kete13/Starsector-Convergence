@@ -20,6 +20,11 @@ Use separate weapon IDs and test variants; stage hulls have built-in weapons, so
 | Weapon | State | Id | Test mission |
 |---|---|---|---|
 | Recursion Cannon | Built, untested in game | `conv_exp_recursion` (medium energy, 700 range, 240 damage, 0.8 shots/s, 12 OP) | *Convergence Experimental: Recursion Cannon* |
+| Bifurcation Lance | Built, untested in game | `conv_exp_bifurcation` (medium energy, 800 range, 400 damage split into 8 × 50, 0.67 shots/s, 12 OP) | *Convergence Experimental: Batch 1* |
+| Echo Cannon | Built, untested in game | `conv_exp_echo` (medium energy, 700 range, 200 damage + 2 echoes × 50, 1 shot/s, 10 OP) | *Convergence Experimental: Batch 1* |
+| Predatory Munitions | Built, untested in game | `conv_exp_predatory` (medium energy, 600 range, 150 damage, 2 shots/s, up to 3 re-targeted passes, 10 OP) | *Convergence Experimental: Batch 1* |
+
+Batch 1 weapons share `ExperimentalShots`, one engine plugin that follows their projectiles. Projectiles it spawns set a `spawning` flag, so they never start a behaviour of their own; at most 300 behaviours run at once. Remaining batches: 2 (Synaptic Discharge, Entanglement Beam, Consumption Ray) and 3 (Lattice Seeder, Implosion Mortar, Dormant Swarm), one test mission per batch.
 
 Shared conventions, set by the Recursion Cannon:
 - Ids start `conv_exp_`; tag `conv_experimental` (not `conv_weapon`, so the campaign weapon lock and Convergence damage bonus leave them alone), plus `no_sell, no_dealer, no_drop, no_drop_salvage`.

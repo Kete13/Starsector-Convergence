@@ -16,7 +16,10 @@ OUT = os.path.join(ROOT, "graphics/weapons/convergence/experimental")
 # name: (crop box on the sheet, rotation in degrees to point the tip up, final height in px)
 CUTS = {
     "shard": ((38, 158, 132, 238), 45, 40),   # P1, Recursion Cannon fragments
-    "bolt": ((158, 154, 262, 242), 45, 64),   # P2, Recursion Cannon shot
+    "bolt": ((158, 154, 262, 242), 45, 64),   # P2, Recursion Cannon and Echo Cannon shot
+    "spine": ((283, 140, 407, 245), 45, 60),  # P3, Bifurcation Lance
+    "spore": ((435, 138, 545, 237), -135, 30),  # P4, Predatory Munitions (the ball leads)
+    "echo": ((568, 138, 692, 242), 45, 44),   # P5, Echo Cannon's delayed echoes
 }
 
 

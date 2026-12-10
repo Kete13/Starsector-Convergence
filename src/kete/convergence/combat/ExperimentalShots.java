@@ -1,0 +1,107 @@
+package kete.convergence.combat;
+
+import com.fs.starfarer.api.Global;
+import com.fs.starfarer.api.combat.BaseEveryFrameCombatPlugin;
+import com.fs.starfarer.api.combat.CombatEngineAPI;
+import com.fs.starfarer.api.combat.CombatEntityAPI;
+import com.fs.starfarer.api.combat.DamagingProjectileAPI;
+import com.fs.starfarer.api.combat.ShipAPI;
+import com.fs.starfarer.api.combat.WeaponAPI;
+import com.fs.starfarer.api.input.InputEventAPI;
+import kete.convergence.Guard;
+import org.lwjgl.util.vector.Vector2f;
+
+import java.awt.Color;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+
+/**
+ * EXPERIMENTAL weapons, test missions only: one engine plugin that follows projectiles fired by the
+ * experimental weapons and runs their in-flight behaviour (splitting, echoes, re-targeting).
+ *
+ * Projectiles this class spawns never start a new behaviour of their own: {@link #spawning} is set while they
+ * are created, and the weapons' onFire effects ignore anything fired while it is set. Only children that a
+ * behaviour tracks itself (a split's next generation, a hunter's next pass) keep going, and each of those
+ * counts down to a fixed limit. At most MAX_TRACKED behaviours run at once; past that, new shots just fly
+ * as ordinary projectiles.
+ */
+public final class ExperimentalShots extends BaseEveryFrameCombatPlugin {
+    static final String KEY = "conv_exp_shots";
+    static final int MAX_TRACKED = 300;
+    static final Color FLASH = new Color(255, 70, 90, 255);
+
+    /** True while this class is spawning a projectile, so onFire effects don't treat it as a new shot. */
+    static boolean spawning;
+
+    /** One projectile's behaviour; advance returns true when it is finished. */
+    interface Behaviour {
+        boolean advance(float amount, CombatEngineAPI engine);
+    }
+
+    private final List<Behaviour> active = new ArrayList<>();
+    private final List<Behaviour> added = new ArrayList<>();
+    private CombatEngineAPI engine;
+
+    static ExperimentalShots get(CombatEngineAPI e) {
+        Object o = e.getCustomData().get(KEY);
+        if (o instanceof ExperimentalShots && ((ExperimentalShots) o).engine == e) return (ExperimentalShots) o;
+        ExperimentalShots s = new ExperimentalShots();
+        s.engine = e;
+        e.getCustomData().put(KEY, s);
+        e.addPlugin(s);
+        return s;
+    }
+
+    /** Starts following a behaviour, unless the cap is reached. */
+    static void track(CombatEngineAPI e, Behaviour b) {
+        if (e == null || b == null) return;
+        ExperimentalShots s = get(e);
+        if (s.active.size() + s.added.size() >= MAX_TRACKED) return;
+        s.added.add(b);
+    }
+
+    @Override
+    public void advance(float amount, List<InputEventAPI> events) {
+        if (engine == null || engine.isPaused()) return;
+        Guard.run("Experimental weapons", () -> {
+            active.addAll(added);
+            added.clear();
+            for (Iterator<Behaviour> it = active.iterator(); it.hasNext(); ) {
+                if (it.next().advance(amount, engine)) it.remove();
+            }
+        });
+    }
+
+    /** True if the projectile is still flying and hasn't hit anything. */
+    static boolean flying(CombatEngineAPI engine, DamagingProjectileAPI p) {
+        return p != null && engine.isEntityInPlay(p) && !p.didDamage();
+    }
+
+    /**
+     * Spawns a projectile for a weapon, with the given damage. specId null: the weapon's own projectile.
+     * Returns null if nothing was spawned.
+     */
+    static DamagingProjectileAPI spawn(CombatEngineAPI engine, ShipAPI ship, WeaponAPI weapon, String specId,
+                                       Vector2f at, float angle, Vector2f shipVel, float damage) {
+        if (ship == null || weapon == null || !engine.isEntityInPlay(ship)) return null;
+        CombatEntityAPI e;
+        spawning = true;
+        try {
+            e = specId == null
+                    ? engine.spawnProjectile(ship, weapon, weapon.getId(), new Vector2f(at), angle, shipVel)
+                    : engine.spawnProjectile(ship, weapon, weapon.getId(), specId, new Vector2f(at), angle, shipVel);
+        } finally {
+            spawning = false;
+        }
+        if (!(e instanceof DamagingProjectileAPI)) return null;
+        DamagingProjectileAPI p = (DamagingProjectileAPI) e;
+        p.setDamageAmount(damage);
+        return p;
+    }
+
+    /** A small flash where a projectile splits, echoes or turns. */
+    static void flash(CombatEngineAPI engine, Vector2f at, float size) {
+        engine.addHitParticle(new Vector2f(at), new Vector2f(), size, 0.8f, 0.15f, FLASH);
+    }
+}
