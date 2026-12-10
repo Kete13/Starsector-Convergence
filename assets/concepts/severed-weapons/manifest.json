@@ -157,5 +157,57 @@
       "sha256": "ad5e64bc9e55e31c6563b8f871a738f4dc21015d971bc75b8dab32e5b56f3a99",
       "status": "approved-concept"
     }
+  ],
+  "batch_04": [
+    {
+      "name": "flak-cannon",
+      "file": "batch-04/flak-cannon.png",
+      "size": [
+        1275,
+        1234
+      ],
+      "sha256": "9c1678295028f4283288121bd846ca8a1ecfdf448a78dd4f6b0beb52c03d558d",
+      "status": "approved-concept"
+    },
+    {
+      "name": "dual-flak-cannon",
+      "file": "batch-04/dual-flak-cannon.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "sha256": "c7b8fa2a1e28dd8be631f2fecb442d2396b89fd1644f54bd8906d9cb23a9ab5d",
+      "status": "approved-concept"
+    },
+    {
+      "name": "ion-cannon",
+      "file": "batch-04/ion-cannon.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "sha256": "053af42d0143ba9f20a8e7b7bdec241979a8701518e6ed5f8a804095a8e43ea3",
+      "status": "approved-concept"
+    },
+    {
+      "name": "antimatter-blaster",
+      "file": "batch-04/antimatter-blaster.png",
+      "size": [
+        1278,
+        1230
+      ],
+      "sha256": "7272e6904111605a827f07e22b11869287f9ad7fbf5b1a3d3974bcdace43f917",
+      "status": "approved-concept"
+    },
+    {
+      "name": "hurricane-mirv-launcher",
+      "file": "batch-04/hurricane-mirv-launcher.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "sha256": "0d1771d47f4d66cf9b886f5bed8ff72b42ac7d4a1a3c76a7e2e3c2cfe0a21c56",
+      "status": "approved-concept"
+    }
   ]
 }
