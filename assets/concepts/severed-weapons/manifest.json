@@ -50,5 +50,60 @@
       "sha256": "f8164a5c10816789f3cb54fbb2b6f583d73ce67b194f88daf4eb865bb954320d",
       "status": "approved-concept"
     }
+  ],
+  "batch_02": [
+    {
+      "name": "assault-chaingun",
+      "file": "batch-02/assault-chaingun.png",
+      "size": [
+        1086,
+        1448
+      ],
+      "sha256": "2b0f6f2e5baff03f04142b01d24a1bcda7113736f4c70ec4f55d8c1cc5f941bc",
+      "status": "approved-concept"
+    },
+    {
+      "name": "autopulse-laser",
+      "file": "batch-02/autopulse-laser.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "sha256": "a02ddde445908757ed4474abceadf07ded22b1febe639169fecbcd4b99bd282f",
+      "status": "approved-concept"
+    },
+    {
+      "name": "pulse-laser",
+      "file": "batch-02/pulse-laser.png",
+      "size": [
+        1261,
+        1247
+      ],
+      "sha256": "07773cf5feb843f89999beb4230a18c44596b9091ac46fa8c5f84339167f92ca",
+      "status": "approved-concept"
+    },
+    {
+      "name": "annihilator-rocket-launcher",
+      "file": "batch-02/annihilator-rocket-launcher.png",
+      "size": [
+        1157,
+        1359
+      ],
+      "sha256": "e239b85875c66114a5e3b11f5e738df793c6ff6d80a763a8d4d8f29ba8d3e6d9",
+      "status": "approved-concept"
+    },
+    {
+      "name": "plasma-cannon",
+      "file": "batch-02/plasma-cannon.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "sha256": "419e5d19ed2df27e452ed752ecdc240f8d1a7678548b52ee6c6cc3ba30371ea7",
+      "status": "approved-concept"
+    }
+  ],
+  "pending": [
+    "heavy-mortar: image generation rejected; no approved Severed version yet"
   ]
 }
