@@ -1,5 +1,6 @@
 fieldID,fieldName,fieldType,defaultValue,secondaryValue,fieldDescription,minValue,maxValue,tab
 conv_h_general,General,Header,General,,,,,Encounters
+conv_testMode,Test mode,Boolean,false,,"For playtesting. Every chance becomes certain, cooldowns are skipped, any unsettled system counts as fully remote, every unclaimed system becomes a Convergence system, the captain discovery is certain and every Academy wait is 1 day. Every Academy job costs 1 Dormant Lattice Node and credits drop to 1, and broken experimental weapons always drop. Takes effect on the next load.",,,Encounters
 conv_minDistanceLY,Minimum distance from settled space (LY),Double,8.0,,No Convergence encounters closer than this to the nearest system with a market of size 3 or more.,0,50,Encounters
 conv_fullDistanceLY,Full-strength distance (LY),Double,20.0,,Chances and fleet strength rise from the minimum distance up to full at this distance.,1,80,Encounters
 conv_maxActiveFleets,Maximum Convergence fleets at once,Int,12,,Strays and ambushes stop spawning at this many. Convergence-system residents don't count against it.,1,50,Encounters
