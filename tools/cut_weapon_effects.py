@@ -14,7 +14,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHEET = os.path.join(ROOT, "assets/concepts/weapon-effects/crimson-convergence-weapon-effects-atlas.png")
 OUT = os.path.join(ROOT, "graphics/weapons/convergence/experimental")
 
-# name: (crop box on the sheet, rotation in degrees to point the tip up, final height in px, hue shift in degrees)
+# name: (crop box on the sheet, rotation in degrees to point the tip up, final height in px, hue shift in degrees
+#        [, opacity 0..1, default 1])
 # Each weapon gets its own hue so they read apart in combat: Recursion crimson, Bifurcation magenta,
 # Echo violet, Predatory amber.
 CUTS = {
@@ -23,7 +24,7 @@ CUTS = {
     "spine": ((283, 140, 407, 245), 45, 60, -45),    # P3, Bifurcation Lance (magenta)
     "spore": ((435, 138, 545, 237), -135, 30, 32),   # P4, Predatory Munitions, ball leads (amber)
     "echo_bolt": ((158, 154, 262, 242), 45, 56, -85),  # P2 again, Echo Cannon shot (violet)
-    "echo": ((568, 138, 692, 242), 45, 44, -85),     # P5, Echo Cannon's delayed echoes (violet)
+    "echo": ((568, 138, 692, 242), 45, 44, -95, 0.4),  # P5, Echo Cannon's echoes: paler violet, 40% opacity
     "synaptic_bolt": ((158, 154, 262, 242), 45, 48, -160),  # Synaptic Discharge (electric blue)
     "seed": ((435, 138, 545, 237), -135, 24, -15),   # Lattice Seeder and Ganglion (rose)
     "implosion_shell": ((435, 138, 545, 237), -135, 34, -130),  # Implosion Mortar (indigo)
@@ -88,12 +89,22 @@ def unblack(im, floor=10, gain=1.25):
 def main():
     sheet = Image.open(SHEET)
     os.makedirs(OUT, exist_ok=True)
-    for name, (box, angle, height, hue) in CUTS.items():
+    for name, cut in CUTS.items():
+        box, angle, height, hue = cut[:4]
+        opacity = cut[4] if len(cut) > 4 else 1.0
         im = unblack(sheet.crop(box)).rotate(angle, resample=Image.BICUBIC, expand=True)
         im = im.crop(im.getchannel("A").point(lambda v: 255 if v > 12 else 0).getbbox())
         w = max(2, round(im.width * height / im.height))
         w += w % 2
         im = shift_hue(im.resize((w, height), Image.LANCZOS), hue)
+        if opacity < 1.0:  # translucent, and lightened so it reads as a ghost of the shot rather than a dimmer one
+            px = im.load()
+            for y in range(im.height):
+                for x in range(im.width):
+                    r, g, b, a = px[x, y]
+                    if a:
+                        px[x, y] = (min(255, r + (255 - r) // 3), min(255, g + (255 - g) // 3),
+                                    min(255, b + (255 - b) // 3), int(a * opacity))
         im.save(os.path.join(OUT, name + ".png"))
         print(name, im.size)
     node_glow().save(os.path.join(OUT, "node.png"))
