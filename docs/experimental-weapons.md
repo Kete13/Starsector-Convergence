@@ -21,7 +21,7 @@ All ten weapons and all nine strikecraft wings are built, untested in game. They
 - *Convergence Experimental: Target Range* (`data/missions/conv_exp_range`): one unarmed Onslaught that can't move, turn, fire or die (`TargetRange`: 1,000,000 hull, armour restored every 5 seconds). Every 5 seconds each test ship shows the damage per second it dealt to it, and the target shows the total.
 - *Convergence Experimental: Fleet Battle* (`data/missions/conv_exp_weapons`): against a mixed fleet with shielded, unshielded, fast and carrier ships.
 
-Each test ship is named after its weapon or wings. The ten Medusas carry two of their weapon in WS 006/007 and run across the stages (Taken, Bound, Converged, Severed); Bound and Converged use test skins (`conv_exp_medusa_bound`, `conv_exp_medusa_converged`) that leave those two slots free. Three Herons carry the wings: Taken (Reflex, Antibody, Phage), Bound (Synapse, Mandible, Ganglion), Converged (Brood, Inoculator, Collapse). Add every new experimental weapon to both missions.
+Each test ship is named after its weapon or wings, and all are Converged so every effect starts at full strength. The ten Medusas carry two of their weapon in WS 006/007, on a test skin (`conv_exp_medusa_converged`) that leaves those two slots free of the Converged built-ins. Three Converged Herons carry the wings: Reflex, Antibody and Phage; Synapse, Mandible and Ganglion; Brood, Inoculator and Collapse. Add every new experimental weapon to both missions.
 
 ### Lattice reserve
 Every experimental effect is powered by the firing ship's lattice reserve (`ExperimentalShots.potency`): 1 at a full reserve, falling linearly to 0.35 at empty. Ships without a reserve (Taken, unconverted) work at 0.5; fighters use their carrier's. The base shot is unaffected; what scales is the effect:
@@ -83,7 +83,7 @@ Shared conventions, set by the Recursion Cannon:
 - Ids start `conv_exp_`; tag `conv_experimental` (not `conv_weapon`, so the campaign weapon lock leaves them alone; the Convergence damage bonus skips the `conv_exp_` prefix), plus `no_sell, no_dealer, no_drop, no_drop_salvage`.
 - Art is cut from the weapon effects sheet by `tools/cut_weapon_effects.py` into `graphics/weapons/convergence/experimental/`, registered in `settings.json` under `conv_exp`. Mount sprites reuse the existing Convergence weapon art for now.
 - Effects live in `src/kete/convergence/combat/`, run through `Guard`, and cap how many run at once.
-- Each weapon gets a test variant (`conv_exp_<weapon>_<hull>`), named after the weapon, in both test missions (`conv_exp_range`, `conv_exp_weapons`), on a Convergence stage hull. Give each weapon its own colour (projectile hue, glow and muzzle flash) and turret art so they read apart. Test missions aren't in release packages.
+- Each weapon gets a test variant (`conv_exp_<weapon>_<hull>`), named after the weapon, in both test missions (`conv_exp_range`, `conv_exp_weapons`), on a Converged hull. Give each weapon its own colour (projectile hue, glow and muzzle flash) and turret art so they read apart. Test missions aren't in release packages.
 
 ## Mission plan
 Recursion; Lattice Infection; Collective Intelligence; Predation; Anomalous Warfare; Combined Arms. Each should allow player control of the experimental weapons and include shielded and unshielded targets, fighters and moving ships as appropriate.

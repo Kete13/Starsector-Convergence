@@ -1,6 +1,6 @@
 {
 	"variantId": "conv_exp_swarm_medusa",
-	"hullId": "conv_exp_medusa_bound",
+	"hullId": "conv_exp_medusa_converged",
 	"displayName": "Dormant Swarm Test",
 	"fluxCapacitors": 0,
 	"fluxVents": 15,

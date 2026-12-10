@@ -11,9 +11,9 @@ import kete.convergence.combat.TargetRange;
  * EXPERIMENTAL target range: every experimental weapon and wing against one stationary target that can't fire,
  * move or die (an unarmed Onslaught given a million hull points by {@link TargetRange}). Every five seconds each
  * test ship shows the damage per second it dealt to the target, and the target shows the total.
- * Each test ship is named after the weapon or wings it carries, on a mix of Convergence stages (Taken, Bound,
- * Converged, Severed), so the lattice reserve's effect on the experimental weapons shows. Add every new
- * experimental weapon to both missions (see docs/experimental-weapons.md).
+ * Each test ship is named after the weapon or wings it carries. All are Converged, so every experimental effect
+ * starts at full strength from a full lattice reserve. Add every new experimental weapon to both missions (see
+ * docs/experimental-weapons.md).
  */
 public class MissionDefinition implements MissionDefinitionPlugin {
 
@@ -25,7 +25,7 @@ public class MissionDefinition implements MissionDefinitionPlugin {
         api.setFleetTagline(FleetSide.ENEMY, "Stationary target: unarmed, immobile, 1,000,000 hull");
 
         api.addBriefingItem("EXPERIMENTAL: weapon group 1 on each Medusa is its test weapon (manual fire); the Herons carry the test wings");
-        api.addBriefingItem("Effects scale with the ship's lattice reserve: full on Bound, Converged and Severed, half on Taken");
+        api.addBriefingItem("All test ships are Converged: effects start at full strength and weaken as the lattice reserve drains");
         api.addBriefingItem("Damage per second shows over each ship every 5 seconds; the target's armour is restored each time");
 
         api.addToFleet(FleetSide.PLAYER, "conv_exp_recursion_medusa", FleetMemberType.SHIP, "Recursion Cannon", true);

@@ -1,6 +1,6 @@
 {
 	"variantId": "conv_exp_entanglement_medusa",
-	"hullId": "conv_exp_medusa_bound",
+	"hullId": "conv_exp_medusa_converged",
 	"displayName": "Entanglement Beam Test",
 	"fluxCapacitors": 0,
 	"fluxVents": 15,

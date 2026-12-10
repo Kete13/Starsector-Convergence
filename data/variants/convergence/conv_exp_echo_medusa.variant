@@ -1,6 +1,6 @@
 {
 	"variantId": "conv_exp_echo_medusa",
-	"hullId": "conv_medusa_hybrid",
+	"hullId": "conv_exp_medusa_converged",
 	"displayName": "Echo Cannon Test",
 	"fluxCapacitors": 0,
 	"fluxVents": 15,
@@ -21,19 +21,19 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "amblaster",
-				"WS 002": "amblaster",
-				"WS 003": "amblaster",
-				"WS 004": "amblaster",
-				"WS 005": "amblaster"
+				"WS 001": "conv_amblaster",
+				"WS 002": "conv_amblaster",
+				"WS 003": "conv_amblaster",
+				"WS 004": "conv_amblaster",
+				"WS 005": "conv_amblaster"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 008": "railgun",
-				"WS 009": "railgun"
+				"WS 008": "conv_railgun",
+				"WS 009": "conv_railgun"
 			}
 		}
 	],

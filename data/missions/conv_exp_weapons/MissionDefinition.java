@@ -9,9 +9,9 @@ import com.fs.starfarer.api.mission.MissionDefinitionPlugin;
 /**
  * EXPERIMENTAL fleet battle: every experimental weapon and wing, fighting together against a mixed fleet with
  * shielded, unshielded, fast and carrier targets.
- * Each test ship is named after the weapon or wings it carries, on a mix of Convergence stages (Taken, Bound,
- * Converged, Severed), so the lattice reserve's effect on the experimental weapons shows. Add every new
- * experimental weapon to both missions (see docs/experimental-weapons.md).
+ * Each test ship is named after the weapon or wings it carries. All are Converged, so every experimental effect
+ * starts at full strength from a full lattice reserve. Add every new experimental weapon to both missions (see
+ * docs/experimental-weapons.md).
  */
 public class MissionDefinition implements MissionDefinitionPlugin {
 
@@ -23,7 +23,7 @@ public class MissionDefinition implements MissionDefinitionPlugin {
         api.setFleetTagline(FleetSide.ENEMY, "Opposing fleet: shields, bare hulls, fighters and fast movers");
 
         api.addBriefingItem("EXPERIMENTAL: weapon group 1 on each Medusa is its test weapon (manual fire); the Herons carry the test wings");
-        api.addBriefingItem("Effects scale with the ship's lattice reserve: full on Bound, Converged and Severed, half on Taken");
+        api.addBriefingItem("All test ships are Converged: effects start at full strength and weaken as the lattice reserve drains");
         api.addBriefingItem("The Cerberus and Hound have no shields; the Condors launch fighters");
 
         api.addToFleet(FleetSide.PLAYER, "conv_exp_recursion_medusa", FleetMemberType.SHIP, "Recursion Cannon", true);

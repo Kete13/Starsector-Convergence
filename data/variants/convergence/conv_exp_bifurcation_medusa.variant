@@ -1,6 +1,6 @@
 {
 	"variantId": "conv_exp_bifurcation_medusa",
-	"hullId": "conv_exp_medusa_bound",
+	"hullId": "conv_exp_medusa_converged",
 	"displayName": "Bifurcation Lance Test",
 	"fluxCapacitors": 0,
 	"fluxVents": 15,
