@@ -16,7 +16,7 @@ Entanglement Beam (teal): holding the beam slows the target's speed and turning 
 Consumption Ray (gold): the ship regains 5% of the hull damage the ray deals.
 Lattice Seeder (rose): hull hits seed nodes that pulse damage for 8 seconds; the fifth node on a ship sets them all off.
 Implosion Mortar (indigo): where the shell ends, hostile fighters and missiles within 350 are pulled in, then crushed.
-Dormant Swarm (pale yellow): shots go dormant and wait up to 12 seconds, waking to strike the first hostile nearby.
+Dormant Swarm (crimson spores): shots go dormant and wait up to 12 seconds, waking to strike the first hostile nearby.
 
 WINGS
 Reflex, Antibody and Phage: fast pulse interceptors; Antibodies add EMP missiles and point defence; a Phage releases EMP arcs when it dies.

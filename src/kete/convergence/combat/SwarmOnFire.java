@@ -26,7 +26,9 @@ import java.util.List;
  * Each shot flies for DEPLOY seconds, unless it hits something first, then goes dormant: it becomes a drifting
  * spore that coasts to a stop and waits up to LIFETIME seconds. When a hostile ship or fighter comes within WAKE,
  * the spore wakes and launches itself at it as a fast shot carrying the original damage, scaled by the firing
- * ship's lattice reserve at the moment it was fired. Unwoken spores fade away. Spores are drawn effects and can't
+ * ship's lattice reserve at the moment it was fired. Unwoken spores fade away. Drawn with the effects sheet's
+ * swarm sprites: S1 (swarm_dormant) for the shot and the tumbling dormant spore, S2 (swarm_active) for the woken
+ * shot. Spores are drawn effects and can't
  * be shot down. At most MAX_SPORES exist in a battle; past that, shots just fly on.
  */
 public class SwarmOnFire implements OnFireEffectPlugin {
@@ -34,7 +36,9 @@ public class SwarmOnFire implements OnFireEffectPlugin {
     static final int MAX_SPORES = 60;
     static final String WAKE_WEAPON = "conv_exp_swarm_wake";  // hidden weapon: the woken spore's fast shot
     static final String KEY = "conv_exp_swarm";
-    static final Color GLOW = new Color(235, 240, 120, 255);
+    static final Color GLOW = new Color(255, 70, 90, 255);
+    /** On-screen size of a dormant spore (the effects sheet's S1, swarm_dormant.png). */
+    static final float SPORE_SIZE = 22f;
 
     @Override
     public void onFire(DamagingProjectileAPI projectile, WeaponAPI weapon, CombatEngineAPI engine) {
@@ -72,6 +76,7 @@ public class SwarmOnFire implements OnFireEffectPlugin {
         final WeaponAPI weapon;
         final Vector2f at, vel;
         final float damage;
+        final float spin = (float) Math.random() * 360f, turn = 20f + (float) Math.random() * 30f;
         float age;
 
         Spore(ShipAPI source, WeaponAPI weapon, Vector2f at, Vector2f vel, float damage) {
@@ -87,7 +92,7 @@ public class SwarmOnFire implements OnFireEffectPlugin {
     static final class Field extends BaseCombatLayeredRenderingPlugin {
         final List<Spore> spores = new ArrayList<>();
         CombatEngineAPI engine;
-        SpriteAPI sprite;
+        SpriteAPI sprite, glow;
         float scan;
 
         static Field get(CombatEngineAPI e) {
@@ -158,20 +163,28 @@ public class SwarmOnFire implements OnFireEffectPlugin {
         public void render(CombatEngineLayers layer, ViewportAPI viewport) {
             Guard.run("Dormant Swarm", () -> {
                 if (spores.isEmpty()) return;
-                if (sprite == null) {
-                    sprite = Global.getSettings().getSprite("conv_exp", "node");
-                    if (sprite == null) return;
+                if (sprite == null || glow == null) {
+                    sprite = Global.getSettings().getSprite("conv_exp", "swarm_dormant");
+                    glow = Global.getSettings().getSprite("conv_exp", "node");
+                    if (sprite == null || glow == null) return;
                 }
-                sprite.setAdditiveBlend();
                 float t = engine.getTotalElapsedTime(false);
                 for (Spore s : spores) {
-                    if (!viewport.isNearViewport(s.at, 30f)) continue;
+                    if (!viewport.isNearViewport(s.at, 40f)) continue;
                     float pulse = 0.6f + 0.4f * (float) Math.sin(t * 3f + s.age * 2f);
                     float fade = Math.min(1f, Math.min(s.age / 0.3f, (LIFETIME - s.age) / 1.5f));
-                    sprite.setSize(16f * pulse, 16f * pulse);
-                    sprite.setColor(GLOW);
-                    sprite.setAlphaMult(fade * (0.5f + 0.5f * pulse));
+                    // the spore itself, slowly tumbling as it drifts
+                    sprite.setNormalBlend();
+                    sprite.setSize(SPORE_SIZE, SPORE_SIZE);
+                    sprite.setAngle(s.spin + s.turn * s.age);
+                    sprite.setAlphaMult(fade);
                     sprite.renderAtCenter(s.at.x, s.at.y);
+                    // its eye, breathing while it waits
+                    glow.setAdditiveBlend();
+                    glow.setSize(14f * pulse, 14f * pulse);
+                    glow.setColor(GLOW);
+                    glow.setAlphaMult(fade * pulse * 0.7f);
+                    glow.renderAtCenter(s.at.x, s.at.y);
                 }
             });
         }

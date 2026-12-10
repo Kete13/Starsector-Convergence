@@ -28,8 +28,6 @@ CUTS = {
     "synaptic_bolt": ((158, 154, 262, 242), 45, 48, -160),  # Synaptic Discharge (electric blue)
     "seed": ((435, 138, 545, 237), -135, 24, -15),   # Lattice Seeder and Ganglion (rose)
     "implosion_shell": ((435, 138, 545, 237), -135, 34, -130),  # Implosion Mortar (indigo)
-    "swarm_spore": ((435, 138, 545, 237), -135, 18, 55),  # Dormant Swarm shot (pale yellow)
-    "swarm_wake": ((38, 158, 132, 238), 45, 26, 55),  # Dormant Swarm, woken spore
     "brood_torp": ((283, 140, 407, 245), 45, 34, 0),  # Brood torpedo (crimson)
     "brood_seeker": ((38, 158, 132, 238), 45, 18, 0),  # Brood seekers
     "inoculator_torp": ((435, 138, 545, 237), -135, 28, -30),  # Inoculator parasite torpedo
@@ -106,6 +104,26 @@ def cut_rings(sheet):
         sq.alpha_composite(im, ((side - im.width) // 2, (side - im.height) // 2))
         sq.resize((size, size), Image.LANCZOS).save(os.path.join(OUT, name + ".png"))
         print(name, (size, size))
+
+
+# Dormant Swarm (dark bodies, so the alpha matte as for nodes): S1 dormant spore, drawn while it waits and as the
+# shot before it goes dormant; S2 woken and pursuing, the hunting shot, turned so its face points up (forward).
+# name: (box, rotation in degrees to point forward up, output height)
+SWARM = {
+    "swarm_dormant": ((60, 442, 180, 560), 0, 40),     # S1
+    "swarm_active": ((230, 426, 402, 558), -135, 44),  # S2: face at lower left, claws trailing up-right
+}
+
+
+def cut_swarm(sheet):
+    for name, (box, angle, height) in SWARM.items():
+        im = matte(sheet.crop(box))
+        if angle:
+            im = im.rotate(angle, resample=Image.BICUBIC, expand=True)
+        im = im.crop(im.getbbox())
+        w = max(4, round(im.width * height / im.height))
+        im.resize((w, height), Image.LANCZOS).save(os.path.join(OUT, name + ".png"))
+        print(name, (w, height))
 
 
 def cut_nodes(sheet):
@@ -189,6 +207,7 @@ def main():
     node_glow().save(os.path.join(OUT, "node.png"))
     cut_nodes(Image.open(SHEET).convert("RGB"))
     cut_rings(Image.open(SHEET).convert("RGB"))
+    cut_swarm(Image.open(SHEET).convert("RGB"))
 
 
 if __name__ == "__main__":

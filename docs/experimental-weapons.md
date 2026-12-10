@@ -17,7 +17,7 @@ Test-only; no campaign distribution until approved.
 Use separate weapon IDs and test variants; stage hulls have built-in weapons, so use vanilla test hulls initially or dedicated test skins. Never let child projectiles trigger recursive effects. Respect shields, ownership, phase state and target death. Cap active fragments and nodes. Preserve baseline mission and generators.
 
 ## Status
-All ten weapons and all nine strikecraft wings are built. **Approved in game: Recursion Cannon, Bifurcation Lance.** The rest are untested or in revision (Echo Cannon: echoes made translucent; Predatory Munitions: re-targeting reworked into a gentle curve; Lattice Seeder: nodes drawn from the sheet's L1–L3 sprites, growing at 2.5 s and 5.5 s; Implosion Mortar and Collapse: drawn with the sheet's R2 implosion spiral and R1 shockwave ring). They are tested in two missions, with the same player fleet in both:
+All ten weapons and all nine strikecraft wings are built. **Approved in game: Recursion Cannon, Bifurcation Lance.** The rest are untested or in revision (Echo Cannon: echoes made translucent; Predatory Munitions: re-targeting reworked into a gentle curve; Lattice Seeder: nodes drawn from the sheet's L1–L3 sprites, growing at 2.5 s and 5.5 s; Implosion Mortar and Collapse: drawn with the sheet's R2 implosion spiral and R1 shockwave ring; Dormant Swarm: S1 for the shot and dormant spore, S2 for the woken shot). They are tested in two missions, with the same player fleet in both:
 - *Convergence Experimental: Target Range* (`data/missions/conv_exp_range`): one unarmed Onslaught that can't move, turn, fire or die (`TargetRange`: 1,000,000 hull, armour restored every 5 seconds). Every 5 seconds each test ship shows the damage per second it dealt to it, and the target shows the total.
 - *Convergence Experimental: Fleet Battle* (`data/missions/conv_exp_weapons`): against a mixed fleet with shielded, unshielded, fast and carrier ships.
 
@@ -52,7 +52,7 @@ Experimental weapons don't get the Convergence weapons' hull and armour bonus or
 | Consumption Ray | `conv_exp_consumption` | beam, 600 range, 250 dps, 12 OP | gold |
 | Lattice Seeder | `conv_exp_seeder` | 650 range, 120 damage, 1.67 shots/s, 10 OP | rose |
 | Implosion Mortar | `conv_exp_implosion` | 900 range, 300 damage, 0.5 shots/s, 12 OP | indigo |
-| Dormant Swarm | `conv_exp_swarm` | 700 range, bursts of 4 × 90, one burst per 2.45 s, 11 OP | pale yellow |
+| Dormant Swarm | `conv_exp_swarm` | 700 range, bursts of 4 × 90, one burst per 2.45 s, 11 OP | crimson (sheet sprites S1, S2) |
 
 Projectile behaviours run in `ExperimentalShots`, one engine plugin. `onFireEffect` is declared in the **.proj** file: Starsector reads onFire hooks from the projectile spec, and ignores them in a .wpn. Projectiles it spawns never start a behaviour of their own (a `spawning` flag plus a weak set of spawned children); at most 300 behaviours run at once. Nodes (`LatticeNodes`, max 150, 5 per ship) and spores (`SwarmOnFire.Field`, max 60) are drawn effects, not entities. Children that need their own speed, sprite or guidance spawn from hidden weapons (`conv_exp_echo_ghost`, `conv_exp_swarm_wake`, `conv_exp_f_brood_seeker`); never spawn by projectile spec id alone, as such a shot has no speed or range and vanishes at once.
 
