@@ -29,6 +29,7 @@ public class ConvergenceModPlugin extends BaseModPlugin {
         Guard.load("lattice settings", () -> { try { LatticeConfig.load(); } catch (Exception e) { throw new RuntimeException(e); } });
         Guard.load("dialog text", () -> { try { Text.load(); } catch (Exception e) { throw new RuntimeException(e); } });
         Guard.run("loading the mod data", () -> LunaBridge.apply());
+        Guard.run("loading the mod data", () -> kete.convergence.campaign.Blueprints.stripTags());
     }
 
     @Override
@@ -39,6 +40,7 @@ public class ConvergenceModPlugin extends BaseModPlugin {
     @Override
     public void onNewGameAfterEconomyLoad() {
         enforceHostility();
+        Guard.run("setting up the campaign", () -> kete.convergence.campaign.Blueprints.forget());
     }
 
     @Override
@@ -74,6 +76,8 @@ public class ConvergenceModPlugin extends BaseModPlugin {
         Guard.run("the Unbroken Vigil", () -> kete.convergence.research.SeveredHero.upgradeOld());
         Guard.run("the lattice reserve", () -> kete.convergence.hullmods.LatticeReserve.prune());
         Guard.run("freed captains", () -> kete.convergence.research.FreedCaptains.repairSkills());
+        Guard.run("freed captains", () -> kete.convergence.research.FreedCaptains.randomiseOld());
+        Guard.run("setting up the campaign", () -> kete.convergence.campaign.Blueprints.forget());
         Guard.run("setting up the campaign", () -> sector.getListenerManager().addListener(new RecoveryListener(), true));
         // one instance under both listener types: whichever the game tells about a sale, it's undone once
         kete.convergence.campaign.NoSale noSale = new kete.convergence.campaign.NoSale();

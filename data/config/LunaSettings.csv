@@ -9,8 +9,8 @@ conv_systems_minCount,Minimum number of Convergence systems,Int,2,,,0,20,Encount
 conv_systems_minSpacingLY,Minimum spacing between them (LY),Double,4.0,,,0,20,Encounters
 conv_systems_salvageSiteBonus,Preference for salvage sites,Double,0.3,,Extra weight per derelict or salvage site in a candidate system (up to 6 sites).,0,2,Encounters
 conv_systems_derelictThemeBonus,Preference for derelict or ruins systems,Double,1.5,,Weight multiplier for systems generated with a derelict or ruins theme.,1,5,Encounters
-conv_cs_sleepersMin,Dormant fleets per system (min),Int,1,,,0,6,Encounters
-conv_cs_sleepersMax,Dormant fleets per system (max),Int,2,,,0,6,Encounters
+conv_cs_sleepersMin,Resident impostors per system (min),Int,1,,,0,6,Encounters
+conv_cs_sleepersMax,Resident impostors per system (max),Int,2,,,0,6,Encounters
 conv_cs_impostorChance,Chance of an impostor in the system,Double,0.35,,On entering a Convergence system that is being populated.,0,1,Encounters
 conv_cs_regrowDays,Days before a cleared system regrows,Double,90.0,,,0,720,Encounters
 conv_h_strays,Strays in other remote systems,Header,Strays in other remote systems,,,,,Encounters
@@ -22,6 +22,9 @@ conv_h_salvage,Salvage ambushes,Header,Salvage ambushes,,,,,Encounters
 conv_salvage_convergenceSystemChance,Chance in a Convergence system,Double,0.25,,"After salvaging a derelict ship, station, probe or similar site.",0,1,Encounters
 conv_salvage_unclaimedChance,Chance in other unclaimed space,Double,0.03,,"Any system without a market, or hyperspace; doubled at full remoteness. Never in Remnant or core systems.",0,1,Encounters
 conv_salvage_cooldownDays,Cooldown outside Convergence systems (days),Double,30.0,,,0,365,Encounters
+conv_salvage_mist,Ambushes emerge from a nebula,Boolean,true,,"A nebula forms around your fleet as a salvage ambush appears (not in hyperspace), then clears after some days.",,,Encounters
+conv_salvage_mistRadius,Ambush nebula radius (map units),Double,840.0,,,400,4000,Encounters
+conv_salvage_mistDays,Ambush nebula lasts (days),Double,10.0,,,1,120,Encounters
 conv_h_sizes,"Fleet sizes (fleet points, near to far)",Header,"Fleet sizes (fleet points, near to far)",,,,,Fleets
 conv_salvage_fpMin,Ambush: minimum FP,Double,25.0,,,1,500,Fleets
 conv_salvage_fpMax,Ambush: maximum FP,Double,80.0,,,1,500,Fleets

@@ -89,14 +89,35 @@ public final class SpawnConfig {
     }
 
     public static final int MAX_RATING = 3;
+    /**
+     * Threat rating by distance: the share of the way from minDistanceLY to the edge of known space where rating 2
+     * and rating 3 begin.
+     */
+    public static float[] ratingSplits = {1f / 3f, 2f / 3f};
     public static final Rating[] ratings = {
             new Rating(new float[]{40f, 80f}, new float[]{25f, 50f}, new float[]{1f, 1f}, 0.25f, 8, 0.70f, 0.25f, 0.05f),
             new Rating(new float[]{80f, 160f}, new float[]{50f, 100f}, new float[]{1f, 2f}, 0.40f, 12, 0.40f, 0.40f, 0.20f),
             new Rating(new float[]{140f, 260f}, new float[]{90f, 160f}, new float[]{2f, 3f}, 0.60f, 16, 0.15f, 0.40f, 0.45f)};
 
-    /** A salvage ambush is this many times the player's fleet rating (fleet points of the warships). */
-    public static float ambushRatingMult = 1.1f;
+    /** Uniform random ambush budget multiplier against the player's warship fleet points. */
+    public static float ambushRatingMin = 0.9f;
+    public static float ambushRatingMax = 1.3f;
+    public static boolean orbitClouds = true;
+    public static int orbitCloudMinCount = 2;
+    public static int orbitCloudMaxCount = 3;
+    public static boolean scatteredClouds = true;
+    public static float orbitTriggerRange = 1400f;
+    public static float orbitWindowDays = 0.5f;
+    public static float orbitCooldownDays = 30f;
+    public static int orbitMaxFleets = 2;
+    /** Cloud fleets range from this small fleet up to the system's resident fleet size. */
+    public static float cloudSmallFP = 10f;
+    public static int cloudSmallShips = 3;
     public static int ambushMaxShips = 30;
+    /** Salvage ambushes emerge from a nebula that forms around them (not in hyperspace). */
+    public static boolean ambushMist = true;
+    public static float ambushMistRadius = 840f;
+    public static float ambushMistDays = 10f;
 
     /** Rating 1..3 (0 or less counts as 1, more than 3 as 3). */
     public static Rating rating(int r) {
@@ -114,6 +135,25 @@ public final class SpawnConfig {
             fullDistanceLY = (float) j.optDouble("fullDistanceLY", fullDistanceLY);
             maxActiveFleets = j.optInt("maxActiveFleets", maxActiveFleets);
 
+            JSONObject orbital = j.optJSONObject("orbitalClouds");
+            if (orbital != null) {
+                orbitClouds = orbital.optBoolean("enabled", true);
+                orbitCloudMinCount = Math.max(2, Math.min(3, orbital.optInt("minCountPerSystem", 2)));
+                orbitCloudMaxCount = Math.max(orbitCloudMinCount, Math.min(3, orbital.optInt("maxCountPerSystem", 3)));
+                scatteredClouds = orbital.optBoolean("scatteredClouds", true);
+                orbitTriggerRange = Math.max(100f, (float)orbital.optDouble("triggerRange", 1400));
+                orbitWindowDays = Math.max(0.01f, (float)orbital.optDouble("windowDays", 0.5));
+                orbitCooldownDays = Math.max(orbitWindowDays, (float)orbital.optDouble("cooldownDays", 30));
+                orbitMaxFleets = Math.max(1, Math.min(4, orbital.optInt("maxFleetsPerWindow", 2)));
+                cloudSmallFP = Math.max(1f, (float) orbital.optDouble("smallFleetPoints", cloudSmallFP));
+                cloudSmallShips = Math.max(1, orbital.optInt("smallShips", cloudSmallShips));
+            }
+            org.json.JSONArray splits = j.optJSONArray("ratingSplits");
+            if (splits != null && splits.length() >= 2) {
+                float a = (float) splits.optDouble(0, ratingSplits[0]), b = (float) splits.optDouble(1, ratingSplits[1]);
+                a = Math.max(0f, Math.min(1f, a));
+                ratingSplits = new float[]{a, Math.max(a, Math.min(1f, b))};
+            }
             JSONObject sys = j.optJSONObject("systems");
             if (sys != null) {
                 systemsRemnantMultiplier = (float) sys.optDouble("remnantMultiplier", systemsRemnantMultiplier);
@@ -134,8 +174,12 @@ public final class SpawnConfig {
                 salvageChance = (float) s.optDouble("unclaimedChance", s.optDouble("chance", salvageChance));
                 salvageCooldownDays = (float) s.optDouble("cooldownDays", salvageCooldownDays);
                 salvageFP = range(s, "fleetPoints", salvageFP);
-                ambushRatingMult = (float) s.optDouble("fleetRatingMult", ambushRatingMult);
+                ambushRatingMin = Math.max(0.01f, (float) s.optDouble("fleetRatingMin", ambushRatingMin));
+                ambushRatingMax = Math.max(ambushRatingMin, (float) s.optDouble("fleetRatingMax", ambushRatingMax));
                 ambushMaxShips = s.optInt("maxShips", ambushMaxShips);
+                ambushMist = s.optBoolean("mist", ambushMist);
+                ambushMistRadius = (float) s.optDouble("mistRadius", ambushMistRadius);
+                ambushMistDays = (float) s.optDouble("mistDays", ambushMistDays);
             }
             JSONObject e = j.optJSONObject("systemEntry");
             if (e != null) {

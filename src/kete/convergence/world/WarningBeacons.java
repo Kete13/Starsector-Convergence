@@ -152,4 +152,20 @@ public final class WarningBeacons {
             }
         }
     }
+
+    /**
+     * A system's rating changed after its beacon went up: the beacon near its hyperspace anchor is replaced by one at
+     * the new level. Nothing happens if no beacon was raised yet.
+     */
+    public static void relevel(StarSystemAPI sys, int rating) {
+        if (sys == null || rating <= 0 || !sys.getMemoryWithoutUpdate().getBoolean(MEM_RAISED)) return;
+        SectorEntityToken anchor = sys.getHyperspaceAnchor();
+        if (anchor == null || Global.getSector().getHyperspace() == null) return;
+        List<SectorEntityToken> mine = new ArrayList<>();
+        for (CustomCampaignEntityAPI e : Global.getSector().getHyperspace().getCustomEntities()) {
+            if (e.hasTag(TAG) && Misc.getDistance(e, anchor) <= MAX_RADIUS * 1.5f) mine.add(e);
+        }
+        for (SectorEntityToken e : mine) Global.getSector().getHyperspace().removeEntity(e);
+        if (add(sys, rating) != null) log.info("Convergence: warning beacon at " + sys.getName() + " is now " + levelName(rating));
+    }
 }

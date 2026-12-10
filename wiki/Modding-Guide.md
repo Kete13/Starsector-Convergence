@@ -9,7 +9,7 @@ How the mod's data is laid out, and how to extend it. Mod id `convergence`, Java
 STARSECTOR_CORE=/path/to/starsector-core LUNALIB_JAR=/path/to/LunaLib.jar ./build.sh
 ```
 
-This needs a JDK 17+ and compiles to Java 8 bytecode. It uses the game's `starfarer.api.jar`, `json.jar`, `log4j-1.2.9.jar`, and the LWJGL jars. LunaLib is optional at build time: compile stubs in `tools/compile-stubs` stand in when it isn't found. The debug commands are only compiled if Console Commands is available.
+This needs a JDK 17+ and compiles to Java 8 bytecode. It uses the game's `starfarer.api.jar`, `json.jar`, `log4j-1.2.9.jar`, and the LWJGL jars. LunaLib and Console Commands are optional at build time: compile-only stand-ins in `tools/compile-stubs` are used when their jars aren't found, and never go into the jar. The debug commands are always compiled.
 
 Starsector blocks `java.lang.reflect` in mods. Optional integrations (CCC) use `MethodHandles.publicLookup()` instead.
 

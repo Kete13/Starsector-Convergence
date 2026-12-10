@@ -73,8 +73,8 @@ field("conv_systems_salvageSiteBonus", "Preference for salvage sites", "Double",
 field("conv_systems_derelictThemeBonus", "Preference for derelict or ruins systems", "Double", s["derelictThemeBonus"],
       "Weight multiplier for systems generated with a derelict or ruins theme.", T, 1, 5)
 c = SP["convergenceSystem"]
-field("conv_cs_sleepersMin", "Dormant fleets per system (min)", "Int", c["sleepers"][0], "", T, 0, 6)
-field("conv_cs_sleepersMax", "Dormant fleets per system (max)", "Int", c["sleepers"][1], "", T, 0, 6)
+field("conv_cs_sleepersMin", "Resident impostors per system (min)", "Int", c["sleepers"][0], "", T, 0, 6)
+field("conv_cs_sleepersMax", "Resident impostors per system (max)", "Int", c["sleepers"][1], "", T, 0, 6)
 field("conv_cs_impostorChance", "Chance of an impostor in the system", "Double", c["impostorChance"],
       "On entering a Convergence system that is being populated.", T, 0, 1)
 field("conv_cs_regrowDays", "Days before a cleared system regrows", "Double", c["regrowDays"], "", T, 0, 720)
@@ -94,6 +94,10 @@ field("conv_salvage_convergenceSystemChance", "Chance in a Convergence system", 
 field("conv_salvage_unclaimedChance", "Chance in other unclaimed space", "Double", v["unclaimedChance"],
       "Any system without a market, or hyperspace; doubled at full remoteness. Never in Remnant or core systems.", T, 0, 1)
 field("conv_salvage_cooldownDays", "Cooldown outside Convergence systems (days)", "Double", v["cooldownDays"], "", T, 0, 365)
+field("conv_salvage_mist", "Ambushes emerge from a nebula", "Boolean", v["mist"],
+      "A nebula forms around your fleet as a salvage ambush appears (not in hyperspace), then clears after some days.", T)
+field("conv_salvage_mistRadius", "Ambush nebula radius (map units)", "Double", v["mistRadius"], "", T, 400, 4000)
+field("conv_salvage_mistDays", "Ambush nebula lasts (days)", "Double", v["mistDays"], "", T, 1, 120)
 
 # ------------------------------------------------------------------ Fleets
 T = "Fleets"

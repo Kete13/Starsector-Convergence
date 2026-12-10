@@ -153,6 +153,7 @@ public final class FleetBuilder {
         public float budget;
         /** Most ships; 0 or less to use the rating's (or the default) limit. */
         public int maxShips;
+        public boolean skipTestOnslaught;
 
         public Spec(int rating, float budget, int maxShips) {
             this.rating = rating;
@@ -212,7 +213,7 @@ public final class FleetBuilder {
             ships++;
         }
         // test mode (mod settings): every fleet carries at least one Onslaught, so the Academy lead can be tested at once
-        if (SpawnConfig.testMode && !hasOnslaught) {
+        if (SpawnConfig.testMode && !hasOnslaught && (spec == null || !spec.skipTestOnslaught)) {
             Candidate o = onslaughtCandidate(rng, disguised ? factionId : null);
             if (o != null) {
                 addShip(fleet, o, disguised, swaps, rng);

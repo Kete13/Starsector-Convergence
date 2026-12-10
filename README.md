@@ -2,7 +2,7 @@
 
 An ancient, hidden Domain-era biomechanical collective that assimilates ships and people. A Starsector faction mod.
 
-**Version:** 0.20.0 (playable)  
+**Version:** 0.21.0 (playable)  
 **Author:** Kete  
 **Target Starsector version:** 0.98.5a-RC8
 
@@ -34,7 +34,7 @@ The Convergence is an exploration threat, not a conventional expansionist factio
 
     STARSECTOR_CORE=/path/to/starsector-core ./build.sh
 
-That needs a JDK (17 or newer) and the game's `starfarer.api.jar`, `json.jar` and `log4j-1.2.9.jar`; see the script header for where the core folder lives on each OS. Debug commands (`conv_status`, `conv_shipstage`, `conv_captainstage`) are built only if Console Commands is installed. They are optional; the mod runs without them.
+That needs a JDK (17 or newer) and the game's `starfarer.api.jar`, `json.jar` and `log4j-1.2.9.jar`; see the script header for where the core folder lives on each OS. Debug commands (`conv_status`, `conv_shipstage`, `conv_captainstage`) are always built, against stand-ins if Console Commands isn't installed; they only appear in game with Console Commands, and the mod runs without it.
 
 ## Layout
 - `data/config/convergence/stage_hulls.csv`: base hull to stage hulls (113 hulls and faction variants)

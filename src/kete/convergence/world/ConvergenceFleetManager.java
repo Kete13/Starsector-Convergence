@@ -47,6 +47,8 @@ public class ConvergenceFleetManager implements EveryFrameScript {
     public static final String SYSTEM_TAG = "conv_system";
 
     private final List<TrackedFleet> fleets = new ArrayList<>();
+    /** Ambush nebulae still to clear. Null in saves from before they existed. */
+    private List<Mist.Cloud> mists;
     /** This save's Convergence systems; chosen on the first frame. */
     private final List<StarSystemAPI> systems = new ArrayList<>();
     private boolean systemsChosen;
@@ -109,9 +111,13 @@ public class ConvergenceFleetManager implements EveryFrameScript {
         }
         if (!testChecked) {
             testChecked = true;
+            assignRatings(); // saves rated before ratings followed distance are re-rated once
             testSystems();
         }
         cleanup();
+        // its own guard, so a storm failure can't switch off the whole fleet manager
+        kete.convergence.Guard.run("orbital storms", () -> OrbitClouds.get().advance(amount));
+        kete.convergence.Guard.run("cloud habitats", () -> CloudHabitats.get().advance(this));
 
         LocationAPI loc = player.getContainingLocation();
         if (loc != lastLocation) {
@@ -130,6 +136,153 @@ public class ConvergenceFleetManager implements EveryFrameScript {
             TrackedFleet t = it.next();
             if (!t.fleet.isAlive() || t.fleet.isEmpty()) it.remove();
         }
+        if (mists != null) {
+            Iterator<Mist.Cloud> m = mists.iterator();
+            while (m.hasNext()) {
+                Mist.Cloud c = m.next();
+                if (c == null) { m.remove(); continue; }
+                kete.convergence.Guard.run("the ambush mist", c::update);
+                MistStorm visual = MistStorm.of(c.visual);
+                if (visual != null) visual.ensureMapTerrain();
+                if (c.due()) {
+                    c.clear();
+                    m.remove();
+                }
+            }
+        }
+    }
+
+    /** Start dispersal only for the cloud attached to a fleet in this battle. */
+    public void onMistBattleFinished(com.fs.starfarer.api.campaign.BattleAPI battle) {
+        if (battle == null || !battle.isPlayerInvolved() || mists == null) return;
+        List<CampaignFleetAPI> enemies = new ArrayList<>(battle.getNonPlayerSideSnapshot());
+        enemies.addAll(battle.getNonPlayerSide());
+        for (Mist.Cloud cloud : mists) {
+            if (cloud != null && cloud.ambusher != null && enemies.contains(cloud.ambusher)) cloud.endBattle();
+        }
+    }
+
+    public CampaignFleetAPI spawnFromCloud(SectorEntityToken cloud) {
+        CampaignFleetAPI player = Global.getSector().getPlayerFleet();
+        if (player == null || cloud == null || player.getContainingLocation() != cloud.getContainingLocation()
+                || fleets.size() >= SpawnConfig.maxActiveFleets) return null;
+        if (!(cloud.getContainingLocation() instanceof StarSystemAPI)) return null; // cloud encounters belong to star systems
+        MistStorm storm = MistStorm.of(cloud);
+        if (storm == null) return null;
+        Random rng = new Random();
+        StarSystemAPI system = (StarSystemAPI) cloud.getContainingLocation();
+        int rating = ratingOf(system);
+        // anywhere from a small fleet up to the fleets that live in this system at its threat rating
+        float[] resident = rating > 0 ? SpawnConfig.rating(rating).impostorFP : SpawnConfig.impostorFP;
+        int residentShips = rating > 0 ? SpawnConfig.rating(rating).maxShips : SpawnConfig.maxShipsPerFleet;
+        float r = Math.max(0.5f, SettledSpace.remoteness(system.getCenter()));
+        float residentFP = resident[0] + (resident[1] - resident[0]) * r;
+        float t = rng.nextFloat();
+        float budget = Math.max(SpawnConfig.cloudSmallFP,
+                SpawnConfig.cloudSmallFP + (residentFP - SpawnConfig.cloudSmallFP) * t) * (0.9f + 0.2f * rng.nextFloat());
+        int maxShips = Math.max(1, Math.round(SpawnConfig.cloudSmallShips
+                + Math.max(0, residentShips - SpawnConfig.cloudSmallShips) * t));
+        FleetBuilder.Spec request = new FleetBuilder.Spec(rating, budget, maxShips);
+        request.skipTestOnslaught = true;
+        FleetBuilder.Built b = FleetBuilder.build(FleetKind.AMBUSH, 1f, false, rng, request);
+        if (b == null) return null;
+        LocationAPI loc = cloud.getContainingLocation();
+        float phase = rng.nextFloat();
+        org.lwjgl.util.vector.Vector2f point = storm.gasPoint(phase);
+        loc.spawnFleet(cloud, point.x - cloud.getLocation().x, point.y - cloud.getLocation().y, b.fleet);
+        track(b, FleetKind.AMBUSH, false);
+        bindToCloud(b.fleet, cloud, phase);
+        return b.fleet;
+    }
+
+    public void bindToCloud(CampaignFleetAPI fleet, SectorEntityToken cloud, float phase) {
+        for (TrackedFleet t : fleets) if (t.fleet == fleet && t.homeCloud == null) {
+            t.homeCloud = cloud; t.cloudPhase = phase;
+            t.cloudBornAt = now();
+            fleet.getMemoryWithoutUpdate().unset(com.fs.starfarer.api.impl.campaign.ids.MemFlags.MEMORY_KEY_MAKE_ALWAYS_PURSUE);
+            fleet.clearAssignments();
+            MistStorm gas = MistStorm.of(cloud);
+            if (gas != null && cloud.getContainingLocation() != null) {
+                t.cloudWaypoint = cloud.getContainingLocation().createToken(gas.gasPoint(phase));
+                fleet.addAssignment(FleetAssignment.GO_TO_LOCATION, t.cloudWaypoint, 2f, "remaining within the cloud");
+            }
+            return;
+        }
+    }
+
+    public SectorEntityToken addHabitat(StarSystemAPI system, float x, float y, float radius, Random rng) {
+        Mist.Cloud cloud = Mist.add(system, x, y, radius, Float.MAX_VALUE, rng);
+        if (cloud == null) return null;
+        cloud.habitat = true;
+        if (mists == null) mists = new ArrayList<>();
+        mists.add(cloud);
+        return cloud.visual;
+    }
+
+    public List<SectorEntityToken> scatteredHabitatClouds(LocationAPI location) {
+        List<SectorEntityToken> result = new ArrayList<>();
+        if (mists != null) for (Mist.Cloud c : mists) {
+            if (c != null && c.habitat && !c.debug && c.visual != null && c.visual.isAlive() && c.where == location) result.add(c.visual);
+        }
+        return result;
+    }
+
+    public List<SectorEntityToken> habitatClouds(com.fs.starfarer.api.campaign.LocationAPI loc) {
+        List<SectorEntityToken> result = new ArrayList<>();
+        if (mists != null) for (Mist.Cloud c : mists) {
+            if (c != null && !c.debug && c.visual != null && c.visual.isAlive() && c.where == loc && !c.due()) result.add(c.visual);
+        }
+        result.addAll(OrbitClouds.get().clouds(loc));
+        return result;
+    }
+
+    public String debugCloud(String action, int image, int style) {
+        CampaignFleetAPI player = Global.getSector().getPlayerFleet();
+        if (player == null) return "No player fleet.";
+        LocationAPI loc = player.getContainingLocation();
+        if ("orbit".equals(action)) return OrbitClouds.get().add(loc instanceof StarSystemAPI ? (StarSystemAPI)loc : null, true, true, image);
+        if ("status".equals(action)) {
+            int scattered = 0;
+            if (mists != null) for (Mist.Cloud c : mists) if (c != null && c.habitat && c.where == loc) scattered++;
+            return "Scattered persistent clouds: " + scattered + "\n" + OrbitClouds.get().status();
+        }
+        if ("clear".equals(action)) {
+            if (mists != null) {
+                Iterator<Mist.Cloud> it = mists.iterator();
+                while (it.hasNext()) { Mist.Cloud c = it.next(); if (c != null && c.debug) { c.clear(); it.remove(); } }
+            }
+            OrbitClouds.get().clearDebug();
+            return "Debug clouds removed; natural clouds and fleets retained.";
+        }
+        if ("spawn".equals(action)) {
+            Mist.Cloud c;
+            if (image >= 7 && loc != null && !loc.isHyperspace()) {
+                c = new Mist.Cloud(null, loc, Global.getSector().getClock().getTimestamp(), 10f);
+                c.visual = loc.addCustomEntity(null, null, "conv_mist_storm", "neutral");
+                c.visual.getLocation().set(player.getLocation());
+                MistStorm made = MistStorm.of(c.visual);
+                if (made != null) made.setup(840f, new Random());
+            } else c = Mist.add(loc, player.getLocation().x, player.getLocation().y, 840f, 10f, new Random());
+            if (c == null) return "Debug mist needs a normal star system.";
+            c.debug = true;
+            MistStorm made = MistStorm.of(c.visual);
+            if (made == null) { c.clear(); return "The storm entity could not be created."; }
+            made.configure(image, style);
+            made.ensureMapTerrain();
+            if (mists == null) mists = new ArrayList<>();
+            mists.add(c);
+            return "Debug cloud " + image + " spawned, motion=" + style + ". Fade-in: 0.25d.";
+        }
+        Mist.Cloud selected = null;
+        if (mists != null) for (Mist.Cloud c : mists) if (c != null && c.debug && c.where == loc) selected = c;
+        if (selected == null) return "Spawn a debug cloud first.";
+        MistStorm plugin = MistStorm.of(selected.visual);
+        if (plugin == null) return "That debug cloud has no storm attached.";
+        if ("motion".equals(action) || "sprite".equals(action)) plugin.configure(image, style);
+        else if ("flash".equals(action)) plugin.triggerFlash();
+        else if ("lighting".equals(action)) plugin.lighting(image);
+        else if ("fade".equals(action)) selected.endBattle();
+        return "Debug cloud updated: " + action;
     }
 
     // ------------------------------------------------------------------ triggers
@@ -157,9 +310,12 @@ public class ConvergenceFleetManager implements EveryFrameScript {
         float chance = home ? SpawnConfig.salvageConvergenceSystemChance : SpawnConfig.salvageChance * (1f + r);
         if (rng.nextFloat() >= SpawnConfig.chance(chance)) return;
 
-        // an ambush is sized against the player: 1.1 times the fleet points of their warships (never below the
-        // usual minimum), with the stage mix of the system's challenge rating if it is a Convergence system
-        float budget = Math.max(SpawnConfig.salvageFP[0], SpawnConfig.ambushRatingMult * FleetBuilder.playerFleetRating());
+        // Roll a fresh budget against the player's warship fleet score for each ambush.
+        float playerScore = FleetBuilder.playerFleetRating();
+        if (playerScore <= 0f) return;
+        float multiplier = SpawnConfig.ambushRatingMin
+                + rng.nextFloat() * (SpawnConfig.ambushRatingMax - SpawnConfig.ambushRatingMin);
+        float budget = multiplier * playerScore;
         int rating = loc instanceof StarSystemAPI ? ratingOf((StarSystemAPI) loc) : 0;
         FleetBuilder.Built b = FleetBuilder.build(FleetKind.AMBUSH, r, false, rng,
                 new FleetBuilder.Spec(rating, budget, SpawnConfig.ambushMaxShips));
@@ -168,18 +324,39 @@ public class ConvergenceFleetManager implements EveryFrameScript {
         float dist = 900f + rng.nextFloat() * 400f;
         // the site is gone; spawn relative to the player, who is right next to where it was
         loc.spawnFleet(pf, cos(angle) * dist, sin(angle) * dist, b.fleet);
+        // a nebula forms around the player, and the ambush comes out of it straight at them
+        boolean mist = false;
+        if (SpawnConfig.ambushMist) {
+            try {
+                Mist.Cloud cloud = Mist.add(loc, pf.getLocation().x, pf.getLocation().y,
+                        SpawnConfig.ambushMistRadius, SpawnConfig.ambushMistDays, rng);
+                if (cloud != null) {
+                    if (mists == null) mists = new ArrayList<>();
+                    cloud.ambusher = b.fleet;
+                    mists.add(cloud);
+                    mist = true;
+                }
+            } catch (RuntimeException ex) {
+                log.warn("Convergence: couldn't raise the ambush nebula", ex);
+            }
+        }
+        b.fleet.clearAssignments();
         b.fleet.addAssignment(FleetAssignment.INTERCEPT, pf, 20f, "converging");
         b.fleet.addAssignment(FleetAssignment.GO_TO_LOCATION_AND_DESPAWN,
                 loc instanceof StarSystemAPI ? ((StarSystemAPI) loc).getCenter() : pf, 60f, "withdrawing");
         track(b, FleetKind.AMBUSH, false);
         lastSalvageSpawn = now();
 
-        message("As the salvage teams finish, drive signatures light one by one in the dark nearby. "
-                + "The transponders belong to ships reported missing. They are coming towards you.");
+        message(mist
+                ? "As the salvage teams finish, a mist blooms out of nothing around your fleet and swallows the stars. Drive signatures "
+                        + "light one by one in it. The transponders belong to ships reported missing. They are coming towards you."
+                : "As the salvage teams finish, drive signatures light one by one in the dark nearby. "
+                        + "The transponders belong to ships reported missing. They are coming towards you.");
     }
 
     private void onEnterSystem(StarSystemAPI system, CampaignFleetAPI player) {
         if (systems.contains(system)) {
+            migrateResidentSleepers(system);
             populate(system);
             return;
         }
@@ -202,7 +379,7 @@ public class ConvergenceFleetManager implements EveryFrameScript {
         if (sleeper) {
             spawnSleeper(system, sites.get(rng.nextInt(sites.size())), r, rng, 0);
         } else {
-            spawnImpostor(system, r, rng, 0);
+            spawnImpostor(system, r, rng, 0, true);
         }
         lastEntrySpawn = now();
     }
@@ -325,30 +502,58 @@ public class ConvergenceFleetManager implements EveryFrameScript {
      * each new system takes whichever rating is least used so far (ties at random). Older saves are
      * covered too: their systems get theirs the first time this runs.
      */
+    /** Set on a system once its rating comes from its distance (older saves are re-rated once). */
+    private static final String MEM_RATED_BY_DISTANCE = "$conv_ratedByDistance";
+
+    /**
+     * Threat rating by distance from the core worlds: systems just past where the Convergence starts appearing are
+     * low (1), systems at the edge of known space are high (3). Distance is measured from the nearest settled
+     * system, from minDistanceLY up to the furthest reachable system in the Sector, and split into thirds (by
+     * default; "ratingSplits" in spawning.json). Rated once and kept, so a later colony nearby doesn't change it;
+     * saves rated the old way are re-rated once, and any beacon already raised is updated to match.
+     */
     private void assignRatings() {
-        int[] used = new int[SpawnConfig.MAX_RATING + 1];
-        List<StarSystemAPI> unrated = new ArrayList<>();
+        float edge = -1f;
         for (StarSystemAPI sys : systems) {
-            int r = ratingOf(sys);
-            if (r >= 1 && r <= SpawnConfig.MAX_RATING) used[r]++;
-            else unrated.add(sys);
+            if (sys == null || sys.getMemoryWithoutUpdate().getBoolean(MEM_RATED_BY_DISTANCE)) continue;
+            if (edge < 0f) edge = edgeOfKnownSpaceLY();
+            int old = ratingOf(sys);
+            int rating = ratingByDistance(SettledSpace.distanceLY(sys.getCenter()), edge);
+            sys.getMemoryWithoutUpdate().set(MEM_RATING, rating);
+            sys.getMemoryWithoutUpdate().set(MEM_RATED_BY_DISTANCE, true);
+            log.info("Convergence: " + sys.getName() + " has challenge rating " + rating
+                    + (old > 0 && old != rating ? " (was " + old + ")" : ""));
+            if (old > 0 && old != rating) WarningBeacons.relevel(sys, rating);
         }
-        Random rng = new Random();
-        java.util.Collections.shuffle(unrated, rng);
-        for (StarSystemAPI sys : unrated) {
-            int best = 1;
-            int ties = 1;
-            for (int r = 2; r <= SpawnConfig.MAX_RATING; r++) {
-                if (used[r] < used[best]) {
-                    best = r;
-                    ties = 1;
-                } else if (used[r] == used[best] && rng.nextInt(++ties) == 0) {
-                    best = r;
-                }
-            }
-            sys.getMemoryWithoutUpdate().set(MEM_RATING, best);
-            used[best]++;
-            log.info("Convergence: " + sys.getName() + " has challenge rating " + best);
+    }
+
+    /** The distance (LY) from settled space of the furthest system a fleet could reach. */
+    private static float edgeOfKnownSpaceLY() {
+        float edge = 0f;
+        for (StarSystemAPI sys : Global.getSector().getStarSystems()) {
+            if (sys.getHyperspaceAnchor() == null || sys.hasTag(Tags.THEME_HIDDEN)
+                    || sys.hasTag(Tags.SYSTEM_CUT_OFF_FROM_HYPER)) continue;
+            float d = SettledSpace.distanceLY(sys.getCenter());
+            if (d < 1e6f && d > edge) edge = d;
+        }
+        return edge;
+    }
+
+    /** 1 near minDistanceLY, 3 near the edge of known space. */
+    static int ratingByDistance(float distanceLY, float edgeLY) {
+        float span = Math.max(0.01f, edgeLY - SpawnConfig.minDistanceLY);
+        float t = Math.max(0f, Math.min(1f, (distanceLY - SpawnConfig.minDistanceLY) / span));
+        if (t < SpawnConfig.ratingSplits[0]) return 1;
+        if (t < SpawnConfig.ratingSplits[1]) return 2;
+        return 3;
+    }
+
+    private void migrateResidentSleepers(StarSystemAPI system) {
+        Random random=new Random();
+        for(TrackedFleet old:new ArrayList<>(fleets)) {
+            if(old.kind!=FleetKind.SLEEPER || old.fleet.getContainingLocation()!=system || old.fleet.getBattle()!=null)continue;
+            CampaignFleetAPI replacement=spawnImpostor(system,Math.max(0.5f,SettledSpace.remoteness(system.getCenter())),random,ratingOf(system));
+            if(replacement!=null){system.removeEntity(old.fleet);fleets.remove(old);}
         }
     }
 
@@ -361,25 +566,19 @@ public class ConvergenceFleetManager implements EveryFrameScript {
         if (last != null && !cooledDown(last, SpawnConfig.regrowDays)) return;
         Random rng = new Random();
         float r = Math.max(0.5f, SettledSpace.remoteness(system.getCenter()));
-        List<SectorEntityToken> sites = new ArrayList<>();
-        for (SectorEntityToken e : system.getEntitiesWithTag(Tags.SALVAGEABLE)) {
-            if (!(e instanceof CampaignFleetAPI)) sites.add(e);
-        }
-        if (sites.isEmpty()) sites.addAll(system.getPlanets());
-        if (sites.isEmpty()) sites.add(system.getCenter());
         // the system's challenge rating decides how many, how big and how far along
         int rating = ratingOf(system);
-        float[] sleepers = rating > 0 ? SpawnConfig.rating(rating).sleepers : SpawnConfig.residentSleepers;
+        float[] residentCounts = rating > 0 ? SpawnConfig.rating(rating).sleepers : SpawnConfig.residentSleepers;
         float impostorChance = rating > 0 ? SpawnConfig.rating(rating).impostorChance : SpawnConfig.residentImpostorChance;
-        int lo = Math.round(sleepers[0]);
-        int hi = Math.round(sleepers[1]);
+        int lo = Math.round(residentCounts[0]);
+        int hi = Math.round(residentCounts[1]);
         int n = lo + (hi > lo ? rng.nextInt(hi - lo + 1) : 0);
         for (int i = 0; i < n; i++) {
-            spawnSleeper(system, sites.get(rng.nextInt(sites.size())), r, rng, rating);
+            spawnImpostor(system, r, rng, rating);
         }
         if (rng.nextFloat() < SpawnConfig.chance(impostorChance)) spawnImpostor(system, r, rng, rating);
         lastSeeded.put(system, now());
-        log.info("Convergence: populated Convergence system " + system.getName() + " (rating " + rating + ") with " + n + " sleeper(s)");
+        log.info("Convergence: populated Convergence system " + system.getName() + " (rating " + rating + ") with " + n + " resident impostor(s)");
     }
 
     private void spawnSleeper(StarSystemAPI system, SectorEntityToken site, float r, Random rng, int rating) {
@@ -395,17 +594,27 @@ public class ConvergenceFleetManager implements EveryFrameScript {
         log.info("Convergence: sleeper fleet at " + site.getName() + " in " + system.getName());
     }
 
-    private void spawnImpostor(StarSystemAPI system, float r, Random rng, int rating) {
+    private CampaignFleetAPI spawnImpostor(StarSystemAPI system,float r,Random rng,int rating) {
+        return spawnImpostor(system,r,rng,rating,false);
+    }
+    private CampaignFleetAPI spawnImpostor(StarSystemAPI system, float r, Random rng, int rating,boolean arrivalCloud) {
         FleetBuilder.Built b = FleetBuilder.build(FleetKind.IMPOSTOR, r, true, rng, rating > 0 ? new FleetBuilder.Spec(rating, 0f, 0) : null);
-        if (b == null) return;
+        if (b == null) return null;
         float angle = rng.nextFloat() * 360f;
         float dist = 4000f + rng.nextFloat() * 3000f;
         system.spawnFleet(system.getCenter(), cos(angle) * dist, sin(angle) * dist, b.fleet);
+        if(arrivalCloud) {
+            try {
+                Mist.Cloud cloud=Mist.add(system,b.fleet.getLocation().x,b.fleet.getLocation().y,450f,3f,rng);
+                if(cloud!=null){if(mists==null)mists=new ArrayList<>();mists.add(cloud);}
+            } catch(RuntimeException ex){log.warn("Convergence: remote impostor cloud unavailable",ex);}
+        }
         b.fleet.setTransponderOn(true);
         b.fleet.addAssignment(FleetAssignment.PATROL_SYSTEM, system.getCenter(), SpawnConfig.impostorLifetimeDays, "travelling");
         b.fleet.addAssignment(FleetAssignment.GO_TO_LOCATION_AND_DESPAWN, system.getCenter(), 60f, "travelling");
         track(b, FleetKind.IMPOSTOR, true);
         log.info("Convergence: impostor '" + b.fleet.getName() + "' in " + system.getName());
+        return b.fleet;
     }
 
     // ------------------------------------------------------------- impostors

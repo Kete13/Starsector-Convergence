@@ -7,14 +7,13 @@ import kete.convergence.CaptainIdentityTable;
 import kete.convergence.campaign.CaptainAssimilation;
 import kete.convergence.campaign.CaptainIdentity;
 import org.lazywizard.console.BaseCommand;
-import org.lazywizard.console.CommonStrings;
 import org.lazywizard.console.Console;
 
 public class ConvCaptainStage implements BaseCommand {
     @Override
     public CommandResult runCommand(String args, CommandContext context) {
         if (!context.isInCampaign()) {
-            Console.showMessage(CommonStrings.ERROR_CAMPAIGN_ONLY);
+            Console.showMessage("Error: this command can only be used on the campaign map.");
             return CommandResult.WRONG_CONTEXT;
         }
         String[] a = args.trim().split("\\s+");

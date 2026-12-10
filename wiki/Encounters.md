@@ -6,23 +6,21 @@ Convergence fleets appear only **away from settled space**: at least 8 light yea
 Like the Remnant, each save has a set of remote systems where the Convergence is always present.
 - **How many:** as many as the save's active Remnant systems, and at least 2.
 - **Where:** at least 4 LY apart, preferring systems with derelicts, ruins and salvage sites.
-- **Populated on entry.** Entering one fills it with sleeper fleets (and sometimes an impostor) unless its fleets are already there. A cleared system regrows on a visit at least 90 days after it was last seeded. Sleepers drift off after about a year.
+- **Populated on entry.** Entering one fills it with resident impostor fleets unless its fleets are already there. A cleared system regrows on a visit at least 90 days after it was last seeded.
+- **Clouds.** On your first visit, each Convergence system also gets 3–6 drifting Convergence clouds and 2–3 vast crescent storms orbiting its star. See [Convergence clouds](#convergence-clouds).
 
 ### Threat ratings
-Each Convergence system gets a rating from 1 to 3, spread evenly across the save. The rating sets what lives there:
+Each Convergence system gets a rating from 1 to 3 by how far it is from the core worlds. Systems just past where the Convergence starts appearing (8 LY out) are **low (1)**, those at the **edge of known space** are **high (3)**, and those in between are medium (2): the distance from 8 LY to the furthest reachable system is split into thirds. A system keeps its rating once given, so a colony founded nearby later doesn't change it. The rating sets what lives there:
 
-| Rating | Sleeper fleets | Sleeper size (FP) | Impostor chance | Max ships | Stage mix (Taken / Bound / Converged) |
+| Rating | Resident impostors | Size (FP) | Chance of one more | Max ships | Stage mix (Taken / Bound / Converged) |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 1 | 40–80 | 25% | 8 | 70 / 25 / 5 |
-| 2 | 1–2 | 80–160 | 40% | 12 | 40 / 40 / 20 |
-| 3 | 2–3 | 140–260 | 60% | 16 | 15 / 40 / 45 |
+| 1 | 1 | 25–50 | 25% | 8 | 70 / 25 / 5 |
+| 2 | 1–2 | 50–100 | 40% | 12 | 40 / 40 / 20 |
+| 3 | 2–3 | 90–160 | 60% | 16 | 15 / 40 / 45 |
 
 Fleet size also rises with distance from settled space.
 
 ## Fleet types
-
-### Sleepers
-Dormant fleets parked at a derelict or salvage site, guarding it. They're openly Convergence and hostile.
 
 ### Impostors
 Fleets that look like ordinary fleets and move towards you:
@@ -35,17 +33,27 @@ Fleets that look like ordinary fleets and move towards you:
 - Attacking an unrevealed impostor costs **no reputation** with the faction it was posing as.
 
 ### Strays
-Rare encounters in other remote systems: a 3% chance (× remoteness) on entering a system, with a 30-day cooldown. A stray is either a sleeper (only where there are derelicts) or an impostor, impostors twice as likely.
+Rare encounters in other remote systems: a 3% chance (× remoteness) on entering a system, with a 30-day cooldown. A stray is either a dormant sleeper fleet guarding a derelict (only where there are derelicts) or an impostor, impostors twice as likely. An impostor stray arrives in a small cloud that thins out over three days.
 
 ### Salvage ambushes
-After you **salvage** a derelict ship, station, probe, survey ship or similar site (anything used up by salvaging; debris fields don't count), a Convergence fleet may light up nearby and close in.
+After you **salvage** a derelict ship, station, probe, survey ship or similar site (anything used up by salvaging; debris fields don't count), a Convergence fleet may appear nearby and close in. A mist blooms out of nothing around you, and the fleet comes out of it straight at you. The mist is a real nebula, about 1,700 units across: fleets inside it are hard to see, and a battle fought there is fought in the clouds. It thins away within a day of the battle, or after about 10 days if no battle comes. In hyperspace there's no mist.
 
 | Where | Chance |
 | --- | --- |
 | In a Convergence system | 25% |
 | Any other unclaimed system, or hyperspace | 3%, rising to 6% at full remoteness |
 
-An ambush is sized against you: 1.1 × the fleet points of your warships (civilian ships don't count), up to 30 ships. There's a 30-day cooldown.
+An ambush is sized against you: a random 0.9–1.3 × the fleet points of your warships (civilian ships don't count), up to 30 ships. There's a 30-day cooldown.
+
+### Cloud fleets
+Getting within about 1,400 units of a Convergence cloud or orbital storm stirs it: drive signatures form inside, and over the next half day up to two small fleets come out, at least a fifth of a day apart. Each is a random size, from a small fleet (about 10 FP, up to three ships) up to the size of the fleets that live in that system at its threat rating. Cloud fleets stay close to their cloud, chase you only while you're near it, and return to it to vanish after ten days. A stirred cloud then rests for 30 days, and only stirs again after you've left its vicinity. Each cloud is separate, so passing several can wake several.
+
+## Convergence clouds
+Red-veined clouds of Convergence gas, animated and lit by lightning:
+- **Drifting clouds**, 3–6 per Convergence system, scattered between 6,000 and 21,000 units from the star.
+- **Orbital storms**, 2–3 per Convergence system: crescents 45° wide, 10,000 to 16,000+ units out, slowly orbiting the star in separate bands.
+
+They count as nebula: inside the gas, your sensors are weaker and you're slowed. Convergence fleets are slowed too, but see through their own clouds. Clouds show on the system map. They're also where [cloud fleets](#cloud-fleets) come from.
 
 ## In battle
 - Every ship has a captain, and none of them retreat.
