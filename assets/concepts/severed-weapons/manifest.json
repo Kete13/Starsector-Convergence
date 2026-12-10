@@ -209,5 +209,107 @@
       "sha256": "0d1771d47f4d66cf9b886f5bed8ff72b42ac7d4a1a3c76a7e2e3c2cfe0a21c56",
       "status": "approved-concept"
     }
+  ],
+  "batch_05": [
+    {
+      "name": "heavy-machine-gun",
+      "file": "batch-05/heavy-machine-gun.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "sha256": "024479aa088781808fcc85149ce960530d59baa8df86ec79c4b28e2e493c3dbe",
+      "status": "approved-concept"
+    },
+    {
+      "name": "high-intensity-laser",
+      "file": "batch-05/high-intensity-laser.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "sha256": "0f5a288c9d01c1171b8fde662e800881efe3d63e9a1debc86b44c4e2801c1881",
+      "status": "approved-concept"
+    },
+    {
+      "name": "tactical-laser",
+      "file": "batch-05/tactical-laser.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "9bba137d6729156d8509676948d9349d25949d4a73b234f5b3a37df6ab9beb3f",
+      "status": "approved-concept"
+    },
+    {
+      "name": "locust-srm-launcher",
+      "file": "batch-05/locust-srm-launcher.png",
+      "size": [
+        1322,
+        1190
+      ],
+      "sha256": "2ec9b4269cf8984a6f2724cc4b9e53a7f9d0fa78f48a692423470a93db50713a",
+      "status": "approved-concept"
+    },
+    {
+      "name": "vulcan-cannon",
+      "file": "batch-05/vulcan-cannon.png",
+      "size": [
+        1312,
+        1199
+      ],
+      "sha256": "3184f9a3559a079e7a3f8694b284d385d64aa0fd67c448c4d6f4b74245666cc6",
+      "status": "approved-concept"
+    },
+    {
+      "name": "light-machine-gun",
+      "file": "batch-05/light-machine-gun.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "sha256": "9e586632c469740575dbc56a29c37bf054509d0ec75251c457187945567d47dd",
+      "status": "approved-concept"
+    },
+    {
+      "name": "ir-pulse-laser",
+      "file": "batch-05/ir-pulse-laser.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "aba4bc71a84cb92f8172829d09ed975bcd72c21e6e6c178204a21d7a0fb86f2f",
+      "status": "approved-concept"
+    },
+    {
+      "name": "reaper-torpedo-launcher",
+      "file": "batch-05/reaper-torpedo-launcher.png",
+      "size": [
+        724,
+        2172
+      ],
+      "sha256": "3f0a14456e31b11a5395afb5bf7ff7775b8b2f9d71b7539287c0a43faa520ea3",
+      "status": "approved-concept"
+    },
+    {
+      "name": "light-dual-autocannon",
+      "file": "batch-05/light-dual-autocannon.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "bb04c9ce34f7dd72769c394239d3392d10cfdbaa420523a039dc8497b87cc8b6",
+      "status": "approved-concept"
+    },
+    {
+      "name": "phase-lance",
+      "file": "batch-05/phase-lance.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "sha256": "c3a2b94a5431c3f5024366243b1c5f7b48a1eebd808d47b4193caaa37d558f4c",
+      "status": "approved-concept"
+    }
   ]
 }
