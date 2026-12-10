@@ -8,7 +8,7 @@ WEAPONS (projectile colour in brackets)
 Recursion Cannon (crimson): on a hit, four fragments arc out and back into the impact point for 15% damage each.
 Bifurcation Lance (magenta): splits in two at three points in flight, arriving as eight shots. Fewer splits as the reserve drains.
 Echo Cannon (violet): two echoes fire from the same point 0.3 and 0.6 seconds later, for 25% damage each.
-Predatory Munitions (amber): a miss turns toward the nearest hostile at the end of its range, up to three times.
+Predatory Munitions (amber): late in its flight a shot curves toward the nearest hostile, and keeps hunting past its range, up to three passes.
 Synaptic Discharge (electric blue): a hit jumps as lightning to up to three more hostiles, 40% damage and EMP each.
 Entanglement Beam (teal): holding the beam slows the target's speed and turning by up to 50% over 4 seconds.
 Consumption Ray (gold): the ship regains 5% of the hull damage the ray deals.
