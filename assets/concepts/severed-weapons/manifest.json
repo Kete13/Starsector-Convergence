@@ -105,5 +105,57 @@
   ],
   "pending": [
     "heavy-mortar: image generation rejected; no approved Severed version yet"
+  ],
+  "batch_03": [
+    {
+      "name": "tachyon-lance",
+      "file": "batch-03/tachyon-lance.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "sha256": "681003ea12ab2f79884b9f51fbab7ffacd9ae083db8efbee50b2a154e3ea200a",
+      "status": "approved-concept"
+    },
+    {
+      "name": "gauss-cannon",
+      "file": "batch-03/gauss-cannon.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "sha256": "230381466decccb1e4fffdd4ffe3720df67b0f086b60687f4550fbc783348aa5",
+      "status": "approved-concept"
+    },
+    {
+      "name": "railgun",
+      "file": "batch-03/railgun.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "sha256": "e92beaf8f3b954d17b9cfd147c8dfca2f234477b97c0e999c55ea76aaa876016",
+      "status": "approved-concept"
+    },
+    {
+      "name": "graviton-beam",
+      "file": "batch-03/graviton-beam.png",
+      "size": [
+        1291,
+        1218
+      ],
+      "sha256": "9938c3b0490dda937aa826ae7bbb3d55b2d60f23e5c02b1d1e6bbf389a924691",
+      "status": "approved-concept"
+    },
+    {
+      "name": "squall-mlrs",
+      "file": "batch-03/squall-mlrs.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "sha256": "ad5e64bc9e55e31c6563b8f871a738f4dc21015d971bc75b8dab32e5b56f3a99",
+      "status": "approved-concept"
+    }
   ]
 }
