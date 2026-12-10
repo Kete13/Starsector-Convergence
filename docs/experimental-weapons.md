@@ -17,7 +17,7 @@ Test-only; no campaign distribution until approved.
 Use separate weapon IDs and test variants; stage hulls have built-in weapons, so use vanilla test hulls initially or dedicated test skins. Never let child projectiles trigger recursive effects. Respect shields, ownership, phase state and target death. Cap active fragments and nodes. Preserve baseline mission and generators.
 
 ## Status
-All ten weapons and all nine strikecraft wings are built. **Approved in game:** Recursion Cannon, Bifurcation Lance, Predatory Munitions, Dormant Swarm, Lattice Seeder. **Awaiting review:** Echo Cannon (translucent echoes), Implosion Mortar (sheet rings, made round), Entanglement Beam and Consumption Ray (the sheet's B1 and B2 beam textures: braided and slow; a flowing line that scrolls back toward the firing ship); not yet reviewed: Synaptic Discharge and all nine wings.
+All ten weapons and all nine strikecraft wings are built. **Approved in game:** Recursion Cannon, Bifurcation Lance, Predatory Munitions, Dormant Swarm, Lattice Seeder. **Awaiting review:** Echo Cannon (new rhythm: light shot, then two strong, fast echoes at 1 s and 1.2 s), Implosion Mortar (sheet rings, made round), Entanglement Beam and Consumption Ray (the sheet's B1 and B2 beam textures: braided and slow; a flowing line that scrolls back toward the firing ship); not yet reviewed: Synaptic Discharge and all nine wings.
 - *Convergence Experimental: Target Range* (`data/missions/conv_exp_range`): one unarmed Onslaught that can't move, turn, fire or die (`TargetRange`: 1,000,000 hull, armour restored every 5 seconds). Every 5 seconds each test ship shows the damage per second it dealt to it, and the target shows the total.
 - *Convergence Experimental: Fleet Battle* (`data/missions/conv_exp_weapons`): against a mixed fleet with shielded, unshielded, fast and carrier ships.
 
@@ -30,7 +30,7 @@ Every experimental effect is powered by the firing ship's lattice reserve (`Expe
 |---|---|---|
 | Recursion Cannon | 4 fragments back into the impact, 15% damage each | fragment damage |
 | Bifurcation Lance | forks at 25/45/65% of range (the shot carries on as one half, the halves bend apart over 0.3 s), total damage conserved | number of splits (3 → 1) |
-| Echo Cannon | 2 echoes from the firing point, 25% each | echo damage |
+| Echo Cannon | a light shot, then 2 faster echoes from the firing point 1 s and 1.2 s later, 200% each | echo damage |
 | Predatory Munitions | from 60% of its flight a shot curves (110°/s at most) toward the nearest hostile within 900; at the end of its range it renews seamlessly and keeps curving | passes (3 → 1) |
 | Synaptic Discharge | lightning to more hostiles within 450 of each other, 40% damage and EMP each | jumps (3 → 1) |
 | Entanglement Beam | 4 s of contact slows speed, acceleration and turning | strongest slow (50% at full) |
@@ -45,7 +45,7 @@ Experimental weapons don't get the Convergence weapons' hull and armour bonus or
 |---|---|---|---|
 | Recursion Cannon | `conv_exp_recursion` | 700 range, 240 damage, 0.8 shots/s, 12 OP | crimson |
 | Bifurcation Lance | `conv_exp_bifurcation` | 800 range, 400 damage split into 8 × 50, 0.67 shots/s, 12 OP | crimson |
-| Echo Cannon | `conv_exp_echo` | 700 range, 200 damage + 2 echoes × 50, 1 shot/s, 10 OP | crimson |
+| Echo Cannon | `conv_exp_echo` | 700 range, 80 damage + 2 echoes × 160 (speed 900, echoes 1600), one shot per 1.5 s, 10 OP | crimson |
 | Predatory Munitions | `conv_exp_predatory` | 600 range, 150 damage, 2 shots/s, 10 OP | crimson |
 | Synaptic Discharge | `conv_exp_synaptic` | 600 range, 200 damage + 200 EMP, 1 shot/s, 11 OP | crimson |
 | Entanglement Beam | `conv_exp_entanglement` | beam, 700 range, 120 dps, 10 OP | crimson |
@@ -67,7 +67,7 @@ Sustained figures at full reserve, assuming every part lands (fragments, all spl
 | Graviton Beam | 9 | 1000 | beam, kinetic | 100 | 75 | 0.75 |
 | Recursion Cannon | 12 | 700 | 240, then 4 × 36 | 307 (192 without fragments) | 192 | 0.63 |
 | Bifurcation Lance | 12 | 800 | 400 → 8 × 50 | 267 | 253 | 0.95 |
-| Echo Cannon | 10 | 700 | 200, then 2 × 50 | 300 (200 without echoes) | 200 | 0.67 |
+| Echo Cannon | 10 | 700 | 80, then 2 × 160 | 267 (53 without echoes) | 160 | 0.60 |
 | Predatory Munitions | 10 | 600 | 150 | 300 | 300 | 1.00 |
 | Synaptic Discharge | 11 | 600 | 200 (+200 EMP), then 3 × 80 | 440 with three jumps (200 alone) | 240 | 0.55 |
 | Entanglement Beam | 10 | 700 | beam | 120 | 130 | 1.08 |
