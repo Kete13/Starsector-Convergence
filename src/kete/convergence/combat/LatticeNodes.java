@@ -44,9 +44,11 @@ public final class LatticeNodes extends BaseCombatLayeredRenderingPlugin {
         final Vector2f offset;      // relative to the target, unrotated
         final float facingAtSeed, perSecond, burst;
         final float spin = (float) Math.random() * 360f;  // each node sits at its own angle on the hull
+        final boolean severed;   // green, from a Severed seeder
         float age, tick;
 
-        Node(ShipAPI target, ShipAPI source, Vector2f point, float perSecond, float burst) {
+        Node(ShipAPI target, ShipAPI source, Vector2f point, float perSecond, float burst, boolean severed) {
+            this.severed = severed;
             this.target = target;
             this.source = source;
             this.offset = Vector2f.sub(point, target.getLocation(), null);
@@ -65,7 +67,7 @@ public final class LatticeNodes extends BaseCombatLayeredRenderingPlugin {
     private final List<Node> nodes = new ArrayList<>();
     private CombatEngineAPI engine;
     private SpriteAPI glow;
-    private final SpriteAPI[] stages = new SpriteAPI[3];
+    private final SpriteAPI[] stages = new SpriteAPI[3], stagesSev = new SpriteAPI[3];
     /** Ages (seconds) at which a node grows into stage 2 and stage 3, and the crossfade between stages. */
     static final float GROW_2 = 2.5f, GROW_3 = 5.5f, BLEND = 0.5f;
     /** Pixel size of each stage sprite (node_1..3.png, square) and the on-screen fraction they're drawn at. */
@@ -88,12 +90,18 @@ public final class LatticeNodes extends BaseCombatLayeredRenderingPlugin {
      */
     public static boolean seed(CombatEngineAPI engine, ShipAPI target, ShipAPI source, Vector2f point,
                                float perSecond, float burst) {
+        return seed(engine, target, source, point, perSecond, burst, false);
+    }
+
+    /** As above; a Severed seeder's nodes are green, and need a lattice reserve to be strong. */
+    public static boolean seed(CombatEngineAPI engine, ShipAPI target, ShipAPI source, Vector2f point,
+                               float perSecond, float burst, boolean severed) {
         if (engine == null || target == null || source == null || point == null) return false;
         if (!target.isAlive() || target.isHulk() || target.getOwner() == source.getOwner()) return false;
         LatticeNodes n = get(engine);
         if (n.nodes.size() >= MAX_NODES) return false;
-        float p = ExperimentalShots.potency(source);
-        n.nodes.add(new Node(target, source, new Vector2f(point), perSecond * p, burst * p));
+        float p = ExperimentalShots.potency(source, severed);
+        n.nodes.add(new Node(target, source, new Vector2f(point), perSecond * p, burst * p, severed));
         if (n.countOn(target) >= PER_SHIP) n.resonate(target);
         return true;
     }
@@ -119,7 +127,7 @@ public final class LatticeNodes extends BaseCombatLayeredRenderingPlugin {
             if (!ship.isPhased()) {
                 engine.applyDamage(ship, at, node.burst, DamageType.ENERGY, 0f, false, false, node.source);
             }
-            engine.spawnExplosion(at, new Vector2f(ship.getVelocity()), GLOW, 60f, 0.4f);
+            engine.spawnExplosion(at, new Vector2f(ship.getVelocity()), ExperimentalShots.tint(GLOW, node.severed), 60f, 0.4f);
             it.remove();
         }
     }
@@ -165,8 +173,10 @@ public final class LatticeNodes extends BaseCombatLayeredRenderingPlugin {
                 glow = Global.getSettings().getSprite("conv_exp", "node");
                 for (int i = 0; i < stages.length; i++) {
                     stages[i] = Global.getSettings().getSprite("conv_exp", "node_" + (i + 1));
+                    stagesSev[i] = Global.getSettings().getSprite("conv_exp", "node_" + (i + 1) + "_sev");
                 }
-                if (glow == null || stages[0] == null || stages[1] == null || stages[2] == null) {
+                if (glow == null || stages[0] == null || stages[1] == null || stages[2] == null
+                        || stagesSev[0] == null || stagesSev[1] == null || stagesSev[2] == null) {
                     glow = null;
                     return;
                 }
@@ -184,14 +194,15 @@ public final class LatticeNodes extends BaseCombatLayeredRenderingPlugin {
                 int stage = node.age < GROW_2 ? 0 : node.age < GROW_3 ? 1 : 2;
                 float into = node.age - (stage == 0 ? 0f : stage == 1 ? GROW_2 : GROW_3);
                 float blend = stage == 0 ? 1f : Math.min(1f, into / BLEND);
-                if (blend < 1f) draw(stages[stage - 1], STAGE_PX[stage - 1], at, angle, fade * (1f - blend));
-                draw(stages[stage], STAGE_PX[stage], at, angle, fade * blend);
+                SpriteAPI[] art = node.severed ? stagesSev : stages;
+                if (blend < 1f) draw(art[stage - 1], STAGE_PX[stage - 1], at, angle, fade * (1f - blend));
+                draw(art[stage], STAGE_PX[stage], at, angle, fade * blend);
 
                 // its core's pulse, added over the top
                 float g = (14f + 6f * stage) * pulse;
                 glow.setAdditiveBlend();
                 glow.setSize(g, g);
-                glow.setColor(GLOW);
+                glow.setColor(ExperimentalShots.tint(GLOW, node.severed));
                 glow.setAlphaMult(fade * pulse * 0.8f);
                 glow.renderAtCenter(at.x, at.y);
             }

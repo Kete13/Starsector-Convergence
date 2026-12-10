@@ -73,6 +73,11 @@ public class ResearchIntel extends BaseIntelPlugin {
                     Text.add(info, pad, "intel_in_rehab", "count", "" + s.inRehab.size(),
                             "when", l > 0 ? Text.get("intel_ready_in", "days", Text.days(l)) : Text.get("intel_ready"));
                 }
+                if (!s.recovering().isEmpty()) {
+                    float l = s.daysLeft(s.recoverySince, ResearchConfig.recoverDays);
+                    Text.add(info, pad, "intel_in_recovery", "count", "" + s.recovering().size(),
+                            "when", l > 0 ? Text.get("intel_ready_in", "days", Text.days(l)) : Text.get("intel_ready"));
+                }
                 if (!s.inHybrid.isEmpty()) {
                     float l = s.daysLeft(s.hybridSince, ResearchConfig.hybridDays);
                     Text.add(info, pad, "intel_in_hybrid", "count", "" + s.inHybrid.size(),

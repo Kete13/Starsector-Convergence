@@ -27,7 +27,8 @@ public class MandibleOnHit implements OnHitEffectPlugin {
         Guard.run("Mandible", () -> {
             ShipAPI ship = (ShipAPI) target;
             if (!ship.isAlive() || ship.isPhased()) return;
-            float bonus = projectile.getDamageAmount() * FLANK_BONUS * ExperimentalShots.potency(projectile.getSource());
+            float bonus = projectile.getDamageAmount() * FLANK_BONUS * ExperimentalShots.potency(projectile.getSource(),
+                    ExperimentalShots.severed(projectile));
             engine.applyDamage(ship, point, bonus, DamageType.ENERGY, 0f, false, false, projectile.getSource());
         });
     }

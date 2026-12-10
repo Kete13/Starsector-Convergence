@@ -1,5 +1,5 @@
 # Experimental weapons
-All ten weapons and all nine strikecraft wings are in the campaign, built into Bound and Converged hulls (see *In the campaign*); everything is approved except the Implosion Mortar's latest ripple, which awaits review.
+All ten weapons and all nine strikecraft wings are in the campaign, built into Bound and Converged hulls (see *In the campaign*); everything is approved except the Implosion Mortar's latest ripple, which awaits review. Their Severed versions come from stripping those hulls at the Galatia Academy (see *Severed weapons*).
 
 | Weapon | Mechanic | Initial tuning |
 |---|---|---|
@@ -116,6 +116,15 @@ Because the medium weapons don't fit every slot, four have **small** versions (E
 Bound and Converged **carriers** have every free bay built in with an experimental wing (`builtInWings`, `experimental_wings`: no OP, no refit choice), cycling fighter, bomber and interceptor from a per-hull start, so a two-bay carrier fields two roles and a three-bay one all three. Bays a vanilla hull already builds in (the Venture's and Tempest's drones) are kept. Their variants list no wings. 24 carriers, every wing used; Taken carriers keep ordinary wings. The test missions' Herons use a test skin (`conv_exp_heron_converged`) with free bays, so they keep their hand-picked wings.
 
 `generate_stage_hulls.py` and `generate_test_variants.py` apply these rules when regenerating; `tools/apply_experimental_builtins.py <vanilla data/hulls>` applies them in place to the existing skins and their variants (keeping hand edits; the test missions' ships are skipped) and changes nothing when run again. Experimental weapons don't get the Convergence weapons' +25% armour and hull damage or burn.
+
+## Severed weapons
+The experimental weapons and wings also exist **Severed** (`conv_sev_*`): the same stats, effects and art in the Severed green (110, 255, 150), as ordinary weapons and fighter LPCs any ship can mount. They are never sold, stocked or dropped (`conv_severed, no_sell, no_dealer, no_drop, no_drop_salvage`); the only way to get them is the Galatia Academy.
+
+**Recovering weaponry.** Once the Academy's research is unlocked, it offers to strip Bound and Converged ships for their weaponry (`WeaponRecovery`, `AcademyDialog`). The player leaves the ships (not the flagship); after `recoverDays` (20) they collect what came out. The ships are destroyed; any officer stays with the fleet, unassigned. Each experimental weapon built into the hull, and each experimental wing in its bays, comes back as its Severed version with a chance by stage: 60% from a Converged hull, 35% from a Bound one. Cost: Dormant Lattice Nodes only, by hull size (frigate 1, destroyer 1, cruiser 2, capital 3) plus one for every 8 built-in weapons and bays, so cheaper than severing (the ship is lost). All values in `data/config/convergence/research.json`; test mode makes it 1 node, 1 day and certain.
+
+**Powered by the lattice.** On a ship with a lattice reserve (Severed, Bound or Converged) a Severed weapon works exactly like its experimental twin, its effects following the reserve (100% full, 35% empty). On any other ship it is much weaker: effects at 10% (`ExperimentalShots.OFF_LATTICE`) and every shot or beam at 50% damage (`OFF_LATTICE_DAMAGE`). Projectiles get it from their onFire hook (`SeveredOnFire` where they had none), beams from their beam effect. Fighters use their carrier's reserve. The weapons' tooltips say so.
+
+**How it's built.** `tools/cut_weapon_effects.py` makes a green copy (`*_sev.png`) of every effect sprite; `tools/make_severed_weapons.py` makes the 31 Severed weapons (18 ship weapons, the 2 hidden helpers, the 11 fighter weapons) from the experimental files; `tools/make_experimental_wings.py` makes the 9 Severed wings alongside the experimental ones, with green copies of the fighter sprites. The effects pick colours, sprites and helper weapons by family (`ExperimentalShots.severed`, `tint`, `sprite`, `sibling`). Severed weapons skip the Convergence weapons' bonus and burn, as the experimental ones do.
 
 ## Validation
 Compile against 0.98.5a-RC8, rebuild committed jar, check mission loading, verify damage and flux balance, test AI and frame rate.

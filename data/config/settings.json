@@ -9,7 +9,14 @@
 			"implosion_ring": "graphics/weapons/convergence/experimental/implosion_ring.png",
 			"shockwave_ring": "graphics/weapons/convergence/experimental/shockwave_ring.png",
 			"swarm_dormant": "graphics/weapons/convergence/experimental/swarm_dormant.png",
-			"ripple_ring": "graphics/weapons/convergence/experimental/ripple_ring.png"
+			"ripple_ring": "graphics/weapons/convergence/experimental/ripple_ring.png",
+			"shard_sev": "graphics/weapons/convergence/experimental/shard_sev.png",
+			"node_1_sev": "graphics/weapons/convergence/experimental/node_1_sev.png",
+			"node_2_sev": "graphics/weapons/convergence/experimental/node_2_sev.png",
+			"node_3_sev": "graphics/weapons/convergence/experimental/node_3_sev.png",
+			"implosion_ring_sev": "graphics/weapons/convergence/experimental/implosion_ring_sev.png",
+			"shockwave_ring_sev": "graphics/weapons/convergence/experimental/shockwave_ring_sev.png",
+			"swarm_dormant_sev": "graphics/weapons/convergence/experimental/swarm_dormant_sev.png"
 		},
 		"characters": {
 			"conv_captain_bearded_man_taken": "graphics/portraits/convergence/complete/captain_bearded_man/taken.png",

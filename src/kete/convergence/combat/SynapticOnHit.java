@@ -38,7 +38,8 @@ public class SynapticOnHit implements OnHitEffectPlugin {
         Guard.run("Synaptic Discharge", () -> {
             if (!(target instanceof ShipAPI) || projectile == null || projectile.getSource() == null) return;
             ShipAPI source = projectile.getSource();
-            int jumps = ExperimentalShots.count(JUMPS, ExperimentalShots.potency(source));
+            boolean sev = ExperimentalShots.severed(projectile);
+            int jumps = ExperimentalShots.count(JUMPS, ExperimentalShots.potency(source, sev));
             float damage = projectile.getDamageAmount() * ARC_SHARE;
             float emp = projectile.getEmpAmount() * ARC_SHARE;
             Set<ShipAPI> struck = new HashSet<>();
@@ -49,7 +50,7 @@ public class SynapticOnHit implements OnHitEffectPlugin {
                 ShipAPI next = nearest(engine, source, at, struck);
                 if (next == null) break;
                 engine.spawnEmpArc(source, at, from, next, DamageType.ENERGY, damage, emp, 10000f,
-                        "tachyon_lance_emp_impact", 14f, FRINGE, CORE);
+                        "tachyon_lance_emp_impact", 14f, ExperimentalShots.tint(FRINGE, sev), ExperimentalShots.tint(CORE, sev));
                 struck.add(next);
                 from = next;
                 at = next.getLocation();

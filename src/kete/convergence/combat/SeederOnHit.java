@@ -41,7 +41,8 @@ public class SeederOnHit implements OnHitEffectPlugin {
                     at.x += (float) Math.cos(a) * 18f;
                     at.y += (float) Math.sin(a) * 18f;
                 }
-                LatticeNodes.seed(engine, ship, projectile.getSource(), at, perSecond() * k, burst() * k);
+                LatticeNodes.seed(engine, ship, projectile.getSource(), at, perSecond() * k, burst() * k,
+                        ExperimentalShots.severed(projectile));
             }
         });
     }

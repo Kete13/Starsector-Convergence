@@ -48,9 +48,10 @@ public class RecursionOnHit implements OnHitEffectPlugin {
             if (!ship.isAlive() || ship.getOwner() == projectile.getSource().getOwner()) return;
             if (active >= MAX_ACTIVE) return;
             active++;
+            boolean sev = ExperimentalShots.severed(projectile);
             engine.addLayeredRenderingPlugin(new Recursion(ship, projectile.getSource(), point,
-                    projectile.getDamageAmount() * FRAGMENT_SHARE * ExperimentalShots.potency(projectile.getSource()),
-                    projectile.getFacing()));
+                    projectile.getDamageAmount() * FRAGMENT_SHARE * ExperimentalShots.potency(projectile.getSource(), sev),
+                    projectile.getFacing(), sev));
         });
     }
 
@@ -60,11 +61,13 @@ public class RecursionOnHit implements OnHitEffectPlugin {
         final Vector2f offset;     // impact point relative to the target, unrotated
         final float facingAtHit;   // target facing when hit, to keep the point fixed on the hull
         final float damage, heading;
+        final boolean severed;     // green shards from a Severed cannon
         float age;
         boolean done;
         SpriteAPI shard;
 
-        Recursion(ShipAPI target, ShipAPI source, Vector2f point, float damage, float heading) {
+        Recursion(ShipAPI target, ShipAPI source, Vector2f point, float damage, float heading, boolean severed) {
+            this.severed = severed;
             this.target = target;
             this.source = source;
             this.damage = damage;
@@ -107,7 +110,7 @@ public class RecursionOnHit implements OnHitEffectPlugin {
                             // not bypassing shields: a shield raised over the point takes the hit
                             engine.applyDamage(target, at, damage, DamageType.ENERGY, 0f, false, false, source);
                         }
-                        engine.addHitParticle(at, target.getVelocity(), 60f, 1f, 0.2f, RED);
+                        engine.addHitParticle(at, target.getVelocity(), 60f, 1f, 0.2f, ExperimentalShots.tint(RED, severed));
                     }
                     finish();
                 }
@@ -140,7 +143,7 @@ public class RecursionOnHit implements OnHitEffectPlugin {
             Guard.run("drawing the Recursion Cannon", () -> {
                 if (done || target == null) return;
                 if (shard == null) {
-                    shard = Global.getSettings().getSprite("conv_exp", "shard");
+                    shard = Global.getSettings().getSprite("conv_exp", ExperimentalShots.sprite("shard", severed));
                     if (shard == null) return;
                     // from the image's fixed pixel size (shard.png is 18 x 40), so the scale can't compound
                     shard.setSize(SHARD_W * SHARD_SCALE, SHARD_H * SHARD_SCALE);

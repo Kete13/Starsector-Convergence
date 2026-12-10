@@ -58,6 +58,7 @@ public class ImplosionOnFire implements OnFireEffectPlugin {
         if (ExperimentalShots.ignore(projectile)) return;
         Guard.run(feature(), () -> {
             if (projectile == null || engine == null) return;
+            ExperimentalShots.link(projectile, weapon);  // Severed off-lattice: half damage
             if (activeIn != engine) {
                 activeIn = engine;
                 active = 0;
@@ -88,8 +89,9 @@ public class ImplosionOnFire implements OnFireEffectPlugin {
             }
             if (active < MAX_ACTIVE) {
                 active++;
+                boolean sev = ExperimentalShots.severed(shot);
                 ExperimentalShots.track(engine, new Fold(new Vector2f(last), shot.getSource(),
-                        ExperimentalShots.potency(shot.getSource()), scale));
+                        ExperimentalShots.potency(shot.getSource(), sev), scale, sev));
             }
             if (engine.isEntityInPlay(shot) && !shot.didDamage()) engine.removeEntity(shot);
             return true;
@@ -102,10 +104,12 @@ public class ImplosionOnFire implements OnFireEffectPlugin {
         final ShipAPI source;
         final float potency, radius, core;
         final int owner;
+        final boolean severed;   // a Severed mortar's fold is drawn green
         float age;
         boolean drawn;
 
-        Fold(Vector2f centre, ShipAPI source, float potency, float scale) {
+        Fold(Vector2f centre, ShipAPI source, float potency, float scale, boolean severed) {
+            this.severed = severed;
             this.centre = centre;
             this.source = source;
             this.potency = potency;
@@ -133,7 +137,7 @@ public class ImplosionOnFire implements OnFireEffectPlugin {
                 if (Misc.getDistance(centre, e.getLocation()) > core) continue;
                 engine.applyDamage(e, e.getLocation(), CRUSH * potency, DamageType.ENERGY, 0f, true, false, source);
             }
-            engine.addHitParticle(new Vector2f(centre), new Vector2f(), core * 1.4f, 1f, 0.2f, FLASH);
+            engine.addHitParticle(new Vector2f(centre), new Vector2f(), core * 1.4f, 1f, 0.2f, ExperimentalShots.tint(FLASH, severed));
             active = Math.max(0, active - 1);
             return true;
         }
@@ -160,7 +164,7 @@ public class ImplosionOnFire implements OnFireEffectPlugin {
         static final String KEY = "conv_exp_implosion_rings";
         final List<Fold> folds = new ArrayList<>();
         CombatEngineAPI engine;
-        SpriteAPI spiral, shock, wave;
+        SpriteAPI spiral, shock, wave, spiralSev, shockSev;
 
         static Rings get(CombatEngineAPI e) {
             Object o = e.getCustomData().get(KEY);
@@ -207,13 +211,17 @@ public class ImplosionOnFire implements OnFireEffectPlugin {
         public void render(CombatEngineLayers layer, ViewportAPI viewport) {
             Guard.run("Implosion Mortar", () -> {
                 if (folds.isEmpty()) return;
-                if (spiral == null || shock == null || wave == null) {
+                if (spiral == null || shock == null || wave == null || spiralSev == null || shockSev == null) {
                     spiral = Global.getSettings().getSprite("conv_exp", "implosion_ring");
                     shock = Global.getSettings().getSprite("conv_exp", "shockwave_ring");
                     wave = Global.getSettings().getSprite("conv_exp", "ripple_ring");
-                    if (spiral == null || shock == null || wave == null) return;
+                    spiralSev = Global.getSettings().getSprite("conv_exp", "implosion_ring_sev");
+                    shockSev = Global.getSettings().getSprite("conv_exp", "shockwave_ring_sev");
+                    if (spiral == null || shock == null || wave == null || spiralSev == null || shockSev == null) return;
                 }
                 for (Fold f : folds) {
+                    SpriteAPI spiral = f.severed ? spiralSev : this.spiral;
+                    SpriteAPI shock = f.severed ? shockSev : this.shock;
                     if (!viewport.isNearViewport(f.centre, f.radius * RIPPLE_REACH * 1.1f)) continue;
                     if (f.age < PULL) {
                         float t = f.age / PULL;
@@ -236,7 +244,7 @@ public class ImplosionOnFire implements OnFireEffectPlugin {
                             shock.renderAtCenter(f.centre.x, f.centre.y);
                         }
                         wave.setAdditiveBlend();
-                        wave.setColor(WAVE);
+                        wave.setColor(ExperimentalShots.tint(WAVE, f.severed));
                         wave.setAngle(0f);
                         for (int i = 0; i < RIPPLES; i++) {  // the ripple: even, round wavefronts running outward
                             float t = (after - i * RIPPLE_GAP) / RIPPLE_TIME;

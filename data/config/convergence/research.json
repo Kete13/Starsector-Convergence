@@ -51,5 +51,20 @@
 	# chance of finding a node in the loot, per Convergence ship destroyed or disabled, by stage
 	"nodeDropConverged":0.45,
 	"nodeDropBound":0.14,
-	"nodeDropTaken":0.0
+	"nodeDropTaken":0.0,
+
+	# Recovering weaponry: Bound and Converged ships cut apart for their experimental weapons and wings, which come
+	# back Severed (any ship can mount them, but without a lattice reserve they work at 10% and deal half damage).
+	# The ship is destroyed. Days until the yard is done:
+	"recoverDays":20,
+	# Dormant Lattice Nodes per ship: a base by hull size, plus one for every recoverMountsPerNode built-in weapons
+	# and fighter bays (cheaper than severing: the ship is lost)
+	"recoverNodesFrigate":1,
+	"recoverNodesDestroyer":1,
+	"recoverNodesCruiser":2,
+	"recoverNodesCapital":3,
+	"recoverMountsPerNode":8,
+	# chance each experimental weapon or wing comes out whole, by the ship's stage
+	"recoverChanceConverged":0.6,
+	"recoverChanceBound":0.35
 }

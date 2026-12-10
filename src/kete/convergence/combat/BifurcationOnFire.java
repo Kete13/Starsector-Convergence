@@ -30,7 +30,8 @@ public class BifurcationOnFire implements OnFireEffectPlugin {
         if (ExperimentalShots.ignore(projectile)) return;
         Guard.run("Bifurcation Lance", () -> {
             if (projectile == null || weapon == null || engine == null) return;
-            int generations = ExperimentalShots.count(SPLIT_AT.length, ExperimentalShots.potency(weapon.getShip()));
+            ExperimentalShots.link(projectile, weapon);  // Severed off-lattice: half damage
+            int generations = ExperimentalShots.count(SPLIT_AT.length, ExperimentalShots.potency(weapon.getShip(), ExperimentalShots.severed(weapon)));
             ExperimentalShots.track(engine, new Split(projectile, weapon, 0, generations,
                     new Vector2f(projectile.getLocation()), weapon.getRange(), 0f));
         });
@@ -64,7 +65,7 @@ public class BifurcationOnFire implements OnFireEffectPlugin {
             diverge(amount);
             float travelled = Misc.getDistance(origin, shot.getLocation());
             if (generation > 0 && travelled > range) {
-                ExperimentalShots.flash(engine, shot.getLocation(), 12f);
+                ExperimentalShots.flash(engine, shot.getLocation(), 12f, ExperimentalShots.severed(weapon));
                 engine.removeEntity(shot);
                 return true;
             }

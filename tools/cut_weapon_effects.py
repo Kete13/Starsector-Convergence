@@ -242,6 +242,24 @@ def ripple_ring(size=256):
     return im
 
 
+# Severed versions: the same sprites in the Severed green (110, 255, 150), the hue about 144 degrees on from the
+# sheet's crimson. Saturated (red) pixels turn green; the dark carapace stays as it is. White sprites that are
+# tinted in game (beam textures, ripple, node glow) need no copy.
+SEVERED_HUE = 144
+WHITE = {"node.png", "ripple_ring.png"}
+
+
+def severed_copies():
+    n = 0
+    for name in sorted(os.listdir(OUT)):
+        if not name.endswith(".png") or name.endswith("_sev.png") or name in WHITE or name.startswith("beam_"):
+            continue
+        im = shift_hue(Image.open(os.path.join(OUT, name)).convert("RGBA"), SEVERED_HUE)
+        im.save(os.path.join(OUT, name[:-4] + "_sev.png"))
+        n += 1
+    print("severed copies", n)
+
+
 def node_glow(size=32):
     """A soft round glow for lattice nodes and dormant spores, tinted in game."""
     im = Image.new("RGBA", (size, size))
@@ -317,6 +335,7 @@ def main():
     cut_rings(Image.open(SHEET).convert("RGB"))
     cut_swarm(Image.open(SHEET).convert("RGB"))
     cut_beams(Image.open(SHEET).convert("RGB"))
+    severed_copies()
 
 
 if __name__ == "__main__":

@@ -35,7 +35,7 @@ public class PhageEffect implements EveryFrameWeaponEffectPlugin {
         if (ship.getCustomData().containsKey(KEY)) return;
         Guard.run("Phage", () -> {
             ship.setCustomData(KEY, Boolean.TRUE);
-            ExperimentalShots.track(engine, new Terminal(ship));
+            ExperimentalShots.track(engine, new Terminal(ship, ExperimentalShots.severed(weapon)));
         });
     }
 
@@ -43,8 +43,10 @@ public class PhageEffect implements EveryFrameWeaponEffectPlugin {
         final ShipAPI phage;
         final ShipAPI carrier;
         final Vector2f last;
+        final boolean severed;
 
-        Terminal(ShipAPI phage) {
+        Terminal(ShipAPI phage, boolean severed) {
+            this.severed = severed;
             this.phage = phage;
             this.carrier = phage.getWing() == null ? null : phage.getWing().getSourceShip();
             this.last = new Vector2f(phage.getLocation());
@@ -58,14 +60,15 @@ public class PhageEffect implements EveryFrameWeaponEffectPlugin {
                 last.set(phage.getLocation());
                 return false;
             }
-            float p = ExperimentalShots.potency(carrier != null ? carrier : phage);
+            float p = ExperimentalShots.potency(carrier != null ? carrier : phage, severed);
             Set<ShipAPI> struck = new HashSet<>();
             for (int i = 0; i < ARCS; i++) {
                 ShipAPI t = nearest(engine, struck);
                 if (t == null) break;
                 struck.add(t);
                 engine.spawnEmpArc(phage, last, t, t, DamageType.ENERGY, DAMAGE * p, EMP_DAMAGE * p, 10000f,
-                        "tachyon_lance_emp_impact", 12f, FRINGE, CORE);
+                        "tachyon_lance_emp_impact", 12f, ExperimentalShots.tint(FRINGE, severed),
+                        ExperimentalShots.tint(CORE, severed));
             }
             return true;
         }

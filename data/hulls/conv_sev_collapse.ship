@@ -1,0 +1,78 @@
+{
+    "bounds": [
+        4.0,
+        40.0,
+        22.0,
+        31.0,
+        30.0,
+        21.0,
+        35.0,
+        10.0,
+        35.0,
+        -9.0,
+        28.0,
+        -24.0,
+        21.0,
+        -31.0,
+        4.0,
+        -39.0,
+        -16.0,
+        -37.0,
+        -27.0,
+        -31.0,
+        -33.0,
+        -25.0,
+        -32.0,
+        26.0,
+        -26.0,
+        32.0,
+        -15.0,
+        38.0
+    ],
+    "center": [
+        42.0,
+        42.0
+    ],
+    "collisionRadius": 43,
+    "coversColor": "",
+    "engineSlots": [
+        {
+            "angle": 180,
+            "contrailSize": 48,
+            "length": 28,
+            "location": [
+                -30.0,
+                0
+            ],
+            "style": "HIGH_TECH",
+            "width": 14
+        }
+    ],
+    "height": 84,
+    "hullId": "conv_sev_collapse",
+    "hullName": "Collapse (Severed)",
+    "hullSize": "FIGHTER",
+    "shieldCenter": [
+        0,
+        0
+    ],
+    "shieldRadius": 43,
+    "spriteName": "graphics/ships/convergence/fighters/conv_sev_collapse.png",
+    "style": "HIGH_TECH",
+    "viewOffset": 0,
+    "weaponSlots": [
+        {
+            "angle": 0,
+            "arc": 5,
+            "id": "WS 001",
+            "locations": [
+                14.0,
+                0
+            ],
+            "mount": "HIDDEN",
+            "size": "SMALL",
+            "type": "MISSILE"
+        }
+    ],
+    "width": 84
+}

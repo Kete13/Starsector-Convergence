@@ -34,8 +34,9 @@ public class PredatoryOnFire implements OnFireEffectPlugin {
         if (ExperimentalShots.ignore(projectile)) return;
         Guard.run("Predatory Munitions", () -> {
             if (projectile == null || weapon == null || engine == null) return;
+            ExperimentalShots.link(projectile, weapon);  // Severed off-lattice: half damage
             ExperimentalShots.track(engine, new Hunt(projectile, weapon, 0,
-                    ExperimentalShots.count(PASSES, ExperimentalShots.potency(weapon.getShip())), null));
+                    ExperimentalShots.count(PASSES, ExperimentalShots.potency(weapon.getShip(), ExperimentalShots.severed(weapon))), null));
         });
     }
 

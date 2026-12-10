@@ -1,0 +1,19 @@
+{
+    "variantId": "conv_sev_ganglion_Fighter",
+    "hullId": "conv_sev_ganglion",
+    "displayName": "Ganglion (Severed)",
+    "fluxCapacitors": 0,
+    "fluxVents": 0,
+    "hullMods": [],
+    "goalVariant": false,
+    "quality": 1,
+    "weaponGroups": [
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 001": "conv_sev_f_ganglion"
+            }
+        }
+    ]
+}

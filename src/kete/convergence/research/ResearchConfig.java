@@ -34,6 +34,11 @@ public final class ResearchConfig {
     public static float crewChancePerCaptain = 0.1f, crewChancePerSpareSlot = 0.6f;
     public static int nodesFrigate = 1, nodesDestroyer = 2, nodesCruiser = 4, nodesCapital = 8;
     public static float nodeDropConverged = 0.45f, nodeDropBound = 0.14f, nodeDropTaken = 0f;
+    // recovering weaponry (WeaponRecovery): days, nodes by size plus one per recoverMountsPerNode mounts, odds by stage
+    public static float recoverDays = 20f;
+    public static int recoverNodesFrigate = 1, recoverNodesDestroyer = 1, recoverNodesCruiser = 2, recoverNodesCapital = 3;
+    public static int recoverMountsPerNode = 8;
+    public static float recoverChanceConverged = 0.6f, recoverChanceBound = 0.35f;
 
     private ResearchConfig() {}
 
@@ -86,6 +91,14 @@ public final class ResearchConfig {
             nodeDropConverged = (float) j.optDouble("nodeDropConverged", nodeDropConverged);
             nodeDropBound = (float) j.optDouble("nodeDropBound", nodeDropBound);
             nodeDropTaken = (float) j.optDouble("nodeDropTaken", nodeDropTaken);
+            recoverDays = (float) j.optDouble("recoverDays", recoverDays);
+            recoverNodesFrigate = j.optInt("recoverNodesFrigate", recoverNodesFrigate);
+            recoverNodesDestroyer = j.optInt("recoverNodesDestroyer", recoverNodesDestroyer);
+            recoverNodesCruiser = j.optInt("recoverNodesCruiser", recoverNodesCruiser);
+            recoverNodesCapital = j.optInt("recoverNodesCapital", recoverNodesCapital);
+            recoverMountsPerNode = Math.max(1, j.optInt("recoverMountsPerNode", recoverMountsPerNode));
+            recoverChanceConverged = (float) j.optDouble("recoverChanceConverged", recoverChanceConverged);
+            recoverChanceBound = (float) j.optDouble("recoverChanceBound", recoverChanceBound);
         } catch (Exception ex) {
             log.error("Convergence: could not load " + PATH + ", using defaults", ex);
             kete.convergence.Guard.notice("config:" + PATH, "The Convergence couldn't read " + PATH + " and is using its default research settings. "

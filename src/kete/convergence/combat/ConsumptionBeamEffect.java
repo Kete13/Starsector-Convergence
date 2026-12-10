@@ -32,11 +32,17 @@ public class ConsumptionBeamEffect implements BeamEffectPlugin {
     public void advance(float amount, CombatEngineAPI engine, BeamAPI beam) {
         if (engine == null || beam == null) return;
         Guard.run("Consumption Ray", () -> {
+            ExperimentalShots.link(beam.getWeapon());  // Severed off-lattice: half damage
             CombatEntityAPI t = beam.getDamageTarget();
             if (t instanceof ShipAPI && !((ShipAPI) t).hasListenerOfClass(Feeder.class)) {
                 ((ShipAPI) t).addListener(new Feeder());
             }
         });
+    }
+
+    /** Any Consumption Ray: experimental or Severed, any size. */
+    static boolean isRay(String id) {
+        return id != null && (id.startsWith(WEAPON_ID) || id.startsWith(ExperimentalShots.SEV + "consumption"));
     }
 
     /** On a ship the ray has touched: heals the ray's owner from the hull damage it takes. */
@@ -45,13 +51,14 @@ public class ConsumptionBeamEffect implements BeamEffectPlugin {
         public void reportDamageApplied(Object source, CombatEntityAPI target, ApplyDamageResultAPI result) {
             if (!(source instanceof BeamAPI) || result == null || result.getDamageToHull() <= 0f) return;
             WeaponAPI w = ((BeamAPI) source).getWeapon();
-            if (w == null || w.getId() == null || !w.getId().startsWith(WEAPON_ID)) return;  // any size
+            if (w == null || !isRay(w.getId())) return;
             ShipAPI ship = w.getShip();
             if (ship == null || !ship.isAlive() || ship.isHulk() || ship.isFighter()) return;
             Guard.run("Consumption Ray", () -> {
-                float heal = result.getDamageToHull() * HEAL_SHARE * ExperimentalShots.potency(ship);
+                boolean sev = ExperimentalShots.severed(w);
+                float heal = result.getDamageToHull() * HEAL_SHARE * ExperimentalShots.potency(ship, sev);
                 ship.setHitpoints(Math.min(ship.getMaxHitpoints(), ship.getHitpoints() + heal));
-                ship.setJitterUnder(WEAPON_ID, HEAL, 0.5f, 2, 0f, 5f);  // a crimson shimmer while it feeds
+                ship.setJitterUnder(WEAPON_ID, ExperimentalShots.tint(HEAL, sev), 0.5f, 2, 0f, 5f);  // a shimmer while it feeds
             });
         }
     }

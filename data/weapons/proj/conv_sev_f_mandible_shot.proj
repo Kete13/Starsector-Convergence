@@ -1,0 +1,18 @@
+{
+	"id":"conv_sev_f_mandible_shot",
+	"specClass":"projectile",
+	"spawnType":"BALLISTIC",
+	"collisionClass":"PROJECTILE_FF",
+	"collisionClassByFighter":"PROJECTILE_FIGHTER",
+	"length":14.0,
+	"width":7.0,
+	"hitGlowRadius":30,
+	"fadeTime":0.1,
+	"fringeColor":[110,255,150,255],
+	"coreColor":[255,255,255,255],
+	"textureScrollSpeed":0.0,
+	"pixelsPerTexel":1.0,
+	"onHitEffect":"kete.convergence.combat.MandibleOnHit",
+	"onFireEffect":"kete.convergence.combat.SeveredOnFire",  # halves the shot when its ship has no lattice reserve
+	"bulletSprite":"graphics/weapons/convergence/experimental/shard_sev.png",
+}

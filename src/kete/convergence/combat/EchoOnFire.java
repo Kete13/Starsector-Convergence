@@ -32,10 +32,11 @@ public class EchoOnFire implements OnFireEffectPlugin {
         if (ExperimentalShots.ignore(projectile)) return;
         Guard.run("Echo Cannon", () -> {
             if (projectile == null || weapon == null || engine == null || weapon.getShip() == null) return;
+            ExperimentalShots.link(projectile, weapon);  // Severed off-lattice: half damage
             ShipAPI ship = weapon.getShip();
             ExperimentalShots.track(engine, new Echoes(ship, weapon, new Vector2f(projectile.getLocation()),
                     projectile.getFacing(), new Vector2f(ship.getVelocity()),
-                    projectile.getDamageAmount() * SHARE * ExperimentalShots.potency(ship)));
+                    projectile.getDamageAmount() * SHARE * ExperimentalShots.potency(ship, ExperimentalShots.severed(weapon))));
         });
     }
 
@@ -61,8 +62,8 @@ public class EchoOnFire implements OnFireEffectPlugin {
             if (!engine.isEntityInPlay(ship) || !ship.isAlive()) return true;
             age += amount;
             while (fired < DELAYS.length && age >= DELAYS[fired]) {
-                ExperimentalShots.spawnAs(engine, ship, weapon, ECHO_WEAPON, at, angle, shipVel, damage);
-                engine.addHitParticle(new Vector2f(at), new Vector2f(), 45f, 1f, 0.25f, ECHO);  // the echo's ripple
+                ExperimentalShots.spawnAs(engine, ship, weapon, ExperimentalShots.sibling(weapon, ECHO_WEAPON), at, angle, shipVel, damage);
+                engine.addHitParticle(new Vector2f(at), new Vector2f(), 45f, 1f, 0.25f, ExperimentalShots.tint(ECHO, ExperimentalShots.severed(weapon)));  // the echo's ripple
                 fired++;
             }
             return fired >= DELAYS.length;

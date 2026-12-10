@@ -45,6 +45,7 @@ public class SwarmOnFire implements OnFireEffectPlugin {
         if (ExperimentalShots.ignore(projectile)) return;
         Guard.run("Dormant Swarm", () -> {
             if (projectile == null || weapon == null || engine == null) return;
+            ExperimentalShots.link(projectile, weapon);  // Severed off-lattice: half damage
             ExperimentalShots.track(engine, new Deploy(projectile, weapon));
         });
     }
@@ -65,7 +66,8 @@ public class SwarmOnFire implements OnFireEffectPlugin {
             Field f = Field.get(engine);
             if (f.spores.size() >= MAX_SPORES) return true;
             f.spores.add(new Spore(shot.getSource(), weapon, new Vector2f(shot.getLocation()),
-                    new Vector2f(shot.getVelocity()), shot.getDamageAmount() * ExperimentalShots.potency(shot.getSource())));
+                    new Vector2f(shot.getVelocity()), shot.getDamageAmount()
+                    * ExperimentalShots.potency(shot.getSource(), ExperimentalShots.severed(weapon))));
             engine.removeEntity(shot);
             return true;
         }
@@ -92,7 +94,7 @@ public class SwarmOnFire implements OnFireEffectPlugin {
     static final class Field extends BaseCombatLayeredRenderingPlugin {
         final List<Spore> spores = new ArrayList<>();
         CombatEngineAPI engine;
-        SpriteAPI sprite, glow;
+        SpriteAPI sprite, sprite_sev, glow;
         float scan;
 
         static Field get(CombatEngineAPI e) {
@@ -126,9 +128,10 @@ public class SwarmOnFire implements OnFireEffectPlugin {
                     if (!look) continue;
                     ShipAPI prey = nearestHostile(s);
                     if (prey == null) continue;
-                    DamagingProjectileAPI p = ExperimentalShots.spawnAs(engine, s.source, s.weapon, WAKE_WEAPON, s.at,
+                    DamagingProjectileAPI p = ExperimentalShots.spawnAs(engine, s.source, s.weapon,
+                            ExperimentalShots.sibling(s.weapon, WAKE_WEAPON), s.at,
                             Misc.getAngleInDegrees(s.at, prey.getLocation()), new Vector2f(), s.damage);
-                    if (p != null) ExperimentalShots.flash(engine, s.at, 18f);
+                    if (p != null) ExperimentalShots.flash(engine, s.at, 18f, ExperimentalShots.severed(s.weapon));
                     it.remove();
                 }
             });
@@ -163,26 +166,29 @@ public class SwarmOnFire implements OnFireEffectPlugin {
         public void render(CombatEngineLayers layer, ViewportAPI viewport) {
             Guard.run("Dormant Swarm", () -> {
                 if (spores.isEmpty()) return;
-                if (sprite == null || glow == null) {
+                if (sprite == null || sprite_sev == null || glow == null) {
                     sprite = Global.getSettings().getSprite("conv_exp", "swarm_dormant");
+                    sprite_sev = Global.getSettings().getSprite("conv_exp", "swarm_dormant_sev");
                     glow = Global.getSettings().getSprite("conv_exp", "node");
-                    if (sprite == null || glow == null) return;
+                    if (sprite == null || sprite_sev == null || glow == null) return;
                 }
                 float t = engine.getTotalElapsedTime(false);
                 for (Spore s : spores) {
                     if (!viewport.isNearViewport(s.at, 40f)) continue;
                     float pulse = 0.6f + 0.4f * (float) Math.sin(t * 3f + s.age * 2f);
                     float fade = Math.min(1f, Math.min(s.age / 0.3f, (LIFETIME - s.age) / 1.5f));
-                    // the spore itself, slowly tumbling as it drifts
-                    sprite.setNormalBlend();
-                    sprite.setSize(SPORE_SIZE, SPORE_SIZE);
-                    sprite.setAngle(s.spin + s.turn * s.age);
-                    sprite.setAlphaMult(fade);
-                    sprite.renderAtCenter(s.at.x, s.at.y);
+                    // the spore itself, slowly tumbling as it drifts (green from a Severed swarm)
+                    boolean sev = ExperimentalShots.severed(s.weapon);
+                    SpriteAPI body = sev ? sprite_sev : sprite;
+                    body.setNormalBlend();
+                    body.setSize(SPORE_SIZE, SPORE_SIZE);
+                    body.setAngle(s.spin + s.turn * s.age);
+                    body.setAlphaMult(fade);
+                    body.renderAtCenter(s.at.x, s.at.y);
                     // its eye, breathing while it waits
                     glow.setAdditiveBlend();
                     glow.setSize(14f * pulse, 14f * pulse);
-                    glow.setColor(GLOW);
+                    glow.setColor(ExperimentalShots.tint(GLOW, sev));
                     glow.setAlphaMult(fade * pulse * 0.7f);
                     glow.renderAtCenter(s.at.x, s.at.y);
                 }

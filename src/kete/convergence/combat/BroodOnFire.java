@@ -26,6 +26,7 @@ public class BroodOnFire implements OnFireEffectPlugin {
         if (ExperimentalShots.ignore(projectile)) return;
         Guard.run("Brood", () -> {
             if (projectile == null || weapon == null || engine == null) return;
+            ExperimentalShots.link(projectile, weapon);  // Severed off-lattice: half damage
             ExperimentalShots.track(engine, new Brood(projectile, weapon));
         });
     }
@@ -47,14 +48,14 @@ public class BroodOnFire implements OnFireEffectPlugin {
             boolean close = near != null && Misc.getDistance(near.getLocation(), torp.getLocation())
                     - near.getCollisionRadius() < SPLIT_RANGE;
             if (!close && torp.getElapsed() < SPLIT_TIME) return false;
-            int n = ExperimentalShots.count(SEEKERS, ExperimentalShots.potency(source));
+            int n = ExperimentalShots.count(SEEKERS, ExperimentalShots.potency(source, ExperimentalShots.severed(weapon)));
             float each = torp.getDamageAmount() / SEEKERS;
             Vector2f at = torp.getLocation();
             for (int i = 0; i < n; i++) {
                 float angle = torp.getFacing() + (n == 1 ? 0f : -SPREAD / 2f + SPREAD * i / (n - 1));
-                ExperimentalShots.spawnAs(engine, source, weapon, SEEKER_WEAPON, at, angle, new Vector2f(), each);
+                ExperimentalShots.spawnAs(engine, source, weapon, ExperimentalShots.sibling(weapon, SEEKER_WEAPON), at, angle, new Vector2f(), each);
             }
-            ExperimentalShots.flash(engine, at, 40f);
+            ExperimentalShots.flash(engine, at, 40f, ExperimentalShots.severed(weapon));
             engine.removeEntity(torp);
             return true;
         }

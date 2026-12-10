@@ -30,6 +30,7 @@ public class EntanglementBeamEffect implements BeamEffectPlugin {
         if (engine == null || engine.isPaused() || beam == null) return;
         Guard.run("Entanglement Beam", () -> {
             CombatEntityAPI t = beam.getDamageTarget();
+            ExperimentalShots.link(beam.getWeapon());  // Severed off-lattice: half damage
             if (!(t instanceof ShipAPI) || beam.getBrightness() < 0.5f || beam.getSource() == null) return;
             ShipAPI target = (ShipAPI) t;
             if (target.getOwner() == beam.getSource().getOwner() || !target.isAlive()) return;
@@ -43,7 +44,9 @@ public class EntanglementBeamEffect implements BeamEffectPlugin {
                 ExperimentalShots.track(engine, e);
             }
             e.contact = 0.25f;  // contact is refreshed every frame the beam holds
-            e.potency = Math.max(e.potency, ExperimentalShots.potency(beam.getSource()));
+            boolean sev = ExperimentalShots.severed(beam.getWeapon());
+            e.severed = sev;
+            e.potency = Math.max(e.potency, ExperimentalShots.potency(beam.getSource(), sev));
             e.level = Math.min(1f, e.level + amount / RAMP);
         });
     }
@@ -52,6 +55,7 @@ public class EntanglementBeamEffect implements BeamEffectPlugin {
     static final class Entangled implements ExperimentalShots.Behaviour {
         final ShipAPI ship;
         float level, contact, potency;
+        boolean severed;   // shimmers green when held by a Severed beam
 
         Entangled(ShipAPI ship) {
             this.ship = ship;
@@ -79,7 +83,7 @@ public class EntanglementBeamEffect implements BeamEffectPlugin {
             stats.getDeceleration().modifyMult(KEY, 1f - slow);
             stats.getMaxTurnRate().modifyMult(KEY, 1f - slow);
             stats.getTurnAcceleration().modifyMult(KEY, 1f - slow);
-            ship.setJitterUnder(KEY, TINT, 0.6f * level, 3, 0f, 6f * level);
+            ship.setJitterUnder(KEY, ExperimentalShots.tint(TINT, severed), 0.6f * level, 3, 0f, 6f * level);
             return false;
         }
 

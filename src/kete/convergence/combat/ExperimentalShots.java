@@ -90,6 +90,13 @@ public final class ExperimentalShots extends BaseEveryFrameCombatPlugin {
 
     /** Potency of a ship with no lattice reserve (Taken hulls, unconverted ships). */
     static final float NO_RESERVE = 0.5f;
+    /**
+     * Severed weapons (conv_sev_*, recovered at the Galatia Academy) on a ship with no lattice reserve: effects at
+     * OFF_LATTICE and every shot or beam at OFF_LATTICE_DAMAGE of its damage ({@link #link}).
+     */
+    public static final float OFF_LATTICE = 0.1f, OFF_LATTICE_DAMAGE = 0.5f;
+    public static final String EXP = "conv_exp_", SEV = "conv_sev_";
+    static final String OFF_LATTICE_KEY = "conv_sev_off_lattice";
     /** Potency at an empty reserve; it rises linearly to 1 at a full one. */
     static final float EMPTY_RESERVE = 0.35f;
 
@@ -100,12 +107,76 @@ public final class ExperimentalShots extends BaseEveryFrameCombatPlugin {
      * damage, number of splits, heal, pull...).
      */
     public static float potency(ShipAPI ship) {
-        if (ship != null && ship.isFighter() && ship.getWing() != null && ship.getWing().getSourceShip() != null) {
-            ship = ship.getWing().getSourceShip();
-        }
-        LatticeReserve.Live r = LatticeReserve.peek(ship);
-        if (r == null || r.capacity <= 0f) return NO_RESERVE;
+        return potency(ship, false);
+    }
+
+    /** As {@link #potency(ShipAPI)}; a Severed weapon on a ship without a reserve works at only OFF_LATTICE. */
+    public static float potency(ShipAPI ship, boolean severed) {
+        LatticeReserve.Live r = LatticeReserve.peek(lattice(ship));
+        if (r == null || r.capacity <= 0f) return severed ? OFF_LATTICE : NO_RESERVE;
         return EMPTY_RESERVE + (1f - EMPTY_RESERVE) * r.level();
+    }
+
+    /** The ship whose lattice powers this one's weapons: a fighter's carrier, otherwise the ship itself. */
+    static ShipAPI lattice(ShipAPI ship) {
+        if (ship != null && ship.isFighter() && ship.getWing() != null && ship.getWing().getSourceShip() != null) {
+            return ship.getWing().getSourceShip();
+        }
+        return ship;
+    }
+
+    /** True if the ship (or a fighter's carrier) has no lattice reserve to power a Severed weapon. */
+    static boolean offLattice(ShipAPI ship) {
+        LatticeReserve.Live r = LatticeReserve.peek(lattice(ship));
+        return r == null || r.capacity <= 0f;
+    }
+
+    // ---- Severed family: conv_sev_ weapons are the experimental ones in green, recovered at the Academy ----
+
+    static boolean severed(String id) {
+        return id != null && id.startsWith(SEV);
+    }
+
+    static boolean severed(WeaponAPI w) {
+        return w != null && severed(w.getId());
+    }
+
+    static boolean severed(DamagingProjectileAPI p) {
+        return p != null && (severed(p.getProjectileSpecId()) || severed(p.getWeapon()));
+    }
+
+    /** A helper weapon (echo, woken spore, seeker) of the same family as the weapon that uses it. */
+    static String sibling(WeaponAPI w, String expId) {
+        return severed(w) ? SEV + expId.substring(EXP.length()) : expId;
+    }
+
+    /** The settings sprite key (category conv_exp) for an effect: name, or name_sev for the green version. */
+    static String sprite(String name, boolean severed) {
+        return severed ? name + "_sev" : name;
+    }
+
+    /** A crimson effect colour, or the same colour in the Severed green (hue turned 144 degrees, as the art). */
+    static Color tint(Color c, boolean severed) {
+        if (!severed) return c;
+        float[] hsb = Color.RGBtoHSB(c.getRed(), c.getGreen(), c.getBlue(), null);
+        Color g = Color.getHSBColor((hsb[0] + 144f / 360f) % 1f, hsb[1], hsb[2]);
+        return new Color(g.getRed(), g.getGreen(), g.getBlue(), c.getAlpha());
+    }
+
+    /**
+     * A fresh shot from a Severed weapon whose ship has no lattice reserve deals OFF_LATTICE_DAMAGE of its damage.
+     * Called from every Severed projectile's onFire (SeveredOnFire, or the weapon's own). Children spawned by the
+     * effects take their damage from their parent, so they are skipped.
+     */
+    static void link(DamagingProjectileAPI p, WeaponAPI w) {
+        if (p == null || ignore(p) || !severed(w) || !offLattice(w.getShip())) return;
+        p.setDamageAmount(p.getDamageAmount() * OFF_LATTICE_DAMAGE);
+    }
+
+    /** As {@link #link} for a beam: its weapon's damage, once. */
+    static void link(WeaponAPI w) {
+        if (!severed(w) || !offLattice(w.getShip())) return;
+        w.getDamage().getModifier().modifyMult(OFF_LATTICE_KEY, OFF_LATTICE_DAMAGE);
     }
 
     /** n scaled by potency, rounded, at least 1. */
@@ -166,6 +237,10 @@ public final class ExperimentalShots extends BaseEveryFrameCombatPlugin {
 
     /** A small flash where a projectile splits, echoes or turns. */
     static void flash(CombatEngineAPI engine, Vector2f at, float size) {
-        engine.addHitParticle(new Vector2f(at), new Vector2f(), size, 0.8f, 0.15f, FLASH);
+        flash(engine, at, size, false);
+    }
+
+    static void flash(CombatEngineAPI engine, Vector2f at, float size, boolean severed) {
+        engine.addHitParticle(new Vector2f(at), new Vector2f(), size, 0.8f, 0.15f, tint(FLASH, severed));
     }
 }

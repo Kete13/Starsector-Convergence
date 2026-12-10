@@ -126,6 +126,33 @@
 	# {ship}, {hull}
 	"academy_hybrid_back":"!h The {ship} rejoins your fleet as a {hull}.",
 
+	# --- recovering weaponry (WeaponRecovery): Bound and Converged ships cut apart for Severed weapons and wings
+	# {nodes}: Dormant Lattice Nodes in cargo
+	"academy_opt_recover":"Leave Bound or Converged ships to have their weaponry recovered ({nodes} Dormant Lattice Nodes in cargo)",
+	"academy_recover_need_nodes":"Cutting a ship's weapons free needs Dormant Lattice Nodes to hold the lattice still while it dies. You have none.",
+	# {conv} {bound}: odds per weapon from a Converged / Bound hull, as text; {frigate} {destroyer} {cruiser} {capital}: base nodes; {per}: mounts per extra node; {have}
+	"academy_recover_prices":[
+		"The yard chief doesn't soften it. The weapons grew out of the lattice; to take them, the lattice has to die, and the ship goes with it. Nothing of the hull comes back.",
+		"What survives the cutting comes out Severed: calmed, green, and fit for any mount you own. But it still draws on a lattice. On a ship without one it's a shadow of itself.",
+		"Converged ships give up more than Bound ones: {conv} of each weapon or wing from a Converged hull, {bound} from a Bound one.",
+		"A frigate or destroyer takes {frigate} Dormant Lattice Node, a cruiser {cruiser}, a capital ship {capital}, and one more for every {per} mounts to cut out. You have {have}."
+	],
+	# one line per ship: {ship} {hull} {nodes} {items}: experimental weapons and wings aboard, {expect}: about how many come back
+	"academy_recover_quote":"The {ship} ({hull}): {nodes} nodes; {items} experimental weapons and wings, about {expect} likely to survive",
+	"academy_pick_recover_title":"Choose ships to strip for their weaponry",
+	# {need}, {have}
+	"academy_recover_not_enough_nodes":"!bad Those ships need {need} Dormant Lattice Nodes. You have {have}.",
+	# {count}, {s}, {days}, {nodes}
+	"academy_recover_left":[
+		"The yard crews tow {count} ship{s} into the breaking dock. Come back in {days}.",
+		"!bad Lost {nodes} Dormant Lattice Nodes"
+	],
+	"academy_opt_collect_recovery":"Collect the recovered weaponry",
+	# {ship}, {items}
+	"academy_recover_got":"!h From the {ship}: {items}.",
+	"academy_recover_nothing":"The {ship} gave up nothing that survived the cutting.",
+	"academy_recover_done":"The breaking dock is empty again. What came out is in your cargo.",
+
 	# Collecting the Onslaught from the lead (draft; edit freely). Shown only when she can join.
 	"academy_vigil_found":[
 		"The Academy's chief engineer meets you at the dock before the ship is even secured. \"Before you go aboard, you should know what we found. We cut her out of the Onslaught's bowels, deep in the machinery, partially subsumed by the lattice. Every other captain we have recovered was catatonic, taken apart and woven in. She was not. She kept her own mind.\"",
@@ -169,6 +196,7 @@
 	# {count}, {when}
 	"intel_in_rehab":"Captains in rehabilitation at the Academy: {count}, {when}",
 	"intel_in_hybrid":"Ships being severed at the Academy: {count}, {when}",
+	"intel_in_recovery":"Ships being stripped for their weaponry at the Academy: {count}, {when}",
 	# {days}
 	"intel_ready_in":"ready in {days}",
 	"intel_ready":"ready to collect"

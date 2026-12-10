@@ -8,3 +8,12 @@ Collapse,conv_exp_collapse,,Convergence,,,1200,200,100,,20,0,,170,270,220,70,140
 Reflex,conv_exp_reflex,,Convergence,,,180,15,150,,50,0,,360,520,470,180,360,10,NONE,,0,0,0,,,0,0,,,,,,,,,,,,,,,,,,,,,,,"conv_experimental, no_sell, no_dealer, no_drop, no_drop_salvage",,,,,,,,906
 Antibody,conv_exp_antibody,,Convergence,,,300,30,200,,50,0,,330,470,420,160,320,15,NONE,,0,0,0,,,0,0,,,,,,,,,,,,,,,,,,,,,,,"conv_experimental, no_sell, no_dealer, no_drop, no_drop_salvage",,,,,,,,907
 Phage,conv_exp_phage,,Convergence,,,150,10,150,,50,0,,380,570,470,200,400,8,NONE,,0,0,0,,,0,0,,,,,,,,,,,,,,,,,,,,,,,"conv_experimental, no_sell, no_dealer, no_drop, no_drop_salvage",,,,,,,,908
+Synapse (Severed),conv_sev_synapse,,Convergence,,,800,150,300,,30,0,,240,380,320,100,200,30,NONE,,0,0,0,,,0,0,,,,,,,,,,,,,,,,,,,,,,,"conv_severed, no_sell, no_dealer, no_drop, no_drop_salvage",,,,,,,,800
+Mandible (Severed),conv_sev_mandible,,Convergence,,,500,75,200,,30,0,,300,450,400,140,280,20,NONE,,0,0,0,,,0,0,,,,,,,,,,,,,,,,,,,,,,,"conv_severed, no_sell, no_dealer, no_drop, no_drop_salvage",,,,,,,,801
+Ganglion (Severed),conv_sev_ganglion,,Convergence,,,500,75,200,,30,0,,220,350,300,110,220,20,NONE,,0,0,0,,,0,0,,,,,,,,,,,,,,,,,,,,,,,"conv_severed, no_sell, no_dealer, no_drop, no_drop_salvage",,,,,,,,802
+Brood (Severed),conv_sev_brood,,Convergence,,,550,75,100,,20,0,,200,320,270,90,180,30,NONE,,0,0,0,,,0,0,,,,,,,,,,,,,,,,,,,,,,,"conv_severed, no_sell, no_dealer, no_drop, no_drop_salvage",,,,,,,,803
+Inoculator (Severed),conv_sev_inoculator,,Convergence,,,500,75,100,,20,0,,210,320,270,90,180,30,NONE,,0,0,0,,,0,0,,,,,,,,,,,,,,,,,,,,,,,"conv_severed, no_sell, no_dealer, no_drop, no_drop_salvage",,,,,,,,804
+Collapse (Severed),conv_sev_collapse,,Convergence,,,1200,200,100,,20,0,,170,270,220,70,140,50,NONE,,0,0,0,,,0,0,,,,,,,,,,,,,,,,,,,,,,,"conv_severed, no_sell, no_dealer, no_drop, no_drop_salvage",,,,,,,,805
+Reflex (Severed),conv_sev_reflex,,Convergence,,,180,15,150,,50,0,,360,520,470,180,360,10,NONE,,0,0,0,,,0,0,,,,,,,,,,,,,,,,,,,,,,,"conv_severed, no_sell, no_dealer, no_drop, no_drop_salvage",,,,,,,,806
+Antibody (Severed),conv_sev_antibody,,Convergence,,,300,30,200,,50,0,,330,470,420,160,320,15,NONE,,0,0,0,,,0,0,,,,,,,,,,,,,,,,,,,,,,,"conv_severed, no_sell, no_dealer, no_drop, no_drop_salvage",,,,,,,,807
+Phage (Severed),conv_sev_phage,,Convergence,,,150,10,150,,50,0,,380,570,470,200,400,8,NONE,,0,0,0,,,0,0,,,,,,,,,,,,,,,,,,,,,,,"conv_severed, no_sell, no_dealer, no_drop, no_drop_salvage",,,,,,,,808

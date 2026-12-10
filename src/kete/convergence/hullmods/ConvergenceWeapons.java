@@ -70,8 +70,9 @@ public class ConvergenceWeapons implements DamageDealtModifier {
     }
 
     static boolean isConvergence(WeaponAPI w) {
-        // experimental weapons (conv_exp_) are balanced on their own and skip the bonus and burn
-        return w != null && w.getId() != null && w.getId().startsWith(WEAPON_PREFIX) && !w.getId().startsWith("conv_exp_");
+        // experimental and Severed weapons (conv_exp_, conv_sev_) are balanced on their own and skip the bonus and burn
+        return w != null && w.getId() != null && w.getId().startsWith(WEAPON_PREFIX)
+                && !w.getId().startsWith("conv_exp_") && !w.getId().startsWith("conv_sev_");
     }
 
     /** All burns in the current battle, ticked by one engine plugin. */
