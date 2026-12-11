@@ -14,7 +14,8 @@ their _sev copies):
   ... and _sev.png copies of both, the red turned Severed green (glows are white, so the same mask serves)
 No hardpoint art is drawn for these: the weapons use the turret sprite for hardpoints too.
 
-Broken icons, into graphics/icons/cargo/broken/<experimental weapon id>.png (128 px, transparent), registered in
+Broken icons (assets/concepts/broken-weapons/<weapon>-<size>.png and broken-fighters/<wing>.png), into
+graphics/icons/cargo/broken/<experimental weapon or wing id>.png (128 px, transparent), registered in
 data/config/settings.json under graphics "conv_broken": every experimental weapon and wing gets an entry, those
 without approved art pointing at the generic icon (BrokenWeaponItem then draws that with the weapon over it). The
 item's own icon in special_items.csv is a transparent blank, since the game always draws it under the plugin's.
@@ -30,6 +31,7 @@ from PIL import Image, ImageFilter
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TURRETS = os.path.join(ROOT, "assets/concepts/experimental-turrets/converged")
 BROKEN = os.path.join(ROOT, "assets/concepts/broken-weapons")
+BROKEN_FIGHTERS = os.path.join(ROOT, "assets/concepts/broken-fighters")   # <wing>.png -> conv_exp_<wing>_wing
 OUT = os.path.join(ROOT, "graphics/weapons/convergence/experimental")
 ICONS = os.path.join(ROOT, "graphics/icons/cargo/broken")
 # the longest side of a turret on screen, by mount size (the Convergence turrets this replaces were 30-36, 40-44
@@ -160,15 +162,17 @@ def main():
         shift_hue(im, SEVERED_HUE).save(base + "_sev.png")
         g.save(base + "_glow_sev.png")
         offsets[weapon_id(name)] = (f"turret_{weapon}_{size}", im.size, tip_offset(im))
-    for f in sorted(os.listdir(BROKEN)):
-        if not f.endswith(".png"):
-            continue
-        im = trim(Image.open(os.path.join(BROKEN, f)).convert("RGBA"))
+    masters = [(os.path.join(BROKEN, f), weapon_id(f[:-4])) for f in sorted(os.listdir(BROKEN)) if f.endswith(".png")]
+    if os.path.isdir(BROKEN_FIGHTERS):
+        masters += [(os.path.join(BROKEN_FIGHTERS, f), f"conv_exp_{f[:-4]}_wing")
+                    for f in sorted(os.listdir(BROKEN_FIGHTERS)) if f.endswith(".png")]
+    for path, item in masters:
+        im = trim(Image.open(path).convert("RGBA"))
         k = ICON * 0.94 / max(im.size)
         im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
         sq = Image.new("RGBA", (ICON, ICON))
         sq.alpha_composite(im, ((ICON - im.width) // 2, (ICON - im.height) // 2))
-        sq.save(os.path.join(ICONS, weapon_id(f[:-4]) + ".png"))
+        sq.save(os.path.join(ICONS, item + ".png"))
     # interim broken icons for weapons with a turret design but no approved broken art yet: the turret drained to
     # grey with dark cores, in the approved style's colouring (without its torn machinery); replaced by real art
     # dropped into assets/concepts/broken-weapons/
@@ -191,7 +195,7 @@ def main():
     blank.save(os.path.join(ROOT, "graphics/icons/cargo/conv_broken_blank.png"))
     for wid, (sprite, size, tip) in sorted(offsets.items()):
         print(f"{wid:26} {sprite:30} {size[0]:3}x{size[1]:<3} barrel tip {tip}")
-    print(f"{len(offsets)} turrets, {len([f for f in os.listdir(BROKEN) if f.endswith('.png')])} broken icons")
+    print(f"{len(offsets)} turrets, {len(masters)} broken icons from approved art")
 
 
 if __name__ == "__main__":
