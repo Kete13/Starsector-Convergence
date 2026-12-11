@@ -64,6 +64,8 @@ public final class SpawnConfig {
     public static final Map<FleetKind, Map<AssimilationStage, Float>> stageMix = new EnumMap<>(FleetKind.class);
 
     public static int maxShipsPerFleet = 10;
+    /** Converged ships every Convergence fleet has at least, even over its fleet-point budget. */
+    public static int minConvergedPerFleet = 1;
 
     /**
      * A Convergence system's challenge rating (1 to 3) decides how many fleets live there, how big they are
@@ -252,6 +254,7 @@ public final class SpawnConfig {
                 stageMix.put(kind, m);
             }
             maxShipsPerFleet = j.optInt("maxShipsPerFleet", maxShipsPerFleet);
+            minConvergedPerFleet = Math.max(0, j.optInt("minConvergedPerFleet", minConvergedPerFleet));
             JSONObject rs = j.optJSONObject("ratings");
             if (rs != null) {
                 for (int i = 1; i <= MAX_RATING; i++) {

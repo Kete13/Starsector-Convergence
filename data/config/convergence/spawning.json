@@ -133,6 +133,10 @@
 
 	"maxShipsPerFleet":10,
 
+	# Every Convergence fleet (ambushes, residents, impostors) has at least this many Converged ships, picked first
+	# from what fits its fleet-point budget, else the cheapest Converged hull, even if that goes over the budget.
+	"minConvergedPerFleet":1,
+
 	# Challenge ratings. Each Convergence system gets a rating from 1 to 3 by its distance from the core worlds:
 	# the way from "minDistanceLY" (where the Convergence starts appearing) to the edge of known space (the
 	# furthest reachable system) is split at "ratingSplits" - by default into thirds, so systems just past the
