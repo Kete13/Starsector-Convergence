@@ -1,0 +1,41 @@
+{
+	"variantId": "conv_mule_hybrid_Standard",
+	"hullId": "conv_mule_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 20,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 003": "heavyac"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 001": "annihilator",
+				"WS 002": "annihilator"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 004": "railgun",
+				"WS 005": "railgun",
+				"WS 006": "railgun"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

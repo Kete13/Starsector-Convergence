@@ -144,7 +144,33 @@ public final class BrokenWeapons {
         return out;
     }
 
-    static float setting(String key, float fallback) {
+    /** Rolls each experimental weapon and wing built into a lost (or scrapped) ship at the given odds into found. */
+    public static void roll(FleetMemberAPI m, float weaponProb, float wingProb, Random rng, Map<String, Integer> found) {
+        for (String id : experimental(m)) {
+            if (rng.nextFloat() < ResearchConfig.chance(isWing(id) ? wingProb : weaponProb)) found.merge(id, 1, Integer::sum);
+        }
+    }
+
+    /** Extracted items in a cargo (the restore picker's selection): experimental id to count. */
+    public static Map<String, Integer> in(CargoAPI cargo) {
+        Map<String, Integer> out = new LinkedHashMap<>();
+        if (cargo == null) return out;
+        for (CargoStackAPI s : cargo.getStacksCopy()) {
+            if (!s.isSpecialStack() || s.getSpecialDataIfSpecial() == null) continue;
+            SpecialItemData d = s.getSpecialDataIfSpecial();
+            if (ID.equals(d.getId()) && d.getData() != null) out.merge(d.getData(), Math.round(s.getSize()), Integer::sum);
+        }
+        return out;
+    }
+
+    /** Dormant Lattice Nodes needed to restore everything in the map. */
+    public static int nodes(Map<String, Integer> items) {
+        int n = 0;
+        for (Map.Entry<String, Integer> e : items.entrySet()) n += nodes(e.getKey()) * e.getValue();
+        return n;
+    }
+
+    public static float setting(String key, float fallback) {
         try {
             return Global.getSettings().getFloat(key);
         } catch (RuntimeException ex) {
@@ -182,11 +208,7 @@ public final class BrokenWeapons {
             List<FleetMemberAPI> lost = new ArrayList<>();
             lost.addAll(side.getDestroyedInLastEngagement());
             lost.addAll(side.getDisabledInLastEngagement());
-            for (FleetMemberAPI m : lost) {
-                for (String id : experimental(m)) {
-                    if (rng.nextFloat() < ResearchConfig.chance(isWing(id) ? wing : weapon)) found.merge(id, 1, Integer::sum);
-                }
-            }
+            for (FleetMemberAPI m : lost) BrokenWeapons.roll(m, weapon, wing, rng, found);
         }
     }
 }

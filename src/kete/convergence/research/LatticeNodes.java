@@ -67,6 +67,28 @@ public final class LatticeNodes {
         return n;
     }
 
+    /** Chance a lost ship of this stage gives up a node (0 for anything that isn't a Convergence stage). */
+    public static float dropChance(AssimilationStage st) {
+        if (st == null) return 0f;
+        switch (st) {
+            case CONVERGED: return ResearchConfig.nodeDropConverged;
+            case BOUND: return ResearchConfig.nodeDropBound;
+            case TAKEN: return ResearchConfig.nodeDropTaken;
+            default: return 0f;
+        }
+    }
+
+    /** One roll for a destroyed (or scrapped) ship: true if it gives up a node. */
+    public static boolean roll(FleetMemberAPI m, Random rng) {
+        if (m == null || m.getHullSpec() == null) return false;
+        float c = dropChance(StageHullTable.stageOf(m.getHullSpec().getHullId()));
+        return c > 0f && rng.nextFloat() < ResearchConfig.chance(c);
+    }
+
+    public static void add(int n) {
+        if (n > 0) cargo().addSpecial(ITEM, n);
+    }
+
     /** Adds nodes to battle loot: a roll for every Convergence stage ship the enemy lost. */
     public static class Loot extends BaseCampaignEventListener {
         private final Random rng = new Random();
@@ -86,18 +108,7 @@ public final class LatticeNodes {
             lost.addAll(plugin.getLoserData().getDestroyedInLastEngagement());
             lost.addAll(plugin.getLoserData().getDisabledInLastEngagement());
             int found = 0;
-            for (FleetMemberAPI m : lost) {
-                if (m == null || m.getHullSpec() == null) continue;
-                AssimilationStage st = StageHullTable.stageOf(m.getHullSpec().getHullId());
-                float c;
-                switch (st) {
-                    case CONVERGED: c = ResearchConfig.nodeDropConverged; break;
-                    case BOUND: c = ResearchConfig.nodeDropBound; break;
-                    case TAKEN: c = ResearchConfig.nodeDropTaken; break;
-                    default: continue;
-                }
-                if (c > 0f && rng.nextFloat() < ResearchConfig.chance(c)) found++;
-            }
+            for (FleetMemberAPI m : lost) if (roll(m, rng)) found++;
             if (found > 0) {
                 loot.addSpecial(ITEM, found);
                 log.info("Convergence: " + found + " Dormant Lattice Node(s) in the loot");

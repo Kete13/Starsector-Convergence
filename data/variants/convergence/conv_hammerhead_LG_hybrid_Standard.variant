@@ -1,0 +1,43 @@
+{
+	"variantId": "conv_hammerhead_LG_hybrid_Standard",
+	"hullId": "conv_hammerhead_LG_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 15,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "gravitonbeam",
+				"WS 002": "gravitonbeam"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 003": "ioncannon",
+				"WS 004": "ioncannon"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 005": "railgun",
+				"WS 006": "railgun",
+				"WS 007": "railgun",
+				"WS 008": "railgun"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

@@ -1,0 +1,64 @@
+{
+	"variantId": "conv_onslaught_hybrid_Standard",
+	"hullId": "conv_onslaught_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 33,
+	"hullMods": [
+		"reinforcedhull",
+		"heavyarmor"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 018": "hellbore",
+				"WS 019": "hellbore",
+				"WS 020": "hellbore"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "chaingun",
+				"WS 003": "chaingun",
+				"WS 007": "chaingun",
+				"WS 010": "chaingun",
+				"WS 011": "chaingun",
+				"WS 012": "chaingun",
+				"WS 013": "chaingun",
+				"WS 014": "chaingun",
+				"WS 015": "chaingun"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 021": "pilum",
+				"WS 022": "pilum",
+				"WS 023": "pilum",
+				"WS 024": "pilum"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 002": "railgun",
+				"WS 004": "railgun",
+				"WS 005": "railgun",
+				"WS 006": "railgun",
+				"WS 008": "railgun",
+				"WS 009": "railgun"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

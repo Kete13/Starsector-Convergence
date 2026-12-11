@@ -1,0 +1,33 @@
+{
+	"variantId": "conv_valkyrie_hybrid_Standard",
+	"hullId": "conv_valkyrie_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 9,
+	"hullMods": [],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "railgun",
+				"WS 002": "railgun",
+				"WS 003": "railgun",
+				"WS 004": "railgun"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 005": "ioncannon",
+				"WS 006": "ioncannon"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

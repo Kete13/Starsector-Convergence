@@ -1,0 +1,40 @@
+{
+	"variantId": "conv_heron_hybrid_Standard",
+	"hullId": "conv_heron_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 10,
+	"hullMods": [
+		"reinforcedhull",
+		"heavyarmor"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [
+		"talon_wing",
+		"talon_wing",
+		"talon_wing"
+	],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 005": "dualflak"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "ioncannon",
+				"WS 002": "ioncannon",
+				"WS 003": "ioncannon",
+				"WS 004": "ioncannon",
+				"WS 009": "ioncannon"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

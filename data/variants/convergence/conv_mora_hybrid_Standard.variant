@@ -1,0 +1,44 @@
+{
+	"variantId": "conv_mora_hybrid_Standard",
+	"hullId": "conv_mora_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 4,
+	"hullMods": [
+		"reinforcedhull",
+		"heavyarmor"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [
+		"talon_wing",
+		"talon_wing",
+		"talon_wing"
+	],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 003": "pilum",
+				"WS 004": "pilum"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 002": "railgun",
+				"WS 005": "railgun",
+				"WS 007": "railgun",
+				"WS 008": "railgun",
+				"WS 011": "railgun",
+				"WS 012": "railgun",
+				"WS 013": "railgun",
+				"WS 014": "railgun"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

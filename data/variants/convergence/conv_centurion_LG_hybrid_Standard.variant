@@ -1,0 +1,36 @@
+{
+	"variantId": "conv_centurion_LG_hybrid_Standard",
+	"hullId": "conv_centurion_LG_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 0,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "ioncannon",
+				"WS 002": "ioncannon",
+				"WS 004": "ioncannon",
+				"WS 005": "ioncannon",
+				"WS 006": "ioncannon",
+				"WS 007": "ioncannon"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 003": "annihilator"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

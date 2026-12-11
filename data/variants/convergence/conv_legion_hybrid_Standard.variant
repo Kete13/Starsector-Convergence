@@ -1,0 +1,56 @@
+{
+	"variantId": "conv_legion_hybrid_Standard",
+	"hullId": "conv_legion_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 50,
+	"hullMods": [
+		"reinforcedhull",
+		"heavyarmor"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [
+		"talon_wing",
+		"talon_wing",
+		"talon_wing",
+		"talon_wing"
+	],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 000": "gauss",
+				"WS 001": "gauss"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 002": "flak",
+				"WS 003": "flak",
+				"WS 004": "flak",
+				"WS 005": "flak",
+				"WS 007": "flak"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 008": "railgun",
+				"WS 009": "railgun",
+				"WS 014": "railgun",
+				"WS 015": "railgun",
+				"WS 018": "railgun",
+				"WS 019": "railgun",
+				"WS 020": "railgun",
+				"WS 021": "railgun"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

@@ -1,0 +1,59 @@
+{
+	"variantId": "conv_gryphon_hybrid_Standard",
+	"hullId": "conv_gryphon_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 3,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 001": "cyclone"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 002": "dualflak"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 008": "typhoon",
+				"WS 009": "typhoon"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 003": "railgun",
+				"WS 004": "railgun",
+				"WS 005": "railgun",
+				"WS 006": "railgun",
+				"WS 007": "railgun"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 010": "annihilator",
+				"WS 011": "annihilator",
+				"WS 012": "annihilator"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

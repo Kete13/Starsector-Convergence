@@ -1,0 +1,35 @@
+{
+	"variantId": "conv_condor_hybrid_Standard",
+	"hullId": "conv_condor_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 7,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [
+		"talon_wing",
+		"talon_wing"
+	],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 003": "pilum"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "railgun",
+				"WS 002": "railgun"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

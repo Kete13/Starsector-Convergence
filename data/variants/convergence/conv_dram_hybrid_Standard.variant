@@ -1,0 +1,32 @@
+{
+	"variantId": "conv_dram_hybrid_Standard",
+	"hullId": "conv_dram_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 3,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "railgun",
+				"WS 002": "railgun"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 003": "annihilator"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

@@ -1,0 +1,41 @@
+{
+	"variantId": "conv_manticore_luddic_path_hybrid_Standard",
+	"hullId": "conv_manticore_luddic_path_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 4,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 000": "hurricane"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 004": "dualflak",
+				"WS 005": "dualflak"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "railgun",
+				"WS 002": "railgun",
+				"WS 003": "railgun"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

@@ -2,6 +2,10 @@ package kete.convergence.research;
 
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.CampaignFleetAPI;
+import com.fs.starfarer.api.campaign.CargoAPI;
+import com.fs.starfarer.api.campaign.CargoAPI.CargoItemType;
+import com.fs.starfarer.api.campaign.CargoPickerListener;
+import com.fs.starfarer.api.campaign.CargoStackAPI;
 import com.fs.starfarer.api.campaign.FleetMemberPickerListener;
 import com.fs.starfarer.api.campaign.InteractionDialogAPI;
 import com.fs.starfarer.api.campaign.InteractionDialogPlugin;
@@ -11,6 +15,7 @@ import com.fs.starfarer.api.campaign.rules.MemoryAPI;
 import com.fs.starfarer.api.combat.EngagementResultAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.rulecmd.FireAll;
+import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
 import kete.convergence.Text;
 
@@ -26,20 +31,10 @@ import java.util.TreeSet;
  */
 public class AcademyDialog implements InteractionDialogPlugin {
     private enum Opt { HAND_OVER, ASK, LEARN, REHAB, REHAB_CANCEL, HYBRID, COLLECT_REHAB, COLLECT_HYBRID, RESTORE,
-        RESTORE_START, RESTORE_CANCEL, COLLECT_RESTORE, COLLECT_LEGACY, BACK }
+        COLLECT_RESTORE, COLLECT_LEGACY, SCRAP, SCRAP_CONFIRM, SCRAP_CANCEL, BACK }
 
-    /** Option data: put one broken weapon of this kind on the bench. */
-    private static final class RestorePick {
-        final String expId;
-
-        RestorePick(String expId) {
-            this.expId = expId;
-        }
-    }
-
-    /** Broken weapons picked in this visit but not yet left with the yard (their items and nodes already taken). */
-    private final List<String> bench = new ArrayList<>();
-    private int benchNodes;
+    /** Ships picked for scrapping, waiting for the player to confirm. */
+    private final List<FleetMemberAPI> toScrap = new ArrayList<>();
 
     /** Option data for "leave N captains". */
     private static final class RehabCount {
@@ -130,6 +125,7 @@ public class AcademyDialog implements InteractionDialogPlugin {
                 opts().setTooltip(Opt.HYBRID, Text.get("academy_hybrid_need_nodes"));
             }
         }
+        if (!scrapCandidates().isEmpty()) opts().addOption(Text.get("academy_opt_scrap"), Opt.SCRAP);
         Map<String, Integer> broken = BrokenWeapons.inCargo();
         if (s.workshop().isEmpty() && !broken.isEmpty()) {
             int count = 0;
@@ -205,12 +201,6 @@ public class AcademyDialog implements InteractionDialogPlugin {
     public void optionSelected(String optionText, Object data) {
         ResearchState s = ResearchState.get();
         if (data == Opt.BACK) {
-            for (String id : bench) BrokenWeapons.give(id);
-            if (benchNodes > 0) {
-                Global.getSector().getPlayerFleet().getCargo().addSpecial(new com.fs.starfarer.api.campaign.SpecialItemData(LatticeNodes.ID, null), benchNodes);
-            }
-            bench.clear();
-            benchNodes = 0;
             dialog.setPlugin(original);
             FireAll.fire(null, dialog, memoryMap, "PopulateOptions");
             return;
@@ -278,30 +268,29 @@ public class AcademyDialog implements InteractionDialogPlugin {
         } else if (data == Opt.RESTORE) {
             Text.add(text(), "academy_restore_intro",
                     "base", "" + ResearchConfig.nodesPerShip(ResearchConfig.brokenNodeCost), "have", "" + LatticeNodes.count());
-            restoreOptions();
+            pickRestore();
             return;
-        } else if (data instanceof RestorePick) {
-            String id = ((RestorePick) data).expId;
-            int cost = BrokenWeapons.nodes(id);
-            BrokenWeapons.take(id);
-            LatticeNodes.remove(cost);
-            bench.add(id);
-            benchNodes += cost;
-            Text.add(text(), "academy_restore_picked", "weapon", BrokenWeapons.name(id));
-            restoreOptions();
+        } else if (data == Opt.SCRAP) {
+            pickScrap();
             return;
-        } else if (data == Opt.RESTORE_CANCEL) {
-            for (String id : bench) BrokenWeapons.give(id);
-            Global.getSector().getPlayerFleet().getCargo().addSpecial(new com.fs.starfarer.api.campaign.SpecialItemData(LatticeNodes.ID, null), benchNodes);
-            bench.clear();
-            benchNodes = 0;
-        } else if (data == Opt.RESTORE_START) {
-            s.workshop().addAll(bench);
-            s.workshopSince = Global.getSector().getClock().getTimestamp();
-            Text.add(text(), "academy_restore_left", "count", "" + bench.size(), "s", Text.plural(bench.size()),
-                    "days", Text.days(ResearchConfig.days(ResearchConfig.recoverDays)), "nodes", "" + benchNodes);
-            bench.clear();
-            benchNodes = 0;
+        } else if (data == Opt.SCRAP_CANCEL) {
+            toScrap.clear();
+        } else if (data == Opt.SCRAP_CONFIRM) {
+            Scrapyard.Result r = Scrapyard.scrap(toScrap, new java.util.Random());
+            toScrap.clear();
+            Text.add(text(), "academy_scrap_done", "count", "" + r.ships, "s", Text.plural(r.ships));
+            if (r.nodes > 0) Text.add(text(), "academy_scrap_nodes", "count", "" + r.nodes, "s", r.nodes == 1 ? "" : "s");
+            if (!r.extracted.isEmpty()) {
+                StringBuilder items = new StringBuilder();
+                for (Map.Entry<String, Integer> e : r.extracted.entrySet()) {
+                    if (items.length() > 0) items.append(", ");
+                    if (e.getValue() > 1) items.append(e.getValue()).append(" × ");
+                    items.append(BrokenWeapons.name(e.getKey()));
+                }
+                Text.add(text(), "academy_scrap_extracted", "items", items.toString());
+            }
+            if (r.nodes == 0 && r.extracted.isEmpty()) Text.add(text(), "academy_scrap_nothing");
+            if (r.fittedReturned > 0) Text.add(text(), "academy_scrap_fitted", "count", "" + r.fittedReturned);
         } else if (data == Opt.COLLECT_RESTORE) {
             Map<String, Integer> got = new java.util.LinkedHashMap<>();
             for (String id : s.workshop()) {
@@ -435,33 +424,105 @@ public class AcademyDialog implements InteractionDialogPlugin {
                 });
     }
 
-    /** The restore bench: one option per kind of broken weapon in cargo, each putting one on the bench. */
-    private static final int MAX_KINDS = 8;
+    /** The lead's Onslaught, until its story is done: never offered for scrapping. */
+    private static List<FleetMemberAPI> scrapCandidates() {
+        ResearchState s = ResearchState.get();
+        FleetMemberAPI keep = s.vigilSceneDone ? null
+                : vigilTarget(Global.getSector().getPlayerFleet().getFleetData().getMembersListCopy(), s);
+        return Scrapyard.candidates(keep);
+    }
 
-    private void restoreOptions() {
-        opts().clearOptions();
-        int nodes = LatticeNodes.count(), shown = 0;
-        Map<String, Integer> broken = BrokenWeapons.inCargo();
-        for (Map.Entry<String, Integer> e : broken.entrySet()) {
-            if (shown++ >= MAX_KINDS) {
-                Text.add(text(), "academy_restore_more");
-                break;
-            }
-            String id = e.getKey();
-            int cost = BrokenWeapons.nodes(id);
-            RestorePick pick = new RestorePick(id);
-            opts().addOption(Text.get("academy_opt_restore_one", "weapon", BrokenWeapons.name(id), "size", BrokenWeapons.sizeName(id),
-                    "nodes", "" + cost, "s", cost == 1 ? "" : "s", "count", "" + e.getValue()), pick);
-            if (cost > nodes) {
-                opts().setEnabled(pick, false);
-                opts().setTooltip(pick, Text.get("academy_not_enough_nodes"));
-            }
+    private void pickScrap() {
+        Text.add(text(), "academy_scrap_intro");
+        dialog.showFleetMemberPickerDialog(Text.get("academy_scrap_title"), "Confirm", "Cancel",
+                3, 7, 58f, true, true, scrapCandidates(), new FleetMemberPickerListener() {
+                    @Override
+                    public void pickedFleetMembers(List<FleetMemberAPI> members) {
+                        toScrap.clear();
+                        if (members != null) toScrap.addAll(members);
+                        if (toScrap.isEmpty()) {
+                            options();
+                            return;
+                        }
+                        StringBuilder names = new StringBuilder();
+                        for (FleetMemberAPI m : toScrap) {
+                            if (names.length() > 0) names.append(", ");
+                            names.append(m.getShipName()).append(" (").append(m.getHullSpec().getHullName()).append(")");
+                        }
+                        Text.add(text(), "academy_scrap_confirm", "ships", names.toString());
+                        opts().clearOptions();
+                        opts().addOption(Text.get("academy_opt_scrap_confirm", "count", "" + toScrap.size(),
+                                "s", Text.plural(toScrap.size())), Opt.SCRAP_CONFIRM);
+                        opts().addOption(Text.get("academy_opt_scrap_cancel"), Opt.SCRAP_CANCEL);
+                    }
+
+                    @Override
+                    public void cancelledFleetMemberPicking() {
+                        options();
+                    }
+                });
+    }
+
+    /**
+     * The restore bench: a cargo screen holding the extracted weapons in the player's cargo. The player moves the
+     * ones to restore across; confirming takes them and their Dormant Lattice Nodes and starts the yard.
+     */
+    private void pickRestore() {
+        final CargoAPI pf = Global.getSector().getPlayerFleet().getCargo();
+        CargoAPI offer = Global.getFactory().createCargo(true);
+        for (Map.Entry<String, Integer> e : BrokenWeapons.inCargo().entrySet()) {
+            offer.addSpecial(BrokenWeapons.item(e.getKey()), e.getValue());
         }
-        if (!bench.isEmpty()) {
-            opts().addOption(Text.get("academy_opt_restore_start", "count", "" + bench.size(), "s", Text.plural(bench.size()),
-                    "nodes", "" + benchNodes, "days", Text.days(ResearchConfig.days(ResearchConfig.recoverDays))), Opt.RESTORE_START);
-        }
-        opts().addOption(Text.get("academy_opt_restore_cancel"), Opt.RESTORE_CANCEL);
+        dialog.showCargoPickerDialog(Text.get("academy_restore_title"), Text.get("academy_restore_ok"), "Cancel",
+                false, 310f, offer, new CargoPickerListener() {
+                    @Override
+                    public void pickedCargo(CargoAPI picked) {
+                        Map<String, Integer> items = BrokenWeapons.in(picked);
+                        int need = BrokenWeapons.nodes(items), count = 0;
+                        for (int n : items.values()) count += n;
+                        if (count == 0 || need > LatticeNodes.count()) {
+                            if (count > 0) Text.add(text(), "academy_restore_short", "need", "" + need, "have", "" + LatticeNodes.count());
+                            options();
+                            return;
+                        }
+                        ResearchState s = ResearchState.get();
+                        for (Map.Entry<String, Integer> e : items.entrySet()) {
+                            pf.removeItems(CargoItemType.SPECIAL, BrokenWeapons.item(e.getKey()), e.getValue());
+                            for (int i = 0; i < e.getValue(); i++) s.workshop().add(e.getKey());
+                        }
+                        LatticeNodes.remove(need);
+                        s.workshopSince = Global.getSector().getClock().getTimestamp();
+                        Text.add(text(), "academy_restore_left", "count", "" + count, "s", Text.plural(count),
+                                "days", Text.days(ResearchConfig.days(ResearchConfig.recoverDays)), "nodes", "" + need);
+                        options();
+                    }
+
+                    @Override
+                    public void cancelledCargoSelection() {
+                        options();
+                    }
+
+                    @Override
+                    public boolean enableConfirm(CargoAPI picked) {
+                        Map<String, Integer> items = BrokenWeapons.in(picked);
+                        return !items.isEmpty() && BrokenWeapons.nodes(items) <= LatticeNodes.count();
+                    }
+
+                    @Override
+                    public void recreateTextPanel(TooltipMakerAPI panel, CargoAPI cargo, CargoStackAPI pickedUp,
+                                                  boolean pickedUpFromSource, CargoAPI combined) {
+                        Map<String, Integer> items = BrokenWeapons.in(combined);
+                        int need = BrokenWeapons.nodes(items), have = LatticeNodes.count(), count = 0;
+                        for (int n : items.values()) count += n;
+                        panel.addPara(Text.get("academy_restore_panel_how"), 0f);
+                        panel.addPara(Text.get("academy_restore_panel_sizes",
+                                "base", "" + ResearchConfig.nodesPerShip(ResearchConfig.brokenNodeCost)), 10f);
+                        panel.addPara(Text.get("academy_restore_panel_count", "count", "" + count, "need", "" + need,
+                                "have", "" + have), need > have ? Misc.getNegativeHighlightColor() : Misc.getHighlightColor(), 10f);
+                        panel.addPara(Text.get("academy_restore_panel_days",
+                                "days", Text.days(ResearchConfig.days(ResearchConfig.recoverDays))), 10f);
+                    }
+                });
     }
 
     @Override

@@ -1,0 +1,39 @@
+{
+	"variantId": "conv_wolf_hegemony_hybrid_Standard",
+	"hullId": "conv_wolf_hegemony_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 5,
+	"hullMods": [],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 004": "gravitonbeam"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "amblaster",
+				"WS 002": "amblaster",
+				"WS 003": "amblaster"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 005": "annihilator",
+				"WS 006": "annihilator"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

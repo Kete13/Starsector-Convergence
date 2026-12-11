@@ -1,0 +1,45 @@
+{
+	"variantId": "conv_fury_hybrid_Standard",
+	"hullId": "conv_fury_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 16,
+	"hullMods": [
+		"reinforcedhull",
+		"heavyarmor"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 000": "pulselaser",
+				"WS 001": "pulselaser"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 002": "pilum"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 003": "ioncannon",
+				"WS 004": "ioncannon",
+				"WS 005": "ioncannon",
+				"WS 006": "ioncannon",
+				"WS 007": "ioncannon",
+				"WS 008": "ioncannon"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

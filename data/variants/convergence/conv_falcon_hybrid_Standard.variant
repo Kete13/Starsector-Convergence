@@ -1,0 +1,52 @@
+{
+	"variantId": "conv_falcon_hybrid_Standard",
+	"hullId": "conv_falcon_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 2,
+	"hullMods": [
+		"reinforcedhull",
+		"heavyarmor"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 005": "heavyblaster",
+				"WS 006": "heavyblaster"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 007": "flak",
+				"WS 008": "flak"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 001": "annihilator",
+				"WS 002": "annihilator"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 003": "ioncannon",
+				"WS 004": "ioncannon",
+				"WS 009": "ioncannon",
+				"WS 010": "ioncannon"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

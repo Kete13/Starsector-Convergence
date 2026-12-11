@@ -1,0 +1,17 @@
+{
+	"variantId": "conv_revenant_hybrid_Standard",
+	"hullId": "conv_revenant_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 2,
+	"hullMods": [
+		"reinforcedhull",
+		"heavyarmor"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [],
+	"goalVariant": true,
+	"quality": 0
+}

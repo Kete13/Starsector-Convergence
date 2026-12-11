@@ -1,0 +1,49 @@
+{
+	"variantId": "conv_venture_hybrid_Standard",
+	"hullId": "conv_venture_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 5,
+	"hullMods": [
+		"reinforcedhull",
+		"heavyarmor"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "chaingun",
+				"WS 003": "chaingun"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 002": "heavyblaster"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 005": "typhoon",
+				"WS 006": "typhoon"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 004": "annihilator",
+				"WS 007": "annihilator"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

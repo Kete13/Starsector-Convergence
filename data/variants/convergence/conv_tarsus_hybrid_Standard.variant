@@ -1,0 +1,25 @@
+{
+	"variantId": "conv_tarsus_hybrid_Standard",
+	"hullId": "conv_tarsus_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 8,
+	"hullMods": [],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "railgun",
+				"WS 002": "railgun",
+				"WS 003": "railgun",
+				"WS 004": "railgun"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

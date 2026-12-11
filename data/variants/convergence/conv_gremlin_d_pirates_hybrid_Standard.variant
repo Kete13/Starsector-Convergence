@@ -1,0 +1,33 @@
+{
+	"variantId": "conv_gremlin_d_pirates_hybrid_Standard",
+	"hullId": "conv_gremlin_d_pirates_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 3,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 000": "railgun",
+				"WS 001": "railgun"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 002": "annihilator",
+				"WS 003": "annihilator"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

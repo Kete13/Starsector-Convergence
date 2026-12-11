@@ -1,0 +1,27 @@
+{
+	"variantId": "conv_phaeton_hybrid_Standard",
+	"hullId": "conv_phaeton_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 0,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "railgun",
+				"WS 002": "railgun",
+				"WS 003": "railgun",
+				"WS 004": "railgun"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

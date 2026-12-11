@@ -1,0 +1,51 @@
+{
+	"variantId": "conv_eradicator_pirates_hybrid_Standard",
+	"hullId": "conv_eradicator_pirates_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 4,
+	"hullMods": [
+		"reinforcedhull",
+		"heavyarmor"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 005": "arbalest",
+				"WS 006": "arbalest",
+				"WS 007": "arbalest"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 000": "annihilator",
+				"WS 001": "annihilator",
+				"WS 002": "annihilator",
+				"WS 003": "annihilator",
+				"WS 004": "annihilator"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 008": "railgun",
+				"WS 009": "railgun",
+				"WS 010": "railgun",
+				"WS 011": "railgun",
+				"WS 012": "railgun",
+				"WS 013": "railgun",
+				"WS 014": "railgun"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

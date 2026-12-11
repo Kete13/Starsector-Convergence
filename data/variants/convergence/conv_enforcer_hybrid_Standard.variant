@@ -1,0 +1,38 @@
+{
+	"variantId": "conv_enforcer_hybrid_Standard",
+	"hullId": "conv_enforcer_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 20,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "heavyac",
+				"WS 002": "heavyac",
+				"WS 003": "heavyac",
+				"WS 004": "heavyac",
+				"WS 005": "heavyac"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 006": "annihilator",
+				"WS 007": "annihilator",
+				"WS 008": "annihilator",
+				"WS 009": "annihilator"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

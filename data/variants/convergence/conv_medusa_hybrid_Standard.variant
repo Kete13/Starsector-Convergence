@@ -1,0 +1,42 @@
+{
+	"variantId": "conv_medusa_hybrid_Standard",
+	"hullId": "conv_medusa_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 11,
+	"hullMods": [],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 006": "pulselaser",
+				"WS 007": "pulselaser"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "amblaster",
+				"WS 002": "amblaster",
+				"WS 003": "amblaster",
+				"WS 004": "amblaster",
+				"WS 005": "amblaster"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 008": "railgun",
+				"WS 009": "railgun"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

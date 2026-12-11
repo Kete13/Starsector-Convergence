@@ -1,0 +1,39 @@
+{
+	"variantId": "conv_wolf_d_pirates_hybrid_Standard",
+	"hullId": "conv_wolf_d_pirates_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 7,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 004": "pulselaser"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "amblaster"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 005": "annihilator",
+				"WS 006": "annihilator"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

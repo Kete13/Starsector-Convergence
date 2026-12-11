@@ -1,0 +1,36 @@
+{
+	"variantId": "conv_invictus_hybrid_Standard",
+	"hullId": "conv_invictus_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 1,
+	"hullMods": [],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 000": "gauss",
+				"WS 001": "gauss",
+				"WS 002": "gauss",
+				"WS 003": "gauss",
+				"WS 005": "gauss",
+				"WS 006": "gauss",
+				"WS 008": "gauss"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 004": "hurricane",
+				"WS 007": "hurricane"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

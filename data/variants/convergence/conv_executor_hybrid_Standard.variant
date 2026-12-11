@@ -1,0 +1,66 @@
+{
+	"variantId": "conv_executor_hybrid_Standard",
+	"hullId": "conv_executor_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 40,
+	"hullMods": [
+		"reinforcedhull",
+		"heavyarmor"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 000": "tachyonlance",
+				"WS 001": "tachyonlance"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 012": "squall",
+				"WS 013": "squall"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 002": "gravitonbeam",
+				"WS 003": "gravitonbeam",
+				"WS 006": "gravitonbeam",
+				"WS 007": "gravitonbeam"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 004": "chaingun",
+				"WS 005": "chaingun",
+				"WS 008": "chaingun",
+				"WS 009": "chaingun",
+				"WS 010": "chaingun",
+				"WS 011": "chaingun"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 014": "ioncannon",
+				"WS 015": "ioncannon",
+				"WS 016": "ioncannon",
+				"WS 017": "ioncannon"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

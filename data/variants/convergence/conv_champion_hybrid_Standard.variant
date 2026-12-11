@@ -1,0 +1,54 @@
+{
+	"variantId": "conv_champion_hybrid_Standard",
+	"hullId": "conv_champion_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 13,
+	"hullMods": [
+		"reinforcedhull",
+		"heavyarmor"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 008": "tachyonlance"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 009": "cyclone"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 006": "arbalest",
+				"WS 007": "arbalest"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 000": "ioncannon",
+				"WS 001": "ioncannon",
+				"WS 002": "ioncannon",
+				"WS 003": "ioncannon",
+				"WS 004": "ioncannon",
+				"WS 005": "ioncannon",
+				"WS 010": "ioncannon",
+				"WS 011": "ioncannon"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

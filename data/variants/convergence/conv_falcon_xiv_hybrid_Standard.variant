@@ -1,0 +1,51 @@
+{
+	"variantId": "conv_falcon_xiv_hybrid_Standard",
+	"hullId": "conv_falcon_xiv_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 15,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 005": "heavyblaster",
+				"WS 006": "heavyblaster"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 007": "arbalest",
+				"WS 008": "arbalest"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 001": "annihilator",
+				"WS 002": "annihilator"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 003": "amblaster",
+				"WS 004": "amblaster",
+				"WS 009": "amblaster",
+				"WS 010": "amblaster"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

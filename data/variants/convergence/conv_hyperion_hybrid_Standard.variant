@@ -1,0 +1,32 @@
+{
+	"variantId": "conv_hyperion_hybrid_Standard",
+	"hullId": "conv_hyperion_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 10,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "pulselaser",
+				"WS 002": "pulselaser"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 003": "heavyac"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

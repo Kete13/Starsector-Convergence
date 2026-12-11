@@ -1,0 +1,46 @@
+{
+	"variantId": "conv_shrike_pirates_hybrid_Standard",
+	"hullId": "conv_shrike_pirates_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 4,
+	"hullMods": [],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 003": "pulselaser"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 005": "typhoon"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 000": "amblaster",
+				"WS 002": "amblaster",
+				"WS 006": "amblaster",
+				"WS 007": "amblaster"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "railgun"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

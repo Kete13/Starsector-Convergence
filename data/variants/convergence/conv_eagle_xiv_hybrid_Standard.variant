@@ -1,0 +1,55 @@
+{
+	"variantId": "conv_eagle_xiv_hybrid_Standard",
+	"hullId": "conv_eagle_xiv_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 17,
+	"hullMods": [
+		"reinforcedhull",
+		"heavyarmor"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 005": "gravitonbeam",
+				"WS 006": "gravitonbeam",
+				"WS 009": "gravitonbeam"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 007": "flak",
+				"WS 008": "flak",
+				"WS 013": "flak"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 001": "annihilator",
+				"WS 002": "annihilator"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 003": "ioncannon",
+				"WS 004": "ioncannon",
+				"WS 010": "ioncannon",
+				"WS 011": "ioncannon",
+				"WS 012": "ioncannon"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

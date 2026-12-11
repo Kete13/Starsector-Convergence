@@ -1,0 +1,62 @@
+{
+	"variantId": "conv_retribution_hybrid_Standard",
+	"hullId": "conv_retribution_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 25,
+	"hullMods": [
+		"reinforcedhull",
+		"heavyarmor"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 000": "gauss",
+				"WS 001": "gauss",
+				"WS 002": "gauss"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 003": "flak",
+				"WS 004": "flak",
+				"WS 005": "flak",
+				"WS 006": "flak"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 007": "annihilator",
+				"WS 008": "annihilator",
+				"WS 009": "annihilator",
+				"WS 010": "annihilator",
+				"WS 020": "annihilator",
+				"WS 021": "annihilator"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 011": "railgun",
+				"WS 012": "railgun",
+				"WS 013": "railgun",
+				"WS 014": "railgun",
+				"WS 015": "railgun",
+				"WS 016": "railgun",
+				"WS 017": "railgun"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

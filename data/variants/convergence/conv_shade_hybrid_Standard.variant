@@ -1,0 +1,32 @@
+{
+	"variantId": "conv_shade_hybrid_Standard",
+	"hullId": "conv_shade_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 4,
+	"hullMods": [],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "railgun",
+				"WS 002": "railgun"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 003": "amblaster",
+				"WS 004": "amblaster",
+				"WS 005": "amblaster"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

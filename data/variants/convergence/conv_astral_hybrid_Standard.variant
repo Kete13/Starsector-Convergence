@@ -1,0 +1,58 @@
+{
+	"variantId": "conv_astral_hybrid_Standard",
+	"hullId": "conv_astral_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 18,
+	"hullMods": [
+		"reinforcedhull",
+		"heavyarmor"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [
+		"talon_wing",
+		"talon_wing",
+		"talon_wing",
+		"talon_wing",
+		"talon_wing",
+		"talon_wing"
+	],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 011": "cyclone",
+				"WS 012": "cyclone"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 013": "heavyblaster",
+				"WS 014": "heavyblaster",
+				"WS 015": "heavyblaster",
+				"WS 023": "heavyblaster",
+				"WS 024": "heavyblaster"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "ioncannon",
+				"WS 002": "ioncannon",
+				"WS 003": "ioncannon",
+				"WS 004": "ioncannon",
+				"WS 005": "ioncannon",
+				"WS 006": "ioncannon",
+				"WS 007": "ioncannon",
+				"WS 008": "ioncannon"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}
