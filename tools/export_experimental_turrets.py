@@ -24,6 +24,7 @@ Prints each turret's barrel offset (sprite centre to its tip, in pixels) for the
 """
 import colorsys
 import os
+import re
 import sys
 
 from PIL import Image, ImageFilter
@@ -34,9 +35,9 @@ BROKEN = os.path.join(ROOT, "assets/concepts/broken-weapons")
 BROKEN_FIGHTERS = os.path.join(ROOT, "assets/concepts/broken-fighters")   # <wing>.png -> conv_exp_<wing>_wing
 OUT = os.path.join(ROOT, "graphics/weapons/convergence/experimental")
 ICONS = os.path.join(ROOT, "graphics/icons/cargo/broken")
-# the longest side of a turret on screen, by mount size (the Convergence turrets this replaces were 30-36, 40-44
-# and 72-78 px)
-SIZES = {"small": 32, "medium": 46, "large": 78}
+# the largest a turret may be on screen, (width, length) by mount size: about the upper range of vanilla's turrets
+# (vanilla median / largest, width x length: small 16x18 / 24x29, medium 24x30 / 33x38, large 36x49 / 48x62)
+SIZES = {"small": (20, 24), "medium": (30, 36), "large": (44, 58)}
 ICON = 128
 SEVERED_HUE = 144   # crimson to the Severed green, as the effect sprites
 SUFFIX = {"small": "_s", "medium": "", "large": "_l"}
@@ -46,8 +47,8 @@ def trim(im):
     return im.crop(im.getchannel("A").point(lambda a: 255 if a > 8 else 0).getbbox())
 
 
-def fit(im, longest):
-    k = longest / max(im.size)
+def fit(im, box):
+    k = min(box[0] / im.width, box[1] / im.height)
     out = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
     # sharpen only the colour, so the outline doesn't ring
     rgb = out.convert("RGB").filter(ImageFilter.UnsharpMask(radius=0.8, percent=60, threshold=2))
@@ -109,6 +110,19 @@ def tip_offset(im):
 
 
 GENERIC = "graphics/icons/cargo/conv_broken_weapon.png"
+WEAPONS = os.path.join(ROOT, "data/weapons")
+
+
+def set_barrel(wid, tip):
+    """Puts the barrel tip into the weapon's single turret and hardpoint offset (shots leave from there)."""
+    path = os.path.join(WEAPONS, wid + ".wpn")
+    if not os.path.exists(path):
+        return
+    t = round(tip)
+    s = open(path).read()
+    for key in ("turretOffsets", "hardpointOffsets"):
+        s = re.sub(r'"%s":\[\s*-?[\d.]+\s*,\s*-?[\d.]+\s*\]' % key, '"%s":[%d, 0]' % (key, t), s)
+    open(path, "w").write(s)
 
 
 def register():
@@ -162,6 +176,7 @@ def main():
         shift_hue(im, SEVERED_HUE).save(base + "_sev.png")
         g.save(base + "_glow_sev.png")
         offsets[weapon_id(name)] = (f"turret_{weapon}_{size}", im.size, tip_offset(im))
+        set_barrel(weapon_id(name), tip_offset(im))
     masters = [(os.path.join(BROKEN, f), weapon_id(f[:-4])) for f in sorted(os.listdir(BROKEN)) if f.endswith(".png")]
     if os.path.isdir(BROKEN_FIGHTERS):
         masters += [(os.path.join(BROKEN_FIGHTERS, f), f"conv_exp_{f[:-4]}_wing")
