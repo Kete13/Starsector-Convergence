@@ -135,7 +135,7 @@ public class ImplosionOnFire implements OnFireEffectPlugin {
             if (age < PULL) return false;
             for (CombatEntityAPI e : smallCraft(engine)) {
                 if (Misc.getDistance(centre, e.getLocation()) > core) continue;
-                engine.applyDamage(e, e.getLocation(), CRUSH * potency, DamageType.ENERGY, 0f, true, false, source);
+                engine.applyDamage(e, e.getLocation(), CRUSH * potency, DamageType.HIGH_EXPLOSIVE, 0f, true, false, source);
             }
             engine.addHitParticle(new Vector2f(centre), new Vector2f(), core * 1.4f, 1f, 0.2f, ExperimentalShots.tint(FLASH, severed));
             active = Math.max(0, active - 1);

@@ -108,7 +108,7 @@ public class RecursionOnHit implements OnHitEffectPlugin {
                         Vector2f at = impact();
                         for (int i = 0; i < FRAGMENTS; i++) {
                             // not bypassing shields: a shield raised over the point takes the hit
-                            engine.applyDamage(target, at, damage, DamageType.ENERGY, 0f, false, false, source);
+                            engine.applyDamage(target, at, damage, DamageType.KINETIC, 0f, false, false, source);
                         }
                         engine.addHitParticle(at, target.getVelocity(), 60f, 1f, 0.2f, ExperimentalShots.tint(RED, severed));
                     }
