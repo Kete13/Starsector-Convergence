@@ -7,7 +7,9 @@
         "triggerRange": 1400,
         "windowDays": 0.5,
         "cooldownDays": 30,
-        "maxFleetsPerWindow": 2,
+        # fleets a cloud sends each time it triggers; a fraction is a chance of one more (3.2: three, one time in
+        # five four), up to 6
+        "maxFleetsPerWindow": 3.2,
         # Each cloud fleet is sized at random between a small fleet ("smallFleetPoints", "smallShips") and the
         # fleets that live in that system at its threat rating (the rating's resident impostor size and ship cap,
         # rising with remoteness as theirs do).

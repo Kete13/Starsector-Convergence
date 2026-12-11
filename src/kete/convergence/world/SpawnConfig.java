@@ -111,7 +111,9 @@ public final class SpawnConfig {
     public static float orbitTriggerRange = 1400f;
     public static float orbitWindowDays = 0.5f;
     public static float orbitCooldownDays = 30f;
-    public static int orbitMaxFleets = 2;
+    public static int orbitMaxFleets = 3;
+    /** Average fleets a cloud sends per window (maxFleetsPerWindow may be fractional): orbitMaxFleets, plus one more by the fraction. */
+    public static float orbitFleetsPerWindow = 3.2f;
     /** Cloud fleets range from this small fleet up to the system's resident fleet size. */
     public static float cloudSmallFP = 10f;
     public static int cloudSmallShips = 3;
@@ -146,7 +148,8 @@ public final class SpawnConfig {
                 orbitTriggerRange = Math.max(100f, (float)orbital.optDouble("triggerRange", 1400));
                 orbitWindowDays = Math.max(0.01f, (float)orbital.optDouble("windowDays", 0.5));
                 orbitCooldownDays = Math.max(orbitWindowDays, (float)orbital.optDouble("cooldownDays", 30));
-                orbitMaxFleets = Math.max(1, Math.min(4, orbital.optInt("maxFleetsPerWindow", 2)));
+                orbitFleetsPerWindow = Math.max(1f, Math.min(6f, (float) orbital.optDouble("maxFleetsPerWindow", 3.2)));
+                orbitMaxFleets = (int) Math.floor(orbitFleetsPerWindow);
                 cloudSmallFP = Math.max(1f, (float) orbital.optDouble("smallFleetPoints", cloudSmallFP));
                 cloudSmallShips = Math.max(1, orbital.optInt("smallShips", cloudSmallShips));
             }
@@ -317,6 +320,12 @@ public final class SpawnConfig {
     /** Chance with test mode applied. */
     public static float chance(float c) {
         return testMode ? 1f : c;
+    }
+
+    /** Fleets for one cloud window: the whole part of orbitFleetsPerWindow, plus one with the chance of its fraction. */
+    public static int rollCloudFleets(java.util.Random rng) {
+        int n = (int) Math.floor(orbitFleetsPerWindow);
+        return n + (rng.nextFloat() < orbitFleetsPerWindow - n ? 1 : 0);
     }
 
     public static float cooldown(float days) {
