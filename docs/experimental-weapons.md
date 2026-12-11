@@ -117,6 +117,9 @@ Bound and Converged **carriers** have every free bay built in with an experiment
 
 `generate_stage_hulls.py` and `generate_test_variants.py` apply these rules when regenerating; `tools/apply_experimental_builtins.py <vanilla data/hulls>` applies them in place to the existing skins and their variants (keeping hand edits; the test missions' ships are skipped) and changes nothing when run again. Experimental weapons don't get the Convergence weapons' +25% armour and hull damage or burn.
 
+## Art
+Turrets: the eighteen approved designs (`assets/concepts/experimental-turrets/converged/`), exported by `tools/export_experimental_turrets.py` to `graphics/weapons/convergence/experimental/turret_<weapon>_<size>.png` with glow masks and Severed green copies; each weapon's barrel offset is its sprite's tip, and hardpoints use the turret sprite. Broken items: each experimental weapon's own icon (`graphics/icons/cargo/broken/`, registered under `conv_broken` in settings.json): twelve approved designs and six interim ones made from the turrets until their art arrives; the wings draw the generic icon with the fighter over it (`BrokenWeaponItem`).
+
 ## Severed weapons
 The experimental weapons and wings also exist **Severed** (`conv_sev_*`): the same stats, effects and art in the Severed green (110, 255, 150), as ordinary weapons and fighter LPCs any ship can mount. They are never sold, stocked or dropped (`conv_severed, no_sell, no_dealer, no_drop, no_drop_salvage`); the only way to get them is the Galatia Academy.
 
