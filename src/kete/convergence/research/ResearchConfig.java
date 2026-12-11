@@ -37,6 +37,8 @@ public final class ResearchConfig {
     // restoring broken experimental weapons (BrokenWeapons): days, and nodes per size step (small 1x, medium 2x, large 3x)
     public static float recoverDays = 20f;
     public static int brokenNodeCost = 1;
+    /** Dormant Lattice Nodes a Taken ship gives when scrapped at the Academy, whatever its size. */
+    public static int scrapNodesTaken = 1;
 
     private ResearchConfig() {}
 
@@ -91,6 +93,7 @@ public final class ResearchConfig {
             nodeDropTaken = (float) j.optDouble("nodeDropTaken", nodeDropTaken);
             recoverDays = (float) j.optDouble("recoverDays", recoverDays);
             brokenNodeCost = Math.max(0, j.optInt("brokenNodeCost", brokenNodeCost));
+            scrapNodesTaken = Math.max(0, j.optInt("scrapNodesTaken", scrapNodesTaken));
         } catch (Exception ex) {
             log.error("Convergence: could not load " + PATH + ", using defaults", ex);
             kete.convergence.Guard.notice("config:" + PATH, "The Convergence couldn't read " + PATH + " and is using its default research settings. "

@@ -17,7 +17,8 @@ import java.util.Random;
 
 /**
  * Scrapping Taken, Bound and Converged ships at the Galatia Academy. A scrapped ship gives what it would have given
- * destroyed in battle: a roll for a Dormant Lattice Node by its stage (nodeDrop* in research.json) and a roll for each
+ * destroyed in battle: a roll for a Dormant Lattice Node by its stage (nodeDrop* in research.json; a Taken ship
+ * gives scrapNodesTaken instead, whatever its size) and a roll for each
  * experimental weapon and wing built into it, at vanilla's weapon and wing salvage odds. Weapons and wings the player
  * fitted to it go back to cargo.
  */
@@ -57,7 +58,11 @@ public final class Scrapyard {
         Result r = new Result();
         for (FleetMemberAPI m : ships) {
             if (!canScrap(m) || !pf.getFleetData().getMembersListCopy().contains(m)) continue;
-            if (LatticeNodes.roll(m, rng)) r.nodes++;
+            if (StageHullTable.stageOf(m.getHullSpec().getHullId()) == AssimilationStage.TAKEN) {
+                r.nodes += ResearchConfig.scrapNodesTaken;   // a fixed yield, whatever the hull size
+            } else if (LatticeNodes.roll(m, rng)) {
+                r.nodes++;
+            }
             BrokenWeapons.roll(m, weapon, wing, rng, r.extracted);
             r.fittedReturned += returnFitted(m.getVariant(), cargo);
             if (m.getCaptain() != null && !m.getCaptain().isDefault()) m.setCaptain(null);

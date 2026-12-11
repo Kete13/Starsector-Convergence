@@ -59,5 +59,9 @@
 	# lattice reserve it works at 10% and deals half damage). Days until the yard is done:
 	"recoverDays":20,
 	# Dormant Lattice Nodes per extracted weapon, times 1 for small, 2 for medium (and every wing), 3 for large
-	"brokenNodeCost":1
+	"brokenNodeCost":1,
+
+	# Scrapping Convergence ships at the Academy: Bound and Converged ships roll for a node as if destroyed in battle
+	# (nodeDrop* above); a Taken ship always gives this many, whatever its size
+	"scrapNodesTaken":1
 }
