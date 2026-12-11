@@ -1,7 +1,7 @@
 {
 	"id":"conv_exp_echo_s",  # EXPERIMENTAL weapon, built into Bound and Converged hulls (tools/convergence_loadout.py), never sold or dropped (tag conv_experimental); see docs/experimental-weapons.md
 	"specClass":"projectile",
-	"type":"ENERGY",
+	"type":"BALLISTIC",
 	"size":"SMALL",
 	"turretSprite":"graphics/weapons/convergence/experimental/turret_echo_small.png",
 	"turretGlowSprite":"graphics/weapons/convergence/experimental/turret_echo_small_glow.png",

@@ -1,7 +1,7 @@
 {
 	"id":"conv_exp_implosion_l",  # EXPERIMENTAL weapon, built into Bound and Converged hulls (tools/convergence_loadout.py), never sold or dropped (tag conv_experimental); see docs/experimental-weapons.md
 	"specClass":"projectile",
-	"type":"ENERGY",
+	"type":"BALLISTIC",
 	"size":"LARGE",
 	"turretSprite":"graphics/weapons/convergence/experimental/turret_implosion_large.png",
 	"turretGlowSprite":"graphics/weapons/convergence/experimental/turret_implosion_large_glow.png",
