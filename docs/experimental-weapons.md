@@ -43,16 +43,16 @@ Experimental weapons don't get the Convergence weapons' hull and armour bonus or
 
 | Weapon | Id | Stats (all medium energy) | Colour |
 |---|---|---|---|
-| Recursion Cannon | `conv_exp_recursion` | 750 range, 350 damage, 1 shot/s, 13 OP | crimson |
-| Bifurcation Lance | `conv_exp_bifurcation` | 900 range, 600 damage split into 8 × 75, 0.8 shots/s, 13 OP | crimson |
-| Echo Cannon | `conv_exp_echo` | 750 range, 150 damage + 2 echoes × 300 (speed 900, echoes 1600), one shot per 1.5 s, 12 OP | crimson |
-| Predatory Munitions | `conv_exp_predatory` | 700 range, 220 damage, 2.2 shots/s, 12 OP | crimson |
-| Synaptic Discharge | `conv_exp_synaptic` | 700 range, 300 damage + 300 EMP, 1 shot/s, 13 OP | crimson |
-| Entanglement Beam | `conv_exp_entanglement` | beam, 900 range, 250 dps, 12 OP | crimson |
-| Consumption Ray | `conv_exp_consumption` | beam, 700 range, 400 dps, 14 OP | crimson |
-| Lattice Seeder | `conv_exp_seeder` | 750 range, 180 damage, 1.67 shots/s, 12 OP | crimson |
-| Implosion Mortar | `conv_exp_implosion` | 1000 range, 600 damage, one shot per 1.6 s, 13 OP | crimson |
-| Dormant Swarm | `conv_exp_swarm` | 800 range, bursts of 4 × 160, one burst per 2.05 s, 12 OP | crimson |
+| Recursion Cannon | `conv_exp_recursion` | 825 range, 350 damage, 1 shot/s, 13 OP | crimson |
+| Bifurcation Lance | `conv_exp_bifurcation` | 990 range, 600 damage split into 8 × 75, 0.8 shots/s, 13 OP | crimson |
+| Echo Cannon | `conv_exp_echo` | 825 range, 150 damage + 2 echoes × 300 (speed 900, echoes 1600), one shot per 1.5 s, 12 OP | crimson |
+| Predatory Munitions | `conv_exp_predatory` | 770 range, 220 damage, 2.2 shots/s, 12 OP | crimson |
+| Synaptic Discharge | `conv_exp_synaptic` | 770 range, 300 damage + 300 EMP, 1 shot/s, 13 OP | crimson |
+| Entanglement Beam | `conv_exp_entanglement` | beam, 990 range, 250 dps, 12 OP | crimson |
+| Consumption Ray | `conv_exp_consumption` | beam, 770 range, 400 dps, 14 OP | crimson |
+| Lattice Seeder | `conv_exp_seeder` | 825 range, 180 damage, 1.67 shots/s, 12 OP | crimson |
+| Implosion Mortar | `conv_exp_implosion` | 1100 range, 600 damage, one shot per 1.6 s, 13 OP | crimson |
+| Dormant Swarm | `conv_exp_swarm` | 880 range, bursts of 4 × 160, one burst per 2.05 s, 12 OP | crimson |
 
 Projectile behaviours run in `ExperimentalShots`, one engine plugin. `onFireEffect` is declared in the **.proj** file: Starsector reads onFire hooks from the projectile spec, and ignores them in a .wpn. Projectiles it spawns never start a behaviour of their own (a `spawning` flag plus a weak set of spawned children); at most 300 behaviours run at once. Nodes (`LatticeNodes`, max 150, 5 per ship) and spores (`SwarmOnFire.Field`, max 60) are drawn effects, not entities. Children that need their own speed, sprite or guidance spawn from hidden weapons (`conv_exp_echo_ghost`, `conv_exp_swarm_wake`, `conv_exp_f_brood_seeker`); never spawn by projectile spec id alone, as such a shot has no speed or range and vanishes at once.
 
@@ -111,7 +111,7 @@ Recursion; Lattice Infection; Collective Intelligence; Predation; Anomalous Warf
 ## In the campaign
 Bound and Converged hulls carry the experimental weapons as built-ins. `tools/convergence_loadout.py` (`with_experimental`) swaps whole groups of matching slots (every slot that got the same Convergence weapon) for experimental ones until at least half of each hull's built-in weapons are experimental: medium groups first, then large, then small, larger groups first, so the fewest and biggest mounts change and small point-defence mounts are kept where they can be. Different groups of one size get different weapons where there are enough. Across the 226 Bound and Converged hulls the share runs from 50% to 100% (median 75%), and every experimental weapon appears. Taken hulls keep vanilla weapons; Severed hulls have ordinary mounts.
 
-Because the medium weapons don't fit every slot, four have **small** versions (Echo, Predatory, Seeder, Synaptic: about 40% of the medium's damage, 600 range, 6 OP; the small Seeder's nodes are half strength) and four have **large** ones (Recursion, Bifurcation, Implosion, Consumption: about 2.3× the damage, 900–1200 range, 25–26 OP; the large Implosion's fold is 1.4× the radius). Ids end `_s` and `_l`.
+Because the medium weapons don't fit every slot, four have **small** versions (Echo, Predatory, Seeder, Synaptic: about 40% of the medium's damage, 660 range, 6 OP; the small Seeder's nodes are half strength) and four have **large** ones (Recursion, Bifurcation, Implosion, Consumption: about 2.3× the damage, 990–1320 range, 25–26 OP; the large Implosion's fold is 1.4× the radius). Ids end `_s` and `_l`.
 
 Bound and Converged **carriers** have every free bay built in with an experimental wing (`builtInWings`, `experimental_wings`: no OP, no refit choice), cycling fighter, bomber and interceptor from a per-hull start, so a two-bay carrier fields two roles and a three-bay one all three. No vanilla fighters fly from a Bound or Converged ship: wings the vanilla hull builds in (the Tempest's Terminator, the Venture's mining drone) are removed (`removeBuiltInWings`) and their bays get experimental wings too, and a ship that advances to Bound or Converged loses any fitted wings (`ShipAssimilation.setStage`). Their variants list no wings. 24 carriers, every wing used; Taken carriers keep ordinary wings. The test missions' Herons use a test skin (`conv_exp_heron_converged`) with free bays, so they keep their hand-picked wings.
 
