@@ -1,6 +1,7 @@
 {
 	"id":"conv_exp_recursion_l",  # EXPERIMENTAL weapon, built into Bound and Converged hulls (tools/convergence_loadout.py), never sold or dropped (tag conv_experimental); see docs/experimental-weapons.md
 	"specClass":"projectile",
+	"everyFrameEffect":"kete.convergence.combat.ShotImpacts$Hook",  # impact bursts for this weapon\'s shots
 	"type":"BALLISTIC",
 	"size":"LARGE",
 	"turretSprite":"graphics/weapons/convergence/experimental/turret_recursion_large.png",

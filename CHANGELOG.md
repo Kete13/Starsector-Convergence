@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- Experimental and Severed weapons' shots end in small impact bursts: on hit, and where a shot ends without hitting (the Bifurcation's split shots no longer just vanish).
+
 ## 0.22.0
 
 ### Experimental weapons and strikecraft

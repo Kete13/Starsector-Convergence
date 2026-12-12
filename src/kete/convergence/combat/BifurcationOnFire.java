@@ -65,8 +65,7 @@ public class BifurcationOnFire implements OnFireEffectPlugin {
             diverge(amount);
             float travelled = Misc.getDistance(origin, shot.getLocation());
             if (generation > 0 && travelled > range) {
-                ExperimentalShots.flash(engine, shot.getLocation(), 12f, ExperimentalShots.severed(weapon));
-                engine.removeEntity(shot);
+                engine.removeEntity(shot);   // ShotImpacts bursts it where it ends
                 return true;
             }
             if (generation >= generations || travelled < SPLIT_AT[generation] * range) return false;
