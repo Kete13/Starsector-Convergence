@@ -68,7 +68,8 @@ public abstract class LatticeStageHullmod extends BaseHullMod {
         if (!rapport) {
             float cur = stats.getMaxCombatReadiness().getModifiedValue();
             float cap = Math.max(0f, 0.7f - c.maxCRPenalty);
-            float target = cap + (1f - k) * Math.max(0f, cur - cap);
+            // a cap of 0 (Converged) is absolute: nothing gets through without a freed captain
+            float target = cap <= 0f ? 0f : cap + (1f - k) * Math.max(0f, cur - cap);
             if (cur > target && cur > 0f) stats.getMaxCombatReadiness().modifyMult(id, target / cur, "Neural lattice");
         }
         stats.getSuppliesPerMonth().modifyPercent(id, c.suppliesPercent * k);
