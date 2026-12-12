@@ -26,6 +26,11 @@ import java.awt.Color;
  */
 public abstract class LatticeStageHullmod extends BaseHullMod {
     private final AssimilationStage stage;
+    private static final String ENGINE_KEY = "conv_lattice_engines";
+    private static final java.awt.Color BOUND_FLAME = new java.awt.Color(235, 85, 70, 255),
+            BOUND_CONTRAIL = new java.awt.Color(150, 45, 40, 120),
+            CONVERGED_FLAME = new java.awt.Color(255, 40, 60, 255),
+            CONVERGED_CONTRAIL = new java.awt.Color(130, 15, 35, 140);
 
     protected LatticeStageHullmod(AssimilationStage stage) {
         this.stage = stage;
@@ -123,6 +128,12 @@ public abstract class LatticeStageHullmod extends BaseHullMod {
         LatticeReserve.regenerate(ship, reserve, amount, c.hullRegenPerSecond * r, c.armorRegenPerSecond * r);
         LatticeReserve.status(ship, reserve);
         LatticeGlow.attach(ship, false);
+        // the lattice burns through the drives: dark crimson flames (Converged deeper than Bound)
+        if (ship.getEngineController() != null) {
+            boolean converged = stage == AssimilationStage.CONVERGED;
+            ship.getEngineController().fadeToOtherColor(ENGINE_KEY, converged ? CONVERGED_FLAME : BOUND_FLAME,
+                    converged ? CONVERGED_CONTRAIL : BOUND_CONTRAIL, 1f, 1f);
+        }
         if (reserve.starving && !ship.getCustomData().containsKey("conv_starved")) {
             // starving: the peak time bonus shrinks with the other bonuses (Convergence weapons check the reserve themselves)
             ship.setCustomData("conv_starved", Boolean.TRUE);

@@ -55,20 +55,70 @@ def strength(r, g, b, severed):
     return min(1.0, (s - 0.4) * 1.6) * min(1.0, v * 1.3)
 
 
-def mask(sprite_path, severed, dense=False):
-    im = Image.open(sprite_path).convert("RGBA")
+def relaxed(r, g, b, severed):
+    """A looser test for art whose lattice is small or dim (frigates, most Severed hulls): darker and less saturated
+    lattice still counts. Its strength is scaled up afterwards so the brightest of it glows fully."""
+    h, s, v = colorsys.rgb_to_hsv(r / 255.0, g / 255.0, b / 255.0)
+    h *= 360.0
+    if severed:
+        if not (70.0 < h < 180.0) or s < 0.3 or v < 0.2:
+            return 0.0
+    elif not (h < 22.0 or h > 335.0) or s < 0.4 or v < 0.22 or r < 1.6 * max(g, 1):
+        return 0.0
+    return s * v
+
+
+# a mask with fewer lit pixels than this isn't written: the ship gets the outline glow instead
+FAINT = 20
+
+# below this share of the hull's pixels, the lattice is too faint to glow: the looser test (and, for Severed hulls,
+# the lattice of the same hull's Converged sprite) fills in
+MIN_SHARE = 0.01
+
+
+def raw_mask(im, test):
     w, h = im.size
     px = im.load()
     m = Image.new("L", (w, h), 0)
     mp = m.load()
+    peak, lit, solid = 0.0, 0, 0
+    vals = {}
     for y in range(h):
         for x in range(w):
             r, g, b, a = px[x, y]
             if a < 96:
                 continue
-            k = strength(r, g, b, severed)
+            solid += 1
+            k = test(r, g, b)
             if k > 0:
-                mp[x, y] = int(255 * k * a / 255.0)
+                vals[(x, y)] = k * a / 255.0
+                peak = max(peak, k)
+                lit += 1
+    return m, mp, vals, peak, lit, solid
+
+
+def mask(sprite_path, severed, dense=False):
+    im = Image.open(sprite_path).convert("RGBA")
+    w, h = im.size
+    m, mp, vals, peak, lit, solid = raw_mask(im, lambda r, g, b: strength(r, g, b, severed))
+    for (x, y), k in vals.items():
+        mp[x, y] = int(255 * k)
+    if lit < MIN_SHARE * solid:
+        _, _, loose, lpeak, llit, _ = raw_mask(im, lambda r, g, b: relaxed(r, g, b, severed))
+        for (x, y), k in loose.items():
+            mp[x, y] = max(mp[x, y], int(255 * min(1.0, k / max(lpeak, 1e-6))))
+        lit = max(lit, llit)
+        conv = sprite_path.replace("hybrid.png", "converged.png")
+        if severed and lit < MIN_SHARE * solid and conv != sprite_path and os.path.exists(conv):
+            ci = Image.open(conv).convert("RGBA")
+            if ci.size == im.size:
+                _, _, cv, cpeak, _, _ = raw_mask(ci, lambda r, g, b: strength(r, g, b, False))
+                if not cv:
+                    _, _, cv, cpeak, _, _ = raw_mask(ci, lambda r, g, b: relaxed(r, g, b, False))
+                a = im.getchannel("A").load()
+                for (x, y), k in cv.items():
+                    if a[x, y] >= 96:
+                        mp[x, y] = max(mp[x, y], int(255 * min(1.0, k / max(cpeak, 1e-6))))
     small = m.resize((max(1, int(w * SCALE)), max(1, int(h * SCALE))), Image.LANCZOS)
     # a bright core, plus a bloom that spills onto the hull around the lattice (light added onto red lattice
     # barely shows; on the grey hull beside it, it does). Severed nodes are small, so their bloom is wider.
@@ -118,6 +168,7 @@ def glow_path(sprite):
 
 def main(argv):
     force = "--force" in argv
+    refresh_faint = False
     all_skins = skins()
     if "--preview" in argv:
         i = argv.index("--preview")
@@ -160,9 +211,15 @@ def main(argv):
         if not os.path.exists(src):
             print("missing sprite for", sid, sprite)
             continue
-        if os.path.exists(dst) and os.path.exists(os.path.join(ROOT, dead_path(sprite))) and not force:
+        if (os.path.exists(dst) or not refresh_faint) and os.path.exists(os.path.join(ROOT, dead_path(sprite))) and not force:
             continue
-        mask(src, severed).save(dst, optimize=True)
+        g = mask(src, severed)
+        if sum(g.getchannel("A").histogram()[20:]) < FAINT:
+            # no lattice to speak of: no mask, so the game draws the faint outline instead (LatticeGlow)
+            if os.path.exists(dst):
+                os.remove(dst)
+        else:
+            g.save(dst, optimize=True)
         drained(src).save(os.path.join(ROOT, dead_path(sprite)), optimize=True)
         made += 1
     print("glow masks written:", made, "of", len(done))
