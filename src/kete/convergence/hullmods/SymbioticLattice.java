@@ -24,7 +24,14 @@ public class SymbioticLattice extends BaseHullMod {
         stats.getArmorBonus().modifyPercent(id, LatticeConfig.hybridArmorPercent);
         stats.getFluxDissipation().modifyPercent(id, LatticeConfig.hybridFluxDissipationPercent);
         stats.getMinCrewMod().modifyMult(id, LatticeConfig.MIN_CREW_MULT);
+        // Severed ships never take D-mods: none from being disabled, and any that get on anyway come off in the campaign
+        stats.getDynamic().getMod(com.fs.starfarer.api.impl.campaign.ids.Stats.DMOD_ACQUIRE_PROB_MOD).modifyMult(id, 0f);
         kete.convergence.research.SeveredCrew.apply(stats, id);
+    }
+
+    @Override
+    public void advanceInCampaign(com.fs.starfarer.api.fleet.FleetMemberAPI member, float amount) {
+        kete.convergence.Guard.run("keeping Severed ships free of D-mods", () -> kete.convergence.research.Hybrids.keepPristine(member));
     }
 
     @Override
@@ -58,6 +65,7 @@ public class SymbioticLattice extends BaseHullMod {
                 Math.round((1f - LatticeConfig.MIN_CREW_MULT) * 100f) + "%");
         tooltip.addPara("Armour rating increased by %s.", sub, Misc.getHighlightColor(),
                 Math.round(LatticeConfig.hybridArmorPercent) + "%");
+        tooltip.addPara("The lattice mends what it holds: the ship %s.", sub, Misc.getHighlightColor(), "never suffers D-mods");
         tooltip.addPara("Repairs %s of maximum hull and restores %s of each armour cell's maximum per second in combat.",
                 sub, Misc.getHighlightColor(),
                 LatticeStageHullmod.pct(LatticeConfig.hybridHullRegenPerSecond),

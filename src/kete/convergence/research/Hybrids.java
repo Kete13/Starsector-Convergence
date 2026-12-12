@@ -23,9 +23,60 @@ public final class Hybrids {
         return e != null && e.hybrid() != null;
     }
 
+    /** True if this is a Severed hull (or its D version). */
+    public static boolean isSevered(ShipVariantAPI v) {
+        if (v == null || v.getHullSpec() == null) return false;
+        com.fs.starfarer.api.combat.ShipHullSpecAPI h = v.getHullSpec();
+        if (h.isDHull() && h.getDParentHull() != null) h = h.getDParentHull();
+        return h.hasTag("conv_hybrid_hull");
+    }
+
+    /** Takes every D-mod off the variant and restores its hull from the D version; true if anything changed. */
+    static boolean removeDMods(ShipVariantAPI v) {
+        boolean changed = false;
+        for (String id : new java.util.ArrayList<>(v.getPermaMods())) {
+            com.fs.starfarer.api.loading.HullModSpecAPI spec = Global.getSettings().getHullModSpec(id);
+            if (spec != null && spec.hasTag(com.fs.starfarer.api.impl.campaign.ids.Tags.HULLMOD_DMOD)) {
+                v.removePermaMod(id);
+                v.removeMod(id);
+                changed = true;
+            }
+        }
+        if (v.getHullSpec().isDHull() && v.getHullSpec().getDParentHull() != null) {
+            v.setHullSpecAPI(v.getHullSpec().getDParentHull());
+            changed = true;
+        }
+        return changed;
+    }
+
+    /** Severed ships never carry D-mods: strips any a Severed ship has picked up (recovery, battle damage, old saves). */
+    public static void keepPristine(FleetMemberAPI m) {
+        if (m == null || !isSevered(m.getVariant())) return;
+        ShipVariantAPI v = m.getVariant();
+        boolean any = v.getHullSpec().isDHull();
+        if (!any) {
+            for (String id : v.getPermaMods()) {
+                com.fs.starfarer.api.loading.HullModSpecAPI spec = Global.getSettings().getHullModSpec(id);
+                if (spec != null && spec.hasTag(com.fs.starfarer.api.impl.campaign.ids.Tags.HULLMOD_DMOD)) {
+                    any = true;
+                    break;
+                }
+            }
+        }
+        if (!any) return;
+        v = v.clone();
+        removeDMods(v);
+        v.setSource(VariantSource.REFIT);
+        float cr = m.getRepairTracker().getCR();
+        m.setVariant(v, false, true);
+        m.updateStats();
+        m.getRepairTracker().setCR(Math.min(cr, m.getRepairTracker().getMaxCR()));
+        log.info("Convergence: removed D-mods from Severed ship " + m.getShipName());
+    }
+
     /**
-     * Swaps the hull for its Severed version, keeping fitted and permanent hullmods
-     * (D-mods), fighter wings, name and CR. Every weapon is lost: the Convergence
+     * Swaps the hull for its Severed version, keeping fitted hullmods (but no D-mods: Severed ships never have
+     * any), fighter wings, name and CR. Every weapon is lost: the Convergence
      * weapons were part of the lattice, and the Severed hull has ordinary mounts.
      */
     public static void convert(FleetMemberAPI m) {
@@ -44,6 +95,7 @@ public final class Hybrids {
             v.removePermaMod(ConvIds.LATTICE_MODS[i]);
             v.removeMod(ConvIds.LATTICE_MODS[i]);
         }
+        removeDMods(v);
         v.setSource(VariantSource.REFIT);
         m.setVariant(v, false, true);
         m.updateStats();
