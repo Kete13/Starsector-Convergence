@@ -20,8 +20,3 @@
     Convergence's logistics pays.
 - **Missiles.** Experimental (and Severed) missile weapons; there are none yet, so Severed loadouts keep vanilla
   missiles.
-
-## Before the next release
-
-- Remove the Test mode toggle from the mod menu (LunaLib, Encounters tab).
-- Decide how the experimental content is handled in the release.

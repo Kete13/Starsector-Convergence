@@ -53,12 +53,7 @@ def markers(d):
 # ------------------------------------------------------------------ Encounters
 T = "Encounters"
 header("conv_h_general", "General", T)
-# Test mode is in the menu for playtesting; take it out again before a release (spawning.json also sets it).
-field("conv_testMode", "Test mode", "Boolean", SP["testMode"],
-      "For playtesting. Every chance becomes certain, cooldowns are skipped, any unsettled system counts as fully remote, "
-      "every unclaimed system becomes a Convergence system, the captain discovery is certain and every Academy wait is 1 day. "
-      "Every Academy job costs 1 Dormant Lattice Node and credits drop to 1, and broken experimental weapons always drop. "
-      "Takes effect on the next load.", T)
+# Test mode is not in the menu in releases (spawning.json "testMode" still sets it for development).
 field("conv_minDistanceLY", "Minimum distance from settled space (LY)", "Double", SP["minDistanceLY"],
       "No Convergence encounters closer than this to the nearest system with a market of size 3 or more.", T, 0, 50)
 field("conv_fullDistanceLY", "Full-strength distance (LY)", "Double", SP["fullDistanceLY"],

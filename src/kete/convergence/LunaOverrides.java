@@ -61,7 +61,7 @@ public final class LunaOverrides implements LunaSettingsListener {
 
     static void apply() {
         // Encounters
-        SpawnConfig.testMode = b("conv_testMode", SpawnConfig.testMode);
+        // test mode is not offered in the menu in releases: spawning.json alone sets it
         SpawnConfig.minDistanceLY = f("conv_minDistanceLY", SpawnConfig.minDistanceLY);
         SpawnConfig.fullDistanceLY = f("conv_fullDistanceLY", SpawnConfig.fullDistanceLY);
         SpawnConfig.maxActiveFleets = i("conv_maxActiveFleets", SpawnConfig.maxActiveFleets);
