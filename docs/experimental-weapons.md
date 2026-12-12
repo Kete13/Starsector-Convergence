@@ -54,6 +54,8 @@ Experimental weapons don't get the Convergence weapons' hull and armour bonus or
 | Implosion Mortar | `conv_exp_implosion` | 1100 range, 600 damage, one shot per 1.6 s, 13 OP | crimson |
 | Dormant Swarm | `conv_exp_swarm` | 880 range, bursts of 4 × 160, one burst per 2.05 s, 12 OP | crimson |
 
+**Impacts.** Every experimental and Severed projectile ends in a small burst in its own colours (`ShotImpacts`, hooked in as each projectile weapon's `everyFrameEffect`): a hit bursts where it struck, and a shot that ends without hitting (end of range, or removed by an effect, like the Bifurcation's split shots at the weapon's range) fizzles in a smaller one as it fades, so no sprite just vanishes. Bursts scale with damage. The Implosion Mortar and Dormant Swarm keep their own endings, and fighters' guns are left out.
+
 **Barrels.** The large Bifurcation and Recursion fire from two barrels in turn (the Bifurcation's twin prongs, the Recursion's twin muzzles); damage and rate of fire are unchanged.
 
 **Mounts.** Half are ballistic, half energy, at every size: ballistic are Recursion (medium, large), Echo (small, medium), Predatory (small, medium), Implosion (medium, large) and Dormant Swarm (medium); energy are Bifurcation (medium, large), Synaptic (small, medium), Lattice Seeder (small, medium), Entanglement (medium) and Consumption (medium, large), the two beams among them. On Bound and Converged ships they are built in, so the type only decides which slots their Severed versions fit and which ballistic or energy bonuses apply. Damage follows the type, as in vanilla: Recursion, Echo and Predatory deal kinetic damage (Recursion's fragments too), Implosion and Dormant Swarm high explosive (Implosion's crush too); the energy weapons stay energy.
