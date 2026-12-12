@@ -1,0 +1,71 @@
+{
+	"variantId": "conv_executor_hybrid_Standard",
+	"hullId": "conv_executor_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 50,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 000": "conv_sev_bifurcation_l",
+				"WS 001": "conv_sev_bifurcation_l"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 002": "conv_sev_consumption",
+				"WS 003": "conv_sev_consumption",
+				"WS 006": "conv_sev_consumption",
+				"WS 007": "conv_sev_consumption"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 004": "conv_sev_predatory",
+				"WS 005": "conv_sev_predatory"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 008": "conv_sev_echo",
+				"WS 009": "conv_sev_echo",
+				"WS 010": "conv_sev_echo",
+				"WS 011": "conv_sev_echo"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 012": "squall",
+				"WS 013": "squall"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 014": "ioncannon",
+				"WS 015": "ioncannon",
+				"WS 016": "ioncannon",
+				"WS 017": "ioncannon"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

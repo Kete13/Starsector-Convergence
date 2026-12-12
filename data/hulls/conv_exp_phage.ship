@@ -1,0 +1,64 @@
+{
+    "bounds": [
+        2.0,
+        4.0,
+        10.0,
+        2.0,
+        11.0,
+        1.0,
+        8.0,
+        -2.0,
+        1.0,
+        -2.0,
+        -10.0,
+        1.0,
+        1.0,
+        4.0
+    ],
+    "center": [
+        12.0,
+        12.0
+    ],
+    "collisionRadius": 13,
+    "coversColor": "",
+    "engineSlots": [
+        {
+            "angle": 180,
+            "contrailSize": 24,
+            "length": 8,
+            "location": [
+                -8.0,
+                0
+            ],
+            "style": "HIGH_TECH",
+            "width": 4
+        }
+    ],
+    "height": 24,
+    "hullId": "conv_exp_phage",
+    "hullName": "Phage",
+    "hullSize": "FIGHTER",
+    "shieldCenter": [
+        0,
+        0
+    ],
+    "shieldRadius": 13,
+    "spriteName": "graphics/ships/convergence/fighters/conv_phage.png",
+    "style": "HIGH_TECH",
+    "viewOffset": 0,
+    "weaponSlots": [
+        {
+            "angle": 0,
+            "arc": 60,
+            "id": "WS 001",
+            "locations": [
+                4.4,
+                0
+            ],
+            "mount": "HIDDEN",
+            "size": "SMALL",
+            "type": "ENERGY"
+        }
+    ],
+    "width": 24
+}

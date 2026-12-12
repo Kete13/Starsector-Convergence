@@ -1,0 +1,42 @@
+{
+	"variantId": "conv_exp_swarm_medusa",
+	"hullId": "conv_exp_medusa_converged",
+	"displayName": "Dormant Swarm Test",
+	"fluxCapacitors": 0,
+	"fluxVents": 15,
+	"hullMods": [],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": false,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 006": "conv_exp_swarm",
+				"WS 007": "conv_exp_swarm"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "conv_amblaster",
+				"WS 002": "conv_amblaster",
+				"WS 003": "conv_amblaster",
+				"WS 004": "conv_amblaster",
+				"WS 005": "conv_amblaster"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 008": "conv_railgun",
+				"WS 009": "conv_railgun"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

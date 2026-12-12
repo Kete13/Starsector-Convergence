@@ -1,0 +1,33 @@
+{
+	"variantId": "conv_gremlin_luddic_path_hybrid_Standard",
+	"hullId": "conv_gremlin_luddic_path_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 7,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 000": "conv_sev_predatory_s",
+				"WS 001": "conv_sev_predatory_s"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 002": "annihilator",
+				"WS 003": "annihilator"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

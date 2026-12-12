@@ -1,0 +1,36 @@
+{
+	"variantId": "conv_invictus_hybrid_Standard",
+	"hullId": "conv_invictus_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 0,
+	"hullMods": [],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 000": "conv_sev_implosion_l",
+				"WS 001": "conv_sev_implosion_l",
+				"WS 002": "conv_sev_implosion_l",
+				"WS 003": "conv_sev_implosion_l",
+				"WS 005": "conv_sev_implosion_l",
+				"WS 006": "conv_sev_implosion_l",
+				"WS 008": "conv_sev_implosion_l",
+				"WS 009": "conv_sev_implosion_l"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 004": "hurricane"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

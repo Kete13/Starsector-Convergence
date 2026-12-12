@@ -15,16 +15,16 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 004": "conv_heavyblaster"
+				"WS 004": "conv_exp_seeder"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "conv_ioncannon",
-				"WS 002": "conv_ioncannon",
-				"WS 003": "conv_ioncannon"
+				"WS 001": "conv_exp_seeder_s",
+				"WS 002": "conv_exp_seeder_s",
+				"WS 003": "conv_exp_seeder_s"
 			}
 		},
 		{

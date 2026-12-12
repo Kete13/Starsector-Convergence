@@ -16,13 +16,13 @@
 		"conv_lattice_2"
 	],
 	"builtInWeapons": {
-		"WS 006": "conv_pulselaser",
-		"WS 007": "conv_pulselaser",
-		"WS 001": "conv_amblaster",
-		"WS 002": "conv_amblaster",
-		"WS 003": "conv_amblaster",
-		"WS 004": "conv_amblaster",
-		"WS 005": "conv_amblaster",
+		"WS 006": "conv_exp_swarm",
+		"WS 007": "conv_exp_swarm",
+		"WS 001": "conv_exp_seeder_s",
+		"WS 002": "conv_exp_seeder_s",
+		"WS 003": "conv_exp_seeder_s",
+		"WS 004": "conv_exp_seeder_s",
+		"WS 005": "conv_exp_seeder_s",
 		"WS 008": "conv_railgun",
 		"WS 009": "conv_railgun"
 	},

@@ -16,18 +16,18 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 005": "conv_gravitonbeam",
-				"WS 006": "conv_gravitonbeam",
-				"WS 009": "conv_gravitonbeam"
+				"WS 005": "conv_exp_synaptic",
+				"WS 006": "conv_exp_synaptic",
+				"WS 009": "conv_exp_synaptic"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 007": "conv_flak",
-				"WS 008": "conv_flak",
-				"WS 013": "conv_flak"
+				"WS 007": "conv_exp_predatory",
+				"WS 008": "conv_exp_predatory",
+				"WS 013": "conv_exp_predatory"
 			}
 		},
 		{
@@ -42,11 +42,11 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 003": "conv_ioncannon",
-				"WS 004": "conv_ioncannon",
-				"WS 010": "conv_ioncannon",
-				"WS 011": "conv_ioncannon",
-				"WS 012": "conv_ioncannon"
+				"WS 003": "conv_exp_predatory_s",
+				"WS 004": "conv_exp_predatory_s",
+				"WS 010": "conv_exp_predatory_s",
+				"WS 011": "conv_exp_predatory_s",
+				"WS 012": "conv_exp_predatory_s"
 			}
 		}
 	],

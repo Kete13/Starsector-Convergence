@@ -1,0 +1,16 @@
+{
+	"variantId": "conv_phantom_hybrid_Standard",
+	"hullId": "conv_phantom_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 16,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [],
+	"goalVariant": true,
+	"quality": 0
+}

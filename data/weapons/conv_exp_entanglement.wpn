@@ -1,0 +1,24 @@
+{
+	"specClass":"beam",
+	"id":"conv_exp_entanglement",  # EXPERIMENTAL weapon, built into Bound and Converged hulls (tools/convergence_loadout.py), never sold or dropped (tag conv_experimental); see docs/experimental-weapons.md
+	"beamEffect":"kete.convergence.combat.EntanglementBeamEffect",
+	"type":"ENERGY",
+	"size":"MEDIUM",
+	"displayArcRadius":500,
+	"turretSprite":"graphics/weapons/convergence/experimental/turret_entanglement_medium.png",
+	"turretGlowSprite":"graphics/weapons/convergence/experimental/turret_entanglement_medium_glow.png",
+	"hardpointSprite":"graphics/weapons/convergence/experimental/turret_entanglement_medium.png",
+	"hardpointGlowSprite":"graphics/weapons/convergence/experimental/turret_entanglement_medium_glow.png",
+	"turretOffsets":[16, 0],
+	"turretAngleOffsets":[0],
+	"hardpointOffsets":[16, 0],
+	"hardpointAngleOffsets":[0],
+	"fringeColor":[255,60,80,255],
+	"coreColor":[255,215,220,255],
+	"glowColor":[255,60,80,255],
+	"width":26.0,
+	"textureType":["graphics/weapons/convergence/experimental/beam_entanglement_fringe.png","graphics/weapons/convergence/experimental/beam_entanglement_core.png"],  # B1: braided filaments, slowly binding
+	"textureScrollSpeed":120.0,
+	"pixelsPerTexel":2.0,
+	"fireSoundTwo":"graviton_beam_loop",
+}

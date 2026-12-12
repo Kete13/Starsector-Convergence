@@ -1,0 +1,36 @@
+{
+	"variantId": "conv_centurion_hybrid_Standard",
+	"hullId": "conv_centurion_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 6,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "conv_sev_echo_s",
+				"WS 002": "conv_sev_echo_s",
+				"WS 004": "conv_sev_echo_s",
+				"WS 005": "conv_sev_echo_s",
+				"WS 006": "conv_sev_echo_s",
+				"WS 007": "conv_sev_echo_s"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 003": "annihilator"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

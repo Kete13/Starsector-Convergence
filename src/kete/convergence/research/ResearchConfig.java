@@ -34,6 +34,11 @@ public final class ResearchConfig {
     public static float crewChancePerCaptain = 0.1f, crewChancePerSpareSlot = 0.6f;
     public static int nodesFrigate = 1, nodesDestroyer = 2, nodesCruiser = 4, nodesCapital = 8;
     public static float nodeDropConverged = 0.45f, nodeDropBound = 0.14f, nodeDropTaken = 0f;
+    // restoring broken experimental weapons (BrokenWeapons): days, and nodes per size step (small 1x, medium 2x, large 3x)
+    public static float recoverDays = 20f;
+    public static int brokenNodeCost = 1;
+    /** Dormant Lattice Nodes a Taken ship gives when scrapped at the Academy, whatever its size. */
+    public static int scrapNodesTaken = 1;
 
     private ResearchConfig() {}
 
@@ -86,6 +91,9 @@ public final class ResearchConfig {
             nodeDropConverged = (float) j.optDouble("nodeDropConverged", nodeDropConverged);
             nodeDropBound = (float) j.optDouble("nodeDropBound", nodeDropBound);
             nodeDropTaken = (float) j.optDouble("nodeDropTaken", nodeDropTaken);
+            recoverDays = (float) j.optDouble("recoverDays", recoverDays);
+            brokenNodeCost = Math.max(0, j.optInt("brokenNodeCost", brokenNodeCost));
+            scrapNodesTaken = Math.max(0, j.optInt("scrapNodesTaken", scrapNodesTaken));
         } catch (Exception ex) {
             log.error("Convergence: could not load " + PATH + ", using defaults", ex);
             kete.convergence.Guard.notice("config:" + PATH, "The Convergence couldn't read " + PATH + " and is using its default research settings. "

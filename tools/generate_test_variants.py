@@ -94,7 +94,8 @@ def build_variant(variant_id, hull_id, spec, display, convergence, pick_key):
         groups.setdefault(w, {})[sid] = w
     weapon_groups = [{"autofire": True, "mode": "ALTERNATING" if w.replace("conv_", "") in MISSILES else "LINKED",
                       "weapons": g} for w, g in groups.items()]
-    free_bays = max(0, spec["bays"] - len(spec["wings_builtin"]))
+    # Bound and Converged carriers have every free bay built in with an experimental wing (stage skins)
+    free_bays = 0 if convergence else max(0, spec["bays"] - len(spec["wings_builtin"]))
     return {
         "variantId": variant_id,
         "hullId": hull_id,

@@ -16,25 +16,25 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 006": "conv_gravitonbeam",
-				"WS 007": "conv_gravitonbeam",
-				"WS 008": "conv_gravitonbeam",
-				"WS 009": "conv_gravitonbeam"
+				"WS 006": "conv_exp_bifurcation",
+				"WS 007": "conv_exp_bifurcation",
+				"WS 008": "conv_exp_bifurcation",
+				"WS 009": "conv_exp_bifurcation"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "conv_amblaster",
-				"WS 002": "conv_amblaster",
-				"WS 003": "conv_amblaster",
-				"WS 004": "conv_amblaster",
-				"WS 005": "conv_amblaster",
-				"WS 010": "conv_amblaster",
-				"WS 011": "conv_amblaster",
-				"WS 012": "conv_amblaster",
-				"WS 013": "conv_amblaster"
+				"WS 001": "conv_exp_synaptic_s",
+				"WS 002": "conv_exp_synaptic_s",
+				"WS 003": "conv_exp_synaptic_s",
+				"WS 004": "conv_exp_synaptic_s",
+				"WS 005": "conv_exp_synaptic_s",
+				"WS 010": "conv_exp_synaptic_s",
+				"WS 011": "conv_exp_synaptic_s",
+				"WS 012": "conv_exp_synaptic_s",
+				"WS 013": "conv_exp_synaptic_s"
 			}
 		}
 	],

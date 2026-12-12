@@ -1,0 +1,22 @@
+{
+	"variantId": "conv_mudskipper2_hybrid_Standard",
+	"hullId": "conv_mudskipper2_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 2,
+	"hullMods": [],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 002": "conv_sev_implosion_l"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

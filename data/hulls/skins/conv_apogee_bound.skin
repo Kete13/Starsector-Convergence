@@ -16,11 +16,11 @@
 		"conv_lattice_2"
 	],
 	"builtInWeapons": {
-		"WS 008": "conv_tachyonlance",
-		"WS 009": "conv_hurricane",
-		"WS 001": "conv_pulselaser",
-		"WS 002": "conv_pulselaser",
-		"WS 006": "conv_pulselaser",
+		"WS 008": "conv_exp_consumption_l",
+		"WS 009": "conv_exp_recursion_l",
+		"WS 001": "conv_exp_recursion",
+		"WS 002": "conv_exp_recursion",
+		"WS 006": "conv_exp_recursion",
 		"WS 003": "conv_ioncannon",
 		"WS 004": "conv_ioncannon",
 		"WS 005": "conv_annihilator",

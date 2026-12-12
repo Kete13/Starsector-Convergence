@@ -1,0 +1,44 @@
+{
+	"variantId": "conv_medusa_hybrid_Standard",
+	"hullId": "conv_medusa_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 13,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "conv_sev_synaptic_s",
+				"WS 002": "conv_sev_synaptic_s",
+				"WS 003": "conv_sev_synaptic_s",
+				"WS 004": "conv_sev_synaptic_s",
+				"WS 005": "conv_sev_synaptic_s"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 006": "conv_sev_bifurcation",
+				"WS 007": "conv_sev_bifurcation"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 008": "railgun",
+				"WS 009": "railgun"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

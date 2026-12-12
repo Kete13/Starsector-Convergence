@@ -51,5 +51,17 @@
 	# chance of finding a node in the loot, per Convergence ship destroyed or disabled, by stage
 	"nodeDropConverged":0.45,
 	"nodeDropBound":0.14,
-	"nodeDropTaken":0.0
+	"nodeDropTaken":0.0,
+
+	# Extracted experimental weapons: once the research is done, the experimental weapons and wings on Bound and
+	# Converged ships you defeat drop as extracted items, at vanilla's weapon and wing salvage odds (salvageWeaponProb,
+	# salvageWingProb). The Academy restores each into its Severed version (any ship can mount it, but without a
+	# lattice reserve it works at 10% and deals half damage). Days until the yard is done:
+	"recoverDays":20,
+	# Dormant Lattice Nodes per extracted weapon, times 1 for small, 2 for medium (and every wing), 3 for large
+	"brokenNodeCost":1,
+
+	# Scrapping Convergence ships at the Academy: Bound and Converged ships roll for a node as if destroyed in battle
+	# (nodeDrop* above); a Taken ship always gives this many, whatever its size
+	"scrapNodesTaken":1
 }

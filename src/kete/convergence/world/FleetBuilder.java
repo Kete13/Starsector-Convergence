@@ -204,6 +204,15 @@ public final class FleetBuilder {
         int ships = 0;
         boolean hasOnslaught = false;
         Map<String, String> swaps = new HashMap<>();
+        // every fleet has at least minConvergedPerFleet Converged ships (spawning.json), even over its budget
+        for (int i = 0; i < SpawnConfig.minConvergedPerFleet && ships < Math.max(maxShips, SpawnConfig.minConvergedPerFleet); i++) {
+            Candidate c = convergedCandidate(rng, remaining, disguised ? factionId : null);
+            if (c == null) break;
+            addShip(fleet, c, disguised, swaps, rng);
+            hasOnslaught |= isOnslaught(c);
+            remaining -= c.fp;
+            ships++;
+        }
         while (ships < maxShips) {
             Candidate c = pick(rng, mix, remaining, disguised ? factionId : null);
             if (c == null) break;
@@ -306,6 +315,29 @@ public final class FleetBuilder {
         String shipName = fleet.getFaction().pickRandomShipName(rng);
         if (shipName != null) m.setShipName(shipName);
         m.getRepairTracker().setCR(m.getRepairTracker().getMaxCR());
+    }
+
+    /**
+     * A Converged ship for the guaranteed minimum: one that fits the budget left if any (weighted as usual),
+     * else the cheapest. A disguised fleet takes one that suits its disguise, else any with a look-alike hull
+     * that carries no other faction's livery; null if there is no Converged ship at all.
+     */
+    private static Candidate convergedCandidate(Random rng, float remaining, String disguise) {
+        Candidate c = pickOfStage(rng, AssimilationStage.CONVERGED, remaining, disguise);
+        if (c != null) return c;
+        Candidate best = null, loose = null;
+        for (Candidate o : pool()) {
+            if (o.stage != AssimilationStage.CONVERGED) continue;
+            if (disguise == null) {
+                if (o.reskin) continue;
+                if (best == null || o.fp < best.fp) best = o;
+            } else if (disguiseWeight(o, disguise) > 0f) {
+                if (best == null || o.fp < best.fp) best = o;
+            } else if (o.disguise != null && (o.liveryFaction == null || o.liveryFaction.equals(disguise))) {
+                if (loose == null || o.fp < loose.fp) loose = o;
+            }
+        }
+        return best != null ? best : loose;
     }
 
     /** A plain Convergence Onslaught (not the XIV or another mod's reskin) of any stage. */

@@ -1,0 +1,74 @@
+{
+    "bounds": [
+        6.0,
+        12.0,
+        9.0,
+        11.0,
+        11.0,
+        10.0,
+        12.0,
+        9.0,
+        17.0,
+        2.0,
+        17.0,
+        -2.0,
+        14.0,
+        -6.0,
+        11.0,
+        -9.0,
+        7.0,
+        -11.0,
+        6.0,
+        -11.0,
+        -15.0,
+        0.0,
+        -14.0,
+        1.0
+    ],
+    "center": [
+        18.0,
+        18.0
+    ],
+    "collisionRadius": 19,
+    "coversColor": "",
+    "engineSlots": [
+        {
+            "angle": 180,
+            "contrailSize": 24,
+            "length": 12,
+            "location": [
+                -13.0,
+                0
+            ],
+            "style": "HIGH_TECH",
+            "width": 6
+        }
+    ],
+    "height": 36,
+    "hullId": "conv_sev_inoculator",
+    "hullName": "Inoculator (Severed)",
+    "hullSize": "FIGHTER",
+    "shieldCenter": [
+        0,
+        0
+    ],
+    "shieldRadius": 19,
+    "spriteName": "graphics/ships/convergence/fighters/conv_sev_inoculator.png",
+    "style": "HIGH_TECH",
+    "viewOffset": 0,
+    "weaponSlots": [
+        {
+            "angle": 0,
+            "arc": 5,
+            "id": "WS 001",
+            "locations": [
+                6.8,
+                0
+            ],
+            "mount": "HIDDEN",
+            "size": "SMALL",
+            "type": "MISSILE"
+        }
+    ],
+    "width": 36
+}

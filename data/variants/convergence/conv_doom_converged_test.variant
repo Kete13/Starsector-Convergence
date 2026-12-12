@@ -16,16 +16,16 @@
 			"autofire": true,
 			"mode": "ALTERNATING",
 			"weapons": {
-				"WS 001": "conv_pilum",
-				"WS 002": "conv_pilum"
+				"WS 001": "conv_exp_bifurcation",
+				"WS 002": "conv_exp_bifurcation"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 007": "conv_heavyblaster",
-				"WS 008": "conv_heavyblaster"
+				"WS 007": "conv_exp_recursion",
+				"WS 008": "conv_exp_recursion"
 			}
 		},
 		{
@@ -42,10 +42,10 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 009": "conv_amblaster",
-				"WS 010": "conv_amblaster",
-				"WS 011": "conv_amblaster",
-				"WS 012": "conv_amblaster"
+				"WS 009": "conv_exp_predatory_s",
+				"WS 010": "conv_exp_predatory_s",
+				"WS 011": "conv_exp_predatory_s",
+				"WS 012": "conv_exp_predatory_s"
 			}
 		}
 	],

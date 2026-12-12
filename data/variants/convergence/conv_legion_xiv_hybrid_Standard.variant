@@ -1,0 +1,55 @@
+{
+	"variantId": "conv_legion_xiv_hybrid_Standard",
+	"hullId": "conv_legion_xiv_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 50,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [
+		"conv_sev_ganglion_wing",
+		"conv_sev_inoculator_wing",
+		"conv_sev_phage_wing",
+		"conv_sev_synapse_wing"
+	],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 000": "cyclone",
+				"WS 001": "cyclone"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 002": "conv_sev_swarm",
+				"WS 003": "conv_sev_swarm",
+				"WS 004": "conv_sev_swarm",
+				"WS 005": "conv_sev_swarm",
+				"WS 007": "conv_sev_swarm"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 008": "conv_sev_echo_s",
+				"WS 009": "conv_sev_echo_s",
+				"WS 014": "conv_sev_echo_s",
+				"WS 015": "conv_sev_echo_s",
+				"WS 018": "conv_sev_echo_s",
+				"WS 019": "conv_sev_echo_s",
+				"WS 020": "conv_sev_echo_s",
+				"WS 021": "conv_sev_echo_s"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

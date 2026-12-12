@@ -25,10 +25,10 @@
 	"removeBuiltInMods": [],
 	"removeBuiltInWeapons": [],
 	"builtInWeapons": {
-		"WS 004": "conv_pulselaser",
+		"WS 004": "conv_exp_seeder",
 		"WS 001": "conv_amblaster",
-		"WS 005": "conv_annihilator",
-		"WS 006": "conv_annihilator"
+		"WS 005": "conv_exp_echo_s",
+		"WS 006": "conv_exp_echo_s"
 	},
 	"builtInMods": [
 		"conv_lattice_3"

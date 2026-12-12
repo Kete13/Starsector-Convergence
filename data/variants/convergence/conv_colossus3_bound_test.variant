@@ -16,18 +16,18 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "conv_railgun",
-				"WS 002": "conv_railgun",
-				"WS 003": "conv_railgun",
-				"WS 004": "conv_railgun",
-				"WS 009": "conv_railgun",
-				"WS 010": "conv_railgun",
-				"WS 011": "conv_railgun",
-				"WS 012": "conv_railgun",
-				"WS 013": "conv_railgun",
-				"WS 014": "conv_railgun",
-				"WS 015": "conv_railgun",
-				"WS 016": "conv_railgun"
+				"WS 001": "conv_exp_predatory_s",
+				"WS 002": "conv_exp_predatory_s",
+				"WS 003": "conv_exp_predatory_s",
+				"WS 004": "conv_exp_predatory_s",
+				"WS 009": "conv_exp_predatory_s",
+				"WS 010": "conv_exp_predatory_s",
+				"WS 011": "conv_exp_predatory_s",
+				"WS 012": "conv_exp_predatory_s",
+				"WS 013": "conv_exp_predatory_s",
+				"WS 014": "conv_exp_predatory_s",
+				"WS 015": "conv_exp_predatory_s",
+				"WS 016": "conv_exp_predatory_s"
 			}
 		}
 	],

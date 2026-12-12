@@ -16,14 +16,14 @@
 		"conv_lattice_3"
 	],
 	"builtInWeapons": {
-		"WS 003": "conv_autopulse",
-		"WS 002": "conv_pulselaser",
-		"WS 004": "conv_pulselaser",
+		"WS 003": "conv_exp_recursion_l",
+		"WS 002": "conv_exp_synaptic",
+		"WS 004": "conv_exp_synaptic",
 		"WS 001": "conv_annihilator",
 		"WS 005": "conv_annihilator",
-		"WS 006": "conv_railgun",
-		"WS 007": "conv_railgun",
-		"WS 008": "conv_railgun"
+		"WS 006": "conv_exp_predatory_s",
+		"WS 007": "conv_exp_predatory_s",
+		"WS 008": "conv_exp_predatory_s"
 	},
 	"weaponSlotChanges": {
 		"WS 003": {

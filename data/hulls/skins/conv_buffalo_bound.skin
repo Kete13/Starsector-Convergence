@@ -16,7 +16,7 @@
 		"conv_lattice_2"
 	],
 	"builtInWeapons": {
-		"WS 001": "conv_amblaster"
+		"WS 001": "conv_exp_echo_s"
 	},
 	"weaponSlotChanges": {
 		"WS 001": {

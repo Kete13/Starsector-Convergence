@@ -55,6 +55,12 @@ public class ResearchState implements EveryFrameScript {
     /** Ships being hybridised at the Academy. */
     public final List<FleetMemberAPI> inHybrid = new ArrayList<>();
     public long hybridSince;
+    /** Ships left to be stripped under an earlier test build; they are handed back. Created on first use. */
+    private List<FleetMemberAPI> inRecovery;
+    public long recoverySince;
+    /** Broken experimental weapons (their experimental ids) being restored at the Academy. Created on first use. */
+    private List<String> workshop;
+    public long workshopSince;
 
     /** Fleet member ids of every ship the Convergence has fielded; recovering one yields its woven captain. */
     public final Set<String> convergenceMembers = new HashSet<>();
@@ -499,6 +505,20 @@ public class ResearchState implements EveryFrameScript {
     /** Catatonic captains in the player's fleet: the first subject while carried, plus every woven captain held. */
     public int aboard() {
         return held.size() + (stage == Stage.CARRYING ? 1 : 0);
+    }
+
+    public List<FleetMemberAPI> recovering() {
+        if (inRecovery == null) inRecovery = new ArrayList<>();
+        return inRecovery;
+    }
+
+    public List<String> workshop() {
+        if (workshop == null) workshop = new ArrayList<>();
+        return workshop;
+    }
+
+    public boolean workshopReady() {
+        return !workshop().isEmpty() && daysSince(workshopSince) >= ResearchConfig.days(ResearchConfig.recoverDays);
     }
 
     public boolean hybridReady() {

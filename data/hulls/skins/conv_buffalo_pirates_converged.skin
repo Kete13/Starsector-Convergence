@@ -19,7 +19,7 @@
 	],
 	"removeBuiltInWeapons": [],
 	"builtInWeapons": {
-		"WS 001": "conv_railgun"
+		"WS 001": "conv_exp_echo_s"
 	},
 	"weaponSlotChanges": {
 		"WS 001": {

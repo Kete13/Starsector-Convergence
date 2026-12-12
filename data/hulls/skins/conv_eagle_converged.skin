@@ -16,19 +16,19 @@
 		"conv_lattice_3"
 	],
 	"builtInWeapons": {
-		"WS 005": "conv_gravitonbeam",
-		"WS 006": "conv_gravitonbeam",
-		"WS 007": "conv_heavymortar",
-		"WS 008": "conv_heavymortar",
-		"WS 009": "conv_gravitonbeam",
-		"WS 013": "conv_heavymortar",
+		"WS 005": "conv_exp_bifurcation",
+		"WS 006": "conv_exp_bifurcation",
+		"WS 007": "conv_exp_implosion",
+		"WS 008": "conv_exp_implosion",
+		"WS 009": "conv_exp_bifurcation",
+		"WS 013": "conv_exp_implosion",
 		"WS 001": "conv_annihilator",
 		"WS 002": "conv_annihilator",
-		"WS 003": "conv_ioncannon",
-		"WS 004": "conv_ioncannon",
-		"WS 010": "conv_ioncannon",
-		"WS 011": "conv_ioncannon",
-		"WS 012": "conv_ioncannon"
+		"WS 003": "conv_exp_echo_s",
+		"WS 004": "conv_exp_echo_s",
+		"WS 010": "conv_exp_echo_s",
+		"WS 011": "conv_exp_echo_s",
+		"WS 012": "conv_exp_echo_s"
 	},
 	"weaponSlotChanges": {
 		"WS 005": {

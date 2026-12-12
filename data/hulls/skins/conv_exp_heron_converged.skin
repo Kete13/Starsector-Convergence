@@ -1,0 +1,49 @@
+{
+	# EXPERIMENTAL test skin: the Heron (Converged) with its bays left free for the test missions' hand-picked
+	# wings. Test missions only; nothing spawns it.
+	"baseHullId": "heron",
+	"skinHullId": "conv_exp_heron_converged",
+	"hullName": "Heron (Converged, test)",
+	"incompatibleWithBaseHull": true,
+	"descriptionId": "heron",
+	"descriptionPrefix": "A dark carapace and a dense neural lattice have subsumed almost all of the original architecture. Only the ship's outline remembers what it was.",
+	"tags": [
+		"conv_stage_hull",
+		"conv_stage_3",
+		"conv_experimental"
+	],
+	"tech": "Convergence",
+	"spriteName": "graphics/ships/convergence/heron/converged.png",
+	"restoreToBaseHull": false,
+	"builtInMods": [
+		"conv_lattice_3"
+	],
+	"builtInWeapons": {
+		"WS 005": "conv_exp_implosion",
+		"WS 001": "conv_exp_seeder_s",
+		"WS 002": "conv_exp_seeder_s",
+		"WS 003": "conv_exp_seeder_s",
+		"WS 004": "conv_exp_seeder_s",
+		"WS 009": "conv_exp_seeder_s"
+	},
+	"weaponSlotChanges": {
+		"WS 005": {
+			"type": "BUILT_IN"
+		},
+		"WS 001": {
+			"type": "BUILT_IN"
+		},
+		"WS 002": {
+			"type": "BUILT_IN"
+		},
+		"WS 003": {
+			"type": "BUILT_IN"
+		},
+		"WS 004": {
+			"type": "BUILT_IN"
+		},
+		"WS 009": {
+			"type": "BUILT_IN"
+		}
+	}
+}

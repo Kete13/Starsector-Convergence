@@ -16,36 +16,36 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 008": "conv_tachyonlance"
+				"WS 008": "conv_exp_implosion_l"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "ALTERNATING",
 			"weapons": {
-				"WS 009": "conv_cyclone"
+				"WS 009": "conv_exp_bifurcation_l"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 006": "conv_arbalest",
-				"WS 007": "conv_arbalest"
+				"WS 006": "conv_exp_bifurcation",
+				"WS 007": "conv_exp_bifurcation"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 000": "conv_ioncannon",
-				"WS 001": "conv_ioncannon",
-				"WS 002": "conv_ioncannon",
-				"WS 003": "conv_ioncannon",
-				"WS 004": "conv_ioncannon",
-				"WS 005": "conv_ioncannon",
-				"WS 010": "conv_ioncannon",
-				"WS 011": "conv_ioncannon"
+				"WS 000": "conv_exp_synaptic_s",
+				"WS 001": "conv_exp_synaptic_s",
+				"WS 002": "conv_exp_synaptic_s",
+				"WS 003": "conv_exp_synaptic_s",
+				"WS 004": "conv_exp_synaptic_s",
+				"WS 005": "conv_exp_synaptic_s",
+				"WS 010": "conv_exp_synaptic_s",
+				"WS 011": "conv_exp_synaptic_s"
 			}
 		}
 	],

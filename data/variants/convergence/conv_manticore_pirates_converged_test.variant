@@ -15,15 +15,15 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 000": "conv_gauss"
+				"WS 000": "conv_exp_bifurcation_l"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "ALTERNATING",
 			"weapons": {
-				"WS 004": "conv_pilum",
-				"WS 005": "conv_pilum"
+				"WS 004": "conv_exp_swarm",
+				"WS 005": "conv_exp_swarm"
 			}
 		},
 		{

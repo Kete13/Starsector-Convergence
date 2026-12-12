@@ -1,0 +1,48 @@
+{
+	"variantId": "conv_venture_pather_hybrid_Standard",
+	"hullId": "conv_venture_pather_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 23,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "conv_sev_predatory",
+				"WS 003": "conv_sev_predatory"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 002": "pulselaser"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 004": "annihilator",
+				"WS 007": "annihilator"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 005": "conv_sev_implosion",
+				"WS 006": "conv_sev_implosion"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

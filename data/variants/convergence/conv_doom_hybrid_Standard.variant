@@ -1,0 +1,53 @@
+{
+	"variantId": "conv_doom_hybrid_Standard",
+	"hullId": "conv_doom_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 30,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 001": "pilum",
+				"WS 002": "pilum"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 003": "conv_sev_predatory_s",
+				"WS 004": "conv_sev_predatory_s",
+				"WS 005": "conv_sev_predatory_s",
+				"WS 006": "conv_sev_predatory_s"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 007": "conv_sev_bifurcation",
+				"WS 008": "conv_sev_bifurcation"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 009": "conv_sev_synaptic_s",
+				"WS 010": "conv_sev_synaptic_s",
+				"WS 011": "conv_sev_synaptic_s",
+				"WS 012": "conv_sev_synaptic_s"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

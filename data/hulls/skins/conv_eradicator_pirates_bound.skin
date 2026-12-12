@@ -21,21 +21,21 @@
 	"removeBuiltInMods": [],
 	"removeBuiltInWeapons": [],
 	"builtInWeapons": {
-		"WS 005": "conv_arbalest",
-		"WS 006": "conv_arbalest",
-		"WS 007": "conv_arbalest",
+		"WS 005": "conv_exp_synaptic",
+		"WS 006": "conv_exp_synaptic",
+		"WS 007": "conv_exp_synaptic",
 		"WS 000": "conv_annihilator",
 		"WS 001": "conv_annihilator",
 		"WS 002": "conv_annihilator",
 		"WS 003": "conv_annihilator",
 		"WS 004": "conv_annihilator",
-		"WS 008": "conv_railgun",
-		"WS 009": "conv_railgun",
-		"WS 010": "conv_railgun",
-		"WS 011": "conv_railgun",
-		"WS 012": "conv_railgun",
-		"WS 013": "conv_railgun",
-		"WS 014": "conv_railgun"
+		"WS 008": "conv_exp_seeder_s",
+		"WS 009": "conv_exp_seeder_s",
+		"WS 010": "conv_exp_seeder_s",
+		"WS 011": "conv_exp_seeder_s",
+		"WS 012": "conv_exp_seeder_s",
+		"WS 013": "conv_exp_seeder_s",
+		"WS 014": "conv_exp_seeder_s"
 	},
 	"builtInMods": [
 		"conv_lattice_2"

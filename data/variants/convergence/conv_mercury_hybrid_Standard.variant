@@ -1,0 +1,26 @@
+{
+	"variantId": "conv_mercury_hybrid_Standard",
+	"hullId": "conv_mercury_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 1,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "conv_sev_echo_s",
+				"WS 002": "conv_sev_echo_s",
+				"WS 003": "conv_sev_echo_s"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

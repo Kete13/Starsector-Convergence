@@ -19,6 +19,8 @@ public final class OrbitClouds {
         Long triggered;
         float nextSpawn;
         int spawned;
+        /** Fleets this window sends (rolled at its start; 0 in older saves, meaning orbitMaxFleets). */
+        int cap;
         final List<Child> children = new ArrayList<>();
     }
     private static final class Child {
@@ -106,10 +108,12 @@ public final class OrbitClouds {
                 start(n);
                 elapsed = 0f;
             }
+            int cap = n.cap > 0 ? n.cap : SpawnConfig.orbitMaxFleets;
             if (!CloudWindow.spawn(n.triggered != null, elapsed, SpawnConfig.orbitWindowDays, n.spawned,
-                    SpawnConfig.orbitMaxFleets, distance <= SpawnConfig.orbitTriggerRange * 1.5f, n.nextSpawn)) continue;
+                    cap, distance <= SpawnConfig.orbitTriggerRange * 1.5f, n.nextSpawn)) continue;
             CampaignFleetAPI f = ConvergenceFleetManager.get().spawnFromCloud(n.cloud);
-            n.nextSpawn = elapsed + 0.2f;
+            // spaced so every wave fits in the window
+            n.nextSpawn = elapsed + Math.min(0.2f, SpawnConfig.orbitWindowDays / (cap + 1));
             if (f != null) {
                 n.spawned++;
                 Child child = new Child(); child.fleet = f;
@@ -130,6 +134,7 @@ public final class OrbitClouds {
     private void start(Node n) {
         n.triggered = Global.getSector().getClock().getTimestamp();
         n.spawned = 0; n.nextSpawn = 0f; n.armed = false;
+        n.cap = SpawnConfig.rollCloudFleets(new java.util.Random());
         MistStorm plugin = MistStorm.of(n.cloud);
         if (plugin != null) plugin.triggerFlash();
         Global.getSector().getCampaignUI().addMessage(n.scattered ? "Drive signatures are forming inside the cloud." : "Drive signatures are forming inside the orbiting cloud.");
@@ -174,7 +179,7 @@ public final class OrbitClouds {
         plugin.setAngle(angle - 90f);
         Node node = new Node(); node.cloud = entity; node.star = star; node.debug = debug; node.radius = radius; node.geometryVersion = 1; nodes.add(node);
         return Math.round(Math.toDegrees(OrbitalArc.halfAngle(variant))*2) + "-degree orbital storm added: radius " + Math.round(radius) + ", chord " + Math.round(OrbitalArc.width(radius, variant)) + ". Approach within " + Math.round(SpawnConfig.orbitTriggerRange) + " units; window "
-                + SpawnConfig.orbitWindowDays + "d, maximum " + SpawnConfig.orbitMaxFleets + " fleets, cooldown " + SpawnConfig.orbitCooldownDays + "d.";
+                + SpawnConfig.orbitWindowDays + "d, " + SpawnConfig.orbitFleetsPerWindow + " fleets on average, cooldown " + SpawnConfig.orbitCooldownDays + "d.";
     }
     private static float period(float radius) { return 180f * (float)Math.pow(radius / 12000f, 1.5); }
 

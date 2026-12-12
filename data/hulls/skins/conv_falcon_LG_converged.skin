@@ -19,16 +19,16 @@
 	"removeBuiltInMods": [],
 	"removeBuiltInWeapons": [],
 	"builtInWeapons": {
-		"WS 005": "conv_gravitonbeam",
-		"WS 006": "conv_gravitonbeam",
-		"WS 007": "conv_arbalest",
-		"WS 008": "conv_arbalest",
+		"WS 005": "conv_exp_bifurcation",
+		"WS 006": "conv_exp_bifurcation",
+		"WS 007": "conv_exp_predatory",
+		"WS 008": "conv_exp_predatory",
 		"WS 001": "conv_annihilator",
 		"WS 002": "conv_annihilator",
-		"WS 003": "conv_ioncannon",
-		"WS 004": "conv_ioncannon",
-		"WS 009": "conv_ioncannon",
-		"WS 010": "conv_ioncannon"
+		"WS 003": "conv_exp_synaptic_s",
+		"WS 004": "conv_exp_synaptic_s",
+		"WS 009": "conv_exp_synaptic_s",
+		"WS 010": "conv_exp_synaptic_s"
 	},
 	"weaponSlotChanges": {
 		"WS 007": {

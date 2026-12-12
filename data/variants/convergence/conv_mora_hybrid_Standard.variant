@@ -1,0 +1,43 @@
+{
+	"variantId": "conv_mora_hybrid_Standard",
+	"hullId": "conv_mora_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 5,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [
+		"conv_sev_synapse_wing",
+		"conv_sev_brood_wing",
+		"conv_sev_reflex_wing"
+	],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 002": "conv_sev_echo_s",
+				"WS 005": "conv_sev_echo_s",
+				"WS 007": "conv_sev_echo_s",
+				"WS 008": "conv_sev_echo_s",
+				"WS 011": "conv_sev_echo_s",
+				"WS 012": "conv_sev_echo_s",
+				"WS 013": "conv_sev_echo_s",
+				"WS 014": "conv_sev_echo_s"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 003": "pilum",
+				"WS 004": "pilum"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

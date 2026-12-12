@@ -25,7 +25,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 import loosejson
-from convergence_loadout import convergence_weapons, effective, load_vanilla  # noqa: E402
+from convergence_loadout import convergence_weapons, effective, experimental_wings, load_vanilla, vanilla_wings  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # What the Galatia Academy's rebuilt ships are called in game: "Dominator (Severed)".
@@ -103,7 +103,9 @@ def main():
                 desc_id, parent_mods = d.get("descriptionId", base_id), list(d.get("builtInMods", []))
             row = {"base_hull_id": hid}
             # Bound and Converged: every weapon slot gets a built-in Convergence weapon
-            conv_builtins = convergence_weapons(hid, effective(hid, v_ships, v_skins, v_data))
+            spec = effective(hid, v_ships, v_skins, v_data)
+            conv_builtins = convergence_weapons(hid, spec)
+            conv_wings = experimental_wings(hid, spec["bays"])  # every bay, vanilla built-in drones replaced
             for stage, label, level in STAGES:
                 sid = f"conv_{hid}_{stage}"
                 skin = {
@@ -128,6 +130,11 @@ def main():
                         changes.setdefault(slot, {})["type"] = "BUILT_IN"
                     if changes:
                         skin["weaponSlotChanges"] = changes
+                    if conv_wings:  # every bay built in with an experimental wing; vanilla built-in wings removed
+                        skin["builtInWings"] = conv_wings
+                        removed = sorted(set(extra.get("removeBuiltInWings", [])) | set(vanilla_wings(spec)))
+                        if removed:
+                            skin["removeBuiltInWings"] = removed
                 with open(os.path.join(skins_dir, sid + ".skin"), "w") as f:
                     json.dump(skin, f, indent="\t")
                     f.write("\n")

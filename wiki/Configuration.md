@@ -61,6 +61,6 @@ Set `"testMode": true` in `spawning.json`. It isn't in the LunaLib menu. For pla
 - **Encounters:** every spawn chance is 100%, cooldowns are skipped and the distance limit is 0, so fleets appear anywhere outside market systems. Every Convergence fleet includes at least one Onslaught.
 - **Convergence systems:** on load, every unclaimed system (no markets; not core, Remnant, hidden or cut off) becomes a rated Convergence system, so beacons and sleepers can be tested anywhere. Turning test mode off hands those systems back on the next load.
 - **The Academy:** the first catatonic captain is certain, every wait is 1 day, and severing and rehabilitation cost 1 credit and 1 node.
-- **Loot:** every Dormant Lattice Node roll succeeds.
+- **Loot:** every Dormant Lattice Node roll succeeds, and every experimental weapon and wing on a defeated Bound or Converged ship drops as an extracted item; restoring one costs 1 node.
 
 A change takes effect the next time the game starts.

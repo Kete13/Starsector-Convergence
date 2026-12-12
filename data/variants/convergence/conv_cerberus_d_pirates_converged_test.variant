@@ -15,16 +15,16 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 004": "conv_heavyac"
+				"WS 004": "conv_exp_bifurcation"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "conv_railgun",
-				"WS 002": "conv_railgun",
-				"WS 003": "conv_railgun"
+				"WS 001": "conv_exp_synaptic_s",
+				"WS 002": "conv_exp_synaptic_s",
+				"WS 003": "conv_exp_synaptic_s"
 			}
 		}
 	],

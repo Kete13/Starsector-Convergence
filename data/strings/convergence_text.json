@@ -126,6 +126,59 @@
 	# {ship}, {hull}
 	"academy_hybrid_back":"!h The {ship} rejoins your fleet as a {hull}.",
 
+	# --- extracted experimental weapons (BrokenWeapons): dropped by Bound and Converged ships, restored as Severed
+	# {count}: extracted weapons in cargo, {nodes}: Dormant Lattice Nodes in cargo
+	"academy_opt_restore":"Have extracted experimental weapons restored ({count} in cargo, {nodes} Dormant Lattice Nodes)",
+	"academy_restore_need_nodes":"Restoring an extracted weapon needs Dormant Lattice Nodes to grow a calmed lattice through it. You have none.",
+	# {base}: nodes per size step, {have}: nodes in cargo
+	"academy_restore_intro":[
+		"The yard chief turns one of the extracted pieces over in gloved hands. The weapon is dead, but the lattice in it isn't quite. Seed it with a node and it can be coaxed back: calmed, green, Severed, and fit for any mount you own. Though it will still draw on a lattice, and on a ship without one it's a shadow of itself.",
+		"A small weapon takes {base} Dormant Lattice Node, a medium weapon or a wing twice that, a large weapon three times. You have {have}."
+	],
+	# the cargo screen: move the weapons to restore across
+	"academy_restore_title":"Choose extracted weapons to restore",
+	"academy_restore_ok":"Leave with the yard",
+	"academy_restore_panel_how":"Move the extracted weapons you want restored to the yard's bench.",
+	# {base}
+	"academy_restore_panel_sizes":"Small: {base} node each. Medium and wings: twice that. Large: three times.",
+	# {count}: on the bench, {need}: nodes they take, {have}: nodes in cargo
+	"academy_restore_panel_count":"On the bench: {count}. Nodes needed: {need} of {have}.",
+	# {days}
+	"academy_restore_panel_days":"Ready to collect in {days}.",
+	# {need}, {have}
+	"academy_restore_short":"!bad Restoring those needs {need} Dormant Lattice Nodes; you have {have}.",
+	# {count}, {s}, {days}, {nodes}
+	"academy_restore_left":[
+		"The yard crews carry {count} extracted piece{s} into the workshop. Come back in {days}.",
+		"!bad Lost {nodes} Dormant Lattice Nodes"
+	],
+	"academy_opt_collect_restore":"Collect the restored weapons",
+	"academy_restore_got":"!h Restored: {items}.",
+	"academy_restore_done":"The workshop bench is clear again. The restored weapons are in your cargo.",
+	# --- scrapping Taken, Bound and Converged ships (Scrapyard)
+	"academy_opt_scrap":"Have Convergence ships scrapped",
+	"academy_scrap_intro":"The yard chief nods at the dock. Strip a Convergence ship down to its frame and you get what a battle would have left of it: a Dormant Lattice Node now and then, and whatever experimental weapons come out whole enough to extract. Anything you fitted yourself comes back to you.",
+	"academy_scrap_title":"Choose Convergence ships to scrap",
+	# {ships}: names and hulls
+	"academy_scrap_confirm":"!bad Scrap {ships}? They will be gone for good.",
+	# {count}, {s}
+	"academy_opt_scrap_confirm":"Scrap {count} ship{s}",
+	"academy_opt_scrap_cancel":"Keep them",
+	"academy_scrap_done":"The cutting crews take {count} ship{s} apart.",
+	"academy_scrap_nodes":"!h Recovered {count} Dormant Lattice Node{s}",
+	# {items}
+	"academy_scrap_extracted":"!h Extracted: {items}",
+	"academy_scrap_nothing":"Nothing in them survived the cutting.",
+	"academy_scrap_fitted":"{count} fitted weapons and wings go back into your cargo.",
+
+	# ships left under an earlier test build, when the Academy stripped whole ships
+	"academy_opt_collect_legacy":"Take back the ships left in the breaking dock",
+	"academy_legacy_back":"!h The {ship} rejoins your fleet. The Academy no longer strips whole ships; bring it extracted weapons instead.",
+	# the item: {weapon}; {size} {nodes} {s}
+	"broken_item_name":"Extracted {weapon}",
+	"broken_item_desc":"Extracted from a Bound or Converged ship, this {weapon} is dead, but the lattice grown through it still twitches. The Galatia Academy can restore it as a Severed weapon.",
+	"broken_item_cost":"Restoring it ({size}) takes {nodes} Dormant Lattice Node{s}.",
+
 	# Collecting the Onslaught from the lead (draft; edit freely). Shown only when she can join.
 	"academy_vigil_found":[
 		"The Academy's chief engineer meets you at the dock before the ship is even secured. \"Before you go aboard, you should know what we found. We cut her out of the Onslaught's bowels, deep in the machinery, partially subsumed by the lattice. Every other captain we have recovered was catatonic, taken apart and woven in. She was not. She kept her own mind.\"",
@@ -169,6 +222,7 @@
 	# {count}, {when}
 	"intel_in_rehab":"Captains in rehabilitation at the Academy: {count}, {when}",
 	"intel_in_hybrid":"Ships being severed at the Academy: {count}, {when}",
+	"intel_in_workshop":"Extracted weapons being restored at the Academy: {count}, {when}",
 	# {days}
 	"intel_ready_in":"ready in {days}",
 	"intel_ready":"ready to collect"

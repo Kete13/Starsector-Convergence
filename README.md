@@ -2,9 +2,9 @@
 
 An ancient, hidden Domain-era biomechanical collective that assimilates ships and people. A Starsector faction mod.
 
-**Version:** 0.21.0 (playable)  
+**Version:** 0.22.0 (playable)  
 **Author:** Kete  
-**Target Starsector version:** 0.98.5a-RC8
+**Target Starsector version:** 0.98.5a-RC9
 
 ## Vision
 The Convergence emerged from the Domain's *Continuity Initiative*, an attempt to preserve human consciousness in a distributed biomechanical intelligence. Its governing intelligence reinterpreted preservation as compulsory assimilation. The programme disappeared before the Collapse, but survived.
@@ -28,6 +28,8 @@ The Convergence is an exploration threat, not a conventional expansionist factio
 - [Assimilation and assets](docs/assimilation-and-assets.md)
 - [Recovery and rehabilitation](docs/recovery-and-rehabilitation.md)
 - [Implementation roadmap](docs/implementation-roadmap.md)
+- [Experimental weapons](docs/experimental-weapons.md) and [strikecraft](docs/strikecraft.md)
+- [Changelog](CHANGELOG.md) and [to do](TODO.md)
 
 ## Building
 `jars/convergence.jar` is committed, so the mod runs straight from a clone with no build step. **Rebuild it whenever `src/` changes:**
@@ -35,6 +37,8 @@ The Convergence is an exploration threat, not a conventional expansionist factio
     STARSECTOR_CORE=/path/to/starsector-core ./build.sh
 
 That needs a JDK (17 or newer) and the game's `starfarer.api.jar`, `json.jar` and `log4j-1.2.9.jar`; see the script header for where the core folder lives on each OS. Debug commands (`conv_status`, `conv_shipstage`, `conv_captainstage`) are always built, against stand-ins if Console Commands isn't installed; they only appear in game with Console Commands, and the mod runs without it.
+
+Release package: `python3 tools/package_release.py` writes `build/release/The-Convergence-<version>.zip` (version from `mod_info.json`), leaving out the test missions, their variants and unused source art. It refuses to build with test mode on.
 
 ## Layout
 - `data/config/convergence/stage_hulls.csv`: base hull to stage hulls (113 hulls and faction variants)
@@ -47,7 +51,7 @@ That needs a JDK (17 or newer) and the game's `starfarer.api.jar`, `json.jar` an
 - `data/variants/convergence/`: TEMPORARY test loadouts (`<stage hull>_test`, plus `conv_test_<hull>` for the test mission's player ships), rebuilt by `tools/generate_test_variants.py <vanilla data/hulls>`.
 - `data/missions/conv_test/`: "Convergence: Stage Test" mission. Fourteen vanilla ships face eighteen Convergence ships across all three stages, carrying all 23 Convergence weapons.
 - `tools/convert_sheets.py`: regenerates those sprites. `tools/sheet_sprites.csv` pairs each sheet with its vanilla sprite; `tools/convert_report.csv` records the fit quality.
-- `data/config/convergence/spawning.json`: Convergence fleets in the world: Convergence systems matched to the Remnant, ambushes after salvaging derelicts, sleepers at derelicts and disguised impostors. Distances, chances, cooldowns, fleet sizes and stage mix are set here, and `"testMode": true` makes every spawn happen for playtesting. Code is in `src/kete/convergence/world/`.
+- `data/config/convergence/spawning.json`: Convergence fleets in the world: Convergence systems matched to the Remnant, ambushes after salvaging derelicts, sleepers at derelicts and disguised impostors. Distances, chances, cooldowns, fleet sizes and stage mix are set here, and `"testMode": true` makes every spawn happen for playtesting (development only: it is not in the mod menu). Code is in `src/kete/convergence/world/`.
 - `data/config/convergence/reskins.csv`: other mods' reskins (His Voice, Persean League Expansion) that count as their vanilla base hull, and the faction whose livery they carry. Rebuild it with `python3 tools/generate_reskins.py <mod folder> ...`. Rows for mods that aren't installed are ignored.
 - `data/config/convergence/research.json`: the Galatia Academy arc (catatonic captain, research, rehabilitation, hybridisation), with code in `src/kete/convergence/research/`. The Academy option comes from `data/campaign/rules.csv` and the `ConvAcademy` rule command.
 - Hybrid hulls `conv_<hull>_hybrid` (with the **Symbiotic Lattice** hullmod) use `graphics/ships/convergence/<sprite>/hybrid.png` if present, otherwise the Bound sprite. After adding hybrid art, re-run `tools/generate_stage_hulls.py`. A phase hull's hybrid also needs `hybrid_glow1.png` and `hybrid_glow2.png`.

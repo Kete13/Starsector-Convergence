@@ -15,12 +15,12 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "conv_railgun",
-				"WS 002": "conv_railgun",
-				"WS 004": "conv_railgun",
-				"WS 005": "conv_railgun",
-				"WS 006": "conv_railgun",
-				"WS 007": "conv_railgun"
+				"WS 001": "conv_exp_predatory_s",
+				"WS 002": "conv_exp_predatory_s",
+				"WS 004": "conv_exp_predatory_s",
+				"WS 005": "conv_exp_predatory_s",
+				"WS 006": "conv_exp_predatory_s",
+				"WS 007": "conv_exp_predatory_s"
 			}
 		},
 		{

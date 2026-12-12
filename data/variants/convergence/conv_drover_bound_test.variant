@@ -9,10 +9,7 @@
 	],
 	"permaMods": [],
 	"sMods": [],
-	"wings": [
-		"talon_wing",
-		"talon_wing"
-	],
+	"wings": [],
 	"weaponGroups": [
 		{
 			"autofire": true,
@@ -26,10 +23,10 @@
 			"autofire": true,
 			"mode": "ALTERNATING",
 			"weapons": {
-				"WS 002": "conv_annihilator",
-				"WS 003": "conv_annihilator",
-				"WS 004": "conv_annihilator",
-				"WS 005": "conv_annihilator"
+				"WS 002": "conv_exp_echo_s",
+				"WS 003": "conv_exp_echo_s",
+				"WS 004": "conv_exp_echo_s",
+				"WS 005": "conv_exp_echo_s"
 			}
 		}
 	],

@@ -1,0 +1,36 @@
+{
+	"variantId": "conv_lasher_hybrid_Standard",
+	"hullId": "conv_lasher_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 8,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 001": "annihilator",
+				"WS 004": "annihilator"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 002": "conv_sev_echo_s",
+				"WS 003": "conv_sev_echo_s",
+				"WS 005": "conv_sev_echo_s",
+				"WS 006": "conv_sev_echo_s",
+				"WS 007": "conv_sev_echo_s"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

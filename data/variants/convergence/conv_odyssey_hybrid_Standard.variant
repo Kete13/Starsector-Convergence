@@ -1,0 +1,68 @@
+{
+	"variantId": "conv_odyssey_hybrid_Standard",
+	"hullId": "conv_odyssey_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 31,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [
+		"conv_sev_collapse_wing",
+		"conv_sev_reflex_wing"
+	],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "conv_sev_bifurcation_l"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 002": "conv_sev_consumption_l",
+				"WS 003": "conv_sev_consumption_l"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 004": "conv_sev_synaptic",
+				"WS 005": "conv_sev_synaptic"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 006": "pilum"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 007": "conv_sev_seeder_s",
+				"WS 008": "conv_sev_seeder_s",
+				"WS 009": "conv_sev_seeder_s",
+				"WS 010": "conv_sev_seeder_s",
+				"WS 011": "conv_sev_seeder_s",
+				"WS 012": "conv_sev_seeder_s",
+				"WS 013": "conv_sev_seeder_s",
+				"WS 014": "conv_sev_seeder_s",
+				"WS 015": "conv_sev_seeder_s",
+				"WS 016": "conv_sev_seeder_s",
+				"WS 017": "conv_sev_seeder_s",
+				"WS 018": "conv_sev_seeder_s"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

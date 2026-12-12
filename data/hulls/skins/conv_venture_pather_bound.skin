@@ -22,11 +22,11 @@
 	"removeEngineSlots": [],
 	"builtInWeapons": {
 		"WS 011": "pusherplate_lt_small",
-		"WS 001": "conv_heavymortar",
+		"WS 001": "conv_exp_seeder",
 		"WS 002": "conv_pulselaser",
-		"WS 003": "conv_heavymortar",
-		"WS 005": "conv_heavymortar",
-		"WS 006": "conv_heavymortar",
+		"WS 003": "conv_exp_seeder",
+		"WS 005": "conv_exp_seeder",
+		"WS 006": "conv_exp_seeder",
 		"WS 004": "conv_annihilator",
 		"WS 007": "conv_annihilator"
 	},

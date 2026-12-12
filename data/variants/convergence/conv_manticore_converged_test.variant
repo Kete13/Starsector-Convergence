@@ -15,15 +15,15 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 000": "conv_hellbore"
+				"WS 000": "conv_exp_recursion_l"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "ALTERNATING",
 			"weapons": {
-				"WS 004": "conv_pilum",
-				"WS 005": "conv_pilum"
+				"WS 004": "conv_exp_bifurcation",
+				"WS 005": "conv_exp_bifurcation"
 			}
 		},
 		{

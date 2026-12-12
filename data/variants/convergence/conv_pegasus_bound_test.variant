@@ -26,22 +26,22 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 002": "conv_heavyblaster",
-				"WS 003": "conv_heavyblaster",
-				"WS 006": "conv_heavyblaster",
-				"WS 007": "conv_heavyblaster"
+				"WS 002": "conv_exp_consumption",
+				"WS 003": "conv_exp_consumption",
+				"WS 006": "conv_exp_consumption",
+				"WS 007": "conv_exp_consumption"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 004": "conv_flak",
-				"WS 005": "conv_flak",
-				"WS 008": "conv_flak",
-				"WS 009": "conv_flak",
-				"WS 010": "conv_flak",
-				"WS 011": "conv_flak"
+				"WS 004": "conv_exp_entanglement",
+				"WS 005": "conv_exp_entanglement",
+				"WS 008": "conv_exp_entanglement",
+				"WS 009": "conv_exp_entanglement",
+				"WS 010": "conv_exp_entanglement",
+				"WS 011": "conv_exp_entanglement"
 			}
 		},
 		{

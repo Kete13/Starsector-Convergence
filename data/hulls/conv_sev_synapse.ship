@@ -1,0 +1,78 @@
+{
+    "bounds": [
+        -3.0,
+        16.0,
+        1.0,
+        14.0,
+        8.0,
+        9.0,
+        13.0,
+        5.0,
+        14.0,
+        4.0,
+        14.0,
+        -3.0,
+        11.0,
+        -6.0,
+        1.0,
+        -13.0,
+        -3.0,
+        -15.0,
+        -8.0,
+        -15.0,
+        -12.0,
+        -14.0,
+        -12.0,
+        0.0,
+        -11.0,
+        15.0,
+        -8.0,
+        16.0
+    ],
+    "center": [
+        17.0,
+        17.0
+    ],
+    "collisionRadius": 21,
+    "coversColor": "",
+    "engineSlots": [
+        {
+            "angle": 180,
+            "contrailSize": 24,
+            "length": 11,
+            "location": [
+                -10.0,
+                0
+            ],
+            "style": "HIGH_TECH",
+            "width": 5
+        }
+    ],
+    "height": 34,
+    "hullId": "conv_sev_synapse",
+    "hullName": "Synapse (Severed)",
+    "hullSize": "FIGHTER",
+    "shieldCenter": [
+        0,
+        0
+    ],
+    "shieldRadius": 21,
+    "spriteName": "graphics/ships/convergence/fighters/conv_sev_synapse.png",
+    "style": "HIGH_TECH",
+    "viewOffset": 0,
+    "weaponSlots": [
+        {
+            "angle": 0,
+            "arc": 20,
+            "id": "WS 001",
+            "locations": [
+                5.6,
+                0
+            ],
+            "mount": "HIDDEN",
+            "size": "SMALL",
+            "type": "ENERGY"
+        }
+    ],
+    "width": 34
+}

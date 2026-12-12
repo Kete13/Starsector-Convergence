@@ -1,0 +1,70 @@
+{
+    "bounds": [
+        3.0,
+        4.0,
+        8.0,
+        2.0,
+        10.0,
+        1.0,
+        9.0,
+        0.0,
+        3.0,
+        -3.0,
+        -1.0,
+        -3.0,
+        -8.0,
+        0.0,
+        -8.0,
+        1.0,
+        -3.0,
+        3.0,
+        0.0,
+        4.0
+    ],
+    "center": [
+        11.0,
+        11.0
+    ],
+    "collisionRadius": 12,
+    "coversColor": "",
+    "engineSlots": [
+        {
+            "angle": 180,
+            "contrailSize": 24,
+            "length": 8,
+            "location": [
+                -6.0,
+                0
+            ],
+            "style": "HIGH_TECH",
+            "width": 4
+        }
+    ],
+    "height": 22,
+    "hullId": "conv_exp_reflex",
+    "hullName": "Reflex",
+    "hullSize": "FIGHTER",
+    "shieldCenter": [
+        0,
+        0
+    ],
+    "shieldRadius": 12,
+    "spriteName": "graphics/ships/convergence/fighters/conv_reflex.png",
+    "style": "HIGH_TECH",
+    "viewOffset": 0,
+    "weaponSlots": [
+        {
+            "angle": 0,
+            "arc": 60,
+            "id": "WS 001",
+            "locations": [
+                4.0,
+                0
+            ],
+            "mount": "HIDDEN",
+            "size": "SMALL",
+            "type": "ENERGY"
+        }
+    ],
+    "width": 22
+}

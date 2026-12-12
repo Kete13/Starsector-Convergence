@@ -1,0 +1,37 @@
+{
+	"variantId": "conv_exp_fighters_heron",
+	"hullId": "conv_exp_heron_converged",
+	"displayName": "Fighter Wings Test",
+	"fluxCapacitors": 0,
+	"fluxVents": 30,
+	"hullMods": [],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [
+		"conv_exp_synapse_wing",
+		"conv_exp_mandible_wing",
+		"conv_exp_ganglion_wing"
+	],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 005": "conv_exp_implosion"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "conv_exp_seeder_s",
+				"WS 002": "conv_exp_seeder_s",
+				"WS 003": "conv_exp_seeder_s",
+				"WS 004": "conv_exp_seeder_s",
+				"WS 009": "conv_exp_seeder_s"
+			}
+		}
+	],
+	"goalVariant": false,
+	"quality": 0
+}

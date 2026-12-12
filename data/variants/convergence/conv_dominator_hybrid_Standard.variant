@@ -1,0 +1,57 @@
+{
+	"variantId": "conv_dominator_hybrid_Standard",
+	"hullId": "conv_dominator_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 23,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "conv_sev_echo_s",
+				"WS 002": "conv_sev_echo_s",
+				"WS 003": "conv_sev_echo_s",
+				"WS 004": "conv_sev_echo_s",
+				"WS 005": "conv_sev_echo_s",
+				"WS 006": "conv_sev_echo_s",
+				"WS 007": "conv_sev_echo_s",
+				"WS 008": "conv_sev_echo_s",
+				"WS 009": "conv_sev_echo_s"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 010": "conv_sev_swarm",
+				"WS 011": "conv_sev_swarm"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 012": "conv_sev_recursion_l",
+				"WS 013": "conv_sev_recursion_l"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 014": "pilum",
+				"WS 015": "pilum",
+				"WS 016": "pilum"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

@@ -10,44 +10,39 @@
 	],
 	"permaMods": [],
 	"sMods": [],
-	"wings": [
-		"talon_wing",
-		"talon_wing",
-		"talon_wing",
-		"talon_wing"
-	],
+	"wings": [],
 	"weaponGroups": [
 		{
 			"autofire": true,
 			"mode": "ALTERNATING",
 			"weapons": {
-				"WS 000": "conv_cyclone",
-				"WS 001": "conv_cyclone"
+				"WS 000": "conv_exp_recursion_l",
+				"WS 001": "conv_exp_recursion_l"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 002": "conv_chaingun",
-				"WS 003": "conv_chaingun",
-				"WS 004": "conv_chaingun",
-				"WS 005": "conv_chaingun",
-				"WS 007": "conv_chaingun"
+				"WS 002": "conv_exp_synaptic",
+				"WS 003": "conv_exp_synaptic",
+				"WS 004": "conv_exp_synaptic",
+				"WS 005": "conv_exp_synaptic",
+				"WS 007": "conv_exp_synaptic"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 008": "conv_railgun",
-				"WS 009": "conv_railgun",
-				"WS 014": "conv_railgun",
-				"WS 015": "conv_railgun",
-				"WS 018": "conv_railgun",
-				"WS 019": "conv_railgun",
-				"WS 020": "conv_railgun",
-				"WS 021": "conv_railgun"
+				"WS 008": "conv_exp_echo_s",
+				"WS 009": "conv_exp_echo_s",
+				"WS 014": "conv_exp_echo_s",
+				"WS 015": "conv_exp_echo_s",
+				"WS 018": "conv_exp_echo_s",
+				"WS 019": "conv_exp_echo_s",
+				"WS 020": "conv_exp_echo_s",
+				"WS 021": "conv_exp_echo_s"
 			}
 		}
 	],

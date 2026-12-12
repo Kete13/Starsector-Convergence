@@ -18,10 +18,10 @@
 	"builtInWeapons": {
 		"WS 000": "conv_railgun",
 		"WS 001": "conv_railgun",
-		"WS 002": "conv_annihilator",
-		"WS 003": "conv_annihilator",
-		"WS 004": "conv_annihilator",
-		"WS 005": "conv_annihilator"
+		"WS 002": "conv_exp_echo_s",
+		"WS 003": "conv_exp_echo_s",
+		"WS 004": "conv_exp_echo_s",
+		"WS 005": "conv_exp_echo_s"
 	},
 	"weaponSlotChanges": {
 		"WS 000": {
@@ -42,5 +42,9 @@
 		"WS 005": {
 			"type": "BUILT_IN"
 		}
-	}
+	},
+	"builtInWings": [
+		"conv_exp_phage_wing",
+		"conv_exp_synapse_wing"
+	]
 }

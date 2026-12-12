@@ -1,0 +1,57 @@
+{
+	"variantId": "conv_prometheus2_hybrid_Standard",
+	"hullId": "conv_prometheus2_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 25,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [
+		"conv_sev_brood_wing",
+		"conv_sev_reflex_wing"
+	],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 002": "conv_sev_echo_s",
+				"WS 003": "conv_sev_echo_s",
+				"WS 006": "conv_sev_echo_s",
+				"WS 012": "conv_sev_echo_s",
+				"WS 013": "conv_sev_echo_s",
+				"WS 014": "conv_sev_echo_s",
+				"WS 015": "conv_sev_echo_s",
+				"WS 016": "conv_sev_echo_s"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 004": "conv_sev_implosion",
+				"WS 005": "conv_sev_implosion"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 019": "cyclone"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 031": "conv_sev_consumption_l",
+				"WS 032": "conv_sev_consumption_l"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

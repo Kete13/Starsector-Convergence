@@ -16,26 +16,26 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 008": "conv_hellbore",
-				"WS 009": "conv_hellbore"
+				"WS 008": "conv_exp_implosion_l",
+				"WS 009": "conv_exp_implosion_l"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "ALTERNATING",
 			"weapons": {
-				"WS 012": "conv_squall",
-				"WS 013": "conv_squall"
+				"WS 012": "conv_exp_consumption_l",
+				"WS 013": "conv_exp_consumption_l"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 014": "conv_heavyac",
-				"WS 015": "conv_heavyac",
-				"WS 017": "conv_heavyac",
-				"WS 018": "conv_heavyac"
+				"WS 014": "conv_exp_implosion",
+				"WS 015": "conv_exp_implosion",
+				"WS 017": "conv_exp_implosion",
+				"WS 018": "conv_exp_implosion"
 			}
 		},
 		{

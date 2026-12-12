@@ -15,11 +15,11 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "conv_heavymortar",
-				"WS 002": "conv_heavymortar",
-				"WS 003": "conv_heavymortar",
-				"WS 004": "conv_heavymortar",
-				"WS 005": "conv_heavymortar"
+				"WS 001": "conv_exp_seeder",
+				"WS 002": "conv_exp_seeder",
+				"WS 003": "conv_exp_seeder",
+				"WS 004": "conv_exp_seeder",
+				"WS 005": "conv_exp_seeder"
 			}
 		},
 		{

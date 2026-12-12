@@ -1,0 +1,78 @@
+{
+    "bounds": [
+        1.0,
+        18.0,
+        6.0,
+        16.0,
+        11.0,
+        12.0,
+        17.0,
+        4.0,
+        17.0,
+        -3.0,
+        11.0,
+        -11.0,
+        7.0,
+        -14.0,
+        1.0,
+        -17.0,
+        -11.0,
+        -17.0,
+        -14.0,
+        -16.0,
+        -15.0,
+        -15.0,
+        -15.0,
+        16.0,
+        -14.0,
+        17.0,
+        -11.0,
+        18.0
+    ],
+    "center": [
+        19.0,
+        19.0
+    ],
+    "collisionRadius": 24,
+    "coversColor": "",
+    "engineSlots": [
+        {
+            "angle": 180,
+            "contrailSize": 24,
+            "length": 12,
+            "location": [
+                -13.0,
+                0
+            ],
+            "style": "HIGH_TECH",
+            "width": 6
+        }
+    ],
+    "height": 38,
+    "hullId": "conv_sev_brood",
+    "hullName": "Brood (Severed)",
+    "hullSize": "FIGHTER",
+    "shieldCenter": [
+        0,
+        0
+    ],
+    "shieldRadius": 24,
+    "spriteName": "graphics/ships/convergence/fighters/conv_sev_brood.png",
+    "style": "HIGH_TECH",
+    "viewOffset": 0,
+    "weaponSlots": [
+        {
+            "angle": 0,
+            "arc": 5,
+            "id": "WS 001",
+            "locations": [
+                6.8,
+                0
+            ],
+            "mount": "HIDDEN",
+            "size": "SMALL",
+            "type": "MISSILE"
+        }
+    ],
+    "width": 38
+}

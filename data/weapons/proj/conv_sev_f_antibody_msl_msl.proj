@@ -1,0 +1,38 @@
+{
+	"id":"conv_sev_f_antibody_msl_msl",
+	"specClass":"missile",
+	"missileType":"MISSILE",
+	"onFireEffect":"kete.convergence.combat.SeveredOnFire",  # halves the shot when its ship has no lattice reserve
+	"sprite":"graphics/weapons/convergence/experimental/antibody_missile_sev.png",
+	"size":[8,20],
+	"center":[4.0,10.0],
+	"collisionRadius":10,
+	"collisionClass":"MISSILE_NO_FF",
+	"explosionColor":[110,255,150,255],
+	"explosionRadius":45,
+	"armingTime":0.2,
+	"engineSpec":{"turnAcc":1200,
+				  "turnRate":300,
+				  "acc":900,
+				  "dec":450},
+	"engineSlots":[{"id":"ES1",
+					"loc":[-10, 0],
+					"style":"CUSTOM",
+					"styleSpec":{
+						"mode":"QUAD_STRIP",
+						"engineColor":[110,255,150,255],
+						"glowSizeMult":1.5,
+						"contrailDuration":1,
+						"contrailWidthMult":1,
+						"contrailWidthAddedFractionAtEnd":1,
+						"contrailMinSeg":5,
+						"contrailMaxSpeedMult":0.0,
+						"contrailAngularVelocityMult":0.5,
+						"contrailSpawnDistMult":0.5,
+						"contrailColor":[55,127,75,70],
+						"type":"GLOW"
+					},
+					"width":4.0,
+					"length":20.0,
+					"angle":180.0}]
+}

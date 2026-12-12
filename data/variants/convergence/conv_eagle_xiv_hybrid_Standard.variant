@@ -1,0 +1,54 @@
+{
+	"variantId": "conv_eagle_xiv_hybrid_Standard",
+	"hullId": "conv_eagle_xiv_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 18,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 001": "annihilator",
+				"WS 002": "annihilator"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 003": "conv_sev_synaptic_s",
+				"WS 004": "conv_sev_synaptic_s",
+				"WS 010": "conv_sev_synaptic_s",
+				"WS 011": "conv_sev_synaptic_s",
+				"WS 012": "conv_sev_synaptic_s"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 005": "conv_sev_consumption",
+				"WS 006": "conv_sev_consumption",
+				"WS 009": "conv_sev_consumption"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 007": "conv_sev_echo",
+				"WS 008": "conv_sev_echo",
+				"WS 013": "conv_sev_echo"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

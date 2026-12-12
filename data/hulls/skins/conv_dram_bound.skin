@@ -16,8 +16,8 @@
 		"conv_lattice_2"
 	],
 	"builtInWeapons": {
-		"WS 001": "conv_railgun",
-		"WS 002": "conv_railgun",
+		"WS 001": "conv_exp_seeder_s",
+		"WS 002": "conv_exp_seeder_s",
 		"WS 003": "conv_annihilator"
 	},
 	"weaponSlotChanges": {

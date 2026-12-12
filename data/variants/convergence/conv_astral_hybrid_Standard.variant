@@ -1,0 +1,57 @@
+{
+	"variantId": "conv_astral_hybrid_Standard",
+	"hullId": "conv_astral_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 1,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [
+		"conv_sev_antibody_wing",
+		"conv_sev_mandible_wing",
+		"conv_sev_brood_wing",
+		"conv_sev_phage_wing",
+		"conv_sev_ganglion_wing",
+		"conv_sev_inoculator_wing"
+	],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "conv_sev_seeder_s",
+				"WS 002": "conv_sev_seeder_s",
+				"WS 003": "conv_sev_seeder_s",
+				"WS 004": "conv_sev_seeder_s",
+				"WS 005": "conv_sev_seeder_s",
+				"WS 006": "conv_sev_seeder_s",
+				"WS 007": "conv_sev_seeder_s",
+				"WS 008": "conv_sev_seeder_s"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 011": "cyclone",
+				"WS 012": "cyclone"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 013": "conv_sev_seeder",
+				"WS 014": "conv_sev_seeder",
+				"WS 015": "conv_sev_seeder",
+				"WS 023": "conv_sev_seeder",
+				"WS 024": "conv_sev_seeder"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

@@ -16,12 +16,12 @@
 		"conv_lattice_2"
 	],
 	"builtInWeapons": {
-		"WS 005": "conv_dualflak",
-		"WS 001": "conv_ioncannon",
-		"WS 002": "conv_ioncannon",
-		"WS 003": "conv_ioncannon",
-		"WS 004": "conv_ioncannon",
-		"WS 009": "conv_ioncannon"
+		"WS 005": "conv_exp_implosion",
+		"WS 001": "conv_exp_seeder_s",
+		"WS 002": "conv_exp_seeder_s",
+		"WS 003": "conv_exp_seeder_s",
+		"WS 004": "conv_exp_seeder_s",
+		"WS 009": "conv_exp_seeder_s"
 	},
 	"weaponSlotChanges": {
 		"WS 005": {
@@ -42,5 +42,10 @@
 		"WS 009": {
 			"type": "BUILT_IN"
 		}
-	}
+	},
+	"builtInWings": [
+		"conv_exp_collapse_wing",
+		"conv_exp_reflex_wing",
+		"conv_exp_ganglion_wing"
+	]
 }

@@ -1,0 +1,47 @@
+{
+	"variantId": "conv_sunder_LG_hybrid_Standard",
+	"hullId": "conv_sunder_LG_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 5,
+	"hullMods": [],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 001": "annihilator",
+				"WS 005": "annihilator"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 002": "conv_sev_consumption",
+				"WS 004": "conv_sev_consumption"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 003": "conv_sev_consumption_l"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 006": "conv_sev_echo_s",
+				"WS 007": "conv_sev_echo_s",
+				"WS 008": "conv_sev_echo_s"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

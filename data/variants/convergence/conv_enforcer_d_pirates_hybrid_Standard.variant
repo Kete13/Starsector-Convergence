@@ -1,0 +1,38 @@
+{
+	"variantId": "conv_enforcer_d_pirates_hybrid_Standard",
+	"hullId": "conv_enforcer_d_pirates_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 16,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "conv_sev_predatory",
+				"WS 002": "conv_sev_predatory",
+				"WS 003": "conv_sev_predatory",
+				"WS 004": "conv_sev_predatory",
+				"WS 005": "conv_sev_predatory"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 006": "annihilator",
+				"WS 007": "annihilator",
+				"WS 008": "annihilator",
+				"WS 009": "annihilator"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

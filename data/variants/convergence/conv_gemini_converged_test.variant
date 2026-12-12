@@ -9,16 +9,14 @@
 	],
 	"permaMods": [],
 	"sMods": [],
-	"wings": [
-		"talon_wing"
-	],
+	"wings": [],
 	"weaponGroups": [
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "conv_chaingun",
-				"WS 002": "conv_chaingun"
+				"WS 001": "conv_exp_seeder",
+				"WS 002": "conv_exp_seeder"
 			}
 		},
 		{

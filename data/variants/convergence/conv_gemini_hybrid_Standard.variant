@@ -1,0 +1,34 @@
+{
+	"variantId": "conv_gemini_hybrid_Standard",
+	"hullId": "conv_gemini_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 20,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [
+		"conv_sev_mandible_wing"
+	],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "conv_sev_implosion",
+				"WS 002": "conv_sev_implosion"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 003": "typhoon"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

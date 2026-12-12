@@ -15,9 +15,9 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "conv_heavyblaster",
-				"WS 002": "conv_heavyblaster",
-				"WS 003": "conv_heavyblaster"
+				"WS 001": "conv_exp_bifurcation",
+				"WS 002": "conv_exp_bifurcation",
+				"WS 003": "conv_exp_bifurcation"
 			}
 		},
 		{

@@ -16,16 +16,16 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 005": "conv_heavyblaster",
-				"WS 006": "conv_heavyblaster"
+				"WS 005": "conv_exp_seeder",
+				"WS 006": "conv_exp_seeder"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 007": "conv_arbalest",
-				"WS 008": "conv_arbalest"
+				"WS 007": "conv_exp_echo",
+				"WS 008": "conv_exp_echo"
 			}
 		},
 		{
@@ -40,10 +40,10 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 003": "conv_amblaster",
-				"WS 004": "conv_amblaster",
-				"WS 009": "conv_amblaster",
-				"WS 010": "conv_amblaster"
+				"WS 003": "conv_exp_synaptic_s",
+				"WS 004": "conv_exp_synaptic_s",
+				"WS 009": "conv_exp_synaptic_s",
+				"WS 010": "conv_exp_synaptic_s"
 			}
 		}
 	],

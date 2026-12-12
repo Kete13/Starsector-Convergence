@@ -16,7 +16,7 @@
 		"conv_lattice_2"
 	],
 	"builtInWeapons": {
-		"WS 001": "conv_chaingun",
+		"WS 001": "conv_exp_predatory",
 		"WS 002": "conv_typhoon"
 	},
 	"weaponSlotChanges": {

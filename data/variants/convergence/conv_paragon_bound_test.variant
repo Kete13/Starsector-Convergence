@@ -16,43 +16,43 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "conv_plasma",
-				"WS 002": "conv_plasma",
-				"WS 003": "conv_plasma",
-				"WS 004": "conv_plasma"
+				"WS 001": "conv_exp_consumption_l",
+				"WS 002": "conv_exp_consumption_l",
+				"WS 003": "conv_exp_consumption_l",
+				"WS 004": "conv_exp_consumption_l"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 005": "conv_gravitonbeam",
-				"WS 006": "conv_gravitonbeam",
-				"WS 009": "conv_gravitonbeam",
-				"WS 010": "conv_gravitonbeam"
+				"WS 005": "conv_exp_bifurcation",
+				"WS 006": "conv_exp_bifurcation",
+				"WS 009": "conv_exp_bifurcation",
+				"WS 010": "conv_exp_bifurcation"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 007": "conv_heavymortar",
-				"WS 008": "conv_heavymortar"
+				"WS 007": "conv_exp_seeder",
+				"WS 008": "conv_exp_seeder"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 011": "conv_ioncannon",
-				"WS 013": "conv_ioncannon",
-				"WS 015": "conv_ioncannon",
-				"WS 016": "conv_ioncannon",
-				"WS 017": "conv_ioncannon",
-				"WS 019": "conv_ioncannon",
-				"WS 021": "conv_ioncannon",
-				"WS 022": "conv_ioncannon",
-				"WS 023": "conv_ioncannon"
+				"WS 011": "conv_exp_echo_s",
+				"WS 013": "conv_exp_echo_s",
+				"WS 015": "conv_exp_echo_s",
+				"WS 016": "conv_exp_echo_s",
+				"WS 017": "conv_exp_echo_s",
+				"WS 019": "conv_exp_echo_s",
+				"WS 021": "conv_exp_echo_s",
+				"WS 022": "conv_exp_echo_s",
+				"WS 023": "conv_exp_echo_s"
 			}
 		},
 		{

@@ -123,7 +123,7 @@ conv_lat_converged_armorRegenPerSecond,Armour regeneration per second (percent o
 conv_lat_converged_repairRatePercent,Campaign repair rate bonus (percent),Double,100.0,,,0,500,Lattice
 conv_lat_converged_explosionDamageMult,Death explosion damage multiplier,Double,4.0,,,1,20,Lattice
 conv_lat_converged_explosionRadiusMult,Death explosion radius multiplier,Double,2.0,,,1,5,Lattice
-conv_lat_converged_maxCRPenalty,Untended: maximum CR reduction (fraction),Double,0.6,,,0,1,Lattice
+conv_lat_converged_maxCRPenalty,Untended: maximum CR reduction (fraction),Double,0.7,,,0,1,Lattice
 conv_lat_converged_suppliesPercent,Untended: supply use increase (percent),Double,300.0,,,0,1000,Lattice
 conv_lat_converged_peakTimePercent,Untended: peak performance time change (percent),Double,-75.0,,,-100,100,Lattice
 conv_lat_converged_crDecayPercent,Untended: CR loss after peak increase (percent),Double,300.0,,,0,1000,Lattice

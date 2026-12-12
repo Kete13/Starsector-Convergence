@@ -1,0 +1,55 @@
+{
+	"variantId": "conv_legion_hybrid_Standard",
+	"hullId": "conv_legion_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 50,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [
+		"conv_sev_reflex_wing",
+		"conv_sev_ganglion_wing",
+		"conv_sev_brood_wing",
+		"conv_sev_antibody_wing"
+	],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 000": "conv_sev_recursion_l",
+				"WS 001": "conv_sev_recursion_l"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 002": "conv_sev_echo",
+				"WS 003": "conv_sev_echo",
+				"WS 004": "conv_sev_echo",
+				"WS 005": "conv_sev_echo",
+				"WS 007": "conv_sev_echo"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 008": "conv_sev_echo_s",
+				"WS 009": "conv_sev_echo_s",
+				"WS 014": "conv_sev_echo_s",
+				"WS 015": "conv_sev_echo_s",
+				"WS 018": "conv_sev_echo_s",
+				"WS 019": "conv_sev_echo_s",
+				"WS 020": "conv_sev_echo_s",
+				"WS 021": "conv_sev_echo_s"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

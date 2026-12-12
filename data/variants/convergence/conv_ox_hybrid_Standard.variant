@@ -1,0 +1,14 @@
+{
+	"variantId": "conv_ox_hybrid_Standard",
+	"hullId": "conv_ox_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 4,
+	"hullMods": [],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [],
+	"goalVariant": true,
+	"quality": 0
+}

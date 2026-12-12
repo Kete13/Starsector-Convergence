@@ -16,19 +16,19 @@
 		"conv_lattice_2"
 	],
 	"builtInWeapons": {
-		"WS 019": "conv_cyclone",
-		"WS 031": "conv_hellbore",
-		"WS 032": "conv_hellbore",
-		"WS 004": "conv_dualflak",
-		"WS 005": "conv_dualflak",
-		"WS 002": "conv_railgun",
-		"WS 003": "conv_railgun",
-		"WS 006": "conv_railgun",
-		"WS 012": "conv_railgun",
-		"WS 013": "conv_railgun",
-		"WS 014": "conv_railgun",
-		"WS 015": "conv_railgun",
-		"WS 016": "conv_railgun"
+		"WS 019": "conv_exp_recursion_l",
+		"WS 031": "conv_exp_consumption_l",
+		"WS 032": "conv_exp_consumption_l",
+		"WS 004": "conv_exp_predatory",
+		"WS 005": "conv_exp_predatory",
+		"WS 002": "conv_exp_echo_s",
+		"WS 003": "conv_exp_echo_s",
+		"WS 006": "conv_exp_echo_s",
+		"WS 012": "conv_exp_echo_s",
+		"WS 013": "conv_exp_echo_s",
+		"WS 014": "conv_exp_echo_s",
+		"WS 015": "conv_exp_echo_s",
+		"WS 016": "conv_exp_echo_s"
 	},
 	"weaponSlotChanges": {
 		"WS 019": {
@@ -70,5 +70,9 @@
 		"WS 016": {
 			"type": "BUILT_IN"
 		}
-	}
+	},
+	"builtInWings": [
+		"conv_exp_synapse_wing",
+		"conv_exp_inoculator_wing"
+	]
 }

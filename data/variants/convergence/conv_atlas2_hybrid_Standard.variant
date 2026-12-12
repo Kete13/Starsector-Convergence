@@ -1,0 +1,55 @@
+{
+	"variantId": "conv_atlas2_hybrid_Standard",
+	"hullId": "conv_atlas2_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 1,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "conv_sev_echo_s",
+				"WS 002": "conv_sev_echo_s",
+				"WS 010": "conv_sev_echo_s",
+				"WS 011": "conv_sev_echo_s",
+				"WS 020": "conv_sev_echo_s",
+				"WS 021": "conv_sev_echo_s"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 008": "conv_sev_recursion_l",
+				"WS 009": "conv_sev_recursion_l"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 012": "squall",
+				"WS 013": "squall"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 014": "conv_sev_recursion",
+				"WS 015": "conv_sev_recursion",
+				"WS 017": "conv_sev_recursion",
+				"WS 018": "conv_sev_recursion"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

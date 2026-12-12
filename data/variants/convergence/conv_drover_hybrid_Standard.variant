@@ -1,0 +1,38 @@
+{
+	"variantId": "conv_drover_hybrid_Standard",
+	"hullId": "conv_drover_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 6,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [
+		"conv_sev_ganglion_wing",
+		"conv_sev_collapse_wing"
+	],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 000": "conv_sev_predatory_s",
+				"WS 001": "conv_sev_predatory_s"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 002": "annihilator",
+				"WS 003": "annihilator",
+				"WS 004": "annihilator",
+				"WS 005": "annihilator"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

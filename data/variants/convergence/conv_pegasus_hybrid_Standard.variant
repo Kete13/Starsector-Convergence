@@ -1,0 +1,65 @@
+{
+	"variantId": "conv_pegasus_hybrid_Standard",
+	"hullId": "conv_pegasus_hybrid",
+	"displayName": "Standard",
+	"fluxCapacitors": 0,
+	"fluxVents": 50,
+	"hullMods": [
+		"reinforcedhull"
+	],
+	"permaMods": [],
+	"sMods": [],
+	"wings": [],
+	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 000": "hurricane",
+				"WS 001": "hurricane",
+				"WS 012": "hurricane",
+				"WS 013": "hurricane"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 002": "conv_sev_entanglement",
+				"WS 003": "conv_sev_entanglement",
+				"WS 006": "conv_sev_entanglement",
+				"WS 007": "conv_sev_entanglement"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 004": "conv_sev_consumption",
+				"WS 005": "conv_sev_consumption"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 008": "conv_sev_predatory",
+				"WS 009": "conv_sev_predatory",
+				"WS 010": "conv_sev_predatory",
+				"WS 011": "conv_sev_predatory"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 014": "ioncannon",
+				"WS 015": "ioncannon",
+				"WS 016": "ioncannon",
+				"WS 017": "ioncannon"
+			}
+		}
+	],
+	"goalVariant": true,
+	"quality": 0
+}

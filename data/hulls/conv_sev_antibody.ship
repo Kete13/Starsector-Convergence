@@ -1,0 +1,90 @@
+{
+    "bounds": [
+        7.0,
+        12.0,
+        12.0,
+        7.0,
+        13.0,
+        4.0,
+        13.0,
+        -4.0,
+        10.0,
+        -9.0,
+        9.0,
+        -10.0,
+        5.0,
+        -12.0,
+        3.0,
+        -12.0,
+        -6.0,
+        -7.0,
+        -7.0,
+        -6.0,
+        -11.0,
+        0.0,
+        -7.0,
+        6.0,
+        -6.0,
+        7.0,
+        3.0,
+        13.0
+    ],
+    "center": [
+        14.0,
+        14.0
+    ],
+    "collisionRadius": 16,
+    "coversColor": "",
+    "engineSlots": [
+        {
+            "angle": 180,
+            "contrailSize": 24,
+            "length": 9,
+            "location": [
+                -9.0,
+                0
+            ],
+            "style": "HIGH_TECH",
+            "width": 4
+        }
+    ],
+    "height": 28,
+    "hullId": "conv_sev_antibody",
+    "hullName": "Antibody (Severed)",
+    "hullSize": "FIGHTER",
+    "shieldCenter": [
+        0,
+        0
+    ],
+    "shieldRadius": 16,
+    "spriteName": "graphics/ships/convergence/fighters/conv_sev_antibody.png",
+    "style": "HIGH_TECH",
+    "viewOffset": 0,
+    "weaponSlots": [
+        {
+            "angle": 0,
+            "arc": 360,
+            "id": "WS 001",
+            "locations": [
+                5.2,
+                0
+            ],
+            "mount": "HIDDEN",
+            "size": "SMALL",
+            "type": "ENERGY"
+        },
+        {
+            "angle": 0,
+            "arc": 10,
+            "id": "WS 002",
+            "locations": [
+                5.2,
+                0
+            ],
+            "mount": "HIDDEN",
+            "size": "SMALL",
+            "type": "MISSILE"
+        }
+    ],
+    "width": 28
+}

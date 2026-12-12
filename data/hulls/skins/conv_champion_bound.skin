@@ -16,18 +16,18 @@
 		"conv_lattice_2"
 	],
 	"builtInWeapons": {
-		"WS 008": "conv_tachyonlance",
-		"WS 009": "conv_cyclone",
-		"WS 006": "conv_arbalest",
-		"WS 007": "conv_arbalest",
-		"WS 000": "conv_ioncannon",
-		"WS 001": "conv_ioncannon",
-		"WS 002": "conv_ioncannon",
-		"WS 003": "conv_ioncannon",
-		"WS 004": "conv_ioncannon",
-		"WS 005": "conv_ioncannon",
-		"WS 010": "conv_ioncannon",
-		"WS 011": "conv_ioncannon"
+		"WS 008": "conv_exp_implosion_l",
+		"WS 009": "conv_exp_bifurcation_l",
+		"WS 006": "conv_exp_bifurcation",
+		"WS 007": "conv_exp_bifurcation",
+		"WS 000": "conv_exp_synaptic_s",
+		"WS 001": "conv_exp_synaptic_s",
+		"WS 002": "conv_exp_synaptic_s",
+		"WS 003": "conv_exp_synaptic_s",
+		"WS 004": "conv_exp_synaptic_s",
+		"WS 005": "conv_exp_synaptic_s",
+		"WS 010": "conv_exp_synaptic_s",
+		"WS 011": "conv_exp_synaptic_s"
 	},
 	"weaponSlotChanges": {
 		"WS 008": {
