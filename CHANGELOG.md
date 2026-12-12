@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Taken, Bound and Converged ships stay locked in the Codex until you meet them, so they no longer show on the Esc menu before then.
 - Experimental and Severed weapons' shots end in small impact bursts: on hit, and where a shot ends without hitting (the Bifurcation's split shots no longer just vanish).
 
 ## 0.22.0
