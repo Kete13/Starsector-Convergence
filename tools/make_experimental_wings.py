@@ -205,7 +205,7 @@ def main():
 
             wr = [""] * len(wing_header)
             for k, v in {"id": f"{pre}{wing}_wing", "variant": f"{pre}{wing}_Fighter",
-                         "tags": f"{s['tags']}, auto_fighter, {f['flags']}", "tier": 3, "fleet pts": max(3, s["op"] // 3),
+                         "tags": f"{s['tags']}6, {s['tags']}, auto_fighter, {f['flags']}",   # <role>6: autofit category "tier": 3, "fleet pts": max(3, s["op"] // 3),
                          "op cost": s["op"], "formation": s["form"], "range": 4000, "attackRunRange": s["run"],
                          "attackPositionOffset": s["offset"], "num": s["num"], "role": s["role"], "role desc": s["desc"],
                          "refit": s["refit"], "base value": 0, "number": f"{f['number']}{n:02d}"}.items():

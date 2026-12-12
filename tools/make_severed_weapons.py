@@ -94,7 +94,10 @@ def main():
         name = r[idx["name"]]
         name = name.replace("Experimental", "Severed") if "Experimental" in name else name + " (Severed)"
         r[idx["name"]] = name
-        r[idx["tags"]] = TAGS
+        # keep the autofit categories (kinetic20, LR...), so quick refit can fit them; the rest are the Severed flags
+        cats = [t.strip() for t in r[idx["tags"]].split(",")
+                if re.fullmatch(r"(kinetic|he|energy|beam|pd|strike|missile|utility|rocket|swarm)\d+|LR|SR", t.strip())]
+        r[idx["tags"]] = ", ".join(cats + [TAGS])
         if r[idx["primaryRoleStr"]].startswith("Experimental"):
             r[idx["primaryRoleStr"]] = r[idx["primaryRoleStr"]].replace("Experimental", "Severed")
         if "SYSTEM" not in r[idx["hints"]]:
