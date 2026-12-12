@@ -115,7 +115,7 @@ def main():
                     "incompatibleWithBaseHull": True,
                     "descriptionId": desc_id,
                     "descriptionPrefix": PREFIX[level],
-                    "tags": ["conv_stage_hull", f"conv_stage_{level}"],
+                    "tags": ["conv_stage_hull", f"conv_stage_{level}", "codex_unlockable"],   # locked in the Codex (and off the campaign menu) until met
                     "tech": "Convergence",
                     "spriteName": f"graphics/ships/convergence/{key}/{stage}.png",
                     "restoreToBaseHull": False,
