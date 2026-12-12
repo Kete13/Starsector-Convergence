@@ -1,46 +1,40 @@
 {
     "bounds": [
-        5.0,
-        7.0,
-        20.0,
-        3.0,
-        21.0,
         2.0,
-        21.0,
+        4.0,
+        10.0,
+        2.0,
+        11.0,
         1.0,
-        14.0,
-        -5.0,
         8.0,
-        -6.0,
-        7.0,
-        -6.0,
-        -20.0,
+        -2.0,
         1.0,
-        -19.0,
-        2.0,
+        -2.0,
+        -10.0,
         1.0,
-        7.0
+        1.0,
+        4.0
     ],
     "center": [
-        23.0,
-        23.0
+        12.0,
+        12.0
     ],
-    "collisionRadius": 23,
+    "collisionRadius": 13,
     "coversColor": "",
     "engineSlots": [
         {
             "angle": 180,
-            "contrailSize": 48,
-            "length": 16,
+            "contrailSize": 24,
+            "length": 8,
             "location": [
-                -17.0,
+                -8.0,
                 0
             ],
             "style": "HIGH_TECH",
-            "width": 7
+            "width": 4
         }
     ],
-    "height": 46,
+    "height": 24,
     "hullId": "conv_sev_phage",
     "hullName": "Phage (Severed)",
     "hullSize": "FIGHTER",
@@ -48,7 +42,7 @@
         0,
         0
     ],
-    "shieldRadius": 23,
+    "shieldRadius": 13,
     "spriteName": "graphics/ships/convergence/fighters/conv_sev_phage.png",
     "style": "HIGH_TECH",
     "viewOffset": 0,
@@ -58,7 +52,7 @@
             "arc": 60,
             "id": "WS 001",
             "locations": [
-                8.4,
+                4.4,
                 0
             ],
             "mount": "HIDDEN",
@@ -66,5 +60,5 @@
             "type": "ENERGY"
         }
     ],
-    "width": 46
+    "width": 24
 }

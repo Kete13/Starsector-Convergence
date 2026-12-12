@@ -1,54 +1,54 @@
 {
     "bounds": [
-        1.0,
-        21.0,
+        -1.0,
+        11.0,
+        7.0,
+        10.0,
         14.0,
-        19.0,
-        23.0,
-        13.0,
-        28.0,
-        8.0,
-        28.0,
+        4.0,
+        14.0,
+        -3.0,
+        11.0,
         -6.0,
-        26.0,
+        8.0,
+        -8.0,
+        -2.0,
+        -10.0,
+        -5.0,
+        -10.0,
         -9.0,
-        15.0,
-        -17.0,
-        1.0,
-        -20.0,
-        -12.0,
-        -20.0,
-        -16.0,
-        -19.0,
-        -22.0,
-        -16.0,
-        -27.0,
-        1.0,
-        -21.0,
-        18.0,
+        -9.0,
+        -10.0,
+        -8.0,
         -13.0,
-        21.0
+        0.0,
+        -13.0,
+        1.0,
+        -10.0,
+        9.0,
+        -6.0,
+        11.0
     ],
     "center": [
-        30.0,
-        30.0
+        15.0,
+        15.0
     ],
-    "collisionRadius": 31,
+    "collisionRadius": 17,
     "coversColor": "",
     "engineSlots": [
         {
             "angle": 180,
-            "contrailSize": 48,
-            "length": 20,
+            "contrailSize": 24,
+            "length": 10,
             "location": [
-                -24.0,
+                -11.0,
                 0
             ],
             "style": "HIGH_TECH",
-            "width": 10
+            "width": 5
         }
     ],
-    "height": 60,
+    "height": 30,
     "hullId": "conv_sev_ganglion",
     "hullName": "Ganglion (Severed)",
     "hullSize": "FIGHTER",
@@ -56,7 +56,7 @@
         0,
         0
     ],
-    "shieldRadius": 31,
+    "shieldRadius": 17,
     "spriteName": "graphics/ships/convergence/fighters/conv_sev_ganglion.png",
     "style": "HIGH_TECH",
     "viewOffset": 0,
@@ -66,7 +66,7 @@
             "arc": 30,
             "id": "WS 001",
             "locations": [
-                11.2,
+                5.6,
                 0
             ],
             "mount": "HIDDEN",
@@ -74,5 +74,5 @@
             "type": "ENERGY"
         }
     ],
-    "width": 60
+    "width": 30
 }

@@ -1,54 +1,54 @@
 {
     "bounds": [
-        -1.0,
-        36.0,
-        8.0,
-        33.0,
+        1.0,
+        18.0,
+        6.0,
         16.0,
-        28.0,
-        22.0,
-        22.0,
-        33.0,
+        11.0,
+        12.0,
+        17.0,
+        4.0,
+        17.0,
+        -3.0,
+        11.0,
+        -11.0,
         7.0,
-        33.0,
-        -6.0,
-        22.0,
-        -21.0,
+        -14.0,
+        1.0,
+        -17.0,
+        -11.0,
+        -17.0,
+        -14.0,
+        -16.0,
+        -15.0,
+        -15.0,
+        -15.0,
         16.0,
-        -27.0,
-        7.0,
-        -32.0,
-        -1.0,
-        -35.0,
-        -19.0,
-        -35.0,
-        -30.0,
-        -31.0,
-        -31.0,
-        32.0,
-        -18.0,
-        36.0
+        -14.0,
+        17.0,
+        -11.0,
+        18.0
     ],
     "center": [
-        38.0,
-        38.0
+        19.0,
+        19.0
     ],
-    "collisionRadius": 47,
+    "collisionRadius": 24,
     "coversColor": "",
     "engineSlots": [
         {
             "angle": 180,
-            "contrailSize": 48,
-            "length": 25,
+            "contrailSize": 24,
+            "length": 12,
             "location": [
-                -28.0,
+                -13.0,
                 0
             ],
             "style": "HIGH_TECH",
-            "width": 12
+            "width": 6
         }
     ],
-    "height": 76,
+    "height": 38,
     "hullId": "conv_sev_brood",
     "hullName": "Brood (Severed)",
     "hullSize": "FIGHTER",
@@ -56,7 +56,7 @@
         0,
         0
     ],
-    "shieldRadius": 47,
+    "shieldRadius": 24,
     "spriteName": "graphics/ships/convergence/fighters/conv_sev_brood.png",
     "style": "HIGH_TECH",
     "viewOffset": 0,
@@ -66,7 +66,7 @@
             "arc": 5,
             "id": "WS 001",
             "locations": [
-                13.2,
+                6.8,
                 0
             ],
             "mount": "HIDDEN",
@@ -74,5 +74,5 @@
             "type": "MISSILE"
         }
     ],
-    "width": 76
+    "width": 38
 }

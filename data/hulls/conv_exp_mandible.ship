@@ -1,54 +1,52 @@
 {
     "bounds": [
-        -3.0,
-        26.0,
-        1.0,
-        25.0,
-        7.0,
-        22.0,
-        11.0,
-        19.0,
-        23.0,
-        8.0,
-        23.0,
-        -7.0,
+        0.0,
+        13.0,
+        3.0,
         12.0,
-        -17.0,
-        4.0,
-        -23.0,
-        -2.0,
-        -25.0,
-        -14.0,
-        -25.0,
-        -19.0,
-        -23.0,
-        -21.0,
+        10.0,
+        6.0,
+        11.0,
+        5.0,
+        11.0,
+        -4.0,
+        10.0,
+        -5.0,
+        3.0,
+        -11.0,
+        0.0,
+        -12.0,
+        -8.0,
+        -12.0,
+        -9.0,
+        -11.0,
+        -10.0,
+        0.0,
+        -10.0,
         1.0,
-        -19.0,
-        24.0,
-        -14.0,
-        26.0
+        -8.0,
+        13.0
     ],
     "center": [
-        28.0,
-        28.0
+        14.0,
+        14.0
     ],
-    "collisionRadius": 33,
+    "collisionRadius": 17,
     "coversColor": "",
     "engineSlots": [
         {
             "angle": 180,
-            "contrailSize": 48,
-            "length": 18,
+            "contrailSize": 24,
+            "length": 9,
             "location": [
-                -18.0,
+                -8.0,
                 0
             ],
             "style": "HIGH_TECH",
-            "width": 9
+            "width": 4
         }
     ],
-    "height": 56,
+    "height": 28,
     "hullId": "conv_exp_mandible",
     "hullName": "Mandible",
     "hullSize": "FIGHTER",
@@ -56,7 +54,7 @@
         0,
         0
     ],
-    "shieldRadius": 33,
+    "shieldRadius": 17,
     "spriteName": "graphics/ships/convergence/fighters/conv_mandible.png",
     "style": "HIGH_TECH",
     "viewOffset": 0,
@@ -66,7 +64,7 @@
             "arc": 20,
             "id": "WS 001",
             "locations": [
-                9.2,
+                4.4,
                 0
             ],
             "mount": "HIDDEN",
@@ -74,5 +72,5 @@
             "type": "ENERGY"
         }
     ],
-    "width": 56
+    "width": 28
 }

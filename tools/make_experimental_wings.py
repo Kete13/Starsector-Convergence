@@ -10,7 +10,8 @@ Writes:
   data/hulls/wing_data.csv               one row per wing (likewise)
   data/variants/fighters/conv_exp_<wing>_wing.variant  (fighter variants only load from this folder)
 
-Sprites point up. In .ship coordinates +x is forward (up the sprite) and +y is to the left.
+The game sprites (graphics/ships/convergence/fighters/conv_<wing>.png) are made here at half the size of the
+approved sprites in assets/concepts/strikecraft/. Sprites point up. In .ship coordinates +x is forward (up the sprite) and +y is to the left.
 Run: python3 tools/make_experimental_wings.py
 """
 import csv
@@ -20,6 +21,10 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SPRITES = "graphics/ships/convergence/fighters"
+# the approved strikecraft sprites (assets/concepts/strikecraft/<wing>.png) are drawn at twice game size: the game
+# sprite conv_<wing>.png is this fraction of them
+MASTERS = "assets/concepts/strikecraft"
+SCALE = 0.5
 FLAGS = "conv_experimental, no_sell, no_dealer, no_drop, no_drop_salvage"
 # Severed wings (conv_sev_*): the same craft in the Severed green, recovered at the Galatia Academy, for any carrier
 SEV_FLAGS = "conv_severed, no_sell, no_dealer, no_drop, no_drop_salvage"
@@ -93,6 +98,13 @@ def hull_points(im):
     return [(round(cy - y, 1), round(cx - x, 1)) for x, y in hull], pts
 
 
+def game_sprite(wing):
+    """conv_<wing>.png: the approved sprite at SCALE, even-sized so its centre falls on a pixel corner."""
+    im = Image.open(os.path.join(ROOT, f"{MASTERS}/{wing}.png")).convert("RGBA")
+    w, h = (max(2, 2 * round(d * SCALE / 2)) for d in im.size)
+    im.resize((w, h), Image.LANCZOS).save(os.path.join(ROOT, f"{SPRITES}/conv_{wing}.png"))
+
+
 def severed_sprite(wing):
     """conv_sev_<wing>.png: the approved sprite with its red glow turned Severed green (the carapace stays)."""
     import colorsys
@@ -129,8 +141,8 @@ def ship_file(wing, spec, fam="exp"):
         "center": [w / 2, h / 2],
         "collisionRadius": round(radius),
         "coversColor": "",
-        "engineSlots": [{"angle": 180, "contrailSize": 48, "length": max(16, h // 3), "location": [round(rear + 3, 1), 0],
-                         "style": "HIGH_TECH", "width": max(6, w // 6)}],
+        "engineSlots": [{"angle": 180, "contrailSize": 24, "length": max(8, h // 3), "location": [round(rear + 2, 1), 0],
+                         "style": "HIGH_TECH", "width": max(4, w // 6)}],
         "height": h,
         "hullId": f"{f['prefix']}{wing}",
         "hullName": wing.capitalize() + f["suffix"],
@@ -177,6 +189,8 @@ def main():
     for fam, f in FAMILIES.items():
         pre = f["prefix"]
         for n, (wing, s) in enumerate(WINGS.items()):
+            if fam == "exp":
+                game_sprite(wing)
             ship_file(wing, s, fam)
             r = [""] * len(ship_header)
             for k, v in {"name": wing.capitalize() + f["suffix"], "id": f"{pre}{wing}", "tech/manufacturer": "Convergence",

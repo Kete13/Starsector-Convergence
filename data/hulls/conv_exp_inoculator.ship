@@ -1,54 +1,50 @@
 {
     "bounds": [
+        6.0,
+        12.0,
+        9.0,
+        11.0,
+        11.0,
+        10.0,
+        12.0,
+        9.0,
+        17.0,
+        2.0,
+        17.0,
+        -2.0,
         14.0,
-        22.0,
-        17.0,
-        21.0,
-        19.0,
-        20.0,
-        23.0,
-        17.0,
-        24.0,
-        16.0,
-        33.0,
-        4.0,
-        33.0,
-        -3.0,
-        27.0,
-        -12.0,
-        22.0,
-        -17.0,
-        19.0,
-        -19.0,
-        15.0,
-        -21.0,
-        10.0,
-        -21.0,
-        -32.0,
+        -6.0,
+        11.0,
+        -9.0,
+        7.0,
+        -11.0,
+        6.0,
+        -11.0,
+        -15.0,
         0.0,
-        10.0,
-        22.0
+        -14.0,
+        1.0
     ],
     "center": [
-        35.0,
-        35.0
+        18.0,
+        18.0
     ],
-    "collisionRadius": 35,
+    "collisionRadius": 19,
     "coversColor": "",
     "engineSlots": [
         {
             "angle": 180,
-            "contrailSize": 48,
-            "length": 23,
+            "contrailSize": 24,
+            "length": 12,
             "location": [
-                -29.0,
+                -13.0,
                 0
             ],
             "style": "HIGH_TECH",
-            "width": 11
+            "width": 6
         }
     ],
-    "height": 70,
+    "height": 36,
     "hullId": "conv_exp_inoculator",
     "hullName": "Inoculator",
     "hullSize": "FIGHTER",
@@ -56,7 +52,7 @@
         0,
         0
     ],
-    "shieldRadius": 35,
+    "shieldRadius": 19,
     "spriteName": "graphics/ships/convergence/fighters/conv_inoculator.png",
     "style": "HIGH_TECH",
     "viewOffset": 0,
@@ -66,7 +62,7 @@
             "arc": 5,
             "id": "WS 001",
             "locations": [
-                13.2,
+                6.8,
                 0
             ],
             "mount": "HIDDEN",
@@ -74,5 +70,5 @@
             "type": "MISSILE"
         }
     ],
-    "width": 70
+    "width": 36
 }
