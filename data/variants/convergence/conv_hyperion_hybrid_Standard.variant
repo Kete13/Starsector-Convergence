@@ -15,15 +15,15 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "pulselaser",
-				"WS 002": "pulselaser"
+				"WS 001": "conv_sev_entanglement",
+				"WS 002": "conv_sev_entanglement"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 003": "heavyac"
+				"WS 003": "conv_sev_consumption"
 			}
 		}
 	],

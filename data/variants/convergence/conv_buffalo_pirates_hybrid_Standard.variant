@@ -3,7 +3,7 @@
 	"hullId": "conv_buffalo_pirates_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 6,
+	"fluxVents": 8,
 	"hullMods": [
 		"reinforcedhull"
 	],
@@ -15,7 +15,7 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "railgun"
+				"WS 001": "conv_sev_predatory_s"
 			}
 		}
 	],

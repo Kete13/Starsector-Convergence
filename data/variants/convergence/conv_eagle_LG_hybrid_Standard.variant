@@ -3,7 +3,7 @@
 	"hullId": "conv_eagle_LG_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 5,
+	"fluxVents": 8,
 	"hullMods": [
 		"reinforcedhull"
 	],
@@ -11,24 +11,6 @@
 	"sMods": [],
 	"wings": [],
 	"weaponGroups": [
-		{
-			"autofire": true,
-			"mode": "LINKED",
-			"weapons": {
-				"WS 005": "pulselaser",
-				"WS 006": "pulselaser",
-				"WS 009": "pulselaser"
-			}
-		},
-		{
-			"autofire": true,
-			"mode": "LINKED",
-			"weapons": {
-				"WS 007": "flak",
-				"WS 008": "flak",
-				"WS 013": "flak"
-			}
-		},
 		{
 			"autofire": true,
 			"mode": "ALTERNATING",
@@ -41,11 +23,35 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 003": "amblaster",
-				"WS 004": "amblaster",
-				"WS 010": "amblaster",
-				"WS 011": "amblaster",
-				"WS 012": "amblaster"
+				"WS 003": "conv_sev_synaptic_s",
+				"WS 004": "conv_sev_synaptic_s",
+				"WS 010": "conv_sev_synaptic_s",
+				"WS 011": "conv_sev_synaptic_s",
+				"WS 012": "conv_sev_synaptic_s"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 005": "conv_sev_entanglement",
+				"WS 006": "conv_sev_entanglement",
+				"WS 009": "conv_sev_entanglement"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 007": "conv_sev_swarm",
+				"WS 008": "conv_sev_swarm"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 013": "conv_sev_recursion"
 			}
 		}
 	],

@@ -3,8 +3,10 @@
 	"hullId": "conv_shade_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 4,
-	"hullMods": [],
+	"fluxVents": 10,
+	"hullMods": [
+		"reinforcedhull"
+	],
 	"permaMods": [],
 	"sMods": [],
 	"wings": [],
@@ -13,17 +15,17 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "railgun",
-				"WS 002": "railgun"
+				"WS 001": "conv_sev_seeder_s",
+				"WS 002": "conv_sev_seeder_s"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 003": "amblaster",
-				"WS 004": "amblaster",
-				"WS 005": "amblaster"
+				"WS 003": "conv_sev_synaptic_s",
+				"WS 004": "conv_sev_synaptic_s",
+				"WS 005": "conv_sev_synaptic_s"
 			}
 		}
 	],

@@ -13,13 +13,6 @@
 	"weaponGroups": [
 		{
 			"autofire": true,
-			"mode": "LINKED",
-			"weapons": {
-				"WS 003": "flak"
-			}
-		},
-		{
-			"autofire": true,
 			"mode": "ALTERNATING",
 			"weapons": {
 				"WS 001": "annihilator",
@@ -30,9 +23,16 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 004": "railgun",
-				"WS 005": "railgun",
-				"WS 006": "railgun"
+				"WS 003": "conv_sev_entanglement"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 004": "conv_sev_echo_s",
+				"WS 005": "conv_sev_echo_s",
+				"WS 006": "conv_sev_echo_s"
 			}
 		}
 	],

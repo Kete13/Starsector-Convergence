@@ -3,31 +3,14 @@
 	"hullId": "conv_falcon_p_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 12,
+	"fluxVents": 30,
 	"hullMods": [
-		"reinforcedhull",
-		"heavyarmor"
+		"reinforcedhull"
 	],
 	"permaMods": [],
 	"sMods": [],
 	"wings": [],
 	"weaponGroups": [
-		{
-			"autofire": true,
-			"mode": "LINKED",
-			"weapons": {
-				"WS 005": "flak",
-				"WS 006": "flak"
-			}
-		},
-		{
-			"autofire": true,
-			"mode": "ALTERNATING",
-			"weapons": {
-				"WS 007": "typhoon",
-				"WS 008": "typhoon"
-			}
-		},
 		{
 			"autofire": true,
 			"mode": "ALTERNATING",
@@ -40,8 +23,24 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 009": "amblaster",
-				"WS 010": "amblaster"
+				"WS 005": "conv_sev_implosion",
+				"WS 006": "conv_sev_implosion"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 007": "typhoon",
+				"WS 008": "typhoon"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 009": "conv_sev_synaptic_s",
+				"WS 010": "conv_sev_synaptic_s"
 			}
 		}
 	],

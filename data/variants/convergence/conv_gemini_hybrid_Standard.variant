@@ -10,15 +10,15 @@
 	"permaMods": [],
 	"sMods": [],
 	"wings": [
-		"talon_wing"
+		"conv_sev_mandible_wing"
 	],
 	"weaponGroups": [
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "chaingun",
-				"WS 002": "chaingun"
+				"WS 001": "conv_sev_implosion",
+				"WS 002": "conv_sev_implosion"
 			}
 		},
 		{

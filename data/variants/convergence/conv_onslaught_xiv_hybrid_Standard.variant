@@ -3,10 +3,9 @@
 	"hullId": "conv_onslaught_xiv_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 50,
+	"fluxVents": 20,
 	"hullMods": [
-		"reinforcedhull",
-		"heavyarmor"
+		"reinforcedhull"
 	],
 	"permaMods": [],
 	"sMods": [],
@@ -16,28 +15,15 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 018": "hellbore",
-				"WS 019": "hellbore",
-				"WS 020": "hellbore"
-			}
-		},
-		{
-			"autofire": true,
-			"mode": "LINKED",
-			"weapons": {
-				"WS 001": "flak",
-				"WS 003": "flak",
-				"WS 007": "flak",
-				"WS 010": "flak",
-				"WS 011": "flak",
-				"WS 012": "flak",
-				"WS 013": "flak",
-				"WS 014": "flak",
-				"WS 015": "flak",
-				"WS 021": "flak",
-				"WS 022": "flak",
-				"WS 023": "flak",
-				"WS 024": "flak"
+				"WS 001": "conv_sev_recursion",
+				"WS 003": "conv_sev_recursion",
+				"WS 007": "conv_sev_recursion",
+				"WS 010": "conv_sev_recursion",
+				"WS 011": "conv_sev_recursion",
+				"WS 012": "conv_sev_recursion",
+				"WS 013": "conv_sev_recursion",
+				"WS 014": "conv_sev_recursion",
+				"WS 015": "conv_sev_recursion"
 			}
 		},
 		{
@@ -50,6 +36,25 @@
 				"WS 006": "railgun",
 				"WS 008": "railgun",
 				"WS 009": "railgun"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 018": "conv_sev_recursion_l",
+				"WS 019": "conv_sev_recursion_l",
+				"WS 020": "conv_sev_recursion_l"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 021": "conv_sev_echo",
+				"WS 022": "conv_sev_echo",
+				"WS 023": "conv_sev_echo",
+				"WS 024": "conv_sev_echo"
 			}
 		}
 	],

@@ -3,10 +3,9 @@
 	"hullId": "conv_revenant_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 2,
+	"fluxVents": 24,
 	"hullMods": [
-		"reinforcedhull",
-		"heavyarmor"
+		"reinforcedhull"
 	],
 	"permaMods": [],
 	"sMods": [],

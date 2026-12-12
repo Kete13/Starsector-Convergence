@@ -3,23 +3,23 @@
 	"hullId": "conv_drover_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 20,
+	"fluxVents": 6,
 	"hullMods": [
 		"reinforcedhull"
 	],
 	"permaMods": [],
 	"sMods": [],
 	"wings": [
-		"talon_wing",
-		"talon_wing"
+		"conv_sev_ganglion_wing",
+		"conv_sev_collapse_wing"
 	],
 	"weaponGroups": [
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 000": "railgun",
-				"WS 001": "railgun"
+				"WS 000": "conv_sev_predatory_s",
+				"WS 001": "conv_sev_predatory_s"
 			}
 		},
 		{

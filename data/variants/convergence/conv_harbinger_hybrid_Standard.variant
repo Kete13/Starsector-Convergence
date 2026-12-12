@@ -15,17 +15,17 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "heavyblaster",
-				"WS 002": "heavyblaster",
-				"WS 003": "heavyblaster"
+				"WS 001": "conv_sev_entanglement",
+				"WS 002": "conv_sev_entanglement",
+				"WS 003": "conv_sev_entanglement"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 004": "railgun",
-				"WS 005": "railgun"
+				"WS 004": "conv_sev_echo_s",
+				"WS 005": "conv_sev_echo_s"
 			}
 		}
 	],

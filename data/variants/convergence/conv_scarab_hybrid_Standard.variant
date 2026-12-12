@@ -3,7 +3,7 @@
 	"hullId": "conv_scarab_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 1,
+	"fluxVents": 4,
 	"hullMods": [
 		"reinforcedhull"
 	],
@@ -15,13 +15,19 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "ioncannon",
+				"WS 001": "conv_sev_seeder_s",
+				"WS 005": "conv_sev_seeder_s",
+				"WS 008": "conv_sev_seeder_s",
+				"WS 009": "conv_sev_seeder_s",
+				"WS 010": "conv_sev_seeder_s"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
 				"WS 002": "ioncannon",
-				"WS 003": "ioncannon",
-				"WS 005": "ioncannon",
-				"WS 008": "ioncannon",
-				"WS 009": "ioncannon",
-				"WS 010": "ioncannon"
+				"WS 003": "ioncannon"
 			}
 		}
 	],

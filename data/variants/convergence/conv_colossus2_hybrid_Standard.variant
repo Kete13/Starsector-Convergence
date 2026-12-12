@@ -3,7 +3,7 @@
 	"hullId": "conv_colossus2_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 0,
+	"fluxVents": 4,
 	"hullMods": [],
 	"permaMods": [],
 	"sMods": [],
@@ -13,13 +13,14 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "railgun",
-				"WS 002": "railgun",
-				"WS 003": "railgun",
-				"WS 004": "railgun",
-				"WS 009": "railgun",
-				"WS 010": "railgun",
-				"WS 011": "railgun"
+				"WS 001": "conv_sev_predatory_s",
+				"WS 002": "conv_sev_predatory_s",
+				"WS 003": "conv_sev_predatory_s",
+				"WS 004": "conv_sev_predatory_s",
+				"WS 009": "conv_sev_predatory_s",
+				"WS 010": "conv_sev_predatory_s",
+				"WS 011": "conv_sev_predatory_s",
+				"WS 012": "conv_sev_predatory_s"
 			}
 		}
 	],

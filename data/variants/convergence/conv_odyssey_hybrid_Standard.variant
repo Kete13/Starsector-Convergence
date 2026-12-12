@@ -3,32 +3,38 @@
 	"hullId": "conv_odyssey_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 14,
+	"fluxVents": 31,
 	"hullMods": [
 		"reinforcedhull"
 	],
 	"permaMods": [],
 	"sMods": [],
 	"wings": [
-		"talon_wing",
-		"talon_wing"
+		"conv_sev_collapse_wing",
+		"conv_sev_reflex_wing"
 	],
 	"weaponGroups": [
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "tachyonlance",
-				"WS 002": "tachyonlance",
-				"WS 003": "tachyonlance"
+				"WS 001": "conv_sev_bifurcation_l"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 004": "gravitonbeam",
-				"WS 005": "gravitonbeam"
+				"WS 002": "conv_sev_consumption_l",
+				"WS 003": "conv_sev_consumption_l"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 004": "conv_sev_synaptic",
+				"WS 005": "conv_sev_synaptic"
 			}
 		},
 		{
@@ -42,18 +48,18 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 007": "amblaster",
-				"WS 008": "amblaster",
-				"WS 009": "amblaster",
-				"WS 010": "amblaster",
-				"WS 011": "amblaster",
-				"WS 012": "amblaster",
-				"WS 013": "amblaster",
-				"WS 014": "amblaster",
-				"WS 015": "amblaster",
-				"WS 016": "amblaster",
-				"WS 017": "amblaster",
-				"WS 018": "amblaster"
+				"WS 007": "conv_sev_seeder_s",
+				"WS 008": "conv_sev_seeder_s",
+				"WS 009": "conv_sev_seeder_s",
+				"WS 010": "conv_sev_seeder_s",
+				"WS 011": "conv_sev_seeder_s",
+				"WS 012": "conv_sev_seeder_s",
+				"WS 013": "conv_sev_seeder_s",
+				"WS 014": "conv_sev_seeder_s",
+				"WS 015": "conv_sev_seeder_s",
+				"WS 016": "conv_sev_seeder_s",
+				"WS 017": "conv_sev_seeder_s",
+				"WS 018": "conv_sev_seeder_s"
 			}
 		}
 	],

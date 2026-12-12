@@ -3,7 +3,7 @@
 	"hullId": "conv_buffalo2_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 0,
+	"fluxVents": 11,
 	"hullMods": [
 		"reinforcedhull"
 	],
@@ -13,25 +13,18 @@
 	"weaponGroups": [
 		{
 			"autofire": true,
-			"mode": "ALTERNATING",
+			"mode": "LINKED",
 			"weapons": {
-				"WS 008": "pilum"
+				"WS 001": "conv_sev_seeder_s",
+				"WS 007": "conv_sev_seeder_s"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "amblaster",
-				"WS 007": "amblaster"
-			}
-		},
-		{
-			"autofire": true,
-			"mode": "LINKED",
-			"weapons": {
-				"WS 002": "railgun",
-				"WS 003": "railgun"
+				"WS 002": "conv_sev_echo_s",
+				"WS 003": "conv_sev_echo_s"
 			}
 		},
 		{
@@ -41,6 +34,13 @@
 				"WS 004": "annihilator",
 				"WS 005": "annihilator",
 				"WS 006": "annihilator"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 008": "pilum"
 			}
 		}
 	],

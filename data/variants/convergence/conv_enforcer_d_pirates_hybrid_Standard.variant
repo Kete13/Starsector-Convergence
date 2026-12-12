@@ -3,7 +3,7 @@
 	"hullId": "conv_enforcer_d_pirates_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 20,
+	"fluxVents": 16,
 	"hullMods": [
 		"reinforcedhull"
 	],
@@ -15,11 +15,11 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "heavymortar",
-				"WS 002": "heavymortar",
-				"WS 003": "heavymortar",
-				"WS 004": "heavymortar",
-				"WS 005": "heavymortar"
+				"WS 001": "conv_sev_predatory",
+				"WS 002": "conv_sev_predatory",
+				"WS 003": "conv_sev_predatory",
+				"WS 004": "conv_sev_predatory",
+				"WS 005": "conv_sev_predatory"
 			}
 		},
 		{

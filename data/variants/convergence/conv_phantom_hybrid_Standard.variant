@@ -3,7 +3,7 @@
 	"hullId": "conv_phantom_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 15,
+	"fluxVents": 16,
 	"hullMods": [
 		"reinforcedhull"
 	],

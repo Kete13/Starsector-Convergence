@@ -5,49 +5,48 @@
 	"fluxCapacitors": 0,
 	"fluxVents": 50,
 	"hullMods": [
-		"reinforcedhull",
-		"heavyarmor"
+		"reinforcedhull"
 	],
 	"permaMods": [],
 	"sMods": [],
 	"wings": [
-		"talon_wing",
-		"talon_wing",
-		"talon_wing",
-		"talon_wing"
+		"conv_sev_reflex_wing",
+		"conv_sev_ganglion_wing",
+		"conv_sev_brood_wing",
+		"conv_sev_antibody_wing"
 	],
 	"weaponGroups": [
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 000": "gauss",
-				"WS 001": "gauss"
+				"WS 000": "conv_sev_recursion_l",
+				"WS 001": "conv_sev_recursion_l"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 002": "flak",
-				"WS 003": "flak",
-				"WS 004": "flak",
-				"WS 005": "flak",
-				"WS 007": "flak"
+				"WS 002": "conv_sev_echo",
+				"WS 003": "conv_sev_echo",
+				"WS 004": "conv_sev_echo",
+				"WS 005": "conv_sev_echo",
+				"WS 007": "conv_sev_echo"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 008": "railgun",
-				"WS 009": "railgun",
-				"WS 014": "railgun",
-				"WS 015": "railgun",
-				"WS 018": "railgun",
-				"WS 019": "railgun",
-				"WS 020": "railgun",
-				"WS 021": "railgun"
+				"WS 008": "conv_sev_echo_s",
+				"WS 009": "conv_sev_echo_s",
+				"WS 014": "conv_sev_echo_s",
+				"WS 015": "conv_sev_echo_s",
+				"WS 018": "conv_sev_echo_s",
+				"WS 019": "conv_sev_echo_s",
+				"WS 020": "conv_sev_echo_s",
+				"WS 021": "conv_sev_echo_s"
 			}
 		}
 	],

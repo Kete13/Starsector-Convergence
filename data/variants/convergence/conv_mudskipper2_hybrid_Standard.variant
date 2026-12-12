@@ -3,10 +3,8 @@
 	"hullId": "conv_mudskipper2_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 5,
-	"hullMods": [
-		"reinforcedhull"
-	],
+	"fluxVents": 2,
+	"hullMods": [],
 	"permaMods": [],
 	"sMods": [],
 	"wings": [],
@@ -15,7 +13,7 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 002": "hellbore"
+				"WS 002": "conv_sev_implosion_l"
 			}
 		}
 	],

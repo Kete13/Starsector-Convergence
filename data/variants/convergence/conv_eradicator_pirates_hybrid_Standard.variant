@@ -3,24 +3,14 @@
 	"hullId": "conv_eradicator_pirates_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 4,
+	"fluxVents": 26,
 	"hullMods": [
-		"reinforcedhull",
-		"heavyarmor"
+		"reinforcedhull"
 	],
 	"permaMods": [],
 	"sMods": [],
 	"wings": [],
 	"weaponGroups": [
-		{
-			"autofire": true,
-			"mode": "LINKED",
-			"weapons": {
-				"WS 005": "arbalest",
-				"WS 006": "arbalest",
-				"WS 007": "arbalest"
-			}
-		},
 		{
 			"autofire": true,
 			"mode": "ALTERNATING",
@@ -36,13 +26,22 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 008": "railgun",
-				"WS 009": "railgun",
-				"WS 010": "railgun",
-				"WS 011": "railgun",
-				"WS 012": "railgun",
-				"WS 013": "railgun",
-				"WS 014": "railgun"
+				"WS 005": "conv_sev_swarm",
+				"WS 006": "conv_sev_swarm",
+				"WS 007": "conv_sev_swarm"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 008": "conv_sev_predatory_s",
+				"WS 009": "conv_sev_predatory_s",
+				"WS 010": "conv_sev_predatory_s",
+				"WS 011": "conv_sev_predatory_s",
+				"WS 012": "conv_sev_predatory_s",
+				"WS 013": "conv_sev_predatory_s",
+				"WS 014": "conv_sev_predatory_s"
 			}
 		}
 	],

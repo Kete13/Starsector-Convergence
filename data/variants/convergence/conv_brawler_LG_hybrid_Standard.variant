@@ -3,7 +3,7 @@
 	"hullId": "conv_brawler_LG_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 2,
+	"fluxVents": 0,
 	"hullMods": [
 		"reinforcedhull"
 	],
@@ -15,16 +15,16 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "pulselaser",
-				"WS 002": "pulselaser"
+				"WS 001": "conv_sev_synaptic",
+				"WS 002": "conv_sev_synaptic"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 003": "railgun",
-				"WS 004": "railgun"
+				"WS 003": "conv_sev_seeder_s",
+				"WS 004": "conv_sev_seeder_s"
 			}
 		}
 	],

@@ -3,7 +3,7 @@
 	"hullId": "conv_atlas_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 7,
+	"fluxVents": 13,
 	"hullMods": [
 		"reinforcedhull"
 	],
@@ -15,9 +15,9 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "railgun",
-				"WS 002": "railgun",
-				"WS 003": "railgun"
+				"WS 001": "conv_sev_predatory_s",
+				"WS 002": "conv_sev_predatory_s",
+				"WS 003": "conv_sev_predatory_s"
 			}
 		}
 	],

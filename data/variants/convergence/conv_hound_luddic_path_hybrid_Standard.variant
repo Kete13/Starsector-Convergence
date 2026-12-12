@@ -3,7 +3,7 @@
 	"hullId": "conv_hound_luddic_path_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 9,
+	"fluxVents": 10,
 	"hullMods": [
 		"reinforcedhull"
 	],
@@ -15,14 +15,14 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "dualflak"
+				"WS 001": "conv_sev_implosion"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 002": "railgun"
+				"WS 002": "conv_sev_predatory_s"
 			}
 		}
 	],

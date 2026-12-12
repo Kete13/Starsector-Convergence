@@ -3,10 +3,9 @@
 	"hullId": "conv_onslaught_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 33,
+	"fluxVents": 37,
 	"hullMods": [
-		"reinforcedhull",
-		"heavyarmor"
+		"reinforcedhull"
 	],
 	"permaMods": [],
 	"sMods": [],
@@ -16,24 +15,36 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 018": "hellbore",
-				"WS 019": "hellbore",
-				"WS 020": "hellbore"
+				"WS 001": "conv_sev_recursion",
+				"WS 003": "conv_sev_recursion",
+				"WS 007": "conv_sev_recursion",
+				"WS 010": "conv_sev_recursion",
+				"WS 011": "conv_sev_recursion",
+				"WS 012": "conv_sev_recursion",
+				"WS 013": "conv_sev_recursion",
+				"WS 014": "conv_sev_recursion",
+				"WS 015": "conv_sev_recursion"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "chaingun",
-				"WS 003": "chaingun",
-				"WS 007": "chaingun",
-				"WS 010": "chaingun",
-				"WS 011": "chaingun",
-				"WS 012": "chaingun",
-				"WS 013": "chaingun",
-				"WS 014": "chaingun",
-				"WS 015": "chaingun"
+				"WS 002": "conv_sev_echo_s",
+				"WS 004": "conv_sev_echo_s",
+				"WS 005": "conv_sev_echo_s",
+				"WS 006": "conv_sev_echo_s",
+				"WS 008": "conv_sev_echo_s",
+				"WS 009": "conv_sev_echo_s"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 018": "conv_sev_recursion_l",
+				"WS 019": "conv_sev_recursion_l",
+				"WS 020": "conv_sev_recursion_l"
 			}
 		},
 		{
@@ -44,18 +55,6 @@
 				"WS 022": "pilum",
 				"WS 023": "pilum",
 				"WS 024": "pilum"
-			}
-		},
-		{
-			"autofire": true,
-			"mode": "LINKED",
-			"weapons": {
-				"WS 002": "railgun",
-				"WS 004": "railgun",
-				"WS 005": "railgun",
-				"WS 006": "railgun",
-				"WS 008": "railgun",
-				"WS 009": "railgun"
 			}
 		}
 	],

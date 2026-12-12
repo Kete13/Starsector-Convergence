@@ -3,10 +3,9 @@
 	"hullId": "conv_retribution_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 25,
+	"fluxVents": 50,
 	"hullMods": [
-		"reinforcedhull",
-		"heavyarmor"
+		"reinforcedhull"
 	],
 	"permaMods": [],
 	"sMods": [],
@@ -16,19 +15,19 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 000": "gauss",
-				"WS 001": "gauss",
-				"WS 002": "gauss"
+				"WS 000": "conv_sev_recursion_l",
+				"WS 001": "conv_sev_recursion_l",
+				"WS 002": "conv_sev_recursion_l"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 003": "flak",
-				"WS 004": "flak",
-				"WS 005": "flak",
-				"WS 006": "flak"
+				"WS 003": "conv_sev_implosion",
+				"WS 004": "conv_sev_implosion",
+				"WS 005": "conv_sev_implosion",
+				"WS 006": "conv_sev_implosion"
 			}
 		},
 		{
@@ -47,13 +46,13 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 011": "railgun",
-				"WS 012": "railgun",
-				"WS 013": "railgun",
-				"WS 014": "railgun",
-				"WS 015": "railgun",
-				"WS 016": "railgun",
-				"WS 017": "railgun"
+				"WS 011": "conv_sev_echo_s",
+				"WS 012": "conv_sev_echo_s",
+				"WS 013": "conv_sev_echo_s",
+				"WS 014": "conv_sev_echo_s",
+				"WS 015": "conv_sev_echo_s",
+				"WS 016": "conv_sev_echo_s",
+				"WS 017": "conv_sev_echo_s"
 			}
 		}
 	],

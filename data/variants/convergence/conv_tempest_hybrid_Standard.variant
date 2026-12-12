@@ -3,7 +3,7 @@
 	"hullId": "conv_tempest_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 10,
+	"fluxVents": 9,
 	"hullMods": [
 		"reinforcedhull"
 	],
@@ -15,8 +15,8 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "heavyblaster",
-				"WS 002": "heavyblaster"
+				"WS 001": "conv_sev_consumption",
+				"WS 002": "conv_sev_consumption"
 			}
 		},
 		{

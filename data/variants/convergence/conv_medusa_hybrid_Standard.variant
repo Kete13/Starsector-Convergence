@@ -3,8 +3,10 @@
 	"hullId": "conv_medusa_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 11,
-	"hullMods": [],
+	"fluxVents": 13,
+	"hullMods": [
+		"reinforcedhull"
+	],
 	"permaMods": [],
 	"sMods": [],
 	"wings": [],
@@ -13,19 +15,19 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 006": "pulselaser",
-				"WS 007": "pulselaser"
+				"WS 001": "conv_sev_synaptic_s",
+				"WS 002": "conv_sev_synaptic_s",
+				"WS 003": "conv_sev_synaptic_s",
+				"WS 004": "conv_sev_synaptic_s",
+				"WS 005": "conv_sev_synaptic_s"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "amblaster",
-				"WS 002": "amblaster",
-				"WS 003": "amblaster",
-				"WS 004": "amblaster",
-				"WS 005": "amblaster"
+				"WS 006": "conv_sev_bifurcation",
+				"WS 007": "conv_sev_bifurcation"
 			}
 		},
 		{

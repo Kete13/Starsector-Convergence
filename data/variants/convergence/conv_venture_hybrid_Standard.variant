@@ -3,10 +3,9 @@
 	"hullId": "conv_venture_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 5,
+	"fluxVents": 24,
 	"hullMods": [
-		"reinforcedhull",
-		"heavyarmor"
+		"reinforcedhull"
 	],
 	"permaMods": [],
 	"sMods": [],
@@ -16,23 +15,15 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "chaingun",
-				"WS 003": "chaingun"
+				"WS 001": "conv_sev_recursion",
+				"WS 003": "conv_sev_recursion"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 002": "heavyblaster"
-			}
-		},
-		{
-			"autofire": true,
-			"mode": "ALTERNATING",
-			"weapons": {
-				"WS 005": "typhoon",
-				"WS 006": "typhoon"
+				"WS 002": "conv_sev_bifurcation"
 			}
 		},
 		{
@@ -41,6 +32,14 @@
 			"weapons": {
 				"WS 004": "annihilator",
 				"WS 007": "annihilator"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 005": "typhoon",
+				"WS 006": "typhoon"
 			}
 		}
 	],

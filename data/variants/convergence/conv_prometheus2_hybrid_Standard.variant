@@ -3,18 +3,39 @@
 	"hullId": "conv_prometheus2_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 13,
+	"fluxVents": 25,
 	"hullMods": [
-		"reinforcedhull",
-		"heavyarmor"
+		"reinforcedhull"
 	],
 	"permaMods": [],
 	"sMods": [],
 	"wings": [
-		"talon_wing",
-		"talon_wing"
+		"conv_sev_brood_wing",
+		"conv_sev_reflex_wing"
 	],
 	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 002": "conv_sev_echo_s",
+				"WS 003": "conv_sev_echo_s",
+				"WS 006": "conv_sev_echo_s",
+				"WS 012": "conv_sev_echo_s",
+				"WS 013": "conv_sev_echo_s",
+				"WS 014": "conv_sev_echo_s",
+				"WS 015": "conv_sev_echo_s",
+				"WS 016": "conv_sev_echo_s"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 004": "conv_sev_implosion",
+				"WS 005": "conv_sev_implosion"
+			}
+		},
 		{
 			"autofire": true,
 			"mode": "ALTERNATING",
@@ -26,30 +47,8 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 031": "hellbore",
-				"WS 032": "hellbore"
-			}
-		},
-		{
-			"autofire": true,
-			"mode": "LINKED",
-			"weapons": {
-				"WS 004": "dualflak",
-				"WS 005": "dualflak"
-			}
-		},
-		{
-			"autofire": true,
-			"mode": "LINKED",
-			"weapons": {
-				"WS 002": "railgun",
-				"WS 003": "railgun",
-				"WS 006": "railgun",
-				"WS 012": "railgun",
-				"WS 013": "railgun",
-				"WS 014": "railgun",
-				"WS 015": "railgun",
-				"WS 016": "railgun"
+				"WS 031": "conv_sev_consumption_l",
+				"WS 032": "conv_sev_consumption_l"
 			}
 		}
 	],

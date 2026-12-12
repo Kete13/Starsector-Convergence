@@ -15,32 +15,18 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 008": "tachyonlance"
-			}
-		},
-		{
-			"autofire": true,
-			"mode": "ALTERNATING",
-			"weapons": {
-				"WS 009": "hurricane"
+				"WS 001": "conv_sev_entanglement",
+				"WS 002": "conv_sev_entanglement",
+				"WS 006": "conv_sev_entanglement"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "pulselaser",
-				"WS 002": "pulselaser",
-				"WS 006": "pulselaser"
-			}
-		},
-		{
-			"autofire": true,
-			"mode": "LINKED",
-			"weapons": {
-				"WS 003": "ioncannon",
-				"WS 004": "ioncannon",
-				"WS 007": "ioncannon"
+				"WS 003": "conv_sev_seeder_s",
+				"WS 004": "conv_sev_seeder_s",
+				"WS 007": "conv_sev_seeder_s"
 			}
 		},
 		{
@@ -48,6 +34,20 @@
 			"mode": "ALTERNATING",
 			"weapons": {
 				"WS 005": "annihilator"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 008": "conv_sev_consumption_l"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 009": "hurricane"
 			}
 		}
 	],

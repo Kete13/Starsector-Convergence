@@ -3,35 +3,32 @@
 	"hullId": "conv_heron_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 10,
-	"hullMods": [
-		"reinforcedhull",
-		"heavyarmor"
-	],
+	"fluxVents": 17,
+	"hullMods": [],
 	"permaMods": [],
 	"sMods": [],
 	"wings": [
-		"talon_wing",
-		"talon_wing",
-		"talon_wing"
+		"conv_sev_collapse_wing",
+		"conv_sev_phage_wing",
+		"conv_sev_synapse_wing"
 	],
 	"weaponGroups": [
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 005": "dualflak"
+				"WS 001": "conv_sev_seeder_s",
+				"WS 002": "conv_sev_seeder_s",
+				"WS 003": "conv_sev_seeder_s",
+				"WS 004": "conv_sev_seeder_s",
+				"WS 009": "conv_sev_seeder_s"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "ioncannon",
-				"WS 002": "ioncannon",
-				"WS 003": "ioncannon",
-				"WS 004": "ioncannon",
-				"WS 009": "ioncannon"
+				"WS 005": "conv_sev_entanglement"
 			}
 		}
 	],

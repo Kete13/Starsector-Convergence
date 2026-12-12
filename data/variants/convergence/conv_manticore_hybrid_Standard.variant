@@ -3,7 +3,7 @@
 	"hullId": "conv_manticore_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 18,
+	"fluxVents": 15,
 	"hullMods": [
 		"reinforcedhull"
 	],
@@ -15,7 +15,16 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 000": "hellbore"
+				"WS 000": "conv_sev_implosion_l"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "conv_sev_predatory_s",
+				"WS 002": "conv_sev_predatory_s",
+				"WS 003": "conv_sev_predatory_s"
 			}
 		},
 		{
@@ -24,15 +33,6 @@
 			"weapons": {
 				"WS 004": "pilum",
 				"WS 005": "pilum"
-			}
-		},
-		{
-			"autofire": true,
-			"mode": "LINKED",
-			"weapons": {
-				"WS 001": "railgun",
-				"WS 002": "railgun",
-				"WS 003": "railgun"
 			}
 		}
 	],

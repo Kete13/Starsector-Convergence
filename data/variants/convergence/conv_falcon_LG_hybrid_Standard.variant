@@ -3,7 +3,7 @@
 	"hullId": "conv_falcon_LG_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 19,
+	"fluxVents": 5,
 	"hullMods": [
 		"reinforcedhull"
 	],
@@ -11,22 +11,6 @@
 	"sMods": [],
 	"wings": [],
 	"weaponGroups": [
-		{
-			"autofire": true,
-			"mode": "LINKED",
-			"weapons": {
-				"WS 005": "gravitonbeam",
-				"WS 006": "gravitonbeam"
-			}
-		},
-		{
-			"autofire": true,
-			"mode": "LINKED",
-			"weapons": {
-				"WS 007": "arbalest",
-				"WS 008": "arbalest"
-			}
-		},
 		{
 			"autofire": true,
 			"mode": "ALTERNATING",
@@ -39,10 +23,26 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 003": "ioncannon",
-				"WS 004": "ioncannon",
-				"WS 009": "ioncannon",
-				"WS 010": "ioncannon"
+				"WS 003": "conv_sev_seeder_s",
+				"WS 004": "conv_sev_seeder_s",
+				"WS 009": "conv_sev_seeder_s",
+				"WS 010": "conv_sev_seeder_s"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 005": "conv_sev_consumption",
+				"WS 006": "conv_sev_consumption"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 007": "conv_sev_bifurcation",
+				"WS 008": "conv_sev_bifurcation"
 			}
 		}
 	],

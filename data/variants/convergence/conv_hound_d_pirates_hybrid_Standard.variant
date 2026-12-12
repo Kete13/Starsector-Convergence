@@ -15,14 +15,14 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "heavyac"
+				"WS 001": "conv_sev_predatory"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 002": "railgun"
+				"WS 002": "conv_sev_predatory_s"
 			}
 		}
 	],

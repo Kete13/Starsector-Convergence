@@ -3,7 +3,7 @@
 	"hullId": "conv_lasher_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 0,
+	"fluxVents": 8,
 	"hullMods": [
 		"reinforcedhull"
 	],
@@ -23,11 +23,11 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 002": "railgun",
-				"WS 003": "railgun",
-				"WS 005": "railgun",
-				"WS 006": "railgun",
-				"WS 007": "railgun"
+				"WS 002": "conv_sev_echo_s",
+				"WS 003": "conv_sev_echo_s",
+				"WS 005": "conv_sev_echo_s",
+				"WS 006": "conv_sev_echo_s",
+				"WS 007": "conv_sev_echo_s"
 			}
 		}
 	],

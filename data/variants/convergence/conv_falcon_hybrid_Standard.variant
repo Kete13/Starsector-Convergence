@@ -3,31 +3,14 @@
 	"hullId": "conv_falcon_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 2,
+	"fluxVents": 20,
 	"hullMods": [
-		"reinforcedhull",
-		"heavyarmor"
+		"reinforcedhull"
 	],
 	"permaMods": [],
 	"sMods": [],
 	"wings": [],
 	"weaponGroups": [
-		{
-			"autofire": true,
-			"mode": "LINKED",
-			"weapons": {
-				"WS 005": "heavyblaster",
-				"WS 006": "heavyblaster"
-			}
-		},
-		{
-			"autofire": true,
-			"mode": "LINKED",
-			"weapons": {
-				"WS 007": "flak",
-				"WS 008": "flak"
-			}
-		},
 		{
 			"autofire": true,
 			"mode": "ALTERNATING",
@@ -40,10 +23,26 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 003": "ioncannon",
-				"WS 004": "ioncannon",
-				"WS 009": "ioncannon",
-				"WS 010": "ioncannon"
+				"WS 003": "conv_sev_synaptic_s",
+				"WS 004": "conv_sev_synaptic_s",
+				"WS 009": "conv_sev_synaptic_s",
+				"WS 010": "conv_sev_synaptic_s"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 005": "conv_sev_seeder",
+				"WS 006": "conv_sev_seeder"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 007": "conv_sev_echo",
+				"WS 008": "conv_sev_echo"
 			}
 		}
 	],

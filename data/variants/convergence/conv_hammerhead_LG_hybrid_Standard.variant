@@ -3,7 +3,7 @@
 	"hullId": "conv_hammerhead_LG_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 15,
+	"fluxVents": 16,
 	"hullMods": [
 		"reinforcedhull"
 	],
@@ -15,8 +15,8 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "gravitonbeam",
-				"WS 002": "gravitonbeam"
+				"WS 001": "conv_sev_synaptic",
+				"WS 002": "conv_sev_synaptic"
 			}
 		},
 		{
@@ -31,10 +31,10 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 005": "railgun",
-				"WS 006": "railgun",
-				"WS 007": "railgun",
-				"WS 008": "railgun"
+				"WS 005": "conv_sev_echo_s",
+				"WS 006": "conv_sev_echo_s",
+				"WS 007": "conv_sev_echo_s",
+				"WS 008": "conv_sev_echo_s"
 			}
 		}
 	],

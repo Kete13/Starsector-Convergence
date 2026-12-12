@@ -3,7 +3,7 @@
 	"hullId": "conv_omen_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 8,
+	"fluxVents": 10,
 	"hullMods": [
 		"reinforcedhull"
 	],
@@ -15,8 +15,8 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "amblaster",
-				"WS 002": "amblaster"
+				"WS 001": "conv_sev_seeder_s",
+				"WS 002": "conv_sev_seeder_s"
 			}
 		},
 		{

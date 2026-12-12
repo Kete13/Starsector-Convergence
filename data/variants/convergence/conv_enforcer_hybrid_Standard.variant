@@ -3,7 +3,7 @@
 	"hullId": "conv_enforcer_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 20,
+	"fluxVents": 16,
 	"hullMods": [
 		"reinforcedhull"
 	],
@@ -15,11 +15,11 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "heavyac",
-				"WS 002": "heavyac",
-				"WS 003": "heavyac",
-				"WS 004": "heavyac",
-				"WS 005": "heavyac"
+				"WS 001": "conv_sev_echo",
+				"WS 002": "conv_sev_echo",
+				"WS 003": "conv_sev_echo",
+				"WS 004": "conv_sev_echo",
+				"WS 005": "conv_sev_echo"
 			}
 		},
 		{

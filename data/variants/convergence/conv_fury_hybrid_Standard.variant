@@ -3,10 +3,9 @@
 	"hullId": "conv_fury_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 16,
+	"fluxVents": 30,
 	"hullMods": [
-		"reinforcedhull",
-		"heavyarmor"
+		"reinforcedhull"
 	],
 	"permaMods": [],
 	"sMods": [],
@@ -16,8 +15,14 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 000": "pulselaser",
-				"WS 001": "pulselaser"
+				"WS 000": "conv_sev_synaptic"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "conv_sev_entanglement"
 			}
 		},
 		{
@@ -31,12 +36,12 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 003": "ioncannon",
-				"WS 004": "ioncannon",
-				"WS 005": "ioncannon",
-				"WS 006": "ioncannon",
-				"WS 007": "ioncannon",
-				"WS 008": "ioncannon"
+				"WS 003": "conv_sev_seeder_s",
+				"WS 004": "conv_sev_seeder_s",
+				"WS 005": "conv_sev_seeder_s",
+				"WS 006": "conv_sev_seeder_s",
+				"WS 007": "conv_sev_seeder_s",
+				"WS 008": "conv_sev_seeder_s"
 			}
 		}
 	],

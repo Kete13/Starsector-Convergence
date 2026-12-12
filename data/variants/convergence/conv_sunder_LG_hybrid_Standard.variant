@@ -3,27 +3,12 @@
 	"hullId": "conv_sunder_LG_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 8,
+	"fluxVents": 5,
 	"hullMods": [],
 	"permaMods": [],
 	"sMods": [],
 	"wings": [],
 	"weaponGroups": [
-		{
-			"autofire": true,
-			"mode": "LINKED",
-			"weapons": {
-				"WS 003": "autopulse"
-			}
-		},
-		{
-			"autofire": true,
-			"mode": "LINKED",
-			"weapons": {
-				"WS 002": "heavyblaster",
-				"WS 004": "heavyblaster"
-			}
-		},
 		{
 			"autofire": true,
 			"mode": "ALTERNATING",
@@ -36,9 +21,24 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 006": "railgun",
-				"WS 007": "railgun",
-				"WS 008": "railgun"
+				"WS 002": "conv_sev_consumption",
+				"WS 004": "conv_sev_consumption"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 003": "conv_sev_consumption_l"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 006": "conv_sev_echo_s",
+				"WS 007": "conv_sev_echo_s",
+				"WS 008": "conv_sev_echo_s"
 			}
 		}
 	],

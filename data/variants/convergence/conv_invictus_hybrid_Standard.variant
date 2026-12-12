@@ -3,7 +3,7 @@
 	"hullId": "conv_invictus_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 1,
+	"fluxVents": 0,
 	"hullMods": [],
 	"permaMods": [],
 	"sMods": [],
@@ -13,21 +13,21 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 000": "gauss",
-				"WS 001": "gauss",
-				"WS 002": "gauss",
-				"WS 003": "gauss",
-				"WS 005": "gauss",
-				"WS 006": "gauss",
-				"WS 008": "gauss"
+				"WS 000": "conv_sev_implosion_l",
+				"WS 001": "conv_sev_implosion_l",
+				"WS 002": "conv_sev_implosion_l",
+				"WS 003": "conv_sev_implosion_l",
+				"WS 005": "conv_sev_implosion_l",
+				"WS 006": "conv_sev_implosion_l",
+				"WS 008": "conv_sev_implosion_l",
+				"WS 009": "conv_sev_implosion_l"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "ALTERNATING",
 			"weapons": {
-				"WS 004": "hurricane",
-				"WS 007": "hurricane"
+				"WS 004": "hurricane"
 			}
 		}
 	],

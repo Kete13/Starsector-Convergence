@@ -3,8 +3,10 @@
 	"hullId": "conv_vanguard_pirates_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 5,
-	"hullMods": [],
+	"fluxVents": 3,
+	"hullMods": [
+		"reinforcedhull"
+	],
 	"permaMods": [],
 	"sMods": [],
 	"wings": [],
@@ -13,13 +15,20 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 000": "railgun",
-				"WS 001": "railgun",
-				"WS 002": "railgun",
-				"WS 003": "railgun",
-				"WS 004": "railgun",
-				"WS 005": "railgun",
-				"WS 006": "railgun"
+				"WS 000": "conv_sev_echo_s",
+				"WS 001": "conv_sev_echo_s",
+				"WS 002": "conv_sev_echo_s"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 003": "conv_sev_predatory_s",
+				"WS 004": "conv_sev_predatory_s",
+				"WS 005": "conv_sev_predatory_s",
+				"WS 006": "conv_sev_predatory_s",
+				"WS 007": "conv_sev_predatory_s"
 			}
 		}
 	],

@@ -3,7 +3,7 @@
 	"hullId": "conv_mudskipper_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 3,
+	"fluxVents": 5,
 	"hullMods": [
 		"reinforcedhull"
 	],
@@ -15,7 +15,7 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 003": "railgun"
+				"WS 003": "conv_sev_predatory_s"
 			}
 		}
 	],

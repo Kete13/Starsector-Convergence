@@ -3,10 +3,9 @@
 	"hullId": "conv_dominator_xiv_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 21,
+	"fluxVents": 30,
 	"hullMods": [
-		"reinforcedhull",
-		"heavyarmor"
+		"reinforcedhull"
 	],
 	"permaMods": [],
 	"sMods": [],
@@ -16,16 +15,31 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 012": "hellbore",
-				"WS 013": "hellbore"
+				"WS 001": "conv_sev_predatory_s",
+				"WS 002": "conv_sev_predatory_s",
+				"WS 003": "conv_sev_predatory_s",
+				"WS 004": "conv_sev_predatory_s",
+				"WS 005": "conv_sev_predatory_s",
+				"WS 006": "conv_sev_predatory_s",
+				"WS 007": "conv_sev_predatory_s",
+				"WS 008": "conv_sev_predatory_s",
+				"WS 009": "conv_sev_predatory_s"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 010": "heavymortar",
-				"WS 011": "heavymortar"
+				"WS 010": "conv_sev_echo",
+				"WS 011": "conv_sev_echo"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 012": "conv_sev_implosion_l",
+				"WS 013": "conv_sev_implosion_l"
 			}
 		},
 		{
@@ -35,21 +49,6 @@
 				"WS 014": "pilum",
 				"WS 015": "pilum",
 				"WS 016": "pilum"
-			}
-		},
-		{
-			"autofire": true,
-			"mode": "LINKED",
-			"weapons": {
-				"WS 001": "railgun",
-				"WS 002": "railgun",
-				"WS 003": "railgun",
-				"WS 004": "railgun",
-				"WS 005": "railgun",
-				"WS 006": "railgun",
-				"WS 007": "railgun",
-				"WS 008": "railgun",
-				"WS 009": "railgun"
 			}
 		}
 	],

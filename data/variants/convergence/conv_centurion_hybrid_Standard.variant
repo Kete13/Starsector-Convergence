@@ -3,8 +3,10 @@
 	"hullId": "conv_centurion_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 3,
-	"hullMods": [],
+	"fluxVents": 6,
+	"hullMods": [
+		"reinforcedhull"
+	],
 	"permaMods": [],
 	"sMods": [],
 	"wings": [],
@@ -13,12 +15,12 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "railgun",
-				"WS 002": "railgun",
-				"WS 004": "railgun",
-				"WS 005": "railgun",
-				"WS 006": "railgun",
-				"WS 007": "railgun"
+				"WS 001": "conv_sev_echo_s",
+				"WS 002": "conv_sev_echo_s",
+				"WS 004": "conv_sev_echo_s",
+				"WS 005": "conv_sev_echo_s",
+				"WS 006": "conv_sev_echo_s",
+				"WS 007": "conv_sev_echo_s"
 			}
 		},
 		{

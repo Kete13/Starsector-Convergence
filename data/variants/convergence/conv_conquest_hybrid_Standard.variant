@@ -3,7 +3,7 @@
 	"hullId": "conv_conquest_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 2,
+	"fluxVents": 7,
 	"hullMods": [],
 	"permaMods": [],
 	"sMods": [],
@@ -21,20 +21,34 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 011": "gauss",
-				"WS 012": "gauss",
-				"WS 013": "gauss",
-				"WS 014": "gauss"
+				"WS 003": "conv_sev_seeder_s",
+				"WS 004": "conv_sev_seeder_s",
+				"WS 005": "conv_sev_seeder_s",
+				"WS 006": "conv_sev_seeder_s",
+				"WS 007": "conv_sev_seeder_s",
+				"WS 008": "conv_sev_seeder_s",
+				"WS 009": "conv_sev_seeder_s",
+				"WS 010": "conv_sev_seeder_s"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 015": "heavymortar",
-				"WS 016": "heavymortar",
-				"WS 017": "heavymortar",
-				"WS 018": "heavymortar"
+				"WS 011": "conv_sev_recursion_l",
+				"WS 012": "conv_sev_recursion_l",
+				"WS 013": "conv_sev_recursion_l",
+				"WS 014": "conv_sev_recursion_l"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 015": "conv_sev_implosion",
+				"WS 016": "conv_sev_implosion",
+				"WS 017": "conv_sev_implosion",
+				"WS 018": "conv_sev_implosion"
 			}
 		},
 		{
@@ -49,28 +63,8 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 022": "gravitonbeam",
-				"WS 023": "gravitonbeam"
-			}
-		},
-		{
-			"autofire": true,
-			"mode": "LINKED",
-			"weapons": {
-				"WS 003": "amblaster",
-				"WS 004": "amblaster",
-				"WS 005": "amblaster",
-				"WS 006": "amblaster",
-				"WS 007": "amblaster",
-				"WS 008": "amblaster",
-				"WS 009": "amblaster"
-			}
-		},
-		{
-			"autofire": true,
-			"mode": "LINKED",
-			"weapons": {
-				"WS 010": "ioncannon"
+				"WS 022": "conv_sev_bifurcation",
+				"WS 023": "conv_sev_bifurcation"
 			}
 		}
 	],

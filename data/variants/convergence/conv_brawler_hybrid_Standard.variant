@@ -3,7 +3,7 @@
 	"hullId": "conv_brawler_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 1,
+	"fluxVents": 5,
 	"hullMods": [
 		"reinforcedhull"
 	],
@@ -15,16 +15,16 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "dualflak",
-				"WS 002": "dualflak"
+				"WS 001": "conv_sev_swarm",
+				"WS 002": "conv_sev_swarm"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 003": "railgun",
-				"WS 004": "railgun"
+				"WS 003": "conv_sev_synaptic_s",
+				"WS 004": "conv_sev_synaptic_s"
 			}
 		}
 	],

@@ -3,7 +3,7 @@
 	"hullId": "conv_venture_p_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 8,
+	"fluxVents": 2,
 	"hullMods": [
 		"reinforcedhull"
 	],
@@ -13,19 +13,12 @@
 	"weaponGroups": [
 		{
 			"autofire": true,
-			"mode": "ALTERNATING",
-			"weapons": {
-				"WS 009": "hurricane"
-			}
-		},
-		{
-			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "heavyac",
-				"WS 003": "heavyac",
-				"WS 005": "heavyac",
-				"WS 006": "heavyac"
+				"WS 001": "conv_sev_implosion",
+				"WS 003": "conv_sev_implosion",
+				"WS 005": "conv_sev_implosion",
+				"WS 006": "conv_sev_implosion"
 			}
 		},
 		{
@@ -41,6 +34,13 @@
 			"weapons": {
 				"WS 004": "annihilator",
 				"WS 007": "annihilator"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "ALTERNATING",
+			"weapons": {
+				"WS 009": "hurricane"
 			}
 		}
 	],

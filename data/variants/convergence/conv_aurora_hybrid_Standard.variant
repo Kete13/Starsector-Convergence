@@ -3,7 +3,7 @@
 	"hullId": "conv_aurora_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 13,
+	"fluxVents": 30,
 	"hullMods": [
 		"reinforcedhull"
 	],
@@ -15,25 +15,37 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 006": "gravitonbeam",
-				"WS 007": "gravitonbeam",
-				"WS 008": "gravitonbeam",
-				"WS 009": "gravitonbeam"
+				"WS 001": "conv_sev_seeder_s",
+				"WS 002": "conv_sev_seeder_s",
+				"WS 003": "conv_sev_seeder_s",
+				"WS 004": "conv_sev_seeder_s",
+				"WS 005": "conv_sev_seeder_s"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "amblaster",
-				"WS 002": "amblaster",
-				"WS 003": "amblaster",
-				"WS 004": "amblaster",
-				"WS 005": "amblaster",
-				"WS 010": "amblaster",
-				"WS 011": "amblaster",
-				"WS 012": "amblaster",
-				"WS 013": "amblaster"
+				"WS 006": "conv_sev_synaptic",
+				"WS 009": "conv_sev_synaptic"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 007": "conv_sev_bifurcation",
+				"WS 008": "conv_sev_bifurcation"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 010": "conv_sev_synaptic_s",
+				"WS 011": "conv_sev_synaptic_s",
+				"WS 012": "conv_sev_synaptic_s",
+				"WS 013": "conv_sev_synaptic_s"
 			}
 		}
 	],

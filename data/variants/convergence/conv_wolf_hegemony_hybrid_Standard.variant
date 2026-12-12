@@ -3,8 +3,10 @@
 	"hullId": "conv_wolf_hegemony_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 5,
-	"hullMods": [],
+	"fluxVents": 7,
+	"hullMods": [
+		"reinforcedhull"
+	],
 	"permaMods": [],
 	"sMods": [],
 	"wings": [],
@@ -13,16 +15,16 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 004": "gravitonbeam"
+				"WS 001": "conv_sev_synaptic_s",
+				"WS 002": "conv_sev_synaptic_s",
+				"WS 003": "conv_sev_synaptic_s"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "amblaster",
-				"WS 002": "amblaster",
-				"WS 003": "amblaster"
+				"WS 004": "conv_sev_synaptic"
 			}
 		},
 		{

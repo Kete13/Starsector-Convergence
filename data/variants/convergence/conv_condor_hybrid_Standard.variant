@@ -3,30 +3,28 @@
 	"hullId": "conv_condor_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 7,
-	"hullMods": [
-		"reinforcedhull"
-	],
+	"fluxVents": 1,
+	"hullMods": [],
 	"permaMods": [],
 	"sMods": [],
 	"wings": [
-		"talon_wing",
-		"talon_wing"
+		"conv_sev_inoculator_wing",
+		"conv_sev_antibody_wing"
 	],
 	"weaponGroups": [
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 001": "conv_sev_predatory_s",
+				"WS 002": "conv_sev_predatory_s"
+			}
+		},
 		{
 			"autofire": true,
 			"mode": "ALTERNATING",
 			"weapons": {
 				"WS 003": "pilum"
-			}
-		},
-		{
-			"autofire": true,
-			"mode": "LINKED",
-			"weapons": {
-				"WS 001": "railgun",
-				"WS 002": "railgun"
 			}
 		}
 	],

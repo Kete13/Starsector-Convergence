@@ -15,16 +15,16 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "gravitonbeam",
-				"WS 002": "gravitonbeam"
+				"WS 001": "conv_sev_entanglement",
+				"WS 002": "conv_sev_entanglement"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 003": "amblaster",
-				"WS 004": "amblaster"
+				"WS 003": "conv_sev_seeder_s",
+				"WS 004": "conv_sev_seeder_s"
 			}
 		}
 	],

@@ -3,7 +3,7 @@
 	"hullId": "conv_sunder_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 13,
+	"fluxVents": 12,
 	"hullMods": [
 		"reinforcedhull"
 	],
@@ -11,21 +11,6 @@
 	"sMods": [],
 	"wings": [],
 	"weaponGroups": [
-		{
-			"autofire": true,
-			"mode": "LINKED",
-			"weapons": {
-				"WS 003": "autopulse"
-			}
-		},
-		{
-			"autofire": true,
-			"mode": "LINKED",
-			"weapons": {
-				"WS 002": "pulselaser",
-				"WS 004": "pulselaser"
-			}
-		},
 		{
 			"autofire": true,
 			"mode": "ALTERNATING",
@@ -38,9 +23,24 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 006": "railgun",
-				"WS 007": "railgun",
-				"WS 008": "railgun"
+				"WS 002": "conv_sev_seeder",
+				"WS 004": "conv_sev_seeder"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 003": "conv_sev_bifurcation_l"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 006": "conv_sev_predatory_s",
+				"WS 007": "conv_sev_predatory_s",
+				"WS 008": "conv_sev_predatory_s"
 			}
 		}
 	],

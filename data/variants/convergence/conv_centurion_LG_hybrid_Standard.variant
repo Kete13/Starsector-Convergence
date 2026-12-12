@@ -3,7 +3,7 @@
 	"hullId": "conv_centurion_LG_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 0,
+	"fluxVents": 3,
 	"hullMods": [
 		"reinforcedhull"
 	],
@@ -15,12 +15,12 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "ioncannon",
-				"WS 002": "ioncannon",
-				"WS 004": "ioncannon",
-				"WS 005": "ioncannon",
-				"WS 006": "ioncannon",
-				"WS 007": "ioncannon"
+				"WS 001": "conv_sev_synaptic_s",
+				"WS 002": "conv_sev_synaptic_s",
+				"WS 004": "conv_sev_synaptic_s",
+				"WS 005": "conv_sev_synaptic_s",
+				"WS 006": "conv_sev_synaptic_s",
+				"WS 007": "conv_sev_synaptic_s"
 			}
 		},
 		{

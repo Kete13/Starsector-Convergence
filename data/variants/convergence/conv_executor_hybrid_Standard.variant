@@ -3,10 +3,9 @@
 	"hullId": "conv_executor_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 40,
+	"fluxVents": 50,
 	"hullMods": [
-		"reinforcedhull",
-		"heavyarmor"
+		"reinforcedhull"
 	],
 	"permaMods": [],
 	"sMods": [],
@@ -16,8 +15,36 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 000": "tachyonlance",
-				"WS 001": "tachyonlance"
+				"WS 000": "conv_sev_bifurcation_l",
+				"WS 001": "conv_sev_bifurcation_l"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 002": "conv_sev_consumption",
+				"WS 003": "conv_sev_consumption",
+				"WS 006": "conv_sev_consumption",
+				"WS 007": "conv_sev_consumption"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 004": "conv_sev_predatory",
+				"WS 005": "conv_sev_predatory"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 008": "conv_sev_echo",
+				"WS 009": "conv_sev_echo",
+				"WS 010": "conv_sev_echo",
+				"WS 011": "conv_sev_echo"
 			}
 		},
 		{
@@ -26,28 +53,6 @@
 			"weapons": {
 				"WS 012": "squall",
 				"WS 013": "squall"
-			}
-		},
-		{
-			"autofire": true,
-			"mode": "LINKED",
-			"weapons": {
-				"WS 002": "gravitonbeam",
-				"WS 003": "gravitonbeam",
-				"WS 006": "gravitonbeam",
-				"WS 007": "gravitonbeam"
-			}
-		},
-		{
-			"autofire": true,
-			"mode": "LINKED",
-			"weapons": {
-				"WS 004": "chaingun",
-				"WS 005": "chaingun",
-				"WS 008": "chaingun",
-				"WS 009": "chaingun",
-				"WS 010": "chaingun",
-				"WS 011": "chaingun"
 			}
 		},
 		{

@@ -3,7 +3,7 @@
 	"hullId": "conv_buffalo_luddic_church_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 4,
+	"fluxVents": 8,
 	"hullMods": [
 		"reinforcedhull"
 	],
@@ -15,7 +15,7 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "amblaster"
+				"WS 001": "conv_sev_seeder_s"
 			}
 		}
 	],

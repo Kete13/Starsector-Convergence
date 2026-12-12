@@ -3,7 +3,7 @@
 	"hullId": "conv_monitor_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 7,
+	"fluxVents": 10,
 	"hullMods": [
 		"reinforcedhull"
 	],
@@ -15,8 +15,8 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 003": "railgun",
-				"WS 004": "railgun"
+				"WS 003": "conv_sev_seeder_s",
+				"WS 004": "conv_sev_seeder_s"
 			}
 		}
 	],

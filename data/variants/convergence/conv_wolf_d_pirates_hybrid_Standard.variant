@@ -3,7 +3,7 @@
 	"hullId": "conv_wolf_d_pirates_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 7,
+	"fluxVents": 8,
 	"hullMods": [
 		"reinforcedhull"
 	],
@@ -15,14 +15,14 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 004": "pulselaser"
+				"WS 001": "conv_sev_synaptic_s"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "amblaster"
+				"WS 004": "conv_sev_consumption"
 			}
 		},
 		{

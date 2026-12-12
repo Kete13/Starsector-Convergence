@@ -23,9 +23,9 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 002": "railgun",
-				"WS 003": "railgun",
-				"WS 006": "railgun"
+				"WS 002": "conv_sev_synaptic_s",
+				"WS 003": "conv_sev_synaptic_s",
+				"WS 006": "conv_sev_synaptic_s"
 			}
 		}
 	],

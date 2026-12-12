@@ -3,7 +3,7 @@
 	"hullId": "conv_prometheus_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 5,
+	"fluxVents": 12,
 	"hullMods": [
 		"reinforcedhull"
 	],
@@ -15,19 +15,19 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 003": "flak"
+				"WS 001": "conv_sev_echo_s",
+				"WS 002": "conv_sev_echo_s",
+				"WS 004": "conv_sev_echo_s",
+				"WS 005": "conv_sev_echo_s",
+				"WS 006": "conv_sev_echo_s",
+				"WS 007": "conv_sev_echo_s"
 			}
 		},
 		{
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "railgun",
-				"WS 002": "railgun",
-				"WS 004": "railgun",
-				"WS 005": "railgun",
-				"WS 006": "railgun",
-				"WS 007": "railgun"
+				"WS 003": "conv_sev_predatory"
 			}
 		}
 	],

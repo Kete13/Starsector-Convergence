@@ -3,10 +3,9 @@
 	"hullId": "conv_champion_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 13,
+	"fluxVents": 30,
 	"hullMods": [
-		"reinforcedhull",
-		"heavyarmor"
+		"reinforcedhull"
 	],
 	"permaMods": [],
 	"sMods": [],
@@ -16,7 +15,29 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 008": "tachyonlance"
+				"WS 000": "conv_sev_seeder_s",
+				"WS 001": "conv_sev_seeder_s",
+				"WS 002": "conv_sev_seeder_s",
+				"WS 003": "conv_sev_seeder_s",
+				"WS 004": "conv_sev_seeder_s",
+				"WS 005": "conv_sev_seeder_s",
+				"WS 010": "conv_sev_seeder_s",
+				"WS 011": "conv_sev_seeder_s"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 006": "conv_sev_swarm",
+				"WS 007": "conv_sev_swarm"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 008": "conv_sev_consumption_l"
 			}
 		},
 		{
@@ -24,28 +45,6 @@
 			"mode": "ALTERNATING",
 			"weapons": {
 				"WS 009": "cyclone"
-			}
-		},
-		{
-			"autofire": true,
-			"mode": "LINKED",
-			"weapons": {
-				"WS 006": "arbalest",
-				"WS 007": "arbalest"
-			}
-		},
-		{
-			"autofire": true,
-			"mode": "LINKED",
-			"weapons": {
-				"WS 000": "ioncannon",
-				"WS 001": "ioncannon",
-				"WS 002": "ioncannon",
-				"WS 003": "ioncannon",
-				"WS 004": "ioncannon",
-				"WS 005": "ioncannon",
-				"WS 010": "ioncannon",
-				"WS 011": "ioncannon"
 			}
 		}
 	],

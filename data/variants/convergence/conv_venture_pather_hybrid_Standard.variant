@@ -3,10 +3,9 @@
 	"hullId": "conv_venture_pather_hybrid",
 	"displayName": "Standard",
 	"fluxCapacitors": 0,
-	"fluxVents": 19,
+	"fluxVents": 23,
 	"hullMods": [
-		"reinforcedhull",
-		"heavyarmor"
+		"reinforcedhull"
 	],
 	"permaMods": [],
 	"sMods": [],
@@ -16,10 +15,8 @@
 			"autofire": true,
 			"mode": "LINKED",
 			"weapons": {
-				"WS 001": "heavymortar",
-				"WS 003": "heavymortar",
-				"WS 005": "heavymortar",
-				"WS 006": "heavymortar"
+				"WS 001": "conv_sev_predatory",
+				"WS 003": "conv_sev_predatory"
 			}
 		},
 		{
@@ -35,6 +32,14 @@
 			"weapons": {
 				"WS 004": "annihilator",
 				"WS 007": "annihilator"
+			}
+		},
+		{
+			"autofire": true,
+			"mode": "LINKED",
+			"weapons": {
+				"WS 005": "conv_sev_implosion",
+				"WS 006": "conv_sev_implosion"
 			}
 		}
 	],
